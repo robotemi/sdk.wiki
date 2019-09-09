@@ -17,4 +17,45 @@ Temi SDK is your way to develop skills for temi that take advantage of your robo
 >                      home.dance,
 >                      home.sleep" />
 
-2. MainActivity.java
+2. MainActivity.java - 
+
+    At the start of the MainActivity, you might want to implement specific interfaces based on which types of callbacks you are interested in. For example,
+>      public class MainActivity extends AppCompatActivity implements
+>          Robot.NlpListener,
+>          OnRobotReadyListener,
+>          Robot.ConversationViewAttachesListener,
+>          Robot.WakeupWordListener,
+>          Robot.ActivityStreamPublishListener,
+>          Robot.TtsListener,
+>          OnBeWithMeStatusChangedListener,
+>          OnGoToLocationStatusChangedListener,
+>          OnLocationsUpdatedListener {
+
+After doing so, Android Studio will prompt you to implement specific methods.
+
+You will also need to add and remove each listener by doing:
+
+>      protected void onStart() {
+>          super.onStart();
+>          Robot.getInstance().addOnRobotReadyListener(this);
+>          Robot.getInstance().addNlpListener(this);
+>          Robot.getInstance().addOnBeWithMeStatusChangedListener(this);
+>          Robot.getInstance().addOnGoToLocationStatusChangedListener(this);
+>          Robot.getInstance().addConversationViewAttachesListenerListener(this);
+>          Robot.getInstance().addWakeupWordListener(this);
+>          Robot.getInstance().addTtsListener(this);
+>          Robot.getInstance().addOnLocationsUpdatedListener(this);
+>      }
+
+>      protected void onStop() {
+>          super.onStart();
+>          Robot.getInstance().removeOnRobotReadyListener(this);
+>          Robot.getInstance().removeNlpListener(this);
+>          Robot.getInstance().removeOnBeWithMeStatusChangedListener(this);
+>          Robot.getInstance().removeOnGoToLocationStatusChangedListener(this);
+>          Robot.getInstance().removeConversationViewAttachesListenerListener(this);
+>          Robot.getInstance().removeWakeupWordListener(this);
+>          Robot.getInstance().removeTtsListener(this);
+>          Robot.getInstance().removeOnLocationsUpdateListener(this);
+>      }
+
