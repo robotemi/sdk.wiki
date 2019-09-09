@@ -59,3 +59,15 @@ You will also need to add and remove each listener by doing:
 >          Robot.getInstance().removeOnLocationsUpdateListener(this);
 >      }
 
+Overriding the onRobotReady method allows your app to be placed as a shortcut in temi's top bar. For example:
+
+>      public void onRobotReady(boolean isReady) {
+>          if (isReady) {
+>              try {
+>                  final ActivityInfo activityInfo = getPackageManager().getActivityInfo(getComponentName(), PackageManager.GET_META_DATA);
+>                  robot.onStart(activityInfo);
+>              } catch (PackageManager.NameNotFoundException e) {
+>                  throw new RuntimeException(e);
+>              }
+>          }
+>      }
