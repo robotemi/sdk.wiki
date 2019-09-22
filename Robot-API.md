@@ -12,7 +12,7 @@
 <td>goTo(String location)</td>
 </tr>
 <tr>
-<td>List<String></td>
+<td>List&lt;String&gt;</td>
 <td>getLocations()</td>
 </tr>
 <tr>
@@ -60,11 +60,11 @@
 <td>startTelepresence(String displayName, String peerId)</td>
 </tr>
 <tr>
-<td>List<UserInfo></td>
+<td>List&lt;UserInfo&gt;</td>
 <td>getAdminInfo()</td>
 </tr>
 <tr>
-<td>List<RecentCallModel></td>
+<td>List&lt;RecentCallModel&gt;</td>
 <td>getRecentCalls()</td>
 </tr>
 <tr>
