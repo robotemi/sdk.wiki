@@ -1,0 +1,79 @@
+<dl>
+<table>
+<tr class="heading">
+<td colspan="2"><b>Public Member Functions</b></td>
+</tr>
+<tr>
+<td>void</td>
+<td>speak(Tts ttsRequest)</td>
+</tr>
+<tr>
+<td>void</td>
+<td>goTo(String location)</td>
+</tr>
+<tr>
+<td>List<String></td>
+<td>getLocations()</td>
+</tr>
+<tr>
+<td>boolean</td>
+<td>saveLocation(String name)</td>
+</tr>
+<tr>
+<td>boolean</td>
+<td>deleteLocation(String name)</td>
+</tr>
+<tr>
+<td>void</td>
+<td>beWithMe()</td>
+</tr>
+<tr>
+<td>void</td>
+<td>stopMovement()</td>
+</tr>
+<tr>
+<td>String</td>
+<td>getSerialNumber()</td>
+</tr>
+<tr>
+<td>BatteryData</td>
+<td>getBatteryData()</td>
+</tr>
+<tr>
+<td>void</td>
+<td>skidJoy(float x, float y)</td>
+</tr>
+<tr>
+<td>void</td>
+<td>turnBy(int degrees)</td>
+</tr>
+<tr>
+<td>void</td>
+<td>tiltAngle(int degrees)</td>
+</tr>
+<tr>
+<td>void</td>
+<td>tiltBy(int degrees)</td>
+</tr>
+<tr>
+<td>String</td>
+<td>startTelepresence(String displayName, String peerId)</td>
+</tr>
+<tr>
+<td>List<UserInfo></td>
+<td>getAdminInfo()</td>
+</tr>
+<tr>
+<td>List<RecentCallModel></td>
+<td>getRecentCalls()</td>
+</tr>
+<tr>
+<td>void</td>
+<td>toggleWakeup(boolean disable)</td>
+</tr>
+<tr>
+<td>void</td>
+<td>toggleNavigationBillboard(boolean hide)</td>
+</tr>
+</table>
+</dl>
