@@ -25,6 +25,9 @@ There are a number of features that only kiosk skills can utilise.
 <tr>
 <td>In kiosk mode you have the option of toggling the wakeup trigger on and off to your liking.</td>
 </tr>
+<tr>
+<td>toggleWakeup(boolean disable)</td>
+</tr>
 </table>
 </dl>
 
