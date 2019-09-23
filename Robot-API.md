@@ -69,7 +69,7 @@
 </tr>
 <tr>
 <td>void</td>
-<td>toggleWakeup(boolean disable)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode#toggleWakeup">toggleWakeup(boolean disable)</a></td>
 </tr>
 <tr>
 <td>void</td>
