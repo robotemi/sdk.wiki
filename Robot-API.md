@@ -1,7 +1,17 @@
 <dl>
 <table>
 <tr class="heading">
-<td colspan="2"><b>Public Member Functions</b></td>
+<td colspan="2"><b>Static Methods</b></td>
+</tr>
+<tr>
+<td>Robot</td>
+<td>getInstance()</td>
+
+<hr>
+
+<table>
+<tr class="heading">
+<td colspan="2"><b>Public Member Methods</b></td>
 </tr>
 <tr>
 <td>void</td>
@@ -74,6 +84,70 @@
 <tr>
 <td>void</td>
 <td><a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode#toggleBillboard">toggleNavigationBillboard(boolean hide)</a></td>
+</tr>
+</table>
+
+<hr>
+
+<table>
+<tr class="heading">
+<td colspan="2"><b>Public Member Listener Methods</b></td>
+</tr>
+<tr>
+<td>void</td>
+<td>addNlpListener(NlpListener nlpListener)</td>
+</tr>
+<tr>
+<td>void</td>
+<td>removeNlpListener(NlpListener nlpListener)</td>
+</tr>
+<tr>
+<td>void</td>
+<td>addTtsListener(TtsListener ttsListener)</td>
+</tr>
+<tr>
+<td>void</td>
+<td>removeTtsListener(TtsListener ttsListener)</td>
+</tr>
+<tr>
+<td>void</td>
+<td>addWakeupWordListener(WakeupWordListener wakeupWordListener)</td>
+</tr>
+<tr>
+<td>void</td>
+<td>removeWakeupWordListener(WakeupWordListener wakeupWordListener)</td>
+</tr>
+<tr>
+<td>void</td>
+<td>addOnBeWithMeStatusChangedListener(OnBeWithMeStatusChangedListener listener)</td>
+</tr>
+<tr>
+<td>void</td>
+<td>removeOnBeWithMeStatusChangedListener(OnBeWithMeStatusChangedListener listener)</td>
+</tr>
+<tr>
+<td>void</td>
+<td>addOnGoToLocationStatusChangedListener(OnGoToLocationStatusChangedListener listener)</td>
+</tr>
+<tr>
+<td>void</td>
+<td>removeOnGoToLocationStatusChangedListener(OnGoToLocationStatusChangedListener listener)</td>
+</tr>
+<tr>
+<td>void</td>
+<td>addOnLocationsUpdatedListener(OnLocationsUpdatedListener listener)</td>
+</tr>
+<tr>
+<td>void</td>
+<td>removeOnLocationsUpdateListener(OnLocationsUpdatedListener listener)</td>
+</tr>
+<tr>
+<td>void</td>
+<td>addOnRobotReadyListener(@NonNull final OnRobotReadyListener onRobotReadyListener)</td>
+</tr>
+<tr>
+<td>void</td>
+<td>removeOnRobotReadyListener(@NonNull final OnRobotReadyListener onRobotReadyListener)</td>
 </tr>
 </table>
 </dl>
