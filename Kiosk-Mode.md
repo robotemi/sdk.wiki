@@ -26,7 +26,16 @@ There are a number of features that only kiosk skills can utilise.
 <td>In kiosk mode you have the option of toggling the wakeup trigger on and off to your liking.</td>
 </tr>
 <tr>
-<td>toggleWakeup(boolean disable)</td>
+<td>com.robotemi.sdk.<a href="https://github.com/robotemi/sdk/wiki/Robot-API">Robot</a>.toggleWakeup(boolean disable)</td>
+</tr>
+<tr>
+<td colspan="2"><b>Parameters</b></td>
+<tr><td>
+<table>
+<td><b>disable</b></td>
+<td>Set true if you want to disable the default wakeup, or false if you want to enable it again</td>
+</table>
+</td></tr>
 </tr>
 </table>
 </dl>
