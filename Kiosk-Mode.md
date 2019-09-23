@@ -102,4 +102,11 @@ Ensure you have turned on kiosk mode in the launcher via the settings, and selec
     <tbody><tr><td class="paramname">Exception</td><td>Billboard can only be toggled in Kiosk Mode.</td></tr>
   </tbody></table>
   </dd>
+<dl class="section note"><dt>Note</dt><dd><ul>
+<li>
+Ensure that you set kiosk mode in the skill's manifest. </li>
+<li>
+Ensure you have turned on kiosk mode in the launcher via the settings, and selected your skill as the kiosk skill. </li>
+</ul>
+</dd></dl>
 </dl>
