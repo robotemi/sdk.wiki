@@ -73,7 +73,7 @@
 </tr>
 <tr>
 <td>void</td>
-<td>toggleNavigationBillboard(boolean hide)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode#toggleBillboard">toggleNavigationBillboard(boolean hide)</a></td>
 </tr>
 </table>
 </dl>
