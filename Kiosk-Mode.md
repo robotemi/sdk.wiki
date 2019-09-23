@@ -18,7 +18,7 @@ To configure the skill as a kiosk skill you must take the following steps:
 ## Kiosk Mode Features
 There are a number of features that only kiosk skills can utilise.
 <dl>
-<h2>◆&nbsp;</span>Toggle Wakeup</h2>
+<h2 id="toggleWakeup">◆&nbsp;</span>Toggle Wakeup</h2>
 <div class="memitem">
 <div class="memproto">
 <table class="mlabels">
@@ -65,4 +65,41 @@ Ensure you have turned on kiosk mode in the launcher via the settings, and selec
 
 </div>
 </div>
+<hr>
+<h2>◆&nbsp;</span>Toggle Navigation Billboard</h2>
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tbody><tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tbody><tr>
+          <td class="memname">com.robotemi.sdk.<a class="el" href="https://github.com/robotemi/sdk/wiki/Robot-API">Robot</a>.toggleNavigationBillboard</td>
+          <td>(</td>
+          <td class="paramtype">boolean&nbsp;</td>
+          <td class="paramname"><em>hide</em></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+        </tr>
+      </tbody></table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">void</span></span>  </td>
+  </tr>
+</tbody></table>
+</div><div class="memdoc">
+<p>In kiosk mode you have the option of toggling the visibility of the navigation billboard when you perform goTo commands.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tbody><tr><td class="paramname">hide</td><td>Set true to hide the billboard or false to display it. </td></tr></tbody></table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>void object. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tbody><tr><td class="paramname">Exception</td><td>Billboard can only be toggled in Kiosk Mode.</td></tr>
+  </tbody></table>
+  </dd>
 </dl>
