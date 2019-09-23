@@ -66,7 +66,7 @@ Ensure you have turned on kiosk mode in the launcher via the settings, and selec
 </div>
 </div>
 <hr>
-<h2>◆&nbsp;</span>Toggle Navigation Billboard</h2>
+<h2 id="toggleBillboard">◆&nbsp;</span>Toggle Navigation Billboard</h2>
 <div class="memitem">
 <div class="memproto">
 <table class="mlabels">
