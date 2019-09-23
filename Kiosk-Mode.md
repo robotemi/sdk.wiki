@@ -18,25 +18,51 @@ To configure the skill as a kiosk skill you must take the following steps:
 ## Kiosk Mode Features
 There are a number of features that only kiosk skills can utilise.
 <dl>
-<table>
-<tr class="heading">
-<td><b>Toggle Wakeup</b></td>
-</tr>
-<tr>
-<td>In kiosk mode you have the option of toggling the wakeup trigger on and off to your liking.</td>
-</tr>
-<tr>
-<td>com.robotemi.sdk.<a href="https://github.com/robotemi/sdk/wiki/Robot-API">Robot</a>.toggleWakeup(boolean disable)</td>
-</tr>
-<tr>
-<td colspan="2"><b>Parameters</b></td>
-<tr><td>
-<table>
-<td><b>disable</b></td>
-<td>Set true if you want to disable the default wakeup, or false if you want to enable it again</td>
-</table>
-</td></tr>
-</tr>
-</table>
+<h2>◆&nbsp;</span>Toggle Wakeup</h2>
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tbody><tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tbody><tr>
+          <td class="memname">com.robotemi.sdk.<a class="el" href="https://github.com/robotemi/sdk/wiki/Robot-API">Robot</a>.toggleWakeup</td>
+          <td>(</td>
+          <td class="paramtype">boolean&nbsp;</td>
+          <td class="paramname"><em>disable</em></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+        </tr>
+      </tbody></table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">void</span></span>  </td>
+  </tr>
+</tbody></table>
+</div><div class="memdoc">
+<p>In kiosk mode you have the option of toggling the wakeup trigger on and off to your liking</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tbody><tr><td class="paramname">disable</td><td>Set true if you want to disable the default wakeup, or false if you want to enable it again. </td></tr></tbody></table>
+  </dd>
 </dl>
+<dl class="section return"><dt>Returns</dt><dd>void object. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tbody><tr><td class="paramname">Exception</td><td>Wakeup can only be toggled in Kiosk Mode.</td></tr>
+  </tbody></table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd><ul>
+<li>
+Ensure that you set kiosk mode in the skill's manifest. </li>
+<li>
+Ensure you have turned on kiosk mode in the launcher via the settings, and selected your skill as the kiosk skill. </li>
+</ul>
+</dd></dl>
 
+</div>
+</div>
+</dl>
