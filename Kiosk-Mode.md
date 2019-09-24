@@ -26,7 +26,7 @@ There are a number of features that only kiosk skills can utilise.
   <td class="mlabels-left">
       <table class="memname">
         <tbody><tr>
-          <td class="memname">com.robotemi.sdk.<a class="el" href="https://github.com/robotemi/sdk/wiki/Robot-API">Robot</a>.toggleWakeup</td>
+          <td class="memname">com.robotemi.sdk.<a href="https://github.com/robotemi/sdk/wiki/Robot-API">Robot</a>.toggleWakeup</td>
           <td>(</td>
           <td class="paramtype">boolean&nbsp;</td>
           <td class="paramname"><em>disable</em></td>
