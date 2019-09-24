@@ -1,7 +1,7 @@
 <dl>
 <table>
-<tr class="heading">
-<td colspan="2"><b>Version 0.10.44</b></td>
+<tr>
+<td colspan="2"><h3>Version 0.10.44</h3></td>
 </tr>
 <tr>
 <td>Release Date</td>
@@ -25,8 +25,8 @@
 <hr>
 
 <table>
-<tr class="heading">
-<td colspan="2"><b>Version 0.10.43</b></td>
+<tr>
+<td colspan="2"><h3>Version 0.10.43</h3></td>
 </tr>
 <tr>
 <td>Release Date</td>
