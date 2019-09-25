@@ -106,7 +106,38 @@ Below are the details regarding how to listen for speech changes.
 <p>Use this method to add a listener to </p>
 <dl><dt>Parameters</dt><dd>
   <table>
-    <tbody><tr><td>ttsListener</td><td>An listener object of type <a href="xxx">TtsListener</a> that contains a void method onTtsStatusChanged(TtsRequest ttsRequest) which contains information regarding a specific speech request</td></tr></tbody></table>
+    <tbody><tr><td>ttsListener</td><td>A listener object of type <a href="xxx">TtsListener</a> that contains a void method onTtsStatusChanged(TtsRequest ttsRequest) which contains information regarding a specific speech request</td></tr></tbody></table>
+  </dd>
+</dl>
+<dl><dt>Returns</dt><dd>void object. </dd></dl>
+</dd></dl>
+
+<dl>
+<h2 id="removeSpeechListener">◆&nbsp;</span>Remove speech listener</h2>
+<table>
+  <tbody><tr>
+  <td>
+      <table>
+        <tbody><tr>
+          <td>com.robotemi.sdk.Robot.removeTtsListener</td>
+          <td>(</td>
+          <td>TtsListener&nbsp;</td>
+          <td><em>ttsListener</em></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+        </tr>
+      </tbody></table>
+  </td>
+  <td>
+<span>void</span>  </td>
+  </tr>
+</tbody></table>
+<p>Use this method to remove a specific tts listener</p>
+<dl><dt>Parameters</dt><dd>
+  <table>
+    <tbody><tr><td>ttsListener</td><td>The tts listener object (of type <a href="xxx">TtsListener</a>) which you want to stop listening to.</td></tr></tbody></table>
   </dd>
 </dl>
 <dl><dt>Returns</dt><dd>void object. </dd></dl>
