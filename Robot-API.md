@@ -107,7 +107,7 @@
 </tr>
 <tr>
 <td>void</td>
-<td>removeTtsListener(TtsListener ttsListener)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Speech#removeSpeechListener>removeTtsListener(TtsListener ttsListener)</a></td>
 </tr>
 <tr>
 <td>void</td>
