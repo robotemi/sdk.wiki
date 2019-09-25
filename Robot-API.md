@@ -15,7 +15,7 @@
 </tr>
 <tr>
 <td>void</td>
-<td>speak(Tts ttsRequest)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Speech#speak">speak(Tts ttsRequest)</a></td>
 </tr>
 <tr>
 <td>void</td>
