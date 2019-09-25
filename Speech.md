@@ -9,6 +9,8 @@ temi's SDK allows to send text to speech requests to the speech engine for temi 
 3. To listen for tts changes you need to add [TtsListener](xxx) to the [addTtsListener(TtsListener ttsListener)](xxx) method.
 4. To stop listening for tts changes you need to remove listener using the [removeTtsListener(TtsListener ttsListener)](xxx) method.
 
+***
+
 ## Speech Methods
 Below are the details regarding the speech methods you can use from SDK.
 <dl>
@@ -78,6 +80,8 @@ Below are the details regarding the speech methods you can use from SDK.
   </dd>
 </dl>
 </dd></dl>
+
+***
 
 ## Speech Listeners
 Below are the details regarding how to listen for speech changes.
