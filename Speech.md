@@ -1,0 +1,113 @@
+# Speech
+
+## Overview
+temi's SDK allows to send text to speech requests to the speech engine for temi speak. In addition, a skill can listen for text to speech (tts) status changes on temi via the SDK.
+
+## Implementation
+1. To ask temi to speak use the [speak(TtsRequest ttsRequest) method](xxx) and pass a [TtsRequest](xxx) which amongst other attributes will include the text string to be spoken.
+2. To cancel a [TtsRequest](xxx) use the [cancelAllTtsRequests()](xxx) method.
+3. To listen for tts changes you need to add [TtsListener](xxx) to the [addTtsListener(TtsListener ttsListener)](xxx) method.
+4. To stop listening for tts changes you need to remove listener using the [removeTtsListener(TtsListener ttsListener)](xxx) method.
+
+## Speech Methods
+Below are the details regarding the speech methods you can use from SDK.
+<dl>
+<h2 id="speak">◆&nbsp;</span>Speak</h2>
+<table>
+  <tbody><tr>
+  <td>
+      <table>
+        <tbody><tr>
+          <td>com.robotemi.sdk.Robot.speak</td>
+          <td>(</td>
+          <td>TtsRequest&nbsp;</td>
+          <td><em>ttsRequest</em></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+        </tr>
+      </tbody></table>
+  </td>
+  <td>
+<span>void</span>  </td>
+  </tr>
+</tbody></table>
+<p>Using this method you are essentially asking temi to add to its' speech request queue another request</p>
+<dl><dt>Parameters</dt><dd>
+  <table>
+    <tbody><tr><td>ttsRequest</td><td>An object of type <a href="xxx">TtsRequest</a> in this object you will add the text to be spoken</td></tr></tbody></table>
+  </dd>
+</dl>
+<dl><dt>Returns</dt><dd>void object. </dd></dl>
+<dl><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tbody><tr><td class="paramname">Exception</td><td>Failed to invoke remote call speak()</td></tr>
+  </tbody></table>
+  </dd>
+</dl>
+</dd></dl>
+
+<hr>
+
+<dl>
+<h2 id="speak">◆&nbsp;</span>Cancel Speech</h2>
+<table>
+  <tbody><tr>
+  <td>
+      <table>
+        <tbody><tr>
+          <td>com.robotemi.sdk.Robot.cancelAllTtsRequests</td>
+          <td>(</td>
+        <tr>
+          <td></td>
+          <td>)</td>
+        </tr>
+      </tbody></table>
+  </td>
+  <td>
+<span>void</span>  </td>
+  </tr>
+</tbody></table>
+<p>Stops currently processed TTS request and empty the queue</p>
+<dl><dt>Returns</dt><dd>void object. </dd></dl>
+<dl><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tbody><tr><td class="paramname">Exception</td><td>Failed to invoke remote call cancelAllTtsRequest()</td></tr>
+  </tbody></table>
+  </dd>
+</dl>
+</dd></dl>
+
+## Speech Listeners
+Below are the details regarding how to listen for speech changes.
+<dl>
+<h2 id="speak">◆&nbsp;</span>Add speech listener</h2>
+<table>
+  <tbody><tr>
+  <td>
+      <table>
+        <tbody><tr>
+          <td>com.robotemi.sdk.Robot.addTtsListener</td>
+          <td>(</td>
+          <td>TtsListener&nbsp;</td>
+          <td><em>ttsListener</em></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+        </tr>
+      </tbody></table>
+  </td>
+  <td>
+<span>void</span>  </td>
+  </tr>
+</tbody></table>
+<p>Use this method to add a listener to </p>
+<dl><dt>Parameters</dt><dd>
+  <table>
+    <tbody><tr><td>ttsListener</td><td>An listener object of type <a href="xxx">TtsListener</a> that contains a void method onTtsStatusChanged(TtsRequest ttsRequest) which contains information regarding a specific speech request</td></tr></tbody></table>
+  </dd>
+</dl>
+<dl><dt>Returns</dt><dd>void object. </dd></dl>
+</dd></dl>
