@@ -5,7 +5,7 @@ temi's SDK allows to send text to speech requests to the speech engine for temi 
 
 ## Implementation
 1. To ask temi to speak use the [speak(TtsRequest ttsRequest) method](https://github.com/robotemi/sdk/wiki/Speech#speak) and pass a [TtsRequest](xxx) which amongst other attributes will include the text string to be spoken.
-2. To cancel a [TtsRequest](xxx) use the [cancelAllTtsRequests()](xxx) method.
+2. To cancel a [TtsRequest](xxx) use the [cancelAllTtsRequests()](https://github.com/robotemi/sdk/wiki/Speech#cancelSpeak) method.
 3. To listen for tts changes you need to add [TtsListener](xxx) to the [addTtsListener(TtsListener ttsListener)](xxx) method.
 4. To stop listening for tts changes you need to remove listener using the [removeTtsListener(TtsListener ttsListener)](xxx) method.
 
@@ -51,7 +51,7 @@ Below are the details regarding the speech methods you can use from SDK.
 <hr>
 
 <dl>
-<h2 id="speak">◆&nbsp;</span>Cancel Speech</h2>
+<h2 id="cancelSpeak">◆&nbsp;</span>Cancel Speech</h2>
 <table>
   <tbody><tr>
   <td>
