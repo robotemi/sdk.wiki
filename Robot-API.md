@@ -103,7 +103,7 @@
 </tr>
 <tr>
 <td>void</td>
-<td>addTtsListener(TtsListener ttsListener)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Speech#add-speech-listener">addTtsListener(TtsListener ttsListener)</a></td>
 </tr>
 <tr>
 <td>void</td>
