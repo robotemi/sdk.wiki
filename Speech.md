@@ -17,17 +17,14 @@ Below are the details regarding the speech methods you can use from SDK.
 <table><tr><td width=10%>
 <h3 id="speak">◆&nbsp;</span>Speak</h3>
 <table>
-  <tbody><tr>
-  <td>
-      <table>
+  
 <tr>
           <td>com.robotemi.sdk.Robot.speak</td>
           <td>(</td>
           <td>TtsRequest&nbsp;</td>
           <td><em>ttsRequest</em></td>
 <td>)</td>
-        </tr>
-       </table>
+      
   </td>
   <td>
 <span>void</span>  </td>
