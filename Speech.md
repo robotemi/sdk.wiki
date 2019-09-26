@@ -14,7 +14,8 @@ temi's SDK allows to send text to speech requests to the speech engine for temi 
 ## Speech Methods
 Below are the details regarding the speech methods you can use from SDK.
 <dl>
-<h2 id="speak">◆&nbsp;</span>Speak</h2>
+<table><tr><td width=10%>
+<h3 id="speak">◆&nbsp;</span>Speak</h3>
 <table>
   <tbody><tr>
   <td>
@@ -48,12 +49,13 @@ Below are the details regarding the speech methods you can use from SDK.
   </tbody></table>
   </dd>
 </dl>
-</dd></dl>
+</dd></td></tr></table></dl>
 
 <hr>
 
 <dl>
-<h2 id="cancelSpeak">◆&nbsp;</span>Cancel Speech</h2>
+<table><tr><td width=10%>
+<h3 id="cancelSpeak">◆&nbsp;</span>Cancel Speech</h3>
 <table>
   <tbody><tr>
   <td>
@@ -79,14 +81,16 @@ Below are the details regarding the speech methods you can use from SDK.
   </tbody></table>
   </dd>
 </dl>
-</dd></dl>
+</td></tr></table>
+</dd></td></tr></table></dl>
 
 ***
 
 ## Speech Listeners
 Below are the details regarding how to listen for speech changes.
 <dl>
-<h2 id="speak">◆&nbsp;</span>Add speech listener</h2>
+<table><tr><td>
+<h3 id="addSpeechListener">◆&nbsp;</span>Add speech listener</h3>
 <table>
   <tbody><tr>
   <td>
@@ -114,15 +118,16 @@ Below are the details regarding how to listen for speech changes.
   </dd>
 </dl>
 <dl><dt>Returns</dt><dd>void object. </dd></dl>
+</td></tr></table>
 </dd></dl>
 
 <dl>
-<h2 id="removeSpeechListener">◆&nbsp;</span>Remove speech listener</h2>
-<table>
-  <tbody><tr>
+<table><tr><td width=10%>
+<h3 id="removeSpeechListener">◆&nbsp;</span>Remove speech listener</h3>
+<table><tr>
   <td>
       <table>
-        <tbody><tr>
+<tr>
           <td>com.robotemi.sdk.Robot.removeTtsListener</td>
           <td>(</td>
           <td>TtsListener&nbsp;</td>
@@ -132,17 +137,16 @@ Below are the details regarding how to listen for speech changes.
           <td></td>
           <td>)</td>
         </tr>
-      </tbody></table>
+</table>
   </td>
   <td>
 <span>void</span>  </td>
   </tr>
-</tbody></table>
+</table>
 <p>Use this method to remove a specific tts listener</p>
 <dl><dt>Parameters</dt><dd>
   <table>
     <tbody><tr><td>ttsListener</td><td>The tts listener object (of type <a href="xxx">TtsListener</a>) which you want to stop listening to.</td></tr></tbody></table>
   </dd>
 </dl>
-<dl><dt>Returns</dt><dd>void object. </dd></dl>
-</dd></dl>
+<dl><dt>Returns</dt><dd>void object. </dd></td></tr></table></dl>
