@@ -20,17 +20,14 @@ Below are the details regarding the speech methods you can use from SDK.
   <tbody><tr>
   <td>
       <table>
-        <tbody><tr>
+<tr>
           <td>com.robotemi.sdk.Robot.speak</td>
           <td>(</td>
           <td>TtsRequest&nbsp;</td>
           <td><em>ttsRequest</em></td>
+<td>)</td>
         </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-        </tr>
-      </tbody></table>
+       </table>
   </td>
   <td>
 <span>void</span>  </td>
@@ -60,11 +57,9 @@ Below are the details regarding the speech methods you can use from SDK.
         <tbody><tr>
           <td>com.robotemi.sdk.Robot.cancelAllTtsRequests</td>
           <td>(</td>
-        <tr>
-          <td></td>
           <td>)</td>
         </tr>
-      </tbody></table>
+</table>
   </td>
   <td>
 <span>void</span>  </td>
