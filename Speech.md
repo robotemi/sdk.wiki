@@ -36,19 +36,16 @@ Below are the details regarding the speech methods you can use from SDK.
 <span>void</span>  </td>
   </tr>
 </tbody></table>
-<p>Using this method you are essentially asking temi to add to its' speech request queue another request</p>
-<dl><dt>Parameters</dt><dd>
+<p>Using this method you are essentially asking temi to add to its' speech request queue another request</p><dt>Parameters</dt><dd>
   <table>
     <tbody><tr><td>ttsRequest</td><td>An object of type <a href="xxx">TtsRequest</a> in this object you will add the text to be spoken</td></tr></tbody></table>
   </dd>
-</dl>
-<dl><dt>Returns</dt><dd>void object. </dd></dl>
-<dl><dt>Exceptions</dt><dd>
+<dt>Returns</dt><dd>void object. </dd><
+<dt>Exceptions</dt><dd>
   <table class="exception">
     <tbody><tr><td class="paramname">Exception</td><td>Failed to invoke remote call speak()</td></tr>
   </tbody></table>
   </dd>
-</dl>
 </dd></td></tr></table></dl>
 
 <hr>
@@ -74,13 +71,12 @@ Below are the details regarding the speech methods you can use from SDK.
   </tr>
 </tbody></table>
 <p>Stops currently processed TTS request and empty the queue</p>
-<dl><dt>Returns</dt><dd>void object. </dd></dl>
-<dl><dt>Exceptions</dt><dd>
+<dt>Returns</dt><dd>void object. </dd><
+<dt>Exceptions</dt><dd>
   <table class="exception">
     <tbody><tr><td class="paramname">Exception</td><td>Failed to invoke remote call cancelAllTtsRequest()</td></tr>
   </tbody></table>
   </dd>
-</dl>
 </td></tr></table>
 </dd></td></tr></table></dl>
 
@@ -172,7 +168,7 @@ Below are the details regarding models used in speech methods
   </tr>
 </table>
 <p>Request object passed to temi, which contains all the information temi needs to in order to speak and for the skill to track its' request</p>
-<dl><dt>Attributes</dt><dd>
+<dt>Attributes</dt><dd>
   <table>
     <tr><td>id</td><td><a href="https://developer.android.com/reference/java/util/UUID">UUID</a></td><td>unique number that identifies each tts request</td></tr>
 <tr><td>speech</td><td>String</td><td>The text to be spoken</td></tr>
@@ -183,11 +179,10 @@ Below are the details regarding models used in speech methods
         COMPLETED,
         ERROR,
         NOT_ALLOWED<br>}</td></tr>
-<tr><td>isShowOnConversationLayer</td><td>boolean</td><td>should the conversation line be shown when temi speaks the text<br><b>Note:</b>Only relevant for 'Hey temi' assistant skills</td></tr>
+<tr><td>isShowOnConversationLayer</td><td>boolean</td><td>should the conversation line be shown when temi speaks the text<br><b>Note:</b> Only relevant for 'Hey temi' assistant skills</td></tr>
 </table>
   </dd>
-</dl>
-<dl><dt>Example</dt><dd>TtsRequest.create("Hi, I'm temi", true);</dd></td></tr></table></dl>
+<dt>Example</dt><dd>TtsRequest.create("Hi, I'm temi", true);</dd></td></tr></table></dl>
 
 
 ***
@@ -195,21 +190,20 @@ Below are the details regarding models used in speech methods
 <dl>
 <table><tr><td>
 <h3 id="ttsListener">◆&nbsp;Text to Speech Listener</h3>
+<dt>Interface</dt>
 <table>
  <tr>
-          <td>com.robotemi.sdk.Robot.TtsListener</td>
-<td>create</td>
-          <td>(</td>
-          <td>String&nbsp;</td>
-          <td><em>speech</em></td>
+          <td>com.robotemi.sdk.Robot.TtsListener</td><td colspan=5>{</td>
 <tr>
-<td colspan=3>          <td>boolean&nbsp;</td>
-          <td><em>isShowOnConversationLayer</em></td>
-<tr><td colspan=2></td><td>)</td> <td colspan=2></td>    </tr>
+<td>void</td><td>onTtsStatusChanged</td><
+          <td>(</td>
+          <td>TtsRequest&nbsp;</td>
+          <td><em>ttsRequest</em></td>
+<td>)</td><tr><td></td><td colspan=5>}</td>
   </tr>
 </table>
 <p>Request object passed to temi, which contains all the information temi needs to in order to speak and for the skill to track its' request</p>
-<dl><dt>Attributes</dt><dd>
+<dt>Attributes</dt><dd>
   <table>
     <tr><td>id</td><td><a href="https://developer.android.com/reference/java/util/UUID">UUID</a></td><td>unique number that identifies each tts request</td></tr>
 <tr><td>speech</td><td>String</td><td>The text to be spoken</td></tr>
@@ -220,8 +214,7 @@ Below are the details regarding models used in speech methods
         COMPLETED,
         ERROR,
         NOT_ALLOWED<br>}</td></tr>
-<tr><td>isShowOnConversationLayer</td><td>boolean</td><td>should the conversation line be shown when temi speaks the text<br><b>Note:</b>Only relevant for 'Hey temi' assistant skills</td></tr>
+<tr><td>isShowOnConversationLayer</td><td>boolean</td><td>should the conversation line be shown when temi speaks the text<br><b>Note:</b> Only relevant for 'Hey temi' assistant skills</td></tr>
 </table>
   </dd>
-</dl>
-<dl><dt>Example</dt><dd>TtsRequest.create("Hi, I'm temi", true);</dd></td></tr></table></dl>
+<dt>Example</dt><dd>TtsRequest.create("Hi, I'm temi", true);</dd></td></tr></table></dl>
