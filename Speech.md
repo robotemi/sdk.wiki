@@ -146,7 +146,82 @@ Below are the details regarding how to listen for speech changes.
 <p>Use this method to remove a specific tts listener</p>
 <dl><dt>Parameters</dt><dd>
   <table>
-    <tbody><tr><td>ttsListener</td><td>The tts listener object (of type <a href="xxx">TtsListener</a>) which you want to stop listening to.</td></tr></tbody></table>
+    <tr><td>ttsListener</td><td>The tts listener object (of type <a href="xxx">TtsListener</a>) which you want to stop listening to.</td></tr></table>
   </dd>
 </dl>
 <dl><dt>Returns</dt><dd>void object. </dd></td></tr></table></dl>
+
+***
+
+## Speech models
+Below are the details regarding models used in speech methods
+<dl>
+<table><tr><td>
+<h3 id="ttsRequest">◆&nbsp;Text to Speech Request</h3>
+<table>
+ <tr>
+          <td>com.robotemi.sdk.TtsRequest</td>
+<td>create</td>
+          <td>(</td>
+          <td>String&nbsp;</td>
+          <td><em>speech</em></td>
+<tr>
+<td colspan=3>          <td>boolean&nbsp;</td>
+          <td><em>isShowOnConversationLayer</em></td>
+<tr><td colspan=2></td><td>)</td> <td colspan=2></td>    </tr>
+  </tr>
+</table>
+<p>Request object passed to temi, which contains all the information temi needs to in order to speak and for the skill to track its' request</p>
+<dl><dt>Attributes</dt><dd>
+  <table>
+    <tr><td>id</td><td><a href="https://developer.android.com/reference/java/util/UUID">UUID</a></td><td>unique number that identifies each tts request</td></tr>
+<tr><td>speech</td><td>String</td><td>The text to be spoken</td></tr>
+<tr><td>packageName</td><td>String</td><td>Skill package name so that temi knows who made the request</td></tr>
+<tr><td>status</td><td>Status</td><td>Status of the request<br>public enum Status{<br>PENDING,
+        PROCESSING,
+        STARTED,
+        COMPLETED,
+        ERROR,
+        NOT_ALLOWED<br>}</td></tr>
+<tr><td>isShowOnConversationLayer</td><td>boolean</td><td>should the conversation line be shown when temi speaks the text<br><b>Note:</b>Only relevant for 'Hey temi' assistant skills</td></tr>
+</table>
+  </dd>
+</dl>
+<dl><dt>Example</dt><dd>TtsRequest.create("Hi, I'm temi", true);</dd></td></tr></table></dl>
+
+
+***
+
+<dl>
+<table><tr><td>
+<h3 id="ttsListener">◆&nbsp;Text to Speech Listener</h3>
+<table>
+ <tr>
+          <td>com.robotemi.sdk.Robot.TtsListener</td>
+<td>create</td>
+          <td>(</td>
+          <td>String&nbsp;</td>
+          <td><em>speech</em></td>
+<tr>
+<td colspan=3>          <td>boolean&nbsp;</td>
+          <td><em>isShowOnConversationLayer</em></td>
+<tr><td colspan=2></td><td>)</td> <td colspan=2></td>    </tr>
+  </tr>
+</table>
+<p>Request object passed to temi, which contains all the information temi needs to in order to speak and for the skill to track its' request</p>
+<dl><dt>Attributes</dt><dd>
+  <table>
+    <tr><td>id</td><td><a href="https://developer.android.com/reference/java/util/UUID">UUID</a></td><td>unique number that identifies each tts request</td></tr>
+<tr><td>speech</td><td>String</td><td>The text to be spoken</td></tr>
+<tr><td>packageName</td><td>String</td><td>Skill package name so that temi knows who made the request</td></tr>
+<tr><td>status</td><td>Status</td><td>Status of the request<br>public enum Status{<br>PENDING,
+        PROCESSING,
+        STARTED,
+        COMPLETED,
+        ERROR,
+        NOT_ALLOWED<br>}</td></tr>
+<tr><td>isShowOnConversationLayer</td><td>boolean</td><td>should the conversation line be shown when temi speaks the text<br><b>Note:</b>Only relevant for 'Hey temi' assistant skills</td></tr>
+</table>
+  </dd>
+</dl>
+<dl><dt>Example</dt><dd>TtsRequest.create("Hi, I'm temi", true);</dd></td></tr></table></dl>
