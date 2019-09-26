@@ -122,7 +122,7 @@ Below are the details regarding how to listen for speech changes.
 </dd></dl>
 
 <dl>
-<table><tr><td width=10%>
+<table><tr><td>
 <h3 id="removeSpeechListener">◆&nbsp;</span>Remove speech listener</h3>
 <table><tr>
   <td>
