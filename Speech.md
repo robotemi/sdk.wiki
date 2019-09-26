@@ -38,7 +38,7 @@ Below are the details regarding the speech methods you can use from SDK.
 </tbody></table>
 <p>Using this method you are essentially asking temi to add to its' speech request queue another request</p><dt>Parameters</dt><dd>
   <table>
-    <tbody><tr><td>ttsRequest</td><td>An object of type <a href="xxx">TtsRequest</a> in this object you will add the text to be spoken</td></tr></tbody></table>
+    <tbody><tr><td>ttsRequest</td><td>An object of type <a href="https://github.com/robotemi/sdk/wiki/Speech#ttsRequest">TtsRequest</a> in this object you will add the text to be spoken</td></tr></tbody></table>
   </dd>
 <dt>Returns</dt><dd>void object. </dd>
 <dt>Exceptions</dt><dd>
@@ -110,7 +110,7 @@ Below are the details regarding how to listen for speech changes.
 <p>Use this method to add a listener to </p>
 <dl><dt>Parameters</dt><dd>
   <table>
-    <tbody><tr><td>ttsListener</td><td>A listener object of type <a href="xxx">TtsListener</a> that contains a void method onTtsStatusChanged(TtsRequest ttsRequest) which contains information regarding a specific speech request</td></tr></tbody></table>
+    <tbody><tr><td>ttsListener</td><td>A listener object of type <a href="https://github.com/robotemi/sdk/wiki/Speech#ttsListener">TtsListener</a> that contains a void method onTtsStatusChanged(TtsRequest ttsRequest) which contains information regarding a specific speech request</td></tr></tbody></table>
   </dd>
 </dl>
 <dl><dt>Returns</dt><dd>void object. </dd></dl>
@@ -142,7 +142,7 @@ Below are the details regarding how to listen for speech changes.
 <p>Use this method to remove a specific tts listener</p>
 <dl><dt>Parameters</dt><dd>
   <table>
-    <tr><td>ttsListener</td><td>The tts listener object (of type <a href="xxx">TtsListener</a>) which you want to stop listening to.</td></tr></table>
+    <tr><td>ttsListener</td><td>The tts listener object (of type <a href="https://github.com/robotemi/sdk/wiki/Speech#ttsListener">TtsListener</a>) which you want to stop listening to.</td></tr></table>
   </dd>
 </dl>
 <dl><dt>Returns</dt><dd>void object. </dd></td></tr></table></dl>
