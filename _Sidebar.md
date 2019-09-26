@@ -7,6 +7,6 @@
 * [JavaDoc] TBD
 ##### Features
 * [Speech](https://github.com/robotemi/sdk/wiki/Speech)
-* [Locations](TBD)
+* [Locations](https://github.com/robotemi/sdk/wiki/Locations)
 ##### Advanced Features
 * [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode)
