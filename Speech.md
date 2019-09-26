@@ -1,5 +1,3 @@
-# Speech
-
 ## Overview
 temi's SDK allows to send text to speech requests to the speech engine for temi speak. In addition, a skill can listen for text to speech (tts) status changes on temi via the SDK.
 
