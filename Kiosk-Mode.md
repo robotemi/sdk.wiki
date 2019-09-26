@@ -1,5 +1,3 @@
-# Kiosk Mode
-
 ## Overview
 Kiosk mode is a configuration for your temi skill that allows you to take control of the screen saver window and instead of the default screen saver being displayed the temi skill will be displayed. This in a sense configures the skill to be home or launcher skill, which will also be displayed on launch.
 
