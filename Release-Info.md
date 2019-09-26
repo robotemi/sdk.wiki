@@ -42,9 +42,5 @@
 <td>Features</td>
 <td>Get Battery Data <br> Get Robot Serial Number <br> Stop Movement</td>
 </tr>
-<tr>
-<td>Listeners</td>
-<td>Battery Status</td>
-</tr>
 <hr>
 </dl>
