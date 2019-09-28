@@ -1,7 +1,10 @@
-# Installing Applications
+# General
 ***
 
 You can begin by downloading ADB (Android Debug Bridge) on the computer you wish to develop for temi. Please follow [this](https://www.xda-developers.com/install-adb-windows-macos-linux/) tutorial on how to download and set up ADB on your computer.
+
+# Installing Applications
+***
 
 Once you have ADB set up on your computer, you can run your code on temi by:
 
