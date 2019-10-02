@@ -171,6 +171,7 @@ Below are the details regarding how to listen for location changes.
 </dd>
 
 <hr>
+
 <table><tr><td>
 <h3 id="removeOnLocationsUpdateListener">◆&nbsp;</span>Remove Location Update Listener</h3>
 <table>
@@ -197,6 +198,75 @@ Below are the details regarding how to listen for location changes.
 <dl><dt>Parameters</dt><dd>
   <table>
     <tbody><tr><td>listener</td><td>The <a href="https://github.com/robotemi/sdk/wiki/Speech#onLocationsUpdatedListener">OnLocationsUpdatedListener</a> that you wish to remove from the list of update listeners registered</td></tr></tbody></table>
+  </dd>
+</dl>
+<dl><dt>Returns</dt><dd>void object. </dd></dl>
+</td></tr></table>
+</dd>
+
+<hr>
+
+<table><tr><td>
+<h3 id="addOnGoToLocationStatusChangedListener">◆&nbsp;</span>Add Go To Location Listener</h3>
+<table>
+  <tbody><tr>
+  <td>
+      <table>
+        <tbody><tr>
+          <td>com.robotemi.sdk.Robot.addOnGoToLocationStatusChangedListener</td>
+          <td>(</td>
+          <td>OnGoToLocationStatusChangedListener&nbsp;</td>
+          <td><em>listener</em></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+        </tr>
+      </tbody></table>
+  </td>
+  <td>
+<span>void</span>  </td>
+  </tr>
+</tbody></table>
+<p>Use this method to listen for go to navigation status changes, while temi is navigating to a specific location</p>
+<dl><dt>Parameters</dt><dd>
+  <table>
+    <tbody><tr><td>listener</td><td>A listener object of type <a href="https://github.com/robotemi/sdk/wiki/Speech#onGoToLocationStatusChangedListener">OnGoToLocationStatusChangedListener</a> that contains a void method onGoToLocationStatusChanged(String location, String status, int descriptionId, String description) which contains information regarding temi's navigation to a location</td></tr></tbody></table>
+  </dd>
+</dl>
+<dl><dt>Returns</dt><dd>void object. </dd></dl>
+
+<dt>Notes</dt><dd><li>See <a href="https://github.com/robotemi/sdk/wiki/Speech#onGoToLocationStatusChangedListener">OnGoToLocationStatusChangedListener</a> for more information on the different navigation statuses</li>
+</td></tr></table></dd>
+
+<hr>
+
+<table><tr><td>
+<h3 id="removeOnGoToLocationStatusChangedListener">◆&nbsp;</span>Remove Go To Location Listener</h3>
+<table>
+  <tbody><tr>
+  <td>
+      <table>
+        <tbody><tr>
+          <td>com.robotemi.sdk.Robot.removeOnGoToLocationStatusChangedListener</td>
+          <td>(</td>
+          <td>OnGoToLocationStatusChangedListener&nbsp;</td>
+          <td><em>listener</em></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+        </tr>
+      </tbody></table>
+  </td>
+  <td>
+<span>void</span>  </td>
+  </tr>
+</tbody></table>
+<p>Use this method to remove a specific listener for go to navigation changes</p>
+<dl><dt>Parameters</dt><dd>
+  <table>
+    <tbody><tr><td>listener</td><td>The <a href="https://github.com/robotemi/sdk/wiki/Speech#onGoToLocationStatusChangedListener">OnGoToLocationStatusChangedListener</a> that you wish to remove from the list of go to listeners registered</td></tr></tbody></table>
   </dd>
 </dl>
 <dl><dt>Returns</dt><dd>void object. </dd></dl>
