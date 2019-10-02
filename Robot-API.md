@@ -19,19 +19,19 @@
 </tr>
 <tr>
 <td>void</td>
-<td>goTo(String location)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations#goTo">goTo(String location)</a></td>
 </tr>
 <tr>
 <td>List&lt;String&gt;</td>
-<td>getLocations()</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations#getLocations">getLocations()</a></td>
 </tr>
 <tr>
 <td>boolean</td>
-<td>saveLocation(String name)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations#saveLocation">saveLocation(String name)</a></td>
 </tr>
 <tr>
 <td>boolean</td>
-<td>deleteLocation(String name)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations#deleteLocation">deleteLocation(String name)</a></td>
 </tr>
 <tr>
 <td>void</td>
@@ -127,19 +127,19 @@
 </tr>
 <tr>
 <td>void</td>
-<td>addOnGoToLocationStatusChangedListener(OnGoToLocationStatusChangedListener listener)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations#addOnGoToLocationStatusChangedListener">addOnGoToLocationStatusChangedListener(OnGoToLocationStatusChangedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td>removeOnGoToLocationStatusChangedListener(OnGoToLocationStatusChangedListener listener)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations#removeOnGoToLocationStatusChangedListener">removeOnGoToLocationStatusChangedListener(OnGoToLocationStatusChangedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td>addOnLocationsUpdatedListener(OnLocationsUpdatedListener listener)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations#addOnLocationsUpdatedListener">addOnLocationsUpdatedListener(OnLocationsUpdatedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td>removeOnLocationsUpdateListener(OnLocationsUpdatedListener listener)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations#removeOnLocationsUpdateListener">removeOnLocationsUpdateListener(OnLocationsUpdatedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
