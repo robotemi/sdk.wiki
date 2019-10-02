@@ -274,3 +274,68 @@ Below are the details regarding how to listen for location changes.
 </dd>
 
 </dl>
+
+
+## Location models
+Below are the details regarding models used in location methods
+<dl>
+<table><tr><td>
+<h3 id="onLocationsUpdatedListener">◆&nbsp;Location Update Listener</h3>
+<dt>Interface</dt>
+<table>
+ <tr>
+          <td>com.robotemi.sdk.listeners.OnLocationsUpdatedListener</td><td colspan=5>{</td>
+<tr>
+<td>void</td><td>onLocationsUpdated</td>
+          <td>(</td>
+          <td>List&lt;String&gt;&nbsp;</td>
+          <td><em>locations</em></td>
+<td>)</td><tr><td></td><td colspan=5>}</td>
+  </tr>
+</table>
+<p>Set your context to implement this listener and add the override method to get the list of saved locations every time it changes</p>
+<dt>Notes</dt><dd><li>The location listener will trigger not only when the locations change via an SDK command but also if a user makes location changes directly from temi's launcher or from the mobile app.</li>
+</td></tr></table></dd>
+
+<hr>
+
+<table><tr><td>
+<h3 id="onGoToLocationStatusChangedListener">◆&nbsp;Go To Location Status Listener</h3>
+<dt>Interface</dt>
+<table>
+ <tr>
+          <td>com.robotemi.sdk.listeners.OnGoToLocationStatusChangedListener</td><td colspan=5>{</td>
+<tr>
+<td>void</td><td>onGoToLocationStatusChanged</td>
+          <td>(</td>
+          <td>String&nbsp;</td>
+          <td><em>location</em></td>
+<tr>
+<td colspan=3>          <td>@GoToLocationStatus String&nbsp;</td>
+          <td><em>status</em></td></tr>
+<tr>
+<td colspan=3>          <td>Int&nbsp;</td>
+          <td><em>descriptionId</em></td></tr>
+<tr>
+<td colspan=3>          <td>String&nbsp;</td>
+          <td><em>description</em></td>
+<tr><td colspan=2></td><td>)</td> <td colspan=2></td>    </tr><tr><td></td><td colspan=5>}</td></tr>
+  </tr>
+</table>
+<p>Set your context to implement this listener and add the override method to get navigation information regarding temi's go to location action</p>
+<dt>Parameters</dt><dd>
+  <table>
+<tr><td>location</td><td>String</td><td>The name of the location temi is navigating to</td></tr>
+<tr><td>status</td><td>Status</td><td>Status of type StringDef @GoToLocationStatus conveys the general navigation status with the following strings<br>
+START("start") - Navigation to the location has started
+<br>
+        CALCULATING("calculating") - temi is calculating the route to the location
+<br>        GOING("going") - temi has calculated the route and is on its' way
+    <br>    COMPLETE("complete") - temi has arrived at the desired location
+        <br>ABORT("abort") - temi has aborted the navigation due to what is described in the description parameter
+        </td></tr>
+<tr><td>descriptionId</td><td>Int</td><td>Numerical code that reflects the description of the status</td></tr>
+<tr><td>description</td><td>boolean</td><td>Verbose more informative description if the navigation status</td></tr>
+</table>
+  </dd>
+</dl>
