@@ -9,3 +9,38 @@ There are two main use cases with regards to locations. The first is location ma
 5. To stop listening for location changes remove the listener using the [removeOnLocationsUpdateListener()](xxx)
 6. To listen for goTo navigation status changes add [OnGoToLocationStatusChangedListener](xxx) to the [addOnGoToLocationStatusChangedListener](xxx) method.
 7. To stop listening for goTo navigation status changes remove the listener using the [removeOnGoToLocationStatusChangedListener()](xxx)
+
+***
+
+## Location Methods
+Below are the details regarding the location methods you can use from SDK.
+<dl>
+<table><tr><td width=10%>
+<h3 id="saveLocation">◆&nbsp;</span>Save Location</h3>
+<table>
+  
+<tr>
+          <td>com.robotemi.sdk.Robot.saveLocation</td>
+          <td>(</td>
+          <td>String&nbsp;</td>
+          <td><em>name</em></td>
+<td>)</td>
+      
+  </td>
+  <td>
+<span>boolean</span>  </td>
+  </tr>
+</tbody></table>
+<p>Use this method to save a new location for temi. <br>Locate temi at the location you wish to save and give it a name, the location coordinates are extracted and passed automatically in the request.</p><dt>Parameters</dt><dd>
+  <table>
+    <tbody><tr><td>name</td><td>String value of the location name you wish to save</td></tr></tbody></table>
+  </dd>
+<dt>Returns</dt><dd><li>true if save is successful else false</li></dd>
+<dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tbody><tr><td class="paramname">RemoteException</td><td>Failed to save location</td></tr>
+  </tbody></table>
+  </dd>
+</dd></td></tr></table></dl>
+
+<hr>
