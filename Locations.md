@@ -44,6 +44,7 @@ Below are the details regarding the location methods you can use from SDK.
 </dd></td></tr></table></dl>
 
 <hr>
+
 <dl>
 <table><tr><td width=10%>
 <h3 id="deleteLocation">◆&nbsp;</span>Delete Location</h3>
@@ -74,3 +75,66 @@ Below are the details regarding the location methods you can use from SDK.
 </dd></td></tr></table></dl>
 
 <hr>
+
+<dl>
+<table><tr><td width=10%>
+<h3 id="getLocations">◆&nbsp;</span>Get Locations</h3>
+<table>
+  
+<tr>
+          <td>com.robotemi.sdk.Robot.getLocations</td>
+          <td>(</td>
+<td>)</td>
+      
+  </td>
+  <td>
+<span>List&lt;String&gt;</span>  </td>
+  </tr>
+</tbody></table>
+<p>Use this method to fetch a list of saved locations.</p>
+<dt>Returns</dt><dd><li>A list of locations name in String format</li></dd>
+<dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tbody><tr><td>RemoteException</td><td>Failed to get locations</td></tr>
+  </tbody></table>
+  </dd>
+</dd></td></tr></table></dl>
+
+<hr>
+
+***
+
+## Location Listeners
+Below are the details regarding how to listen for location changes.
+<dl>
+<table><tr><td>
+<h3 id="addOnLocationsUpdatedListener">◆&nbsp;</span>Location update listener</h3>
+<table>
+  <tbody><tr>
+  <td>
+      <table>
+        <tbody><tr>
+          <td>com.robotemi.sdk.Robot.addOnLocationsUpdatedListener</td>
+          <td>(</td>
+          <td>OnLocationsUpdatedListener&nbsp;</td>
+          <td><em>listener</em></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+        </tr>
+      </tbody></table>
+  </td>
+  <td>
+<span>void</span>  </td>
+  </tr>
+</tbody></table>
+<p>Use this method to add a listener for temi location changes</p>
+<dl><dt>Parameters</dt><dd>
+  <table>
+    <tbody><tr><td>listener</td><td>A listener object of type <a href="https://github.com/robotemi/sdk/wiki/Speech#onLocationsUpdatedListener">OnLocationsUpdatedListener</a> that contains a void method onLocationsUpdated(List<String> locations) which returns a new list of locations when ever there's a location change on temi</td></tr></tbody></table>
+  </dd>
+</dl>
+<dl><dt>Returns</dt><dd>void object. </dd></dl>
+</td></tr></table>
+</dd></dl>
