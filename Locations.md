@@ -44,3 +44,33 @@ Below are the details regarding the location methods you can use from SDK.
 </dd></td></tr></table></dl>
 
 <hr>
+<dl>
+<table><tr><td width=10%>
+<h3 id="deleteLocation">◆&nbsp;</span>Delete Location</h3>
+<table>
+  
+<tr>
+          <td>com.robotemi.sdk.Robot.deleteLocation</td>
+          <td>(</td>
+          <td>String&nbsp;</td>
+          <td><em>name</em></td>
+<td>)</td>
+      
+  </td>
+  <td>
+<span>boolean</span>  </td>
+  </tr>
+</tbody></table>
+<p>Use this method to delete a saved location.</p><dt>Parameters</dt><dd>
+  <table>
+    <tbody><tr><td>name</td><td>String value of the location name you wish to delete</td></tr></tbody></table>
+  </dd>
+<dt>Returns</dt><dd><li>true if delete is successful else false</li></dd>
+<dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tbody><tr><td class="paramname">RemoteException</td><td>Failed to delete location</td></tr>
+  </tbody></table>
+  </dd>
+</dd></td></tr></table></dl>
+
+<hr>
