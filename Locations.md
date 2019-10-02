@@ -1,5 +1,6 @@
 ## Overview
 There are two main use cases with regards to locations. The first is location management, and the second is location navigation. The SDK provides methods that allows developers to handle both.
+Location management allows you to control temi's locations by saving, deleting, fetching and monitoring their changes, while location navigation allows you to send temi to one of those locations and monitor its navigation status while it's in motion.
 
 ## Applications
 1. To <b>save</b> a location use the method [saveLocation()](https://github.com/robotemi/sdk/wiki/Locations#saveLocation).
