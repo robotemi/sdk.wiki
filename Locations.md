@@ -2,13 +2,14 @@
 There are two main use cases with regards to locations. The first is location management, and the second is location navigation. The SDK provides methods that allows developers to handle both.
 
 ## Applications
-1. To <b>save</b> a location use the method [saveLocation()](xxx).
-2. To <b>delete</b> a location use the method [deleteLocation()](xxx).
-3. To <b>fetch locations</b> use the method [getLocations()](xxx).
-4. To listen for <b>location changes</b> add [OnLocationsUpdatedListener()](xxx) using the [addOnLocationsUpdatedListener](xxx)
-5. To stop listening for location changes remove the listener using the [removeOnLocationsUpdateListener()](xxx)
-6. To listen for goTo navigation status changes add [OnGoToLocationStatusChangedListener](xxx) to the [addOnGoToLocationStatusChangedListener](xxx) method.
-7. To stop listening for goTo navigation status changes remove the listener using the [removeOnGoToLocationStatusChangedListener()](xxx)
+1. To <b>save</b> a location use the method [saveLocation()](https://github.com/robotemi/sdk/wiki/Speech#saveLocation).
+2. To <b>delete</b> a location use the method [deleteLocation()](https://github.com/robotemi/sdk/wiki/Speech#deleteLocation).
+3. To <b>fetch locations</b> use the method [getLocations()](https://github.com/robotemi/sdk/wiki/Speech#getLocations).
+4. To perform a <b>goTo</b> command and send temi to a specific location use the method [goTo()](https://github.com/robotemi/sdk/wiki/Speech#goTo).
+5. To listen for <b>location changes</b> add [OnLocationsUpdatedListener()](xxx) using the [addOnLocationsUpdatedListener](https://github.com/robotemi/sdk/wiki/Speech#addOnLocationsUpdatedListener)
+6. To stop listening for location changes remove the listener using the [removeOnLocationsUpdateListener()](xxx)
+7. To listen for goTo navigation status changes add [OnGoToLocationStatusChangedListener](xxx) to the [addOnGoToLocationStatusChangedListener](xxx) method.
+8. To stop listening for goTo navigation status changes remove the listener using the [removeOnGoToLocationStatusChangedListener()](xxx)
 
 ***
 
@@ -102,6 +103,36 @@ Below are the details regarding the location methods you can use from SDK.
 
 <hr>
 
+<dl>
+<table><tr><td width=10%>
+<h3 id="goTo">◆&nbsp;</span>Go to Location</h3>
+<table>
+  
+<tr>
+          <td>com.robotemi.sdk.Robot.goTo</td>
+          <td>(</td>
+          <td>String&nbsp;</td>
+          <td><em>location</em></td>
+<td>)</td>
+      
+  </td>
+  <td>
+<span>void</span>  </td>
+  </tr>
+</tbody></table>
+<p>Use this method to send temi to one of your saved locations.</p><dt>Parameters</dt><dd>
+  <table>
+    <tbody><tr><td>location</td><td>String value of the location name you wish the robot to navigate to</td></tr></tbody></table>
+  </dd>
+<dt>Returns</dt><dd><li>void object</li></dd>
+<dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tbody><tr><td>RemoteException</td><td>Failed to goTo location</td></tr>
+  </tbody></table>
+  </dd>
+<dt>Notes</dt><dd><li>It is recommended to fetch the list of locations and using the method above and passing one of the results as a parameter to avoid inaccuracies in the location name.</li></dd>
+</dd></td></tr></table></dl>
+ 
 ***
 
 ## Location Listeners
@@ -137,4 +168,39 @@ Below are the details regarding how to listen for location changes.
 </dl>
 <dl><dt>Returns</dt><dd>void object. </dd></dl>
 </td></tr></table>
-</dd></dl>
+</dd>
+
+<hr>
+<table><tr><td>
+<h3 id="removeOnLocationsUpdateListener">◆&nbsp;</span>Remove Location Update Listener</h3>
+<table>
+  <tbody><tr>
+  <td>
+      <table>
+        <tbody><tr>
+          <td>com.robotemi.sdk.Robot.removeOnLocationsUpdateListener</td>
+          <td>(</td>
+          <td>OnLocationsUpdatedListener&nbsp;</td>
+          <td><em>listener</em></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+        </tr>
+      </tbody></table>
+  </td>
+  <td>
+<span>void</span>  </td>
+  </tr>
+</tbody></table>
+<p>Use this method to remove a specific listener for temi location changes</p>
+<dl><dt>Parameters</dt><dd>
+  <table>
+    <tbody><tr><td>listener</td><td>The <a href="https://github.com/robotemi/sdk/wiki/Speech#onLocationsUpdatedListener">OnLocationsUpdatedListener</a> that you wish to remove from the list of update listeners registered</td></tr></tbody></table>
+  </dd>
+</dl>
+<dl><dt>Returns</dt><dd>void object. </dd></dl>
+</td></tr></table>
+</dd>
+
+</dl>
