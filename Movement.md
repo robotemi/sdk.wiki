@@ -6,114 +6,24 @@ Be With Me AKA Follow Mode tells temi to search for a person that is standing ne
 1. To <b>initiate follow mode</b> use the method [beWithMe()](https://github.com/robotemi/sdk/wiki/Movement#beWithMe).
 2. To manually move temi using the <b>joystick</b> functionalities use the method [skidJoy()](https://github.com/robotemi/sdk/wiki/Movement#skidJoy).
 3. To <b>turn by</b> by a specific degree use the method [turnBy()()](https://github.com/robotemi/sdk/wiki/Movement#turnBy).
-4. To perform a <b>goTo</b> command and send temi to a specific location use the method [goTo()](https://github.com/robotemi/sdk/wiki/Locations#goTo).
-5. To listen for <b>location changes</b> add [OnLocationsUpdatedListener()](https://github.com/robotemi/sdk/wiki/Locations#onLocationsUpdatedListener) using the [addOnLocationsUpdatedListener](https://github.com/robotemi/sdk/wiki/Locations#addOnLocationsUpdatedListener)
-6. To stop listening for location changes remove the listener using the [removeOnLocationsUpdateListener()](https://github.com/robotemi/sdk/wiki/Locations#removeOnLocationsUpdateListener)
-7. To listen for goTo navigation status changes add [OnGoToLocationStatusChangedListener](https://github.com/robotemi/sdk/wiki/Locations#onGoToLocationStatusChangedListener) to the [addOnGoToLocationStatusChangedListener](https://github.com/robotemi/sdk/wiki/Locations#addOnGoToLocationStatusChangedListener) method.
-8. To stop listening for goTo navigation status changes remove the listener using the [removeOnGoToLocationStatusChangedListener()](https://github.com/robotemi/sdk/wiki/Locations#removeOnGoToLocationStatusChangedListener)
+4. To <b>tilt</b> temi's head to a specific angle use the method [tiltAngle()](https://github.com/robotemi/sdk/wiki/Movement#tiltAngle).
+5. To <b>tilt</b> temi's head to by a specific degree use the method [tiltBy()](https://github.com/robotemi/sdk/wiki/Movement#tiltBy).
+6. To <b>stop</b> all movement use the method [stopMovement()](https://github.com/robotemi/sdk/wiki/Movement#stopMovement)
+7. To listen for follow status changes add [OnBeWithMeStatusChangedListener](https://github.com/robotemi/sdk/wiki/Movement#OnBeWithMeStatusChangedListener) to the [addOnBeWithMeStatusChangedListener](https://github.com/robotemi/sdk/wiki/Movement#addOnBeWithMeStatusChangedListener) method.
+8. To stop listening for follow status changes remove the listener using the [removeOnBeWithMeStatusChangedListener()](https://github.com/robotemi/sdk/wiki/Movement#removeOnBeWithMeStatusChangedListener)
 
 ***
 
-## Location Methods
-Below are the details regarding the location methods you can use from SDK.
+## Methods
+Below are the details regarding the movement and follow methods you can use from SDK.
 <dl>
 <table><tr><td width=10%>
-<h3 id="saveLocation">◆&nbsp;</span>Save Location</h3>
+<h3 id="beWithMe">◆&nbsp;</span>Follow Mode</h3>
 <table>
   
 <tr>
-          <td>com.robotemi.sdk.Robot.saveLocation</td>
+          <td>com.robotemi.sdk.Robot.beWithMe</td>
           <td>(</td>
-          <td>String&nbsp;</td>
-          <td><em>name</em></td>
-<td>)</td>
-      
-  </td>
-  <td>
-<span>boolean</span>  </td>
-  </tr>
-</tbody></table>
-<p>Use this method to save a new location for temi. <br>Locate temi at the location you wish to save and give it a name, the location coordinates are extracted and passed automatically in the request.</p><dt>Parameters</dt><dd>
-  <table>
-    <tbody><tr><td>name</td><td>String value of the location name you wish to save</td></tr></tbody></table>
-  </dd>
-<dt>Returns</dt><dd><li>true if save is successful else false</li></dd>
-<dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tbody><tr><td class="paramname">RemoteException</td><td>Failed to save location</td></tr>
-  </tbody></table>
-  </dd>
-</dd></td></tr></table></dl>
-
-<hr>
-
-<dl>
-<table><tr><td width=10%>
-<h3 id="deleteLocation">◆&nbsp;</span>Delete Location</h3>
-<table>
-  
-<tr>
-          <td>com.robotemi.sdk.Robot.deleteLocation</td>
-          <td>(</td>
-          <td>String&nbsp;</td>
-          <td><em>name</em></td>
-<td>)</td>
-      
-  </td>
-  <td>
-<span>boolean</span>  </td>
-  </tr>
-</tbody></table>
-<p>Use this method to delete a saved location.</p><dt>Parameters</dt><dd>
-  <table>
-    <tbody><tr><td>name</td><td>String value of the location name you wish to delete</td></tr></tbody></table>
-  </dd>
-<dt>Returns</dt><dd><li>true if delete is successful else false</li></dd>
-<dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tbody><tr><td class="paramname">RemoteException</td><td>Failed to delete location</td></tr>
-  </tbody></table>
-  </dd>
-</dd></td></tr></table></dl>
-
-<hr>
-
-<dl>
-<table><tr><td width=10%>
-<h3 id="getLocations">◆&nbsp;</span>Get Locations</h3>
-<table>
-  
-<tr>
-          <td>com.robotemi.sdk.Robot.getLocations</td>
-          <td>(</td>
-<td>)</td>
-      
-  </td>
-  <td>
-<span>List&lt;String&gt;</span>  </td>
-  </tr>
-</tbody></table>
-<p>Use this method to fetch a list of saved locations.</p>
-<dt>Returns</dt><dd><li>A list of locations name in String format</li></dd>
-<dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tbody><tr><td>RemoteException</td><td>Failed to get locations</td></tr>
-  </tbody></table>
-  </dd>
-</dd></td></tr></table></dl>
-
-<hr>
-
-<dl>
-<table><tr><td width=10%>
-<h3 id="goTo">◆&nbsp;</span>Go to Location</h3>
-<table>
-  
-<tr>
-          <td>com.robotemi.sdk.Robot.goTo</td>
-          <td>(</td>
-          <td>String&nbsp;</td>
-          <td><em>location</em></td>
 <td>)</td>
       
   </td>
@@ -121,23 +31,74 @@ Below are the details regarding the location methods you can use from SDK.
 <span>void</span>  </td>
   </tr>
 </tbody></table>
-<p>Use this method to send temi to one of your saved locations.</p><dt>Parameters</dt><dd>
+<p>Use this method to manually invoke the follow mode. Follow mode is the state where temi searches for a person standing in front of it and once found it locks on and follows their movement until told otherwise.</p>
+<dt>Returns</dt><dd><li>void object</li></dd>
+<dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tbody><tr><td class="paramname">RemoteException</td><td>Failed to start beWithMe()</td></tr>
+  </tbody></table>
+  </dd>
+</dd></td></tr></table></dl>
+
+<hr>
+
+<dl>
+<table><tr><td width=10%>
+<h3 id="skidJoy">◆&nbsp;</span>Joystick</h3>
+<table><tr>
+  <td>
+      <table>
+<tr>
+          <td>com.robotemi.sdk.Robot.skidJoy</td>
+          <td>(</td>
+          <td>float&nbsp;</td>
+          <td><em>x</em></td>
+        </tr>
+<tr>
+<td colspan=2></td>
+          <td>float&nbsp;</td>
+          <td><em>y</em></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td colspan=3>)</td>
+        </tr>
+</table>
+  </td>
+  <td>
+<span>void</span>  </td>
+  </tr>
+</table>
+
+<p>Use this method to manually navigate temi on its' axis in a similat fashion to the way it's done in the video call</p>
+<dt>Parameters</dt><dd>
   <table>
-    <tbody><tr><td>location</td><td>String value of the location name you wish the robot to navigate to</td></tr></tbody></table>
+    <tbody><tr><td>x</td><td>float value of distance to cover on temi's x axis. The range of values is from 1-(-)1, where 1 is a complete step forward and -1 is complete step backwards on the axis.</td></tr>
+<tr><td>y</td><td>float value of distance to cover on temi's y axis. The range of values is from 1-(-)1, where 1 is a complete step forward and -1 is complete step backwards on the axis.</td></tr></tbody></table>
   </dd>
 <dt>Returns</dt><dd><li>void object</li></dd>
 <dt>Exceptions</dt><dd>
   <table class="exception">
-    <tbody><tr><td>RemoteException</td><td>Failed to goTo location</td></tr>
+    <tbody><tr><td class="paramname">RemoteException</td><td>Failed to skidJoy()</td></tr>
   </tbody></table>
   </dd>
-<dt>Notes</dt><dd><li>It is recommended to fetch the list of locations and using the method above and passing one of the results as a parameter to avoid inaccuracies in the location name.</li></dd>
+</dd>
+<dt>Notes</dt><dd><li>Use the graph below to better understand temi's axis.</li>
+<li>It's best to use the values 1 and -1 as since values in between will not be noticeable to the untrained eye.</li>
+<li>It's recommended to give a buffer of at least 500 milliseconds between each command for the best outcome.</li>
+<li>Backwards speed is lower than forward's since there are less sensors and we want to reduce the risk of damage.</li>
+</dd>
+
+<dt>Examples</dt><dd><li>Forward - robot.skidJoy(1,0) for how long as you want it to move forward</li>
+<li>Left - robot.skidJoy(1,0) until the robot is facing the direction you want it to move to and then send the 
+</dd>
+<p><img src="https://github.com/robotemi/sdk/blob/master/images/Unknown.png"></p>
 </dd></td></tr></table></dl>
- 
+
 ***
 
 ## Location Listeners
-Below are the details regarding how to listen for location changes.
+Below are the details regarding how to listen for movement changes.
 <dl>
 <table><tr><td>
 <h3 id="addOnLocationsUpdatedListener">◆&nbsp;</span>Location update listener</h3>
