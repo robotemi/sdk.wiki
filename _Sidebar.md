@@ -8,7 +8,7 @@
 ##### Features
 * [Speech](https://github.com/robotemi/sdk/wiki/Speech)
 * [Locations](https://github.com/robotemi/sdk/wiki/Locations)
-* [Movement] TBD
+* [Movement & Follow Mode] TBD
 * [Users & Telepresence] TBD
 * [Utils] TBD
 ##### Advanced Features
