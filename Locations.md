@@ -131,7 +131,8 @@ Below are the details regarding the location methods you can use from SDK.
     <tbody><tr><td>RemoteException</td><td>Failed to goTo location</td></tr>
   </tbody></table>
   </dd>
-<dt>Notes</dt><dd><li>It is recommended to fetch the list of locations and using the method above and passing one of the results as a parameter to avoid inaccuracies in the location name.</li></dd>
+<dt>Notes</dt><dd><li>It is recommended to fetch the list of locations and using the method above and passing one of the results as a parameter to avoid inaccuracies in the location name.</li>
+<li>To abort a go to command use the <a href="https://github.com/robotemi/sdk/wiki/Movement#stop-movement">stopMovement()</a> method</li></dd>
 </dd></td></tr></table></dl>
  
 ***
