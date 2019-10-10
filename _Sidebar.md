@@ -13,3 +13,4 @@
 * [Utils] TBD
 ##### Advanced Features
 * [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode)
+* [Activity Stream] TBD
