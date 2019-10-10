@@ -35,11 +35,11 @@
 </tr>
 <tr>
 <td>void</td>
-<td>beWithMe()</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Movement#beWithMe">beWithMe()</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td>stopMovement()</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Movement#stopMovement">stopMovement()</a></td>
 </tr>
 <tr>
 <td>String</td>
@@ -51,19 +51,19 @@
 </tr>
 <tr>
 <td>void</td>
-<td>skidJoy(float x, float y)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Movement#skidJoy">skidJoy(float x, float y)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td>turnBy(int degrees)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Movement#turnBy">turnBy(int degrees)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td>tiltAngle(int degrees)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Movement#tiltAngle">tiltAngle(int degrees)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td>tiltBy(int degrees)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Movement#tiltBy">tiltBy(int degrees)</a></td>
 </tr>
 <tr>
 <td>String</td>
