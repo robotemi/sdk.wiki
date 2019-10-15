@@ -186,8 +186,6 @@ Below are the details regarding the movement and follow methods you can use from
 
 <hr>
 
-<hr>
-
 <table><tr><td width=10%>
 <h3 id="tiltBy">◆&nbsp;</span>Stop Movement</h3>
 <table>
@@ -214,19 +212,19 @@ Below are the details regarding the movement and follow methods you can use from
 
 ***
 
-## Location Listeners
+## Listeners
 Below are the details regarding how to listen for movement changes.
 <dl>
 <table><tr><td>
-<h3 id="addOnLocationsUpdatedListener">◆&nbsp;</span>Location update listener</h3>
+<h3 id="addOnBeWithMeStatusChangedListener">◆&nbsp;</span>Follow Mode Listener</h3>
 <table>
   <tbody><tr>
   <td>
       <table>
         <tbody><tr>
-          <td>com.robotemi.sdk.Robot.addOnLocationsUpdatedListener</td>
+          <td>com.robotemi.sdk.Robot.addOnBeWithMeStatusChangedListener</td>
           <td>(</td>
-          <td>OnLocationsUpdatedListener&nbsp;</td>
+          <td>OnBeWithMeStatusChangedListener&nbsp;</td>
           <td><em>listener</em></td>
         </tr>
         <tr>
@@ -239,10 +237,10 @@ Below are the details regarding how to listen for movement changes.
 <span>void</span>  </td>
   </tr>
 </tbody></table>
-<p>Use this method to add a listener for temi location changes</p>
+<p>Use this method to add a listener for temi follow mode status changes</p>
 <dl><dt>Parameters</dt><dd>
   <table>
-    <tbody><tr><td>listener</td><td>A listener object of type <a href="https://github.com/robotemi/sdk/wiki/Speech#onLocationsUpdatedListener">OnLocationsUpdatedListener</a> that contains a void method onLocationsUpdated(List<String> locations) which returns a new list of locations when ever there's a location change on temi</td></tr></tbody></table>
+    <tbody><tr><td>listener</td><td>A listener object of type <a href="https://github.com/robotemi/sdk/wiki/Movement#onBeWithMeStatusChangedListener">OnBeWithMeStatusChangedListener</a> that contains a void method onBeWithMeStatusChanged(String status) which returns a string message regarding the follow status. For more information click on the method link above.</td></tr></tbody></table>
   </dd>
 </dl>
 <dl><dt>Returns</dt><dd>void object. </dd></dl>
@@ -252,15 +250,15 @@ Below are the details regarding how to listen for movement changes.
 <hr>
 
 <table><tr><td>
-<h3 id="removeOnLocationsUpdateListener">◆&nbsp;</span>Remove Location Update Listener</h3>
+<h3 id="removeOnGoToLocationStatusChangedListener">◆&nbsp;</span>Remove Follow Mode Listener</h3>
 <table>
   <tbody><tr>
   <td>
       <table>
         <tbody><tr>
-          <td>com.robotemi.sdk.Robot.removeOnLocationsUpdateListener</td>
+          <td>com.robotemi.sdk.Robot.removeOnGoToLocationStatusChangedListener</td>
           <td>(</td>
-          <td>OnLocationsUpdatedListener&nbsp;</td>
+          <td>OnBeWithMeStatusChangedListener&nbsp;</td>
           <td><em>listener</em></td>
         </tr>
         <tr>
@@ -273,10 +271,10 @@ Below are the details regarding how to listen for movement changes.
 <span>void</span>  </td>
   </tr>
 </tbody></table>
-<p>Use this method to remove a specific listener for temi location changes</p>
+<p>Use this method to remove a specific listener for temi follow mode changes</p>
 <dl><dt>Parameters</dt><dd>
   <table>
-    <tbody><tr><td>listener</td><td>The <a href="https://github.com/robotemi/sdk/wiki/Speech#onLocationsUpdatedListener">OnLocationsUpdatedListener</a> that you wish to remove from the list of update listeners registered</td></tr></tbody></table>
+    <tbody><tr><td>listener</td><td>The <a href="https://github.com/robotemi/sdk/wiki/Movement#onBeWithMeStatusChangedListener">OnBeWithMeStatusChangedListener</a> that you wish to remove from the list of be with status change listeners registered</td></tr></tbody></table>
   </dd>
 </dl>
 <dl><dt>Returns</dt><dd>void object. </dd></dl>
@@ -355,66 +353,28 @@ Below are the details regarding how to listen for movement changes.
 </dl>
 
 
-## Location models
+## Models
 Below are the details regarding models used in location methods
 <dl>
 <table><tr><td>
-<h3 id="onLocationsUpdatedListener">◆&nbsp;Location Update Listener</h3>
+<h3 id="onBeWithMeStatusChangedListener">◆&nbsp;Be With Me Status Change Listener</h3>
 <dt>Interface</dt>
 <table>
  <tr>
-          <td>com.robotemi.sdk.listeners.OnLocationsUpdatedListener</td><td colspan=5>{</td>
+          <td>com.robotemi.sdk.listeners.OnBeWithMeStatusChangedListener</td><td colspan=5>{</td>
 <tr>
-<td>void</td><td>onLocationsUpdated</td>
+<td>void</td><td>onBeWithMeStatusChanged</td>
           <td>(</td>
-          <td>List&lt;String&gt;&nbsp;</td>
-          <td><em>locations</em></td>
+          <td>String</td>
+          <td><em>status</em></td>
 <td>)</td><tr><td></td><td colspan=5>}</td>
   </tr>
 </table>
-<p>Set your context to implement this listener and add the override method to get the list of saved locations every time it changes</p>
-<dt>Notes</dt><dd><li>The location listener will trigger not only when the locations change via an SDK command but also if a user makes location changes directly from temi's launcher or from the mobile app.</li>
+<p>Set your context to implement this listener and add the override method to get the latest status regarding the follow mode. Possible statuses for follow mode are (value in parenthesis is the actual string value that will be returned) :
+<li>ABORT("abort") - When the user or temi aborts the follow action</li>
+<li>CALCULATING("calculating") - When temi gets stuck following due to an obstacle and is trying to figure its' way around it</li>
+<li>SEARCH("search") - Follow mode is triggered and temi is looking for a person to follow</li>
+<li>START("start") - temi has found a person and following has began</li>
+<li>TRACK("track") - temi is following</li></p>
 </td></tr></table></dd>
-
-<hr>
-
-<table><tr><td>
-<h3 id="onGoToLocationStatusChangedListener">◆&nbsp;Go To Location Status Listener</h3>
-<dt>Interface</dt>
-<table>
- <tr>
-          <td>com.robotemi.sdk.listeners.OnGoToLocationStatusChangedListener</td><td colspan=5>{</td>
-<tr>
-<td>void</td><td>onGoToLocationStatusChanged</td>
-          <td>(</td>
-          <td>String&nbsp;</td>
-          <td><em>location</em></td>
-<tr>
-<td colspan=3>          <td>@GoToLocationStatus String&nbsp;</td>
-          <td><em>status</em></td></tr>
-<tr>
-<td colspan=3>          <td>Int&nbsp;</td>
-          <td><em>descriptionId</em></td></tr>
-<tr>
-<td colspan=3>          <td>String&nbsp;</td>
-          <td><em>description</em></td>
-<tr><td colspan=2></td><td>)</td> <td colspan=2></td>    </tr><tr><td></td><td colspan=5>}</td></tr>
-  </tr>
-</table>
-<p>Set your context to implement this listener and add the override method to get navigation information regarding temi's go to location action</p>
-<dt>Parameters</dt><dd>
-  <table>
-<tr><td>location</td><td>String</td><td>The name of the location temi is navigating to</td></tr>
-<tr><td>status</td><td>Status</td><td>Status of type StringDef @GoToLocationStatus conveys the general navigation status with the following strings<br>
-START("start") - Navigation to the location has started
-<br>
-        CALCULATING("calculating") - temi is calculating the route to the location
-<br>        GOING("going") - temi has calculated the route and is on its' way
-    <br>    COMPLETE("complete") - temi has arrived at the desired location
-        <br>ABORT("abort") - temi has aborted the navigation due to what is described in the description parameter
-        </td></tr>
-<tr><td>descriptionId</td><td>Int</td><td>Numerical code that reflects the description of the status</td></tr>
-<tr><td>description</td><td>boolean</td><td>Verbose more informative description if the navigation status</td></tr>
-</table>
-  </dd>
 </dl>
