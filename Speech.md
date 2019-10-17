@@ -1,11 +1,15 @@
 ## Overview
+There are two main use cases that temi's SDK provides tools for with respect to speech. The first is text to speech and the second is wakeup.
 temi's SDK allows to send text to speech requests to the speech engine for temi speak. In addition, a skill can listen for text to speech (tts) status changes on temi via the SDK.
+temi's SDK also allows to listen for wakeup triggers, so that users can perform actions when temi is triggered.
 
 ## Implementation
 1. To ask temi to speak use the [speak(TtsRequest ttsRequest)](https://github.com/robotemi/sdk/wiki/Speech#speak)  method and pass a [TtsRequest](https://github.com/robotemi/sdk/wiki/Speech#ttsRequest) which amongst other attributes will include the text string to be spoken.
 2. To cancel a [TtsRequest](https://github.com/robotemi/sdk/wiki/Speech#ttsRequest) use the [cancelAllTtsRequests()](https://github.com/robotemi/sdk/wiki/Speech#cancelSpeak) method.
 3. To listen for tts changes you need to add [TtsListener](https://github.com/robotemi/sdk/wiki/Speech#ttsListener) to the [addTtsListener(TtsListener ttsListener)](https://github.com/robotemi/sdk/wiki/Speech#addSpeechListener) method.
 4. To stop listening for tts changes you need to remove listener using the [removeTtsListener(TtsListener ttsListener)](https://github.com/robotemi/sdk/wiki/Speech#removeSpeechListener) method.
+5. To listen for wakeup triggers you need to add [WakeupWordListener](xxx) to the [addWakeupWordListener](xxx) method.
+6. To stop listening for wakeup triggers you need to remove the listener using the [removeWakeupWordListener](xxx) method.
 
 ***
 
@@ -97,7 +101,7 @@ Below are the details regarding how to listen for speech changes.
 <span>void</span>  </td>
   </tr>
 </tbody></table>
-<p>Use this method to add a listener to </p>
+<p>Use this method to add a listener that listens for text to speech status changes.</p>
 <dl><dt>Parameters</dt><dd>
   <table>
     <tbody><tr><td>ttsListener</td><td>A listener object of type <a href="https://github.com/robotemi/sdk/wiki/Speech#ttsListener">TtsListener</a> that contains a void method onTtsStatusChanged(TtsRequest ttsRequest) which contains information regarding a specific speech request</td></tr></tbody></table>
@@ -133,6 +137,71 @@ Below are the details regarding how to listen for speech changes.
 <dl><dt>Parameters</dt><dd>
   <table>
     <tr><td>ttsListener</td><td>The tts listener object (of type <a href="https://github.com/robotemi/sdk/wiki/Speech#ttsListener">TtsListener</a>) which you want to stop listening to.</td></tr></table>
+  </dd>
+</dl>
+<dl><dt>Returns</dt><dd>void object. </dd></td></tr></table></dl>
+
+Below are the details regarding how to listen for wakeup triggers.
+
+<dl>
+<table><tr><td>
+<h3 id="addWakeupWordListener">◆&nbsp;</span>Add Wakeup Word Listener</h3>
+<table>
+  <tbody><tr>
+  <td>
+      <table>
+        <tbody><tr>
+          <td>com.robotemi.sdk.Robot.addWakeupWordListener</td>
+          <td>(</td>
+          <td>WakeupWordListener&nbsp;</td>
+          <td><em>wakeupWordListener</em></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+        </tr>
+      </tbody></table>
+  </td>
+  <td>
+<span>void</span>  </td>
+  </tr>
+</tbody></table>
+<p>Use this method to add a listener that will be called when a wakeup word is caught</p>
+<dl><dt>Parameters</dt><dd>
+  <table>
+    <tbody><tr><td>wakeupWordListener</td><td>A listener object of type <a href="https://github.com/robotemi/sdk/wiki/Speech#wakeupWordListener">WakeupWordListener</a> that contains a void method onWakeupWord(String wakeWord) which contains the wakeup word that was used by the user</td></tr></tbody></table>
+  </dd>
+</dl>
+<dl><dt>Returns</dt><dd>void object. </dd></dl>
+</td></tr></table>
+</dd></dl>
+
+<dl>
+<table><tr><td>
+<h3 id="removeWakeupWordListener">◆&nbsp;Remove Wake Word Listener</h3>
+<table><tr>
+  <td>
+      <table>
+<tr>
+          <td>com.robotemi.sdk.Robot.removeWakeupWordListener</td>
+          <td>(</td>
+          <td>WakeupWordListener&nbsp;</td>
+          <td><em>wakeupWordListener</em></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+        </tr>
+</table>
+  </td>
+  <td>
+<span>void</span>  </td>
+  </tr>
+</table>
+<p>Use this method to remove a specific wake word listener</p>
+<dl><dt>Parameters</dt><dd>
+  <table>
+    <tr><td>wakeupWordListener</td><td>The wake word listener object (of type <a href="https://github.com/robotemi/sdk/wiki/Speech#wakeupWordListener">WakeWordListener</a>) which you want to stop listening to.</td></tr></table>
   </dd>
 </dl>
 <dl><dt>Returns</dt><dd>void object. </dd></td></tr></table></dl>
@@ -193,4 +262,24 @@ Below are the details regarding models used in speech methods
   </tr>
 </table>
 <p>Set your context to implement this listener and add the override method to get tts status changes</p>
+</td></tr></table></dl>
+
+***
+
+<dl>
+<table><tr><td>
+<h3 id="wakeupWordListener">◆&nbsp;Wake Word Listener</h3>
+<dt>Interface</dt>
+<table>
+ <tr>
+          <td>com.robotemi.sdk.Robot.WakeupWordListener</td><td colspan=5>{</td>
+<tr>
+<td>void</td><td>onWakeupWord</td>
+          <td>(</td>
+          <td>String&nbsp;</td>
+          <td><em>wakeupWord</em></td>
+<td>)</td><tr><td></td><td colspan=5>}</td>
+  </tr>
+</table>
+<p>Set your context to implement this listener and add the override method to get wake word value when triggered by the user</p>
 </td></tr></table></dl>
