@@ -119,11 +119,11 @@
 </tr>
 <tr>
 <td>void</td>
-<td>addWakeupWordListener(WakeupWordListener wakeupWordListener)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Speech#addWakeupWordListener">addWakeupWordListener(WakeupWordListener wakeupWordListener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td>removeWakeupWordListener(WakeupWordListener wakeupWordListener)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Speech#removeWakeupWordListener">removeWakeupWordListener(WakeupWordListener wakeupWordListener)</a></td>
 </tr>
 <tr>
 <td>void</td>
