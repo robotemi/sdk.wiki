@@ -43,11 +43,19 @@
 </tr>
 <tr>
 <td>String</td>
-<td>getSerialNumber()</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils#get-serial-number">getSerialNumber()</a></td>
 </tr>
 <tr>
-<td>BatteryData</td>
-<td>getBatteryData()</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils#battery-data">BatteryData</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils#get-battery-data">getBatteryData()</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils#show-top-bar">showTopBar()</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils#hide-top-bar">hideTopBar()</a></td>
 </tr>
 <tr>
 <td>void</td>
@@ -119,11 +127,11 @@
 </tr>
 <tr>
 <td>void</td>
-<td>addOnBeWithMeStatusChangedListener(OnBeWithMeStatusChangedListener listener)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Movement#follow-mode-listener">addOnBeWithMeStatusChangedListener(OnBeWithMeStatusChangedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td>removeOnBeWithMeStatusChangedListener(OnBeWithMeStatusChangedListener listener)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Movement#remove-follow-mode-listener">removeOnBeWithMeStatusChangedListener(OnBeWithMeStatusChangedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
