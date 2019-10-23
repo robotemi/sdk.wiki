@@ -6,10 +6,10 @@ In this page we will outline all the SDK methods that are related to temi users 
 ## Applications
 1. To fetch all the **temi contacts** use the method [getAllContact()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#getAllContact).
 2. To get information on the **temi's admin** use the method [getAdminInfo()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#getAdminInfo).
-3. To listen for <b>user info changes</b> add [OnUsersUpdatedListener](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#onUsersUpdatedListener) using the [addOnUsersUpdatedListener](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#addOnUsersUpdatedListener)
+3. To listen for <b>user info changes</b> add an OnUsersUpdatedListener using the [addOnUsersUpdatedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#addOnUsersUpdatedListener)
 4. To stop listening for user info changes remove the listener using the [removeOnUsersUpdatedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#removeOnUsersUpdatedListener)
 5. To <b>start a call</b> use the method [startTelepresence()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#startTelepresence).
-6. To listen for <b>telepresence statuses</b> add [OnTelepresenceStatusChangedListener](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#onTelepresenceStatusChangedListener) using the [addOnTelepresenceStatusChangedListener](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#addOnTelepresenceStatusChangedListener)
+6. To listen for <b>telepresence statuses</b> add an OnTelepresenceStatusChangedListener using the [addOnTelepresenceStatusChangedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#addOnTelepresenceStatusChangedListener)
 7. To stop listening for telepresence statuses remove the listener using the [removeOnTelepresenceStatusChangedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#removeOnTelepresenceStatusChangedListener)
 
 
