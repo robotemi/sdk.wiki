@@ -75,11 +75,15 @@
 </tr>
 <tr>
 <td>String</td>
-<td>startTelepresence(String displayName, String peerId)</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#startTelepresence">startTelepresence(String displayName, String peerId)</a></td>
 </tr>
 <tr>
-<td>List&lt;UserInfo&gt;</td>
-<td>getAdminInfo()</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#userInfo">UserInfo</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#getAdminInfo">getAdminInfo()</a></td>
+</tr>
+<tr>
+<td>List&lt;<a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#userInfo">UserInfo</a>&gt;</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#getAllContact">getAllContact()</a></td>
 </tr>
 <tr>
 <td>List&lt;RecentCallModel&gt;</td>
@@ -147,7 +151,23 @@
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Locations#removeOnLocationsUpdateListener">removeOnLocationsUpdateListener(OnLocationsUpdatedListener listener)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations#removeOnLocationsUpdateListener">removeOnLocationsUpdateListener(OnTelepresenceStatusChangedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations#addOnTelepresenceStatusChangedListener">addOnTelepresenceStatusChangedListener(OnLocationsUpdatedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations#removeOnTelepresenceStatusChangedListener">removeOnTelepresenceStatusChangedListener(OnLocationsUpdatedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations#addOnUsersUpdatedListener">addOnUsersUpdatedListener(OnUsersUpdatedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations#removeOnUsersUpdatedListener">removeOnUsersUpdatedListener(OnUsersUpdatedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
