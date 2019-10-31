@@ -15,7 +15,7 @@
 <td colspan="2"><b>Release notes</b></td>
 </tr>
 <td>Features</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode">Kiosk Mode </a> <br> <a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode#toggleWakeup">Toggle Wakeup</a> <br> <a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode#toggleBillboard">Toggle Navigation Billboard </a><br> Delete Location</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode">Kiosk Mode </a> <br> <a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode#toggleWakeup">Toggle Wakeup</a> <br> <a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode#toggleBillboard">Toggle Navigation Billboard </a><br> <a href ="https://github.com/robotemi/sdk/wiki/Locations#delete-location">Delete Location</a></td>
 </tr>
 <tr>
 <td>Callbacks</td>
