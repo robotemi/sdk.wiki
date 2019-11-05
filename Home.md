@@ -16,11 +16,12 @@ Temi SDK is your way to develop skills for temi that take advantage of your robo
                      "home.welcome,
                       home.dance,
                       home.sleep" />
-  ```
+   ```
 
 2. MainActivity.java -
 
     At the start of the MainActivity, you might want to implement specific interfaces based on which types of callbacks you are interested in. For example,
+
     ``` java
       public class MainActivity extends AppCompatActivity implements
           Robot.NlpListener,
@@ -65,6 +66,7 @@ Temi SDK is your way to develop skills for temi that take advantage of your robo
     ```
 
     Overriding the onRobotReady method allows your app to be placed as a shortcut in temi's top bar. For example:
+
     ``` java
       public void onRobotReady(boolean isReady) {
           if (isReady) {
