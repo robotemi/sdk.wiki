@@ -13,9 +13,9 @@ To configure the skill can use Welcoming mode you must take the following steps:
 2. Open the `res\values\styles.xml`
 
 3. Add follow item to the `<style name="AppTheme"></style>` tag which you use in `AndroidManifest.xml`
-``` xml
-<item name="android:windowIsTranslucent">true</item>
-```
+   ``` xml
+   <item name="android:windowIsTranslucent">true</item>
+   ```
 
 4. Return temi and go to Settings -> General Settings -> Turn on the Welcoming Mode.
 
