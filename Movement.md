@@ -86,7 +86,7 @@ Below are the details regarding the movement and follow methods you can use from
 </dd>
 
 <dt>Examples</dt><dd><li>Forward - robot.skidJoy(1,0) for how long as you want it to move forward</li>
-<li>Left - robot.skidJoy(1,0) until the robot is facing the direction you want it to move to and then send the 
+<li>Left - robot.skidJoy(1,0) until the robot is facing the direction you want it to move to and then send the
 </dd>
 <p><img src="https://github.com/robotemi/sdk/blob/master/images/Unknown.png"></p>
 </dd></td></tr></table>
@@ -308,12 +308,12 @@ Below are the details regarding how to listen for movement changes.
 <p>Use this method to listen for go to navigation status changes, while temi is navigating to a specific location</p>
 <dl><dt>Parameters</dt><dd>
   <table>
-    <tbody><tr><td>listener</td><td>A listener object of type <a href="https://github.com/robotemi/sdk/wiki/Speech#onGoToLocationStatusChangedListener">OnGoToLocationStatusChangedListener</a> that contains a void method onGoToLocationStatusChanged(String location, String status, int descriptionId, String description) which contains information regarding temi's navigation to a location</td></tr></tbody></table>
+    <tbody><tr><td>listener</td><td>A listener object of type <a href="https://github.com/robotemi/sdk/wiki/Locations#onGoToLocationStatusChangedListener">OnGoToLocationStatusChangedListener</a> that contains a void method onGoToLocationStatusChanged(String location, String status, int descriptionId, String description) which contains information regarding temi's navigation to a location</td></tr></tbody></table>
   </dd>
 </dl>
 <dl><dt>Returns</dt><dd>void object. </dd></dl>
 
-<dt>Notes</dt><dd><li>See <a href="https://github.com/robotemi/sdk/wiki/Speech#onGoToLocationStatusChangedListener">OnGoToLocationStatusChangedListener</a> for more information on the different navigation statuses</li>
+<dt>Notes</dt><dd><li>See <a href="https://github.com/robotemi/sdk/wiki/Locations#onGoToLocationStatusChangedListener">OnGoToLocationStatusChangedListener</a> for more information on the different navigation statuses</li>
 </td></tr></table></dd>
 
 <hr>
@@ -343,7 +343,7 @@ Below are the details regarding how to listen for movement changes.
 <p>Use this method to remove a specific listener for go to navigation changes</p>
 <dl><dt>Parameters</dt><dd>
   <table>
-    <tbody><tr><td>listener</td><td>The <a href="https://github.com/robotemi/sdk/wiki/Speech#onGoToLocationStatusChangedListener">OnGoToLocationStatusChangedListener</a> that you wish to remove from the list of go to listeners registered</td></tr></tbody></table>
+    <tbody><tr><td>listener</td><td>The <a href="https://github.com/robotemi/sdk/wiki/Locations#onGoToLocationStatusChangedListener">OnGoToLocationStatusChangedListener</a> that you wish to remove from the list of go to listeners registered</td></tr></tbody></table>
   </dd>
 </dl>
 <dl><dt>Returns</dt><dd>void object. </dd></dl>
