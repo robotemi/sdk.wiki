@@ -164,7 +164,7 @@
 <p>使用这个方法添加一个监听器来监听地点的变化。</p>
 <dl><dt>参数</dt><dd>
   <table>
-    <tbody><tr><td>listener</td><td>一个有空返回值方法 onLocationsUpdated(List<String> locations) 的 <a href="https://github.com/robotemi/sdk/wiki/Locations#onLocationsUpdatedListener">OnLocationsUpdatedListener</a> 类型的监听器对象，当地点列表发生变化时会回调它的这个方法，并回传新的地点列表到这个方法中。</td></tr></tbody></table>
+    <tbody><tr><td>listener</td><td>一个有空返回值方法 onLocationsUpdated(List<String> locations) 的 <a href="https://github.com/robotemi/sdk/wiki/Locations_chn#onLocationsUpdatedListener">OnLocationsUpdatedListener</a> 类型的监听器对象，当地点列表发生变化时会回调它的这个方法，并回传新的地点列表到这个方法中。</td></tr></tbody></table>
   </dd>
 </dl>
 <dl><dt>返回值</dt><dd>无返回值。 </dd></dl>
@@ -198,7 +198,7 @@
 <p>使用这个方法来移除一个指定的地点变化监听器。</p>
 <dl><dt>参数</dt><dd>
   <table>
-    <tbody><tr><td>listener</td><td>你要从已注册监听器列表中移除这个 <a href="https://github.com/robotemi/sdk/wiki/Locations#onLocationsUpdatedListener">OnLocationsUpdatedListener</a> 监听器</td></tr></tbody></table>
+    <tbody><tr><td>listener</td><td>你要从已注册监听器列表中移除这个 <a href="https://github.com/robotemi/sdk/wiki/Locations_chn#onLocationsUpdatedListener">OnLocationsUpdatedListener</a> 监听器</td></tr></tbody></table>
   </dd>
 </dl>
 <dl><dt>返回值</dt><dd>无返回值 </dd></dl>
@@ -232,12 +232,12 @@
 <p>使用这个方法添加可以监听goTo导航前往特定地点过程中状态变化的监听器。</p>
 <dl><dt>参数</dt><dd>
   <table>
-    <tbody><tr><td>listener</td><td>一个有空返回值方法 onGoToLocationStatusChanged(String location, String status, int descriptionId, String description) 的<a href="https://github.com/robotemi/sdk/wiki/Locations#onGoToLocationStatusChangedListener">OnGoToLocationStatusChangedListener</a> 类型的监听器对象，当goTo过程中状态发生变化时会回调它的这个方法。</td></tr></tbody></table>
+    <tbody><tr><td>listener</td><td>一个有空返回值方法 onGoToLocationStatusChanged(String location, String status, int descriptionId, String description) 的<a href="https://github.com/robotemi/sdk/wiki/Locations_chn#onGoToLocationStatusChangedListener">OnGoToLocationStatusChangedListener</a> 类型的监听器对象，当goTo过程中状态发生变化时会回调它的这个方法。</td></tr></tbody></table>
   </dd>
 </dl>
 <dl><dt>返回值</dt><dd>无返回值。 </dd></dl>
 
-<dt>注意</dt><dd><li>查看 <a href="https://github.com/robotemi/sdk/wiki/Locations#onGoToLocationStatusChangedListener">OnGoToLocationStatusChangedListener</a> 了解更多关于goTo过程中不同的状态。</li>
+<dt>注意</dt><dd><li>查看 <a href="https://github.com/robotemi/sdk/wiki/Locations_chn#onGoToLocationStatusChangedListener">OnGoToLocationStatusChangedListener</a> 了解更多关于goTo过程中不同的状态。</li>
 </td></tr></table></dd>
 
 <hr>
@@ -267,7 +267,7 @@
 <p>使用这个方法来移除一个指定的goTo地点状态变化的监听器。</p>
 <dl><dt>参数</dt><dd>
   <table>
-    <tbody><tr><td>listener</td><td>你要从已注册监听器列表中移除这个 <a href="https://github.com/robotemi/sdk/wiki/Locations#onGoToLocationStatusChangedListener_chn">OnGoToLocationStatusChangedListener</a> 监听器</td></tr></tbody></table>
+    <tbody><tr><td>listener</td><td>你要从已注册监听器列表中移除这个 <a href="https://github.com/robotemi/sdk/wiki/Locations_chn#onGoToLocationStatusChangedListener_chn">OnGoToLocationStatusChangedListener</a> 监听器</td></tr></tbody></table>
   </dd>
 </dl>
 <dl><dt>返回值</dt><dd>无返回值 </dd></dl>
