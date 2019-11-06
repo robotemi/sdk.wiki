@@ -12,13 +12,13 @@
 
 3. 在你的计算机上，利用上一步的IP地址，可以让计算机通过ADB连接到机器人并测试你的应用，在有ADB环境的终端下输入以下命令并按下回车：
 
-  ``` shell
-  adb connect IP_ADDRESS:5555
-  ```
-如果连接成功会显示
-  ```
-  connected to IP_ADDRESS:5555
-  ```
+    ``` shell
+    adb connect IP_ADDRESS:5555
+    ```
+  如果连接成功会显示
+    ```
+    connected to IP_ADDRESS:5555
+    ```
 
 # 安装应用
 
