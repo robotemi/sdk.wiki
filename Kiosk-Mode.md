@@ -3,12 +3,12 @@ Kiosk mode is a configuration for your temi skill that allows you to take contro
 
 ## Integration
 To configure the skill as a kiosk skill you must take the following steps:
-1. Open the `AndroidManifest.xml`.
+1. Open the `AndroidManifest.xml` .
 2. In the **application** tag paste the following piece of code:
   ``` xml
-        <meta-data
-                android:name="com.robotemi.sdk.metadata.KIOSK"
-                android:value="TRUE" />
+    <meta-data
+          android:name="com.robotemi.sdk.metadata.KIOSK"
+          android:value="TRUE" />
   ```
 3. Compile and run the skill.
 4. Even though the skill is visible now it is still not set as your temi's kiosk skill, to do so navigate to the settings menu. Now that you have a kiosk skill running you should see a new option in the settings called _Kiosk Mode_. Until the skill is set by launcher to be the default skill its' status will be _OFF_.

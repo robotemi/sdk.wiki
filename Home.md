@@ -7,16 +7,16 @@ Temi SDK is your way to develop skills for temi that take advantage of your robo
    * All communication betweeen temi OS and your application is linked through the meta-datas included in the AndroidManifest.xml. Below you will see two meta-datas that (1) displays your app in temi OS's application selection and (2) specifies which NLP intents to listen for:
 
      ``` xml
-     <meta-data
-           android:name="com.robotemi.sdk.metadata.SKILL"
-           android:value="@string/app_name" />
+       <meta-data
+             android:name="com.robotemi.sdk.metadata.SKILL"
+             android:value="@string/app_name" />
 
-     <meta-data
-           android:name="com.robotemi.sdk.metadata.ACTIONS"
-           android:value=
-                 "home.welcome,
-                  home.dance,
-                  home.sleep" />
+       <meta-data
+             android:name="com.robotemi.sdk.metadata.ACTIONS"
+             android:value=
+                   "home.welcome,
+                    home.dance,
+                    home.sleep" />
      ```
 
 2. MainActivity.java -
@@ -69,6 +69,7 @@ Temi SDK is your way to develop skills for temi that take advantage of your robo
     Overriding the onRobotReady method allows your app to be placed as a shortcut in temi's top bar. For example:
 
     ``` java
+      @Override
       public void onRobotReady(boolean isReady) {
           if (isReady) {
               try {
