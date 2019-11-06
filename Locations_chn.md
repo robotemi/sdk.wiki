@@ -267,7 +267,7 @@
 <p>使用这个方法来移除一个指定的goTo地点状态变化的监听器。</p>
 <dl><dt>参数</dt><dd>
   <table>
-    <tbody><tr><td>listener</td><td>你要从已注册监听器列表中移除这个 <a href="https://github.com/robotemi/sdk/wiki/Locations_chn#onGoToLocationStatusChangedListener_chn">OnGoToLocationStatusChangedListener</a> 监听器</td></tr></tbody></table>
+    <tbody><tr><td>listener</td><td>你要从已注册监听器列表中移除这个 <a href="https://github.com/robotemi/sdk/wiki/Locations_chn#onGoToLocationStatusChangedListener">OnGoToLocationStatusChangedListener</a> 监听器</td></tr></tbody></table>
   </dd>
 </dl>
 <dl><dt>返回值</dt><dd>无返回值 </dd></dl>
