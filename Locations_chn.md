@@ -2,14 +2,14 @@
 关于位置地点，主要有两个部分。第一个是地点位置管理，第二个是地点位置导航。 SDK提供了允许开发者同时处理两个部分的一些方法接口。地点位置管理部分可以让你通过保存、删除、获取以及监听地点列表变化来管理控制地点；而地点位置导航则可以让temi前往到其中的某一个地点并监听导航过程中的状态信息变化。
 
 ## 应用
-1. 使用 [saveLocation()](https://github.com/robotemi/sdk/wiki/Locations#saveLocation) 方法来 <b>保存</b> 一个地点。
-2. 使用 [deleteLocation()](https://github.com/robotemi/sdk/wiki/Locations#deleteLocation) 方法来 <b>删除</b> 一个地点。
-3. 使用 [getLocations()](https://github.com/robotemi/sdk/wiki/Locations#getLocations) 方法来 <b>获取所有地点</b> 。
-4. 使用 [goTo()](https://github.com/robotemi/sdk/wiki/Locations#goTo) 方法来执行 <b>goTo</b> 指令让temi前往某一个指定的地点。
-5. 使用 [addOnLocationsUpdatedListener](https://github.com/robotemi/sdk/wiki/Locations#addOnLocationsUpdatedListener) 方法添加 [OnLocationsUpdatedListener()](https://github.com/robotemi/sdk/wiki/Locations#onLocationsUpdatedListener) 监听接口来监听 <b>地点列表的变化</b>
-6. 使用 [removeOnLocationsUpdateListener()](https://github.com/robotemi/sdk/wiki/Locations#removeOnLocationsUpdateListener) 方法来移除监听接口从而停止监听位置集合的变化。
-7. 使用 [addOnGoToLocationStatusChangedListener](https://github.com/robotemi/sdk/wiki/Locations#addOnGoToLocationStatusChangedListener) 方法添加[OnGoToLocationStatusChangedListener](https://github.com/robotemi/sdk/wiki/Locations#onGoToLocationStatusChangedListener) 监听接口来监听goTo导航时的状态变化。
-8. 使用 [removeOnGoToLocationStatusChangedListener()](https://github.com/robotemi/sdk/wiki/Locations#removeOnGoToLocationStatusChangedListener) 方法来移除监听接口从而停止监听goTo导航时的状态变化。
+1. 使用 [saveLocation()](https://github.com/robotemi/sdk/wiki/Locations_chn#saveLocation) 方法来 <b>保存</b> 一个地点。
+2. 使用 [deleteLocation()](https://github.com/robotemi/sdk/wiki/Locations_chn#deleteLocation) 方法来 <b>删除</b> 一个地点。
+3. 使用 [getLocations()](https://github.com/robotemi/sdk/wiki/Locations_chn#getLocations) 方法来 <b>获取所有地点</b> 。
+4. 使用 [goTo()](https://github.com/robotemi/sdk/wiki/Locations_chn#goTo) 方法来执行 <b>goTo</b> 指令让temi前往某一个指定的地点。
+5. 使用 [addOnLocationsUpdatedListener](https://github.com/robotemi/sdk/wiki/Locations_chn#addOnLocationsUpdatedListener) 方法添加 [OnLocationsUpdatedListener()](https://github.com/robotemi/sdk/wiki/Locations_chn#onLocationsUpdatedListener) 监听接口来监听 <b>地点列表的变化</b>
+6. 使用 [removeOnLocationsUpdateListener()](https://github.com/robotemi/sdk/wiki/Locations_chn#removeOnLocationsUpdateListener) 方法来移除监听接口从而停止监听位置集合的变化。
+7. 使用 [addOnGoToLocationStatusChangedListener](https://github.com/robotemi/sdk/wiki/Locations_chn#addOnGoToLocationStatusChangedListener) 方法添加[OnGoToLocationStatusChangedListener](https://github.com/robotemi/sdk/wiki/Locations_chn#onGoToLocationStatusChangedListener) 监听接口来监听goTo导航时的状态变化。
+8. 使用 [removeOnGoToLocationStatusChangedListener()](https://github.com/robotemi/sdk/wiki/Locations_chn#removeOnGoToLocationStatusChangedListener) 方法来移除监听接口从而停止监听goTo导航时的状态变化。
 
 ***
 
