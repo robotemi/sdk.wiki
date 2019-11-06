@@ -5,18 +5,19 @@ Temi SDK is your way to develop skills for temi that take advantage of your robo
 1. AndroidManifest.xml -
    * Include the following within the **Application** section: `android:theme="@style/SkillTheme"`. This will remove the action bar included at the top of any standard application in order to make room for temi's navigational top bar.
    * All communication betweeen temi OS and your application is linked through the meta-datas included in the AndroidManifest.xml. Below you will see two meta-datas that (1) displays your app in temi OS's application selection and (2) specifies which NLP intents to listen for:
-   ``` xml
-         <meta-data
-               android:name="com.robotemi.sdk.metadata.SKILL"
-               android:value="@string/app_name" />
 
-         <meta-data
-               android:name="com.robotemi.sdk.metadata.ACTIONS"
-               android:value=
-                     "home.welcome,
-                      home.dance,
-                      home.sleep" />
-   ```
+     ``` xml
+     <meta-data
+           android:name="com.robotemi.sdk.metadata.SKILL"
+           android:value="@string/app_name" />
+
+     <meta-data
+           android:name="com.robotemi.sdk.metadata.ACTIONS"
+           android:value=
+                 "home.welcome,
+                  home.dance,
+                  home.sleep" />
+     ```
 
 2. MainActivity.java -
 
