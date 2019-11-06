@@ -28,7 +28,7 @@ Kiosk mode是给你的temi技能的一种配置，它允许你设置你的屏保
   <td class="mlabels-left">
       <table class="memname">
         <tbody><tr>
-          <td class="memname">com.robotemi.sdk.<a href="https://github.com/robotemi/sdk/wiki/chn/Robot-API">Robot</a>.toggleWakeup</td>
+          <td class="memname">com.robotemi.sdk.<a href="https://github.com/robotemi/sdk/wiki/Robot-API_chn">Robot</a>.toggleWakeup</td>
           <td>(</td>
           <td class="paramtype">boolean&nbsp;</td>
           <td class="paramname"><em>disable</em></td>
@@ -76,7 +76,7 @@ Kiosk mode是给你的temi技能的一种配置，它允许你设置你的屏保
   <td class="mlabels-left">
       <table class="memname">
         <tbody><tr>
-          <td class="memname">com.robotemi.sdk.<a class="el" href="https://github.com/robotemi/sdk/wiki/chn/Robot-API">Robot</a>.toggleNavigationBillboard</td>
+          <td class="memname">com.robotemi.sdk.<a class="el" href="https://github.com/robotemi/sdk/wiki/Robot-API_chn">Robot</a>.toggleNavigationBillboard</td>
           <td>(</td>
           <td class="paramtype">boolean&nbsp;</td>
           <td class="paramname"><em>hide</em></td>
