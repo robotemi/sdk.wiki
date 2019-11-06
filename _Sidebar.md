@@ -28,7 +28,7 @@
 * [Java文档] 待定
 
 ##### 功能
-* [语音] 打定
+* [语音] 待定
 <!-- (https://github.com/robotemi/sdk/wiki/chn/Speech) -->
 * [地点](https://github.com/robotemi/sdk/wiki/Locations_chn)
 * [移动与跟随] 待定
