@@ -30,7 +30,7 @@
 * [地点](https://github.com/robotemi/sdk/wiki/Locations_chn)
 * [移动与跟随](https://github.com/robotemi/sdk/wiki/Movement_chn)
 * [用户与视频通话] 待定 <!-- (https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn) -->
-* [工具] 待定 <!-- (https://github.com/robotemi/sdk/wiki/Utils_chn) -->
+* [工具](https://github.com/robotemi/sdk/wiki/Utils_chn)
 
 ##### 高级功能
 * [Kiosk模式](https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn)
