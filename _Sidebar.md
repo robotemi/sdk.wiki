@@ -19,18 +19,18 @@
 ### 中文版
 ##### 概要
 * [主页](https://github.com/robotemi/sdk/wiki/Home_chn)
-* [发布信息](https://github.com/robotemi/sdk/wiki/chn/Release-Info)
+* [发布信息](https://github.com/robotemi/sdk/wiki/Release-Info_chn)
 * [安装、卸载应用](https://github.com/robotemi/sdk/wiki/Installing-and-Uninstalling-temi-Applications_chn)
-* [接口](https://github.com/robotemi/sdk/wiki/chn/Robot-API)
+* [接口](https://github.com/robotemi/sdk/wiki/Robot-API_chn)
 * [开发者常见问题解答] 待定
 * [Java文档] 待定
 
 ##### 功能
-* [语音](https://github.com/robotemi/sdk/wiki/chn/Speech)
+* [语音](https://github.com/robotemi/sdk/wiki/Speech_chn)
 * [地点](https://github.com/robotemi/sdk/wiki/Locations_chn)
-* [移动与跟随](https://github.com/robotemi/sdk/wiki/chn/Movement)
-* [用户与视频通话] 待定 <!-- (https://github.com/robotemi/sdk/wiki/chn/Users-&-Telepresence) -->
-* [工具] 待定 <!-- (https://github.com/robotemi/sdk/wiki/chn/Utils) -->
+* [移动与跟随](https://github.com/robotemi/sdk/wiki/Movement_chn)
+* [用户与视频通话] 待定 <!-- (https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn) -->
+* [工具] 待定 <!-- (https://github.com/robotemi/sdk/wiki/Utils_chn) -->
 
 ##### 高级功能
 * [Kiosk模式](https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn)
