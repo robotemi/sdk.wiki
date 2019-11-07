@@ -1,45 +1,44 @@
-## Overview
-There are two main use cases that temi's SDK provides tools for with respect to speech. The first is text to speech and the second is wakeup.
-temi's SDK allows to send text to speech requests to the speech engine for temi speak. In addition, a skill can listen for text to speech (tts) status changes on temi via the SDK.
-temi's SDK also allows to listen for wakeup triggers, so that users can perform actions when temi is triggered.
+## 概要
+temi的SDK提供了两种主要的语音相关工具，第一个是文本转语音（TTS），第二个是语言唤醒。temi的SDK可以将发送文本转语音（TTS）请求到语音引擎进而让temi说话。另外，你的技能还可以通过SDK监听文本转语音（TTS）播报过程中的状态变化。temi每一次被唤醒，都可以通过SDK进行监听，以便用户可以在temi被唤醒后执行一些特定的操作。
 
-## Implementation
-1. To ask temi to speak use the [speak(TtsRequest ttsRequest)](https://github.com/robotemi/sdk/wiki/Speech#speak)  method and pass a [TtsRequest](https://github.com/robotemi/sdk/wiki/Speech#ttsRequest) which amongst other attributes will include the text string to be spoken.
-2. To cancel a [TtsRequest](https://github.com/robotemi/sdk/wiki/Speech#ttsRequest) use the [cancelAllTtsRequests()](https://github.com/robotemi/sdk/wiki/Speech#cancelSpeak) method.
-3. To listen for tts changes you need to add [TtsListener](https://github.com/robotemi/sdk/wiki/Speech#ttsListener) to the [addTtsListener(TtsListener ttsListener)](https://github.com/robotemi/sdk/wiki/Speech#addSpeechListener) method.
-4. To stop listening for tts changes you need to remove listener using the [removeTtsListener(TtsListener ttsListener)](https://github.com/robotemi/sdk/wiki/Speech#removeSpeechListener) method.
-5. To listen for wakeup triggers you need to add [WakeupWordListener](xxx) to the [addWakeupWordListener](xxx) method.
-6. To stop listening for wakeup triggers you need to remove the listener using the [removeWakeupWordListener](xxx) method.
+## 实现
+1. 用 [speak](https://github.com/robotemi/sdk/wiki/Speech_chn#speak)([TtsRequest](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsRequest) ttsRequest)  方法并传递一个包含要播报的语音文本字符串变量的 [TtsRequest](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsRequest) 对象作为参数，来让temi说话。
+2. 用 [cancelAllTtsRequests()](https://github.com/robotemi/sdk/wiki/Speech_chn#cancelSpeak) 方法来取消 [TtsRequest](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsRequest) 请求对象。
+3. 用 [addTtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#addSpeechListener)([TtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsListener) ttsListener) 方法来添加一个可以监听TTS状态变化的 [TtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsListener) 监听器。
+4. 用 [removeTtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#removeSpeechListener)([TtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsListener) ttsListener) 方法来移除监听TTS状态变化的监听器。
+5. 用 [addWakeupWordListener](xxx)([WakeupWordListener](xxx) wakeupWordListener) 方法来添加一个可监听唤醒的 [WakeupWordListener](xxx) 监听器。
+6. 用 [removeWakeupWordListener](xxx)([WakeupWordListener](xxx) wakeupWordListener)  方法来移除监听唤醒的监听器。
 
 ***
 
-## Speech Methods
-Below are the details regarding the speech methods you can use from SDK.
+## 语音方法
+以下是你可以在SDK中使用到的语音相关的方法接口的详细信息。
 <dl>
 <table><tr><td width=10%>
-<h3 id="speak">◆&nbsp;</span>Speak</h3>
+<h3 id="speak">◆&nbsp;</span>语音播报</h3>
 <table>
-  
+
 <tr>
           <td>com.robotemi.sdk.Robot.speak</td>
           <td>(</td>
           <td>TtsRequest&nbsp;</td>
           <td><em>ttsRequest</em></td>
 <td>)</td>
-      
+
   </td>
   <td>
 <span>void</span>  </td>
   </tr>
 </tbody></table>
-<p>Using this method you are essentially asking temi to add to its' speech request queue another request</p><dt>Parameters</dt><dd>
+<p>用这个方法实际上是要temi将一个新的TTS请求添加到TTS请求队列。</p>
+<dt>参数</dt><dd>
   <table>
-    <tbody><tr><td>ttsRequest</td><td>An object of type <a href="https://github.com/robotemi/sdk/wiki/Speech#ttsRequest">TtsRequest</a> in this object you will add the text to be spoken</td></tr></tbody></table>
+    <tbody><tr><td>ttsRequest</td><td>一个 <a href="https://github.com/robotemi/sdk/wiki/Speech#ttsRequest">TtsRequest</a> 类型的对象，在这个对象中你可添加一个准备让temi播报的文本内容字符串值。</td></tr></tbody></table>
   </dd>
-<dt>Returns</dt><dd>void object. </dd>
-<dt>Exceptions</dt><dd>
+<dt>返回值</dt><dd>无返回值。 </dd>
+<dt>异常</dt><dd>
   <table class="exception">
-    <tbody><tr><td class="paramname">Exception</td><td>Failed to invoke remote call speak()</td></tr>
+    <tbody><tr><td class="paramname">Exception</td><td>调用TTS播报失败</td></tr>
   </tbody></table>
   </dd>
 </dd></td></tr></table></dl>
@@ -48,7 +47,7 @@ Below are the details regarding the speech methods you can use from SDK.
 
 <dl>
 <table><tr><td width=10%>
-<h3 id="cancelSpeak">◆&nbsp;</span>Cancel Speech</h3>
+<h3 id="cancelSpeak">◆&nbsp;</span>取消语音播报</h3>
 <table>
   <tbody><tr>
   <td>
@@ -64,11 +63,11 @@ Below are the details regarding the speech methods you can use from SDK.
 <span>void</span>  </td>
   </tr>
 </tbody></table>
-<p>Stops currently processed TTS request and empty the queue</p>
-<dt>Returns</dt><dd>void object. </dd>
-<dt>Exceptions</dt><dd>
+<p>用这个方法来停止当前的TTS播报并清空TTS请求队列。</p>
+<dt>返回值</dt><dd>无返回值。 </dd>
+<dt>异常</dt><dd>
   <table class="exception">
-    <tbody><tr><td class="paramname">Exception</td><td>Failed to invoke remote call cancelAllTtsRequest()</td></tr>
+    <tbody><tr><td class="paramname">Exception</td><td>调用取消TTS播报失败</td></tr>
   </tbody></table>
   </dd>
 </td></tr></table>
@@ -76,11 +75,11 @@ Below are the details regarding the speech methods you can use from SDK.
 
 ***
 
-## Speech Listeners
-Below are the details regarding how to listen for speech changes.
+## 语音监听器
+以下是有关如何监听语音播报状态变化的详细信息。
 <dl>
 <table><tr><td>
-<h3 id="addSpeechListener">◆&nbsp;</span>Add speech listener</h3>
+<h3 id="addSpeechListener">◆&nbsp;</span>添加TTS播报监听器</h3>
 <table>
   <tbody><tr>
   <td>
@@ -101,19 +100,19 @@ Below are the details regarding how to listen for speech changes.
 <span>void</span>  </td>
   </tr>
 </tbody></table>
-<p>Use this method to add a listener that listens for text to speech status changes.</p>
-<dl><dt>Parameters</dt><dd>
+<p>用这个方法来添加一个可以监听TTS播报状态变化的监听器。</p>
+<dl><dt>参数</dt><dd>
   <table>
-    <tbody><tr><td>ttsListener</td><td>A listener object of type <a href="https://github.com/robotemi/sdk/wiki/Speech#ttsListener">TtsListener</a> that contains a void method onTtsStatusChanged(TtsRequest ttsRequest) which contains information regarding a specific speech request</td></tr></tbody></table>
+    <tbody><tr><td>ttsListener</td><td>一个有空返回值方法 onTtsStatusChanged(TtsRequest ttsRequest) 的 <a href="https://github.com/robotemi/sdk/wiki/Speech#ttsListener">TtsListener</a>  对象，它的方法中包含具体的TTS请求信息。</td></tr></tbody></table>
   </dd>
 </dl>
-<dl><dt>Returns</dt><dd>void object. </dd></dl>
+<dl><dt>返回值</dt><dd>无返回值。 </dd></dl>
 </td></tr></table>
 </dd></dl>
 
 <dl>
 <table><tr><td>
-<h3 id="removeSpeechListener">◆&nbsp;Remove speech listener</h3>
+<h3 id="removeSpeechListener">◆&nbsp;移除TTS播报监听器</h3>
 <table><tr>
   <td>
       <table>
@@ -133,19 +132,19 @@ Below are the details regarding how to listen for speech changes.
 <span>void</span>  </td>
   </tr>
 </table>
-<p>Use this method to remove a specific tts listener</p>
-<dl><dt>Parameters</dt><dd>
+<p>用这个方法来移除一个指定的TTS播报监听器，从而停止监听TTS播报。</p>
+<dl><dt>参数</dt><dd>
   <table>
-    <tr><td>ttsListener</td><td>The tts listener object (of type <a href="https://github.com/robotemi/sdk/wiki/Speech#ttsListener">TtsListener</a>) which you want to stop listening to.</td></tr></table>
+    <tr><td>ttsListener</td><td>你要移除的 (<a href="https://github.com/robotemi/sdk/wiki/Speech#ttsListener">TtsListener</a> 类型) 的监听器</td></tr></table>
   </dd>
 </dl>
-<dl><dt>Returns</dt><dd>void object. </dd></td></tr></table></dl>
+<dl><dt>返回值</dt><dd>无返回值。 </dd></td></tr></table></dl>
 
-Below are the details regarding how to listen for wakeup triggers.
+以下是有关如何监听唤醒被触发的详细信息。
 
 <dl>
 <table><tr><td>
-<h3 id="addWakeupWordListener">◆&nbsp;</span>Add Wakeup Word Listener</h3>
+<h3 id="addWakeupWordListener">◆&nbsp;</span>添加唤醒监听器</h3>
 <table>
   <tbody><tr>
   <td>
@@ -166,19 +165,19 @@ Below are the details regarding how to listen for wakeup triggers.
 <span>void</span>  </td>
   </tr>
 </tbody></table>
-<p>Use this method to add a listener that will be called when a wakeup word is caught</p>
-<dl><dt>Parameters</dt><dd>
+<p>用这个方法来添加一个可以监听唤醒的监听器。</p>
+<dl><dt>参数</dt><dd>
   <table>
-    <tbody><tr><td>wakeupWordListener</td><td>A listener object of type <a href="https://github.com/robotemi/sdk/wiki/Speech#wakeupWordListener">WakeupWordListener</a> that contains a void method onWakeupWord(String wakeWord) which contains the wakeup word that was used by the user</td></tr></tbody></table>
+    <tbody><tr><td>wakeupWordListener</td><td>一个有空返回值 onWakeupWord(String wakeWord) 方法的 <a href="https://github.com/robotemi/sdk/wiki/Speech#wakeupWordListener">WakeupWordListener</a>  监听器，它的方法中包含唤醒用的唤醒词字符串。</td></tr></tbody></table>
   </dd>
 </dl>
-<dl><dt>Returns</dt><dd>void object. </dd></dl>
+<dl><dt>返回值</dt><dd>无返回值。 </dd></dl>
 </td></tr></table>
 </dd></dl>
 
 <dl>
 <table><tr><td>
-<h3 id="removeWakeupWordListener">◆&nbsp;Remove Wake Word Listener</h3>
+<h3 id="removeWakeupWordListener">◆&nbsp;移除唤醒监听器</h3>
 <table><tr>
   <td>
       <table>
@@ -198,21 +197,21 @@ Below are the details regarding how to listen for wakeup triggers.
 <span>void</span>  </td>
   </tr>
 </table>
-<p>Use this method to remove a specific wake word listener</p>
-<dl><dt>Parameters</dt><dd>
+<p>用这个方法来移除一个指定的唤醒监听器，从而停止监听唤醒。</p>
+<dl><dt>参数</dt><dd>
   <table>
-    <tr><td>wakeupWordListener</td><td>The wake word listener object (of type <a href="https://github.com/robotemi/sdk/wiki/Speech#wakeupWordListener">WakeWordListener</a>) which you want to stop listening to.</td></tr></table>
+    <tr><td>wakeupWordListener</td><td>你想要移除的 (<a href="https://github.com/robotemi/sdk/wiki/Speech#wakeupWordListener">WakeWordListener</a> 类型的) 监听器</td></tr></table>
   </dd>
 </dl>
-<dl><dt>Returns</dt><dd>void object. </dd></td></tr></table></dl>
+<dl><dt>返回值</dt><dd>无返回值。</dd></td></tr></table></dl>
 
 ***
 
-## Speech models
-Below are the details regarding models used in speech methods
+## 语音模型
+以下是语音相关方法中用到的模型详细信息。
 <dl>
 <table><tr><td>
-<h3 id="ttsRequest">◆&nbsp;Text to Speech Request</h3>
+<h3 id="ttsRequest">◆&nbsp;文字转语音</h3>
 <table>
  <tr>
           <td>com.robotemi.sdk.TtsRequest</td>
@@ -226,30 +225,30 @@ Below are the details regarding models used in speech methods
 <tr><td colspan=2></td><td>)</td> <td colspan=2></td>    </tr>
   </tr>
 </table>
-<p>Request object passed to temi, which contains all the information temi needs to in order to speak and for the skill to track its' request</p>
-<dt>Attributes</dt><dd>
+<p>传递给temi的TTS请求对象，其中包含要temi播报的内容信息以及播报的状态信息。</p>
+<dt>属性</dt><dd>
   <table>
-    <tr><td>id</td><td><a href="https://developer.android.com/reference/java/util/UUID">UUID</a></td><td>unique number that identifies each tts request</td></tr>
-<tr><td>speech</td><td>String</td><td>The text to be spoken</td></tr>
-<tr><td>packageName</td><td>String</td><td>Skill package name so that temi knows who made the request</td></tr>
-<tr><td>status</td><td>Status</td><td>Status of the request<br>public enum Status{<br>PENDING,
+    <tr><td>id</td><td><a href="https://developer.android.com/reference/java/util/UUID">UUID</a></td><td>标识每一个TTS请求的唯一编号</td></tr>
+<tr><td>speech</td><td>String</td><td>要播报的文字</td></tr>
+<tr><td>packageName</td><td>String</td><td>技能的包名，以便temi知道是哪个应用发出的请求</td></tr>
+<tr><td>status</td><td>Status</td><td>TTS请求的状态<br>public enum Status{<br>PENDING,
         PROCESSING,
         STARTED,
         COMPLETED,
         ERROR,
         NOT_ALLOWED<br>}</td></tr>
-<tr><td>isShowOnConversationLayer</td><td>boolean</td><td>should the conversation line be shown when temi speaks the text<br><b>Note:</b> Only relevant for 'Hey temi' assistant skills</td></tr>
+<tr><td>isShowOnConversationLayer</td><td>boolean</td><td>temi播报时是否显示对话的交互界面</td></tr>
 </table>
   </dd>
-<dt>Example</dt><dd>TtsRequest.create("Hi, I'm temi", true);</dd></td></tr></table></dl>
+<dt>例子</dt><dd>TtsRequest.create("你好, 我是temi", true);</dd></td></tr></table></dl>
 
 
 ***
 
 <dl>
 <table><tr><td>
-<h3 id="ttsListener">◆&nbsp;Text to Speech Listener</h3>
-<dt>Interface</dt>
+<h3 id="ttsListener">◆&nbsp;文字转语音（TTS）监听器</h3>
+<dt>接口</dt>
 <table>
  <tr>
           <td>com.robotemi.sdk.Robot.TtsListener</td><td colspan=5>{</td>
@@ -261,15 +260,15 @@ Below are the details regarding models used in speech methods
 <td>)</td><tr><td></td><td colspan=5>}</td>
   </tr>
 </table>
-<p>Set your context to implement this listener and add the override method to get tts status changes</p>
+<p>让你的上下文实现这个监听器接口，并重写相关方法以获取TTS状态变化信息。</p>
 </td></tr></table></dl>
 
 ***
 
 <dl>
 <table><tr><td>
-<h3 id="wakeupWordListener">◆&nbsp;Wake Word Listener</h3>
-<dt>Interface</dt>
+<h3 id="wakeupWordListener">◆&nbsp;唤醒词监听器</h3>
+<dt>接口</dt>
 <table>
  <tr>
           <td>com.robotemi.sdk.Robot.WakeupWordListener</td><td colspan=5>{</td>
@@ -281,5 +280,5 @@ Below are the details regarding models used in speech methods
 <td>)</td><tr><td></td><td colspan=5>}</td>
   </tr>
 </table>
-<p>Set your context to implement this listener and add the override method to get wake word value when triggered by the user</p>
+<p>让你的上下文实现这个监听器接口，并重写相关方法以在用户触发唤醒词可获取到唤醒词的内容。</p>
 </td></tr></table></dl>

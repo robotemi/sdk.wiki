@@ -1,46 +1,46 @@
 <dl>
 <table>
 <tr>
-<td colspan="2"><h3>Version 0.10.44</h3></td>
+<td colspan="2"><h3>0.10.44 版本</h3></td>
 </tr>
 <tr>
-<td>Release Date</td>
-<td>September 19, 2019</td>
+<td>发布日期</td>
+<td>2019年9月19日</td>
 </tr>
 <tr>
-<td>Launcher compatibility</td>
-<td><b>Supported from version 11254 </b></td>
+<td>Launcher兼容最低版本</td>
+<td><b>11254-chinaTecent </b></td>
 </tr>
 <tr>
-<td colspan="2"><b>Release notes</b></td>
+<td colspan="2"><b>发布说明</b></td>
 </tr>
-<td>Features</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode">Kiosk Mode </a> <br> <a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode#toggleWakeup">Toggle Wakeup</a> <br> <a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode#toggleBillboard">Toggle Navigation Billboard </a><br> <a href ="https://github.com/robotemi/sdk/wiki/Locations#delete-location">Delete Location</a></td>
+<td>功能</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn">Kiosk模式 </a> <br> <a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn#toggleWakeup">唤醒开关</a> <br> <a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn#toggleBillboard">goTo大字显示开关 </a><br> <a href ="https://github.com/robotemi/sdk/wiki/Locations_chn#delete-location">删除地点</a></td>
 </tr>
 <tr>
-<td>Callbacks</td>
-<td>Save and delete location now have a callback for failure and success</td>
+<td>回调</td>
+<td>现在保存和删除地点有返回值提示操作成功或失败</td>
 </tr>
 
 <hr>
 
 <table>
 <tr>
-<td colspan="2"><h3>Version 0.10.43</h3></td>
+<td colspan="2"><h3>0.10.43 版本</h3></td>
 </tr>
 <tr>
-<td>Release Date</td>
-<td>September 5, 2019</td>
+<td>发布日期</td>
+<td>2019年9月5日</td>
 </tr>
 <tr>
-<td>Launcher compatibility</td>
-<td>Supported from version 10723</td>
+<td>Launcher兼容最低版本</td>
+<td>10723-chinaTecent</td>
 </tr>
 <tr>
-<td colspan="2"><b>Release notes</b></td>
+<td colspan="2"><b>发布说明</b></td>
 </tr>
-<td>Features</td>
-<td>Get Battery Data <br> Get Robot Serial Number <br> Stop Movement</td>
+<td>功能</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#getBatteryData">获取电池信息</a> <br> <a href="https://github.com/robotemi/sdk/wiki/Utils_chn#getSerialNumber">获取机器人序列号</a> <br> <a href="https://github.com/robotemi/sdk/wiki/Movement_chn#stopMovement">停止移动</a></td>
 </tr>
 <hr>
 </dl>

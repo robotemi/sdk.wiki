@@ -1,7 +1,7 @@
 <dl>
 <table>
 <tr class="heading">
-<td colspan="2"><b>Static Methods</b></td>
+<td colspan="2"><b>静态方法</b></td>
 </tr>
 <tr>
 <td>Robot</td>
@@ -11,79 +11,79 @@
 
 <table>
 <tr class="heading">
-<td colspan="2"><b>Public Member Methods</b></td>
+<td colspan="2"><b>Public 成员方法</b></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Speech#speak">speak(Tts ttsRequest)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Speech_chn#speak">speak(Tts ttsRequest)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Locations#goTo">goTo(String location)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations_chn#goTo">goTo(String location)</a></td>
 </tr>
 <tr>
 <td>List&lt;String&gt;</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Locations#getLocations">getLocations()</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations_chn#getLocations">getLocations()</a></td>
 </tr>
 <tr>
 <td>boolean</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Locations#saveLocation">saveLocation(String name)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations_chn#saveLocation">saveLocation(String name)</a></td>
 </tr>
 <tr>
 <td>boolean</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Locations#deleteLocation">deleteLocation(String name)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations_chn#deleteLocation">deleteLocation(String name)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Movement#beWithMe">beWithMe()</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Movement_chn#beWithMe">beWithMe()</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Movement#stopMovement">stopMovement()</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Movement_chn#stopMovement">stopMovement()</a></td>
 </tr>
 <tr>
 <td>String</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Utils#get-serial-number">getSerialNumber()</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#get-serial-number">getSerialNumber()</a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/robotemi/sdk/wiki/Utils#battery-data">BatteryData</a></td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Utils#get-battery-data">getBatteryData()</a></td>
-</tr>
-<tr>
-<td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Utils#show-top-bar">showTopBar()</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#battery-data">BatteryData</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#get-battery-data">getBatteryData()</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Utils#hide-top-bar">hideTopBar()</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#show-top-bar">showTopBar()</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Movement#skidJoy">skidJoy(float x, float y)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#hide-top-bar">hideTopBar()</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Movement#turnBy">turnBy(int degrees)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Movement_chn#skidJoy">skidJoy(float x, float y)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Movement#tiltAngle">tiltAngle(int degrees)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Movement_chn#turnBy">turnBy(int degrees)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Movement#tiltBy">tiltBy(int degrees)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Movement_chn#tiltAngle">tiltAngle(int degrees)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Movement_chn#tiltBy">tiltBy(int degrees)</a></td>
 </tr>
 <tr>
 <td>String</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#startTelepresence">startTelepresence(String displayName, String peerId)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#startTelepresence">startTelepresence(String displayName, String peerId)</a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#userInfo">UserInfo</a></td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#getAdminInfo">getAdminInfo()</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#userInfo">UserInfo</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#getAdminInfo">getAdminInfo()</a></td>
 </tr>
 <tr>
-<td>List&lt;<a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#userInfo">UserInfo</a>&gt;</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#getAllContact">getAllContact()</a></td>
+<td>List&lt;<a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#userInfo">UserInfo</a>&gt;</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#getAllContact">getAllContact()</a></td>
 </tr>
 <tr>
 <td>List&lt;RecentCallModel&gt;</td>
@@ -91,11 +91,11 @@
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode#toggleWakeup">toggleWakeup(boolean disable)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn#toggleWakeup">toggleWakeup(boolean disable)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode#toggleBillboard">toggleNavigationBillboard(boolean hide)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn#toggleBillboard">toggleNavigationBillboard(boolean hide)</a></td>
 </tr>
 </table>
 
@@ -103,7 +103,7 @@
 
 <table>
 <tr class="heading">
-<td colspan="2"><b>Public Member Listener Methods</b></td>
+<td colspan="2"><b>Public 监听器成员方法</b></td>
 </tr>
 <tr>
 <td>void</td>
@@ -115,59 +115,59 @@
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Speech#add-speech-listener">addTtsListener(TtsListener ttsListener)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Speech_chn#add-speech-listener">addTtsListener(TtsListener ttsListener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Speech#removeSpeechListener">removeTtsListener(TtsListener ttsListener)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Speech_chn#removeSpeechListener">removeTtsListener(TtsListener ttsListener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Speech#addWakeupWordListener">addWakeupWordListener(WakeupWordListener wakeupWordListener)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Speech_chn#addWakeupWordListener">addWakeupWordListener(WakeupWordListener wakeupWordListener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Speech#removeWakeupWordListener">removeWakeupWordListener(WakeupWordListener wakeupWordListener)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Speech_chn#removeWakeupWordListener">removeWakeupWordListener(WakeupWordListener wakeupWordListener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Movement#follow-mode-listener">addOnBeWithMeStatusChangedListener(OnBeWithMeStatusChangedListener listener)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Movement_chn#follow-mode-listener">addOnBeWithMeStatusChangedListener(OnBeWithMeStatusChangedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Movement#remove-follow-mode-listener">removeOnBeWithMeStatusChangedListener(OnBeWithMeStatusChangedListener listener)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Movement_chn#remove-follow-mode-listener">removeOnBeWithMeStatusChangedListener(OnBeWithMeStatusChangedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Locations#addOnGoToLocationStatusChangedListener">addOnGoToLocationStatusChangedListener(OnGoToLocationStatusChangedListener listener)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations_chn#addOnGoToLocationStatusChangedListener">addOnGoToLocationStatusChangedListener(OnGoToLocationStatusChangedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Locations#removeOnGoToLocationStatusChangedListener">removeOnGoToLocationStatusChangedListener(OnGoToLocationStatusChangedListener listener)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations_chn#removeOnGoToLocationStatusChangedListener">removeOnGoToLocationStatusChangedListener(OnGoToLocationStatusChangedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Locations#addOnLocationsUpdatedListener">addOnLocationsUpdatedListener(OnLocationsUpdatedListener listener)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations_chn#addOnLocationsUpdatedListener">addOnLocationsUpdatedListener(OnLocationsUpdatedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Locations#removeOnLocationsUpdateListener">removeOnLocationsUpdateListener(OnTelepresenceStatusChangedListener listener)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations_chn#removeOnLocationsUpdateListener">removeOnLocationsUpdateListener(OnTelepresenceStatusChangedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Locations#addOnTelepresenceStatusChangedListener">addOnTelepresenceStatusChangedListener(OnLocationsUpdatedListener listener)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations_chn#addOnTelepresenceStatusChangedListener">addOnTelepresenceStatusChangedListener(OnLocationsUpdatedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Locations#removeOnTelepresenceStatusChangedListener">removeOnTelepresenceStatusChangedListener(OnLocationsUpdatedListener listener)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations_chn#removeOnTelepresenceStatusChangedListener">removeOnTelepresenceStatusChangedListener(OnLocationsUpdatedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Locations#addOnUsersUpdatedListener">addOnUsersUpdatedListener(OnUsersUpdatedListener listener)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations_chn#addOnUsersUpdatedListener">addOnUsersUpdatedListener(OnUsersUpdatedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Locations#removeOnUsersUpdatedListener">removeOnUsersUpdatedListener(OnUsersUpdatedListener listener)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Locations_chn#removeOnUsersUpdatedListener">removeOnUsersUpdatedListener(OnUsersUpdatedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
