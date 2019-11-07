@@ -187,7 +187,7 @@ Below are the details regarding the movement and follow methods you can use from
 <hr>
 
 <table><tr><td width=10%>
-<h3 id="tiltBy">◆&nbsp;</span>Stop Movement</h3>
+<h3 id="stopMovent">◆&nbsp;</span>Stop Movement</h3>
 <table>
 <tr>
 <td>com.robotemi.sdk.Robot.stopMovement</td>
@@ -216,7 +216,7 @@ Below are the details regarding the movement and follow methods you can use from
 Below are the details regarding how to listen for movement changes.
 <dl>
 <table><tr><td>
-<h3 id="addOnBeWithMeStatusChangedListener">◆&nbsp;</span>Follow Mode Listener</h3>
+<h3 id="addOnBeWithMeStatusChangedListener">◆&nbsp;</span>Add Follow Mode Listener</h3>
 <table>
   <tbody><tr>
   <td>
@@ -354,7 +354,7 @@ Below are the details regarding how to listen for movement changes.
 
 
 ## Models
-Below are the details regarding models used in location methods
+Below are the details regarding models used in movement methods
 <dl>
 <table><tr><td>
 <h3 id="onBeWithMeStatusChangedListener">◆&nbsp;Be With Me Status Change Listener</h3>
@@ -375,6 +375,8 @@ Below are the details regarding models used in location methods
 <li>CALCULATING("calculating") - When temi gets stuck following due to an obstacle and is trying to figure its' way around it</li>
 <li>SEARCH("search") - Follow mode is triggered and temi is looking for a person to follow</li>
 <li>START("start") - temi has found a person and following has began</li>
-<li>TRACK("track") - temi is following</li></p>
+<li>TRACK("track") - temi is following</li>
+<li>OBSTACLE_DETECTED ("obstacle detected") - temi detected obstacles</li>
+</p>
 </td></tr></table></dd>
 </dl>

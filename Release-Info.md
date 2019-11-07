@@ -40,7 +40,7 @@
 <td colspan="2"><b>Release notes</b></td>
 </tr>
 <td>Features</td>
-<td>Get Battery Data <br> Get Robot Serial Number <br> Stop Movement</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils#getBatteryData">Get Battery Data</a> <br> <a href="https://github.com/robotemi/sdk/wiki/Utils#getSerialNumber">Get Robot Serial Number</a> <br> <a href="https://github.com/robotemi/sdk/wiki/Movement#stopMovement">Stop Movent</a></td>
 </tr>
 <hr>
 </dl>
