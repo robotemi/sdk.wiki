@@ -33,7 +33,7 @@ temi的SDK提供了两种主要的语音相关工具，第一个是文本转语�
 <p>用这个方法实际上是要temi将一个新的TTS请求添加到TTS请求队列。</p>
 <dt>参数</dt><dd>
   <table>
-    <tbody><tr><td>ttsRequest</td><td>一个 <a href="https://github.com/robotemi/sdk/wiki/Speech#ttsRequest">TtsRequest</a> 类型的对象，在这个对象中你可添加一个准备让temi播报的文本内容字符串值。</td></tr></tbody></table>
+    <tbody><tr><td>ttsRequest</td><td>一个 <a href="https://github.com/robotemi/sdk/wiki/Speech_chn#ttsRequest">TtsRequest</a> 类型的对象，在这个对象中你可添加一个准备让temi播报的文本内容字符串值。</td></tr></tbody></table>
   </dd>
 <dt>返回值</dt><dd>无返回值。 </dd>
 <dt>异常</dt><dd>
@@ -103,7 +103,7 @@ temi的SDK提供了两种主要的语音相关工具，第一个是文本转语�
 <p>用这个方法来添加一个可以监听TTS播报状态变化的监听器。</p>
 <dl><dt>参数</dt><dd>
   <table>
-    <tbody><tr><td>ttsListener</td><td>一个有空返回值方法 onTtsStatusChanged(TtsRequest ttsRequest) 的 <a href="https://github.com/robotemi/sdk/wiki/Speech#ttsListener">TtsListener</a>  对象，它的方法中包含具体的TTS请求信息。</td></tr></tbody></table>
+    <tbody><tr><td>ttsListener</td><td>一个有空返回值方法 onTtsStatusChanged(TtsRequest ttsRequest) 的 <a href="https://github.com/robotemi/sdk/wiki/Speech_chn#ttsListener">TtsListener</a>  对象，它的方法中包含具体的TTS请求信息。</td></tr></tbody></table>
   </dd>
 </dl>
 <dl><dt>返回值</dt><dd>无返回值。 </dd></dl>
@@ -135,7 +135,7 @@ temi的SDK提供了两种主要的语音相关工具，第一个是文本转语�
 <p>用这个方法来移除一个指定的TTS播报监听器，从而停止监听TTS播报。</p>
 <dl><dt>参数</dt><dd>
   <table>
-    <tr><td>ttsListener</td><td>你要移除的 (<a href="https://github.com/robotemi/sdk/wiki/Speech#ttsListener">TtsListener</a> 类型) 的监听器</td></tr></table>
+    <tr><td>ttsListener</td><td>你要移除的 (<a href="https://github.com/robotemi/sdk/wiki/Speech_chn#ttsListener">TtsListener</a> 类型) 的监听器</td></tr></table>
   </dd>
 </dl>
 <dl><dt>返回值</dt><dd>无返回值。 </dd></td></tr></table></dl>
@@ -168,7 +168,7 @@ temi的SDK提供了两种主要的语音相关工具，第一个是文本转语�
 <p>用这个方法来添加一个可以监听唤醒的监听器。</p>
 <dl><dt>参数</dt><dd>
   <table>
-    <tbody><tr><td>wakeupWordListener</td><td>一个有空返回值 onWakeupWord(String wakeWord) 方法的 <a href="https://github.com/robotemi/sdk/wiki/Speech#wakeupWordListener">WakeupWordListener</a>  监听器，它的方法中包含唤醒用的唤醒词字符串。</td></tr></tbody></table>
+    <tbody><tr><td>wakeupWordListener</td><td>一个有空返回值 onWakeupWord(String wakeWord) 方法的 <a href="https://github.com/robotemi/sdk/wiki/Speech_chn#wakeupWordListener">WakeupWordListener</a>  监听器，它的方法中包含唤醒用的唤醒词字符串。</td></tr></tbody></table>
   </dd>
 </dl>
 <dl><dt>返回值</dt><dd>无返回值。 </dd></dl>
@@ -200,7 +200,7 @@ temi的SDK提供了两种主要的语音相关工具，第一个是文本转语�
 <p>用这个方法来移除一个指定的唤醒监听器，从而停止监听唤醒。</p>
 <dl><dt>参数</dt><dd>
   <table>
-    <tr><td>wakeupWordListener</td><td>你想要移除的 (<a href="https://github.com/robotemi/sdk/wiki/Speech#wakeupWordListener">WakeWordListener</a> 类型的) 监听器</td></tr></table>
+    <tr><td>wakeupWordListener</td><td>你想要移除的 (<a href="https://github.com/robotemi/sdk/wiki/Speech_chn#wakeupWordListener">WakeWordListener</a> 类型的) 监听器</td></tr></table>
   </dd>
 </dl>
 <dl><dt>返回值</dt><dd>无返回值。</dd></td></tr></table></dl>
