@@ -186,7 +186,7 @@
 <hr>
 
 <table><tr><td width=10%>
-<h3 id="stopMovent">◆&nbsp;</span>停止移动</h3>
+<h3 id="stopMovement">◆&nbsp;</span>停止移动</h3>
 <table>
 <tr>
 <td>com.robotemi.sdk.Robot.stopMovement</td>
