@@ -9,7 +9,7 @@
 </tr>
 <tr>
 <td>Launcher兼容最低版本</td>
-<td><b>11254-chinaTecent </b></td>
+<td><b>11167-chinaTecent </b></td>
 </tr>
 <tr>
 <td colspan="2"><b>发布说明</b></td>
