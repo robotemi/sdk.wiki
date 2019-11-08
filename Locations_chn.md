@@ -131,7 +131,7 @@
   </tbody></table>
   </dd>
 <dt>注意</dt><dd><li>建议获取地点列表，并从列表中获取一个地点作为参数传入上述方法，以避免地点名称不准确的问题。</li>
-<li>使用 <a href="https://github.com/robotemi/sdk/wiki/Movement_chn#stop-movement">stopMovement()</a> 方法来中断goTo指令。</li></dd>
+<li>使用 <a href="https://github.com/robotemi/sdk/wiki/Movement_chn#stopMovement">stopMovement()</a> 方法来中断goTo指令。</li></dd>
 </dd></td></tr></table></dl>
 
 ***
