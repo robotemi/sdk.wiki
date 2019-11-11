@@ -1,6 +1,29 @@
 <dl>
 <table>
 <tr>
+<td colspan="2"><h3>0.10.45 版本</h3></td>
+</tr>
+<tr>
+<td>发布日期</td>
+<td>2019年11月5日</td>
+</tr>
+<tr>
+<td>Launcher兼容最低版本</td>
+<td><b>暂 无</b></td>
+</tr>
+<tr>
+<td colspan="2"><b>发布说明</b></td>
+</tr>
+<tr>
+<td>功能</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Welcoming-Mode_chn">欢迎模式</a>
+</tr>
+
+</tr>
+
+<hr>
+<table>
+<tr>
 <td colspan="2"><h3>0.10.44 版本</h3></td>
 </tr>
 <tr>
@@ -9,7 +32,7 @@
 </tr>
 <tr>
 <td>Launcher兼容最低版本</td>
-<td><b>11167-chinaTecent </b></td>
+<td><b>11167-chinaTencent </b></td>
 </tr>
 <tr>
 <td colspan="2"><b>发布说明</b></td>
@@ -34,7 +57,7 @@
 </tr>
 <tr>
 <td>Launcher兼容最低版本</td>
-<td>10723-chinaTecent</td>
+<td>10723-chinaTencent</td>
 </tr>
 <tr>
 <td colspan="2"><b>发布说明</b></td>
