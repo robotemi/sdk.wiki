@@ -1,6 +1,29 @@
 <dl>
 <table>
 <tr>
+<td colspan="2"><h3>Version 0.10.45</h3></td>
+</tr>
+<tr>
+<td>Release Date</td>
+<td>November 5, 2019</td>
+</tr>
+<tr>
+<td>Launcher compatibility</td>
+<td><b>Not compatible yet</b></td>
+</tr>
+<tr>
+<td colspan="2"><b>Release notes</b></td>
+</tr>
+<tr>
+<td>Features</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Welcoming-Mode">Welcoming Mode</a>
+</tr>
+
+</tr>
+
+<hr>
+<table>
+<tr>
 <td colspan="2"><h3>Version 0.10.44</h3></td>
 </tr>
 <tr>
