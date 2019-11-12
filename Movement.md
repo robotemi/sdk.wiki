@@ -86,7 +86,7 @@ Below are the details regarding the movement and follow methods you can use from
 </dd>
 
 <dt>Examples</dt><dd><li>Forward - robot.skidJoy(1,0) for how long as you want it to move forward</li>
-<li>Left - robot.skidJoy(1,0) until the robot is facing the direction you want it to move to and then send the
+<li>Left - robot.skidJoy(0,1) until the robot is facing the direction you want it to move to and then send the
 </dd>
 <p><img src="https://github.com/robotemi/sdk/blob/master/images/Unknown.png"></p>
 </dd></td></tr></table>
