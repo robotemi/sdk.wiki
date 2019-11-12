@@ -5,9 +5,9 @@
 
 ## 方法
 在SDK中提供了一下这些实用的方法。
-1. 用 [getSerialNumber()](https://github.com/robotemi/sdk/wiki/Utils_chn#get-serial-number) 方法来获取temi的 **序列号** 。
-2. 用 [getBatteryData()](https://github.com/robotemi/sdk/wiki/Utils_chn#get-battery-data) 方法来获取temi的 **电池** 信息
-3. 用 [showTopBar()](https://github.com/robotemi/sdk/wiki/Utils_chn#show-top-bar) 和 [hideTopBar()](https://github.com/robotemi/sdk/wiki/Utils_chn#hide-top-bar) 方法来显示和隐藏temi的顶部栏 **Tob Bar** 。
+1. 用 [getSerialNumber()](https://github.com/robotemi/sdk/wiki/Utils_chn#getSerialNumber) 方法来获取temi的 **序列号** 。
+2. 用 [getBatteryData()](https://github.com/robotemi/sdk/wiki/Utils_chn#getBatteryData) 方法来获取temi的 **电池** 信息
+3. 用 [showTopBar()](https://github.com/robotemi/sdk/wiki/Utils_chn#showTopBar) 和 [hideTopBar()](https://github.com/robotemi/sdk/wiki/Utils_chn#hideTopBar) 方法来显示和隐藏temi的顶部栏 **Tob Bar** 。
 
 <dl>
 <table><tr><td width=10%>
