@@ -6,11 +6,11 @@ In this page we will outline all the SDK methods that are related to temi users 
 ## Applications
 1. To fetch all the **temi contacts** use the method [getAllContact()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#getAllContact).
 2. To get information on the **temi's admin** use the method [getAdminInfo()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#getAdminInfo).
-3. To listen for <b>user info changes</b> add an OnUsersUpdatedListener using the [addOnUsersUpdatedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#addOnUsersUpdatedListener)
-4. To stop listening for user info changes remove the listener using the [removeOnUsersUpdatedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#removeOnUsersUpdatedListener)
+3. To listen for <b>user info changes</b> add an OnUsersUpdatedListener using the [addOnUsersUpdatedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#addOnUsersUpdatedListener).
+4. To stop listening for user info changes remove the listener using the [removeOnUsersUpdatedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#removeOnUsersUpdatedListener).
 5. To <b>start a call</b> use the method [startTelepresence()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#startTelepresence).
-6. To listen for <b>telepresence statuses</b> add an OnTelepresenceStatusChangedListener using the [addOnTelepresenceStatusChangedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#addOnTelepresenceStatusChangedListener)
-7. To stop listening for telepresence statuses remove the listener using the [removeOnTelepresenceStatusChangedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#removeOnTelepresenceStatusChangedListener)
+6. To listen for <b>telepresence statuses</b> add an OnTelepresenceStatusChangedListener using the [addOnTelepresenceStatusChangedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#addOnTelepresenceStatusChangedListener).
+7. To stop listening for telepresence statuses remove the listener using the [removeOnTelepresenceStatusChangedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#removeOnTelepresenceStatusChangedListener).
 
 
 ***
@@ -22,18 +22,18 @@ Below are the details regarding the users and telepresence methods you can use f
 <table><tr><td width=10%>
 <h3 id="getAllContact">◆&nbsp;</span>Get All Contacts</h3>
 <table>
-  
+
 <tr>
           <td>com.robotemi.sdk.Robot.getAllContact</td>
           <td>(</td>
 <td>)</td>
-      
+
   </td>
   <td>
 <span>List<<a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#userInfo">UserInfo</a>></span>  </td>
   </tr>
 </tbody></table>
-<p>Use this method fetch all the temi contacts that are synced with the launcher. These contacts are saved on the admin's mobile device and are registered to the temi service.</p>
+<p>Use this method to fetch all the temi contacts that are synced with the launcher. These contacts are saved on the admin's mobile device and are registered to the temi service.</p>
 <dt>Returns</dt><dd><li>A list of contacts with their relevant user information in a List<<a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#userInfo">UserInfo</a>></li></dd>
 <dt>Exceptions</dt><dd>
   <table class="exception">
@@ -47,18 +47,18 @@ Below are the details regarding the users and telepresence methods you can use f
 <table><tr><td width=10%>
 <h3 id="getAdminInfo">◆&nbsp;</span>Get Admin Info</h3>
 <table>
-  
+
 <tr>
           <td>com.robotemi.sdk.Robot.getAdminInfo</td>
           <td>(</td>
 <td>)</td>
-      
+
   </td>
   <td>
 <span><a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#userInfo">UserInfo</a></span>  </td>
   </tr>
 </tbody></table>
-<p>Use this method temi's admin user information, this information can be used for many things but mainly it's useful to make calls from temi to the admin's mobile device.</p>
+<p>Use this method to fetech temi's admin user information, this information can be used for many things but mainly it's useful to make calls from temi to the admin's mobile device.</p>
 <dt>Returns</dt><dd><li>An object of type <a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#userInfo">UserInfo</a> that contains the admin's user information</li></dd>
 <dt>Exceptions</dt><dd>
   <table class="exception">
@@ -100,7 +100,7 @@ Below are the details regarding the users and telepresence methods you can use f
   <table>
     <tbody><tr><td>displayName</td><td>String value of the name of the person you want to call.</td></tr>
 <tr><td>peerId</td><td>String value of the id of the person you want to call.</td></tr>
-<tr><td colspan=2><b>*Note: </b> You can get the list on contacts by using the method <a href=https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#getAllContact">getAllContact()</a>. The list is composed of <a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#userInfo">UserInfo</a> objects which hold the name and peerId</tbody></table>
+<tr><td colspan=2><b>Note: </b> You can get the list on contacts by using the method <a href=https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#getAllContact">getAllContact()</a>. The list is composed of <a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#userInfo">UserInfo</a> objects which hold the name and peerId</tbody></table>
   </dd>
 <dt>Returns</dt><dd><li>A String which is the <b>session Id</d> of the call</li></dd>
 <dt>Exceptions</dt><dd>

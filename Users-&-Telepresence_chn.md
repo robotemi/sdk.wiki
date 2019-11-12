@@ -1,43 +1,43 @@
-## Overview
-In this page we will outline all the SDK methods that are related to temi users and telepresence. temi users are people who have a temi account, this means they have downloaded the mobile app, registered and that now you can call them from temi.
+## 概要
+在本页中，我们将概述所有与temi用户和视频电话相关的SDK方法。temi用户是拥有temi帐户的人，这意味着他们已经下载了移动应用程序，并且已经完成注册，这时你可以从temi给他们打视频电话。
 
 ***
 
-## Applications
-1. To fetch all the **temi contacts** use the method [getAllContact()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#getAllContact).
-2. To get information on the **temi's admin** use the method [getAdminInfo()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#getAdminInfo).
-3. To listen for <b>user info changes</b> add an OnUsersUpdatedListener using the [addOnUsersUpdatedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#addOnUsersUpdatedListener)
-4. To stop listening for user info changes remove the listener using the [removeOnUsersUpdatedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#removeOnUsersUpdatedListener)
-5. To <b>start a call</b> use the method [startTelepresence()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#startTelepresence).
-6. To listen for <b>telepresence statuses</b> add an OnTelepresenceStatusChangedListener using the [addOnTelepresenceStatusChangedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#addOnTelepresenceStatusChangedListener)
-7. To stop listening for telepresence statuses remove the listener using the [removeOnTelepresenceStatusChangedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#removeOnTelepresenceStatusChangedListener)
+## 应用
+1. 用 [getAllContact()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#getAllContact) 方法来获取所有的 **temi联系人** 。
+2. 用 [getAdminInfo()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#getAdminInfo) 方法来获取 **temi管理员** 的信息。
+3. 用 [addOnUsersUpdatedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#addOnUsersUpdatedListener) 方法来添加一个 OnUsersUpdatedListener 监听器来监听 **用户信息变化** 。
+4. 用 [removeOnUsersUpdatedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#removeOnUsersUpdatedListener) 方法来移除对用户信息变化的监听。
+5. 用 [startTelepresence()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#startTelepresence) 方法来开启一个 **视频电话** 。
+6. 用 [addOnTelepresenceStatusChangedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#addOnTelepresenceStatusChangedListener) 方法来添加一个 OnTelepresenceStatusChangedListener 监听器来监听 **视频电话状态** 变化。
+7. 用 [removeOnTelepresenceStatusChangedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#removeOnTelepresenceStatusChangedListener) 方法来移除对视频电话状态变化的监听。
 
 
 ***
 
-## Methods
-Below are the details regarding the users and telepresence methods you can use from SDK.
+## 方法
+以下是你可以通过SDK使用的有关用户和视频电话的方法接口详情。
 
 <dl>
 <table><tr><td width=10%>
-<h3 id="getAllContact">◆&nbsp;</span>Get All Contacts</h3>
+<h3 id="getAllContact">◆&nbsp;</span>获取所有联系人</h3>
 <table>
-  
+
 <tr>
           <td>com.robotemi.sdk.Robot.getAllContact</td>
           <td>(</td>
 <td>)</td>
-      
+
   </td>
   <td>
-<span>List<<a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#userInfo">UserInfo</a>></span>  </td>
+<span>List<<a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#userInfo">UserInfo</a>></span>  </td>
   </tr>
 </tbody></table>
-<p>Use this method fetch all the temi contacts that are synced with the launcher. These contacts are saved on the admin's mobile device and are registered to the temi service.</p>
-<dt>Returns</dt><dd><li>A list of contacts with their relevant user information in a List<<a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#userInfo">UserInfo</a>></li></dd>
-<dt>Exceptions</dt><dd>
+<p>用这个方法获取与Launcher同步的所有temi联系人。这些联系人已经保存在管理员的移动设备上，并已注册到temi服务器。</p>
+<dt>返回值</dt><dd><li>一个带有相关用户信息的联系人列表 List<<a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#userInfo">UserInfo</a>>。</li></dd>
+<dt>异常</dt><dd>
   <table class="exception">
-    <tbody><tr><td>RemoteException</td><td>getAllContacts() error</td></tr>
+    <tbody><tr><td>RemoteException</td><td>获取所有联系人失败</td></tr>
   </tbody></table>
   </dd>
 </dd></td></tr></table>
@@ -45,24 +45,24 @@ Below are the details regarding the users and telepresence methods you can use f
 <hr>
 
 <table><tr><td width=10%>
-<h3 id="getAdminInfo">◆&nbsp;</span>Get Admin Info</h3>
+<h3 id="getAdminInfo">◆&nbsp;</span>获取管理员信息</h3>
 <table>
-  
+
 <tr>
           <td>com.robotemi.sdk.Robot.getAdminInfo</td>
           <td>(</td>
 <td>)</td>
-      
+
   </td>
   <td>
-<span><a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#userInfo">UserInfo</a></span>  </td>
+<span><a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#userInfo">UserInfo</a></span>  </td>
   </tr>
 </tbody></table>
-<p>Use this method temi's admin user information, this information can be used for many things but mainly it's useful to make calls from temi to the admin's mobile device.</p>
-<dt>Returns</dt><dd><li>An object of type <a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#userInfo">UserInfo</a> that contains the admin's user information</li></dd>
-<dt>Exceptions</dt><dd>
+<p>用这个方法来获取temi的管理员用户信息，该信息可用于许多用途，但主要是用于从temi向管理员的移动设备拨打视频电话。</p>
+<dt>返回值</dt><dd><li>一个包含管理员用户信息的 <a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#userInfo">UserInfo</a> 对象。</li></dd>
+<dt>异常</dt><dd>
   <table class="exception">
-    <tbody><tr><td>RemoteException</td><td>getAdminInfo() error</td></tr>
+    <tbody><tr><td>RemoteException</td><td>获取管理员用户信息失败</td></tr>
   </tbody></table>
   </dd>
 </dd></td></tr></table>
@@ -70,7 +70,7 @@ Below are the details regarding the users and telepresence methods you can use f
 <hr>
 
 <table><tr><td width=10%>
-<h3 id="startTelepresence">◆&nbsp;</span>Start a Call</h3>
+<h3 id="startTelepresence">◆&nbsp;</span>开启视频通话</h3>
 <table><tr>
   <td>
       <table>
@@ -95,17 +95,17 @@ Below are the details regarding the users and telepresence methods you can use f
 <span>String</span>  </td>
   </tr>
 </table>
-<p>Use this method to initiate a telepresence session using the temi telepresence service to one of the admin's temi contacts.</p>
-<dt>Parameters</dt><dd>
+<p>用这个方法向管理员的temi联系人之一发起一个视频电话。</p>
+<dt>参数</dt><dd>
   <table>
-    <tbody><tr><td>displayName</td><td>String value of the name of the person you want to call.</td></tr>
-<tr><td>peerId</td><td>String value of the id of the person you want to call.</td></tr>
-<tr><td colspan=2><b>*Note: </b> You can get the list on contacts by using the method <a href=https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#getAllContact">getAllContact()</a>. The list is composed of <a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#userInfo">UserInfo</a> objects which hold the name and peerId</tbody></table>
+    <tbody><tr><td>displayName</td><td>你要拨打视频电话的人名字的字符串值</td></tr>
+<tr><td>peerId</td><td>你要拨打视频电话的人ID的字符串值</td></tr>
+<tr><td colspan=2><b>注意: </b> 你可以用 <a href=https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#getAllContact">getAllContact()</a> 方法来获取所有联系人列表，这个列表由包含 name 和 peerId 的 <a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#userInfo">UserInfo</a> 对象组成。</tbody></table>
   </dd>
-<dt>Returns</dt><dd><li>A String which is the <b>session Id</d> of the call</li></dd>
-<dt>Exceptions</dt><dd>
+<dt>返回值</dt><dd><li>这个视频电话的会话ID的字符串值。</d></li></dd>
+<dt>异常</dt><dd>
   <table class="exception">
-    <tbody><tr><td>RemoteException</td><td>startCall() error</td></tr>
+    <tbody><tr><td>RemoteException</td><td>开启视频电话失败</td></tr>
   </tbody></table>
   </dd>
 </dd></td></tr></table>
@@ -113,11 +113,11 @@ Below are the details regarding the users and telepresence methods you can use f
 
 ***
 
-## Listeners
-Below are the details regarding how to listen for user and telepresence status changes.
+## 监听器
+以下是有关如何监听用户信息以及视频电话状态变化的详细信息。
 <dl>
 <table><tr><td>
-<h3 id="addOnLocationsUpdatedListener">◆&nbsp;</span>User Info Listener</h3>
+<h3 id="addOnLocationsUpdatedListener">◆&nbsp;</span>添加用户信息监听器</h3>
 <table>
   <tbody><tr>
   <td>
@@ -138,13 +138,13 @@ Below are the details regarding how to listen for user and telepresence status c
 <span>void</span>  </td>
   </tr>
 </tbody></table>
-<p>Use this method to add a listener for temi's admin contact changes. Every time one of the admin's contacts makes a change to his info, or is added or deleted from the contact's list the listener will be triggered.</p>
-<dl><dt>Parameters</dt><dd>
+<p>用这个方法添加一个监听temi管理员联系人信息变化的监听器。</p>
+<dl><dt>参数</dt><dd>
   <table>
-    <tbody><tr><td>listener</td><td>A listener object of type OnUsersUpdatedListener that contains a void method onUserUpdated(final UserInfo user) which is triggered every time one of the admin's contacts makes a change to his info, or is added or deleted from the contact's list with the contact info</td></tr></tbody></table>
+    <tbody><tr><td>listener</td><td>一个有空返回值方法 onUserUpdated(final UserInfo user) 的OnUsersUpdatedListener 监听器对象，每当有联系人的信息发生变化或者从联系人列表增加或删除时，这个监听器对象的回调方法都会被触发。</td></tr></tbody></table>
   </dd>
 </dl>
-<dl><dt>Returns</dt><dd>void object. </dd></dl>
+<dl><dt>返回值</dt><dd>无返回值。 </dd></dl>
 </td></tr></table>
 </dd>
 
@@ -152,7 +152,7 @@ Below are the details regarding how to listen for user and telepresence status c
 
 
 <table><tr><td>
-<h3 id="removeOnUsersUpdatedListener">◆&nbsp;</span>Remove User Info Listener</h3>
+<h3 id="removeOnUsersUpdatedListener">◆&nbsp;</span>移除用户信息变化监听器</h3>
 <table>
   <tbody><tr>
   <td>
@@ -173,20 +173,20 @@ Below are the details regarding how to listen for user and telepresence status c
 <span>void</span>  </td>
   </tr>
 </tbody></table>
-<p>Use this method to remove a specific listener for temi user info changes</p>
-<dl><dt>Parameters</dt><dd>
+<p>用这个方法来移除一个指定的用户信息变化监听器。</p>
+<dl><dt>参数</dt><dd>
   <table>
-    <tbody><tr><td>listener</td><td>The OnUsersUpdatedListener that you wish to remove from the list of user info changes listeners registered</td></tr></tbody></table>
+    <tbody><tr><td>listener</td><td>你要从已注册监听器列表中移除的这个 OnUsersUpdatedListener 监听器</td></tr></tbody></table>
   </dd>
 </dl>
-<dl><dt>Returns</dt><dd>void object. </dd></dl>
+<dl><dt>返回值</dt><dd>无返回值。</dd></dl>
 </td></tr></table>
 </dd>
 
 <hr>
 
 <table><tr><td>
-<h3 id="addOnTelepresenceStatusChangedListener">◆&nbsp;</span>Telepresence Status Listener</h3>
+<h3 id="addOnTelepresenceStatusChangedListener">◆&nbsp;</span>添加视频电话状态变化监听器</h3>
 <table>
   <tbody><tr>
   <td>
@@ -207,13 +207,13 @@ Below are the details regarding how to listen for user and telepresence status c
 <span>void</span>  </td>
   </tr>
 </tbody></table>
-<p>Use this method to add a listener for telepresence status changes. By adding this listener you will mainly know if the call has started, ended or declined.</p>
-<dl><dt>Parameters</dt><dd>
+<p>用这个方法添加一个监听视频电话的状态变化的监听器。通过这个监听器你主要可以知道视频通话是否开始、结束或者被拒绝。</p>
+<dl><dt>参数</dt><dd>
   <table>
-    <tbody><tr><td>listener</td><td>A listener object of type OnTelepresenceStatusChangedListener that contains a void method onTelepresenceStatusChanged(<a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#callState">CallState</a> callState) which is triggered whenever there's a change to the telepresence status with an object that contains information on that object.</td></tr></tbody></table>
+    <tbody><tr><td>listener</td><td>一个有空返回值方法 onTelepresenceStatusChanged(<a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#callState">CallState</a> callState) 的 OnTelepresenceStatusChangedListener 对象，当视频通话的状态发生变化时会触发回调这个方法，并回传一个包含状态信息的<a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#callState">CallState</a>对象。</td></tr></tbody></table>
   </dd>
 </dl>
-<dl><dt>Returns</dt><dd>void object. </dd></dl>
+<dl><dt>返回值</dt><dd>无返回值。</dd></dl>
 </td></tr></table>
 </dd>
 
@@ -221,7 +221,7 @@ Below are the details regarding how to listen for user and telepresence status c
 
 
 <table><tr><td>
-<h3 id="removeOnTelepresenceStatusChangedListener">◆&nbsp;</span>Remove Telepresence Status Listener</h3>
+<h3 id="removeOnTelepresenceStatusChangedListener">◆&nbsp;</span>移除视频电话状态变化监听器</h3>
 <table>
   <tbody><tr>
   <td>
@@ -242,24 +242,24 @@ Below are the details regarding how to listen for user and telepresence status c
 <span>void</span>  </td>
   </tr>
 </tbody></table>
-<p>Use this method to remove a specific listener for temi telepresence status changes</p>
-<dl><dt>Parameters</dt><dd>
+<p>用这个方法来移除一个指定的视频电话状态变化监听器。</p>
+<dl><dt>参数</dt><dd>
   <table>
-    <tbody><tr><td>listener</td><td>The OnTelepresenceStatusChangedListener that you wish to remove from the list of telepresence status changes listeners registered</td></tr></tbody></table>
+    <tbody><tr><td>listener</td><td>你要从已添加注册监听器列表中移除的这个 OnTelepresenceStatusChangedListener 监听器</td></tr></tbody></table>
   </dd>
 </dl>
-<dl><dt>Returns</dt><dd>void object. </dd></dl>
+<dl><dt>返回值</dt><dd>无返回值。</dd></dl>
 </td></tr></table>
 </dd>
 </dl>
 
 ***
 
-## Models
-Below are the details regarding models used in the methods above
+## 模型
+以下是上述方法中用到的模型详细信息。
 <dl>
 <table><tr><td>
-<h3 id="userInfo">◆&nbsp;User Info</h3>
+<h3 id="userInfo">◆&nbsp;用户信息</h3>
 <table>
  <tr>
           <td>com.robotemi.sdk.UserInfo</td>
@@ -278,20 +278,20 @@ Below are the details regarding models used in the methods above
 <tr><td colspan=2></td><td>)</td> <td colspan=2></td>    </tr>
   </tr>
 </table>
-<p>Object used to hold information regarding temi contacts</p>
-<dt>Attributes</dt><dd>
+<p>用于保存temi联系人信息的对象。</p>
+<dt>属性</dt><dd>
   <table>
-    <tr><td>userId</td><td>String</td><td>Unique id for the contact</td></tr>
-<tr><td>name</td><td>String</td><td>The name the user has registered himself with on the temi service</td></tr>
-<tr><td>picUrl</td><td>String</td><td>A url to contact's temi profile image</td></tr>
-<tr><td>role</td><td>int</td><td>The role of the contact in relation to the temi (0=Admin, 1=Member, 2=Regular Contact)</td></tr>
+    <tr><td>userId</td><td>String</td><td>联系人的唯一ID</td></tr>
+<tr><td>name</td><td>String</td><td>用户在temi服务上注册的名字</td></tr>
+<tr><td>picUrl</td><td>String</td><td>用户的头像链接地址</td></tr>
+<tr><td>role</td><td>int</td><td>联系人与temi的关系 (0=管理员, 1=成员, 2=联系人)</td></tr>
 </table>
   </dd></td></tr></table>
 
 <hr>
 
 <table><tr><td>
-<h3 id="callState">◆&nbsp;Call State</h3>
+<h3 id="callState">◆&nbsp;电话状态</h3>
 <table>
  <tr>
           <td>com.robotemi.sdk.telepresence.CallState</td>
@@ -304,11 +304,11 @@ Below are the details regarding models used in the methods above
 <tr><td colspan=2></td><td>)</td> <td colspan=2></td>    </tr>
   </tr>
 </table>
-<p>Object used to hold information regarding the state of the telepresence session</p>
-<dt>Attributes</dt><dd>
+<p>用于保存视频电话中关于会话状态的信息。</p>
+<dt>属性</dt><dd>
   <table>
-    <tr><td>sessionId</td><td>String</td><td>Unique id for the telepresence call</td></tr>
-<tr><td>state</td><td>State</td><td>State is an enum which holds three values:<br><li>ENDED - A call has ended</li><li>DECLINED - A call attempt was declined by the other callee</li><li>STARTED - Call was accepted by the callee and has started</li></td></tr>
+    <tr><td>sessionId</td><td>String</td><td>视频电话的唯一ID</td></tr>
+<tr><td>state</td><td>State</td><td>State具有以下三个值的枚举类型：<br><li>ENDED - 通话结束</li><li>DECLINED - 呼叫被被叫方拒绝</li><li>STARTED - 被叫方已接受呼叫并开始通话</li></td></tr>
 </table>
   </dd></td></tr></table>
 </dl>
