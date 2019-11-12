@@ -9,7 +9,7 @@
 </tr>
 <tr>
 <td>Launcher兼容最低版本</td>
-<td><b>暂 无</b></td>
+<td><b>暂无</b></td>
 </tr>
 <tr>
 <td colspan="2"><b>发布说明</b></td>
@@ -57,7 +57,7 @@
 </tr>
 <tr>
 <td>Launcher兼容最低版本</td>
-<td>10723-chinaTencent</td>
+<td><b>10723-chinaTencent<b></td>
 </tr>
 <tr>
 <td colspan="2"><b>发布说明</b></td>

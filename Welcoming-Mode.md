@@ -30,7 +30,7 @@ To configure the skill can use Welcoming mode you must take the following steps:
 ### Listeners
 <dl>
 <table><tr><td>
-<h3 id="addOnBeWithMeStatusChangedListener">◆&nbsp;</span>Welcoming Mode Listener</h3>
+<h3 id="addOnBeWithMeStatusChangedListener">◆&nbsp;</span>Add Welcoming Mode Listener</h3>
 <table>
   <tbody><tr>
   <td>
@@ -54,7 +54,7 @@ To configure the skill can use Welcoming mode you must take the following steps:
 <p>Use this method to add a listener for temi welcoming mode status changes.</p>
 <dl><dt>Parameters</dt><dd>
   <table>
-    <tbody><tr><td>listener</td><td>A listener object of type OnWelcomingModeStatusChangedListener that contains a void method onWelcomingModeStatusChanged(String status) which returns a string message regarding the welcoming mode status. For more information click on the method link above.</td></tr></tbody></table>
+    <tbody><tr><td>listener</td><td>A listener object of type <a href="https://github.com/robotemi/sdk/wiki/Welcoming-Mode#onBeWithMeStatusChangedListener">OnWelcomingModeStatusChangedListener</a> that contains a void method onWelcomingModeStatusChanged(String status) which returns a string message regarding the welcoming mode status. For more information click on the method link above.</td></tr></tbody></table>
   </dd>
 </dl>
 <dl><dt>Returns</dt><dd>void object. </dd></dl>
@@ -86,7 +86,7 @@ To configure the skill can use Welcoming mode you must take the following steps:
 <p>Use this method to remove a specific listener for temi welcoming mode status changes.</p>
 <dl><dt>Parameters</dt><dd>
   <table>
-    <tbody><tr><td>listener</td><td>The OnWelcomingModeStatusChangedListener that you wish to remove from the list of welcoming mode status change listeners registered</td></tr></tbody></table>
+    <tbody><tr><td>listener</td><td>The <a href="https://github.com/robotemi/sdk/wiki/Welcoming-Mode#onBeWithMeStatusChangedListener">OnWelcomingModeStatusChangedListener</a> that you wish to remove from the list of welcoming mode status change listeners registered</td></tr></tbody></table>
   </dd>
 </dl>
 <dl><dt>Returns</dt><dd>void object. </dd></dl>

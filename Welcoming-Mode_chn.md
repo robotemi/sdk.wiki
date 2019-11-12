@@ -1,34 +1,37 @@
-## Overview
-Welcoming mode is a interesting feature. In welcoming mode session, temi will:
-- Constantly look for users
-- Distance 1.5 meter in frame of RGB camera
-- If there is more than 1 user - pick the closest one and the most center one
+## 概要
+欢迎模式是一个有趣的特性。在欢迎模式中，temi将：
+- 不断地搜寻用户
+- 在RGB相机框内1.5米的距离可以被识别
+- 如果前方有1位以上的用户，则选择距离最近和在最中心的用户
 
-temi will start the welcoming mode session if Launcher in a state without user interaction and movement, and your skill can listen for the events from that via this feature and according it to do what you want temi to do.
+如果Launcher处于没有用户交互和移动的状态一段时间后Launcher会返回桌面，这时temi将启动欢迎模式，并且你的技能可以通过此功能监听欢迎模式的状态事件，并根据这些事让temi做你想要它做的的事情。
 
-## Integration
-To configure the skill can use Welcoming mode you must take the following steps:
-1. The skill should be a [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode) skill first. Please learn how to configure skill into a [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode) from [here](https://github.com/robotemi/sdk/wiki/Kiosk-Mode).
+**提示: 我们已经开发了一个可以满足大多数B2B需求的 [欢迎模式App](https://github.com/ROBOTEAM-HOME/temi-welcomingmode-b2b)，这个App可以为任何想用欢迎模式能力开发App的开发者提供一个比较好的参考。**
 
-2. Open the `res\values\styles.xml`
+## 集成
+要在你的技能中集成欢迎模式能力，那么需要完成以下步骤：
+1. 首先你的技能必须是 [Kiosk 模式](https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn) 技能。请从 [这里](https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn) 学习如何配置 [Kiosk 模式](https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn) 技能。
 
-3. Add follow item to the `<style name="AppTheme"></style>` tag which you use in `AndroidManifest.xml`
+2. 打开 `res\values\styles.xml` 配置文件。
+
+3. 在 `AndroidManifest.xml` 中所使用的样式的 `<style name="AppTheme"></style>` 标签中添加一下代码：
+
    ``` xml
    <item name="android:windowIsTranslucent">true</item>
    ```
 
-4. Return temi and go to Settings -> General Settings -> Turn on the Welcoming Mode.
+4. 回到temi并打开 设置 -> 通用设定 -> 打开欢迎模式开关。
 
-5. Return to home page.
+5. 返回桌面。
 
-6. Compile and run your skill.
+6. 编译并运行的技能。
 
-## APIs
+## 接口
 
-### Listeners
+### 监听器
 <dl>
 <table><tr><td>
-<h3 id="addOnBeWithMeStatusChangedListener">◆&nbsp;</span>Welcoming Mode Listener</h3>
+<h3 id="addOnBeWithMeStatusChangedListener">◆&nbsp;</span>添加欢迎模式监听器</h3>
 <table>
   <tbody><tr>
   <td>
@@ -49,18 +52,18 @@ To configure the skill can use Welcoming mode you must take the following steps:
 <span>void</span>  </td>
   </tr>
 </tbody></table>
-<p>Use this method to add a listener for temi welcoming mode status changes.</p>
-<dl><dt>Parameters</dt><dd>
+<p>用这个方法添加可以监听欢迎模式状态变化的监听器。</p>
+<dl><dt>参数</dt><dd>
   <table>
-    <tbody><tr><td>listener</td><td>A listener object of type OnWelcomingModeStatusChangedListener that contains a void method onWelcomingModeStatusChanged(String status) which returns a string message regarding the welcoming mode status. For more information click on the method link above.</td></tr></tbody></table>
+    <tbody><tr><td>listener</td><td>一个有空返回值方法 onWelcomingModeStatusChanged(String status) 的 <a href="https://github.com/robotemi/sdk/wiki/Welcoming-Mode_chn#onBeWithMeStatusChangedListener">OnWelcomingModeStatusChangedListener</a> 对象，当欢迎模式状态发生变化时会回调这个方法，并回传状态信息。更多状态相关信息请点击上述链接查看。</td></tr></tbody></table>
   </dd>
 </dl>
-<dl><dt>Returns</dt><dd>void object. </dd></dl>
+<dl><dt>返回值</dt><dd>无返回值。</dd></dl>
 </td></tr></table>
 </dd>
 
 <table><tr><td>
-<h3 id="removeOnBeWithMeStatusChangedListener">◆&nbsp;</span>Remove Welcoming Mode Listener</h3>
+<h3 id="removeOnBeWithMeStatusChangedListener">◆&nbsp;</span>移除欢迎模式监听器</h3>
 <table>
   <tbody><tr>
   <td>
@@ -81,24 +84,24 @@ To configure the skill can use Welcoming mode you must take the following steps:
 <span>void</span>  </td>
   </tr>
 </tbody></table>
-<p>Use this method to remove a specific listener for temi welcoming mode status changes.</p>
-<dl><dt>Parameters</dt><dd>
+<p>用这个方法来移除一个指定的欢迎模式状态变化监听器。</p>
+<dl><dt>参数</dt><dd>
   <table>
-    <tbody><tr><td>listener</td><td>The OnWelcomingModeStatusChangedListener that you wish to remove from the list of welcoming mode status change listeners registered</td></tr></tbody></table>
+    <tbody><tr><td>listener</td><td>你要从已注册监听器列表中移除的这个 <a href="https://github.com/robotemi/sdk/wiki/Welcoming-Mode_chn#onBeWithMeStatusChangedListener">OnWelcomingModeStatusChangedListener</a> 监听器</td></tr></tbody></table>
   </dd>
 </dl>
-<dl><dt>Returns</dt><dd>void object. </dd></dl>
+<dl><dt>返回值</dt><dd>无返回值。 </dd></dl>
 </td></tr></table>
 </dd>
 </dl>
 
-## Models
+## 模型
 
-Below are the details regarding models used in welocming mode.
+以下是欢迎模式相关方法中用到的模型。
 <dl>
 <table><tr><td>
-<h3 id="onBeWithMeStatusChangedListener">◆&nbsp;Welcoming Mode Status Change Listener</h3>
-<dt>Interface</dt>
+<h3 id="onBeWithMeStatusChangedListener">◆&nbsp;欢迎模式状态变化监听器</h3>
+<dt>接口</dt>
 <table>
  <tr>
           <td>com.robotemi.sdk.listeners.OnWelcomingModeStatusChangedListener</td><td colspan=5>{</td>
@@ -110,8 +113,8 @@ Below are the details regarding models used in welocming mode.
 <td>)</td><tr><td></td><td colspan=5>}</td>
   </tr>
 </table>
-<p>Set your context to implement this listener and add the override method to get the latest status regarding the welcoming mode. Possible statuses for welcoming mode are (value in parenthesis is the actual string value that will be returned) :
-<li>ACTIVE ("active") - When a human body is detected</li>
-<li>IDLE ("idle") - Target detected lost</li></p>
+<p>在你的上下文中实现这个监听器接口，并重写接口中的方法以获取欢迎模式中最新的状态信息。欢迎模式中可能的状态为（括号中的值为返回的实际字符串值） :
+<li>ACTIVE ("active") - 前方有人体被检测到</li>
+<li>IDLE ("idle") - 检测到的目标丢失</li></p>
 </td></tr></table></dd>
 </dl>

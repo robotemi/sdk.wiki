@@ -57,7 +57,7 @@
 </tr>
 <tr>
 <td>Launcher compatibility</td>
-<td>Supported from version 10723</td>
+<td><b>Supported from version 10723</b></td>
 </tr>
 <tr>
 <td colspan="2"><b>Release notes</b></td>

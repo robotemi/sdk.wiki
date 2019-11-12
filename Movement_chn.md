@@ -239,7 +239,7 @@
 <p>用这个方法添加可以监听跟随模式中状态变化的监听器。</p>
 <dl><dt>参数</dt><dd>
   <table>
-    <tbody><tr><td>listener</td><td>一个有空返回值方法 onBeWithMeStatusChanged(String status) 的 <a href="https://github.com/robotemi/sdk/wiki/Movement_chn#onBeWithMeStatusChangedListener">OnBeWithMeStatusChangedListener</a>  类型的监听器对象，当跟随模式过程中状态发生变化时会回调这个方法，并回传状态信息。更多状态相关信息请点击上述连接查看。</td></tr></tbody></table>
+    <tbody><tr><td>listener</td><td>一个有空返回值方法 onBeWithMeStatusChanged(String status) 的 <a href="https://github.com/robotemi/sdk/wiki/Movement_chn#onBeWithMeStatusChangedListener">OnBeWithMeStatusChangedListener</a>  类型的监听器对象，当跟随模式过程中状态发生变化时会回调这个方法，并回传状态信息。更多状态相关信息请点击上述链接查看。</td></tr></tbody></table>
   </dd>
 </dl>
 <dl><dt>返回值</dt><dd>无返回值。</dd></dl>
@@ -369,7 +369,7 @@
 <td>)</td><tr><td></td><td colspan=5>}</td>
   </tr>
 </table>
-<p>在你的上下文中实现这个监听器接口，并重写接口中的方法以获取跟过程中的最新状态信息。跟随模式中可能的状态为（括号中的值为返回的实际字符串值）：
+<p>在你的上下文中实现这个监听器接口，并重写接口中的方法以获取跟随过程中的最新状态信息。跟随模式中可能的状态为（括号中的值为返回的实际字符串值）：
 <li>ABORT("abort") - 用户或temi终止跟随指令</li>
 <li>CALCULATING("calculating") - temi被障碍物挡住并试图计算出绕过障碍物的路线</li>
 <li>SEARCH("search") - 跟随模式开启并正在搜索要跟随的人体</li>
