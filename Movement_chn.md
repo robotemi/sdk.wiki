@@ -85,7 +85,7 @@
 </dd>
 
 <dt>例子</dt><dd><li>前进 - robot.skidJoy(1,0) 持续调用直到前进至你想要它直线到达的位置。</li>
-<li>向左转 - robot.skidJoy(1,0) 持续调用直到转到你想要的方位。
+<li>向左转 - robot.skidJoy(0,1) 持续调用直到转到你想要的方位。
 </dd>
 <p><img src="https://github.com/robotemi/sdk/blob/master/images/Unknown.png"></p>
 </dd></td></tr></table>
