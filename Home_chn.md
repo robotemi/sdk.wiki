@@ -82,7 +82,8 @@ Temi SDK是你通过机器人独特能力开发temi技能的途径！通过创�
     ```
 
 3. 如果需要通过语音“叮当叮当，xxxx”让你创建的项目听懂并作出相应的动作，那么你需要在NLP后台配置好与 `action` 映射的具体字段，然后在 **AndroidManifest.xml** 中添加相应的 `action` 。例如在NLP后台配好 `debug.test` **之后**，在 **AndroidManifest.xml** 中添加以下标签：
-  ``` xml
+
+    ``` xml
       <application >
               ···
               <meta-data
@@ -90,99 +91,104 @@ Temi SDK是你通过机器人独特能力开发temi技能的途径！通过创�
                   android:value="debug.test" />
               ···
       </application>
-  ```
-注：如果有多个 `action` ,可以直接在 `debug.test` 后面追加，用英文逗号“,”分隔，如：
-  ``` xml
-     <application >
-             ···
-             <meta-data
-                 android:name="@string/metadata_actions"
-                 android:value="
-                 debug.test,
-                 shop.guide" />
-             ···
-     </application>
-  ```    
-然后，你还需要在Java代码（例如在 **MainActivity.java** ）中注册 `Robot.NlpListener` 监听事件，并在回调方法 `onNlpCompleted(NlpResult nlpResult)` 中对 `NlpResult` 对象做相应的处理，例如：
-  ``` java    
-      public class MainActivity extends AppCompatActivity implements OnRobotReadyListener, Robot.NlpListener {
+   ```
 
-          public static final String KEY_TEMI_NLP_RESPONSE = "TemiNlpResponse";
+   注：如果有多个 `action` ,可以直接在 `debug.test` 后面追加，用英文逗号“,”分隔，如：
 
-          private Robot robot;
+   ``` xml
+      <application >
+              ···
+              <meta-data
+                  android:name="@string/metadata_actions"
+                  android:value="
+                  debug.test,
+                  shop.guide" />
+              ···
+      </application>
+   ```    
 
-          @Override
-          protected void onCreate(Bundle savedInstanceState) {
-              super.onCreate(savedInstanceState);
-              setContentView(R.layout.activity_main);
-              robot = Robot.getInstance();
-              handleIntent();
-          }
+   然后，你还需要在Java代码（例如在 **MainActivity.java** ）中注册 `Robot.NlpListener` 监听事件，并在回调方法 `onNlpCompleted(NlpResult nlpResult)` 中对 `NlpResult` 对象做相应的处理，例如：
 
-          @Override
-          protected void onNewIntent(Intent intent) {
-              super.onNewIntent(intent);
-              setIntent(intent);
-              handleIntent();
-          }
+   ``` java    
+       public class MainActivity extends AppCompatActivity implements OnRobotReadyListener, Robot.NlpListener {
 
-          private void handleIntent() {
-              NlpResult nlpResult = getIntent().getParcelableExtra(EXTRA_NLP_RESULT);
-              if (nlpResult != null) {
-                  onNlpCompleted(nlpResult);
-              }
-          }
+           public static final String KEY_TEMI_NLP_RESPONSE = "TemiNlpResponse";
 
-          @Override
-          protected void onResume() {
-              super.onResume();
-              // 注册监听事件
-              robot.addOnRobotReadyListener(this);
-              robot.addNlpListener(this);
-          }
+           private Robot robot;
 
-          @Override
-          public void onRobotReady(boolean isReady) {
-              try {
-                  final ActivityInfo activityInfo = getPackageManager().getActivityInfo(getComponentName(), PackageManager.GET_META_DATA);
-                  robot.onStart(activityInfo);
-              } catch (PackageManager.NameNotFoundException e) {
+           @Override
+           protected void onCreate(Bundle savedInstanceState) {
+               super.onCreate(savedInstanceState);
+               setContentView(R.layout.activity_main);
+               robot = Robot.getInstance();
+               handleIntent();
+           }
+
+           @Override
+           protected void onNewIntent(Intent intent) {
+               super.onNewIntent(intent);
+               setIntent(intent);
+               handleIntent();
+           }
+
+           private void handleIntent() {
+               NlpResult nlpResult = getIntent().getParcelableExtra(EXTRA_NLP_RESULT);
+               if (nlpResult != null) {
+                   onNlpCompleted(nlpResult);
+               }
+           }
+
+           @Override
+           protected void onResume() {
+               super.onResume();
+               // 注册监听事件
+               robot.addOnRobotReadyListener(this);
+               robot.addNlpListener(this);
+           }
+
+           @Override
+           public void onRobotReady(boolean isReady) {
+               try {
+                   final ActivityInfo activityInfo = getPackageManager().getActivityInfo(getComponentName(), PackageManager.GET_META_DATA);
+                   robot.onStart(activityInfo);
+               } catch (PackageManager.NameNotFoundException e) {
                   throw new RuntimeException(e);
-              }
-          }
+               }
+           }
 
-          @Override
-          public void onNlpCompleted(NlpResult nlpResult) {
-              switch (nlpResult.action) {
-                  case "debug.test":
-                      // 实现做debug.test对应的动作的代码，如：
-                      // 这里返回的是一个JSON数据，JSON的内部数据结构视具体情况而定
-                      String response = nlpResult.params.get(KEY_TEMI_NLP_RESPONSE);
+           @Override
+           public void onNlpCompleted(NlpResult nlpResult) {
+               switch (nlpResult.action) {
+                   case "debug.test":
+                       // 实现做debug.test对应的动作的代码，如：
+                       // 这里返回的是一个JSON数据，JSON的内部数据结构视具体情况而定
+                       String response = nlpResult.params.get(KEY_TEMI_NLP_RESPONSE);
                       handleResponse(response);
                       break;
-                  default:
-                      // ...
-                      break;
-              }
-          }
+                   default:
+                       // ...
+                       break;
+               }
+           }
+ 
+           /**
+            * 按要求执行具体指令
+            *
+            * @param response NLP响应信息实体
+            *
+            */
+           private void handleResponse(String response) {
+               // 解析response，执行具体指令..
+           }
 
-          /**
-           * 按要求执行具体指令
-           *
-           * @param response NLP响应信息实体
-           *
-           */
-          private void handleResponse(String response) {
-              // 解析response，执行具体指令..
+           @Override
+           protected void onPause() {
+               // 取消监听
+               robot.removeOnRobotReadyListener(this);
+               robot.removeNlpListener(this);
+               super.onPause();
           }
-
-          @Override
-          protected void onPause() {
-              // 取消监听
-              robot.removeOnRobotReadyListener(this);
-              robot.removeNlpListener(this);
-              super.onPause();
-         }
       }
-  ```
-`debug.test` 这个 `action` 用于测试 `NLP` 的整个流程，可以通过语料“开始调试xxx”、“开始测试xxx”进行测试，“xxx”为语料的槽位，可以为“机器人”等词语。
+   ```
+
+   `debug.test` 这个 `action` 用于测试 `NLP` 的整个流程，可以通过语料“开始调试xxx”、“开始测试xxx”进行测试，“xxx”为语料的槽位，可以为“机器人”等词语。
