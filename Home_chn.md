@@ -53,7 +53,7 @@ Temi SDK是你通过机器人独特能力开发temi技能的途径！通过创�
       }
 
       protected void onStop() {
-          super.onStart();
+          super.onStop();
           Robot.getInstance().removeOnRobotReadyListener(this);
           Robot.getInstance().removeNlpListener(this);
           Robot.getInstance().removeOnBeWithMeStatusChangedListener(this);
