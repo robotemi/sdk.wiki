@@ -54,7 +54,7 @@ Temi SDK is your way to develop skills for temi that take advantage of your robo
       }
 
       protected void onStop() {
-          super.onStart();
+          super.onStop();
           Robot.getInstance().removeOnRobotReadyListener(this);
           Robot.getInstance().removeNlpListener(this);
           Robot.getInstance().removeOnBeWithMeStatusChangedListener(this);
