@@ -161,9 +161,7 @@ Temi SDK是你通过机器人独特能力开发temi技能的途径！通过创�
                switch (nlpResult.action) {
                    case "debug.test":
                        // 实现做debug.test对应的动作的代码，如：
-                       // 这里返回的是一个JSON数据，JSON的内部数据结构视具体情况而定
-                       String response = nlpResult.params.get(KEY_TEMI_NLP_RESPONSE);
-                      handleResponse(response);
+                      handleResponse(nlpResult);
                       break;
                    default:
                        // ...
@@ -177,8 +175,9 @@ Temi SDK是你通过机器人独特能力开发temi技能的途径！通过创�
             * @param response NLP响应信息实体
             *
             */
-           private void handleResponse(String response) {
-               // 解析response，执行具体指令..
+           private void handleResponse(NlpResult nlpResult) {
+               // 解析nlpResult，执行具体指令..
+               // nlpResult.params.get("槽位标识")
            }
 
            @Override
