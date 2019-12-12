@@ -1,44 +1,18 @@
 ## Overview
-There are two main use cases with regards to movement. The first is the follow mode, and the second is manual motion control. The SDK provides methods that allows developers to handle both.
-Be With Me AKA Follow Mode tells temi to search for a person that is standing next to it, lock on it and then follow it's movement. Generally, a user would click on temi's top hard button or verbally ask temi to follow them, however, with the SDK you can trigger this feature programatically. Manual movement control, is essentially the set of methods used in temi's telepresence that allow the user to manually control temi's movement. These movements are explained in further details below.
+Movement control or in the case of the SDK manual movement control, is essentially a set of methods used in temi's telepresence that allow the user to manually control temi's movement. These movements are explained in further details below.
 
 ## Applications
-1. To <b>initiate follow mode</b> use the method [beWithMe()](https://github.com/robotemi/sdk/wiki/Movement#beWithMe).
-2. To manually move temi using the <b>joystick</b> functionalities use the method [skidJoy()](https://github.com/robotemi/sdk/wiki/Movement#skidJoy).
-3. To <b>turn by</b> by a specific degree use the method [turnBy()](https://github.com/robotemi/sdk/wiki/Movement#turnBy).
-4. To <b>tilt</b> temi's head to a specific angle use the method [tiltAngle()](https://github.com/robotemi/sdk/wiki/Movement#tiltAngle).
-5. To <b>tilt</b> temi's head to by a specific degree use the method [tiltBy()](https://github.com/robotemi/sdk/wiki/Movement#tiltBy).
-6. To <b>stop</b> all movement use the method [stopMovement()](https://github.com/robotemi/sdk/wiki/Movement#stopMovement)
-7. To listen for follow status changes add [OnBeWithMeStatusChangedListener](https://github.com/robotemi/sdk/wiki/Movement#OnBeWithMeStatusChangedListener) to the [addOnBeWithMeStatusChangedListener](https://github.com/robotemi/sdk/wiki/Movement#addOnBeWithMeStatusChangedListener) method.
-8. To stop listening for follow status changes remove the listener using the [removeOnBeWithMeStatusChangedListener()](https://github.com/robotemi/sdk/wiki/Movement#removeOnBeWithMeStatusChangedListener)
+1. To manually move temi using the <b>joystick</b> functionalities use the method [skidJoy()](https://github.com/robotemi/sdk/wiki/Movement#skidJoy).
+2. To <b>turn by</b> by a specific degree use the method [turnBy()](https://github.com/robotemi/sdk/wiki/Movement#turnBy).
+3. To <b>tilt</b> temi's head to a specific angle use the method [tiltAngle()](https://github.com/robotemi/sdk/wiki/Movement#tiltAngle).
+4. To <b>tilt</b> temi's head to by a specific degree use the method [tiltBy()](https://github.com/robotemi/sdk/wiki/Movement#tiltBy).
+5. To <b>stop</b> all movement use the method [stopMovement()](https://github.com/robotemi/sdk/wiki/Movement#stopMovement)
 
 ***
 
 ## Methods
-Below are the details regarding the movement and follow methods you can use from SDK.
+Below are the details regarding the movement methods you can use from SDK.
 <dl>
-<table><tr><td width=10%>
-<h3 id="beWithMe">◆&nbsp;</span>Follow Mode</h3>
-<table>
-<tr>
-<td>com.robotemi.sdk.Robot.beWithMe</td>
-<td>(</td>
-<td>)</td>
-</td>
-<td><span>void</span>  </td>
-</tr>
-</tbody></table>
-<p>Use this method to manually invoke the follow mode. Follow mode is the state where temi searches for a person standing in front of it and once found it locks on and follows their movement until told otherwise.</p>
-<dt>Returns</dt><dd><li>void object</li></dd>
-<dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tbody><tr><td class="paramname">RemoteException</td><td>Failed to start beWithMe()</td></tr>
-  </tbody></table>
-  </dd>
-</dd></td></tr></table>
-
-<hr>
-
 <table><tr><td width=10%>
 <h3 id="skidJoy">◆&nbsp;</span>Joystick</h3>
 <table><tr>
@@ -216,74 +190,6 @@ Below are the details regarding the movement and follow methods you can use from
 Below are the details regarding how to listen for movement changes.
 <dl>
 <table><tr><td>
-<h3 id="addOnBeWithMeStatusChangedListener">◆&nbsp;</span>Add Follow Mode Listener</h3>
-<table>
-  <tbody><tr>
-  <td>
-      <table>
-        <tbody><tr>
-          <td>com.robotemi.sdk.Robot.addOnBeWithMeStatusChangedListener</td>
-          <td>(</td>
-          <td>OnBeWithMeStatusChangedListener&nbsp;</td>
-          <td><em>listener</em></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-        </tr>
-      </tbody></table>
-  </td>
-  <td>
-<span>void</span>  </td>
-  </tr>
-</tbody></table>
-<p>Use this method to add a listener for temi follow mode status changes</p>
-<dl><dt>Parameters</dt><dd>
-  <table>
-    <tbody><tr><td>listener</td><td>A listener object of type <a href="https://github.com/robotemi/sdk/wiki/Movement#onBeWithMeStatusChangedListener">OnBeWithMeStatusChangedListener</a> that contains a void method onBeWithMeStatusChanged(String status) which returns a string message regarding the follow status. For more information click on the method link above.</td></tr></tbody></table>
-  </dd>
-</dl>
-<dl><dt>Returns</dt><dd>void object. </dd></dl>
-</td></tr></table>
-</dd>
-
-<hr>
-
-<table><tr><td>
-<h3 id="removeOnGoToLocationStatusChangedListener">◆&nbsp;</span>Remove Follow Mode Listener</h3>
-<table>
-  <tbody><tr>
-  <td>
-      <table>
-        <tbody><tr>
-          <td>com.robotemi.sdk.Robot.removeOnGoToLocationStatusChangedListener</td>
-          <td>(</td>
-          <td>OnBeWithMeStatusChangedListener&nbsp;</td>
-          <td><em>listener</em></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-        </tr>
-      </tbody></table>
-  </td>
-  <td>
-<span>void</span>  </td>
-  </tr>
-</tbody></table>
-<p>Use this method to remove a specific listener for temi follow mode changes</p>
-<dl><dt>Parameters</dt><dd>
-  <table>
-    <tbody><tr><td>listener</td><td>The <a href="https://github.com/robotemi/sdk/wiki/Movement#onBeWithMeStatusChangedListener">OnBeWithMeStatusChangedListener</a> that you wish to remove from the list of be with status change listeners registered</td></tr></tbody></table>
-  </dd>
-</dl>
-<dl><dt>Returns</dt><dd>void object. </dd></dl>
-</td></tr></table>
-</dd>
-
-<hr>
-
-<table><tr><td>
 <h3 id="addOnGoToLocationStatusChangedListener">◆&nbsp;</span>Add Go To Location Listener</h3>
 <table>
   <tbody><tr>
@@ -350,33 +256,4 @@ Below are the details regarding how to listen for movement changes.
 </td></tr></table>
 </dd>
 
-</dl>
-
-
-## Models
-Below are the details regarding models used in movement methods
-<dl>
-<table><tr><td>
-<h3 id="onBeWithMeStatusChangedListener">◆&nbsp;Be With Me Status Change Listener</h3>
-<dt>Interface</dt>
-<table>
- <tr>
-          <td>com.robotemi.sdk.listeners.OnBeWithMeStatusChangedListener</td><td colspan=5>{</td>
-<tr>
-<td>void</td><td>onBeWithMeStatusChanged</td>
-          <td>(</td>
-          <td>String</td>
-          <td><em>status</em></td>
-<td>)</td><tr><td></td><td colspan=5>}</td>
-  </tr>
-</table>
-<p>Set your context to implement this listener and add the override method to get the latest status regarding the follow mode. Possible statuses for follow mode are (value in parenthesis is the actual string value that will be returned) :
-<li>ABORT("abort") - When the user or temi aborts the follow action</li>
-<li>CALCULATING("calculating") - When temi gets stuck following due to an obstacle and is trying to figure its' way around it</li>
-<li>SEARCH("search") - Follow mode is triggered and temi is looking for a person to follow</li>
-<li>START("start") - temi has found a person and following has began</li>
-<li>TRACK("track") - temi is following</li>
-<li>OBSTACLE_DETECTED ("obstacle detected") - temi detected obstacles</li>
-</p>
-</td></tr></table></dd>
 </dl>

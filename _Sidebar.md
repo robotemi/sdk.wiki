@@ -6,9 +6,10 @@
 * [Developer FAQs] TBD
 * [JavaDoc] TBD
 ##### Features
-* [Speech](https://github.com/robotemi/sdk/wiki/Speech)
+* [Follow](https://github.com/robotemi/sdk/wiki/Follow)
 * [Locations](https://github.com/robotemi/sdk/wiki/Locations)
-* [Movement & Follow Mode](https://github.com/robotemi/sdk/wiki/Movement)
+* [Movement](https://github.com/robotemi/sdk/wiki/Movement)
+* [Speech](https://github.com/robotemi/sdk/wiki/Speech)
 * [Users & Telepresence](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence)
 * [Utils](https://github.com/robotemi/sdk/wiki/Utils)
 ##### Advanced Features
