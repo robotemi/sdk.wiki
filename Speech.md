@@ -32,7 +32,7 @@ Below are the details regarding the speech methods you can use from SDK.
             <td>TtsRequest&nbsp;</td>
             <td><em>ttsRequest</em></td>
             <td>)</td>
-            <td><span>void</span><td>
+            <td><span>void</span></td>
           </tr>
         </table>
         <p>Using this method you are essentially asking temi to add to its' speech request queue another request</p>
