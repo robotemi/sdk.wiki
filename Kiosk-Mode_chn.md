@@ -20,7 +20,7 @@ Kiosk mode是给你的temi技能的一种配置，它允许你设置你的屏保
 ## Kiosk模式的功能
 这里有许多只有Kiosk模式技能才能使用的功能。
 <dl>
-<h2 id="toggleWakeup">◆&nbsp;</span>打开或关闭唤醒</h2>
+<h2 id="toggleWakeup">◆&nbsp;</span>开启或禁用唤醒</h2>
 <div class="memitem">
 <div class="memproto">
 <table class="mlabels">
@@ -44,16 +44,16 @@ Kiosk mode是给你的temi技能的一种配置，它允许你设置你的屏保
   </tr>
 </tbody></table>
 </div><div class="memdoc">
-<p>在Kiosk模式下你可以根据自己的喜好选择打开或者关闭唤醒。</p>
+<p>在Kiosk模式下你可以根据自己的喜好选择开启或者禁用唤醒。</p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tbody><tr><td class="paramname">disable</td><td>如果要关闭唤醒则设置成true，否则设置成false。 </td></tr></tbody></table>
+    <tbody><tr><td class="paramname">disable</td><td>如果要禁用唤醒则设置成true，否则设置成false。 </td></tr></tbody></table>
   </dd>
 </dl>
 <dl class="section return"><dt>返回值</dt><dd>无返回值。 </dd></dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tbody><tr><td class="paramname">Exception</td><td>唤醒只能在Kiosk模式下才能进行开关。</td></tr>
+    <tbody><tr><td class="paramname">Exception</td><td>唤醒只能在Kiosk模式下才能进行开启或禁用。</td></tr>
   </tbody></table>
   </dd>
 </dl>
