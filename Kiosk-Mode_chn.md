@@ -62,6 +62,9 @@ Kiosk mode是给你的temi技能的一种配置，它允许你设置你的屏保
 确保你在AndroidManifest.xml中配置了Kiosk模式。 </li>
 <li>
 确保你在设置中打开了商店模式，并选择了你的技能作为Kiosk技能。 </li>
+<li>
+注意待传参数的意义。 </li>
+</ul>
 </ul>
 </dd></dl>
 
