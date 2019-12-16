@@ -1,43 +1,18 @@
 ## 概要
-关于移动主要有两个案例，第一个是跟随模式，第二个是手动控制temi移动。SDK提供了允许开发者同时处理两个部分的一些方法接口。跟随（又叫跟我一起）模式会让temi搜索站在它前方的人并锁定他，然后跟着他移动。通常用户会触摸temi头部的硬件长条按钮或者通过语音指令让temi跟随他，当然你也可以通过我们的SDK用代码去触发跟随功能。手动控制移动实际上是temi远程控制中使用的一个方法集合，这个方法可以让用户手动控制temi的移动，下面会对这些移动做进一步详细说明。
+手动控制移动实际上是temi远程控制中使用的一个方法集合，这个方法可以让用户手动控制temi的移动，下面会对这些移动做进一步详细说明。
 
 ## 应用
-1. 用 [beWithMe()](https://github.com/robotemi/sdk/wiki/Movement_chn#beWithMe) 方法来启动跟随模式。
-2. 用 [skidJoy()](https://github.com/robotemi/sdk/wiki/Movement_chn#skidJoy) 方法来手动操纵temi移动。
-3. 用 [turnBy()](https://github.com/robotemi/sdk/wiki/Movement_chn#turnBy) 方法来让temi按指定的角度转身。
-4. 用 [tiltAngle()](https://github.com/robotemi/sdk/wiki/Movement_chn#tiltAngle) 方法来让temi的头部倾斜到指定的角度。
-5. 用 [tiltBy()](https://github.com/robotemi/sdk/wiki/Movement_chn#tiltBy) 方法来让temi的头部在现在的基础上再倾斜指定的角度。
-6. 用 [stopMovement()](https://github.com/robotemi/sdk/wiki/Movement_chn#stopMovement)方法来让temi停止所有的移动。
-7. 用 [addOnBeWithMeStatusChangedListener](https://github.com/robotemi/sdk/wiki/Movement_chn#addOnBeWithMeStatusChangedListener) 方法来添加 [OnBeWithMeStatusChangedListener](https://github.com/robotemi/sdk/wiki/Movement_chn#OnBeWithMeStatusChangedListener) 监听器以监听跟随模式下的状态变化。
-8. 用 [removeOnBeWithMeStatusChangedListener()](https://github.com/robotemi/sdk/wiki/Movement_chn#removeOnBeWithMeStatusChangedListener) 方法来移除对跟随模式下状态变化的监听。
+1. 用 [skidJoy()](https://github.com/robotemi/sdk/wiki/Movement_chn#skidJoy) 方法来手动操纵temi移动。
+2. 用 [turnBy()](https://github.com/robotemi/sdk/wiki/Movement_chn#turnBy) 方法来让temi按指定的角度转身。
+3. 用 [tiltAngle()](https://github.com/robotemi/sdk/wiki/Movement_chn#tiltAngle) 方法来让temi的头部倾斜到指定的角度。
+4. 用 [tiltBy()](https://github.com/robotemi/sdk/wiki/Movement_chn#tiltBy) 方法来让temi的头部在现在的基础上再倾斜指定的角度。
+5. 用 [stopMovement()](https://github.com/robotemi/sdk/wiki/Movement_chn#stopMovement)方法来让temi停止所有的移动。
 
 ***
 
 ## 方法
-以下是你可以通过SDK使用的有关移动以及跟随的方法接口详情。
+以下是你可以通过SDK使用的有关移动的方法接口详情。
 <dl>
-<table><tr><td width=10%>
-<h3 id="beWithMe">◆&nbsp;</span>跟随模式</h3>
-<table>
-<tr>
-<td>com.robotemi.sdk.Robot.beWithMe</td>
-<td>(</td>
-<td>)</td>
-</td>
-<td><span>void</span>  </td>
-</tr>
-</tbody></table>
-<p>用这个方法可以手动调用跟随模式。跟随模式是一种状态，在这种状态下temi会搜索站在其前方的人，一旦搜索到便锁定并开始跟随，直到temi收到终止跟随的指令。</p>
-<dt>返回值</dt><dd><li>无返回值。</li></dd>
-<dt>异常</dt><dd>
-  <table class="exception">
-    <tbody><tr><td class="paramname">RemoteException</td><td>启动跟随失败</td></tr>
-  </tbody></table>
-  </dd>
-</dd></td></tr></table>
-
-<hr>
-
 <table><tr><td width=10%>
 <h3 id="skidJoy">◆&nbsp;</span>Joystick</h3>
 <table><tr>
@@ -215,74 +190,6 @@
 以下是有关监听移动状态变化的详细信息。
 <dl>
 <table><tr><td>
-<h3 id="addOnBeWithMeStatusChangedListener">◆&nbsp;</span>添加跟随模式监听器</h3>
-<table>
-  <tbody><tr>
-  <td>
-      <table>
-        <tbody><tr>
-          <td>com.robotemi.sdk.Robot.addOnBeWithMeStatusChangedListener</td>
-          <td>(</td>
-          <td>OnBeWithMeStatusChangedListener&nbsp;</td>
-          <td><em>listener</em></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-        </tr>
-      </tbody></table>
-  </td>
-  <td>
-<span>void</span>  </td>
-  </tr>
-</tbody></table>
-<p>用这个方法添加可以监听跟随模式中状态变化的监听器。</p>
-<dl><dt>参数</dt><dd>
-  <table>
-    <tbody><tr><td>listener</td><td>一个有空返回值方法 onBeWithMeStatusChanged(String status) 的 <a href="https://github.com/robotemi/sdk/wiki/Movement_chn#onBeWithMeStatusChangedListener">OnBeWithMeStatusChangedListener</a>  类型的监听器对象，当跟随模式过程中状态发生变化时会回调这个方法，并回传状态信息。更多状态相关信息请点击上述链接查看。</td></tr></tbody></table>
-  </dd>
-</dl>
-<dl><dt>返回值</dt><dd>无返回值。</dd></dl>
-</td></tr></table>
-</dd>
-
-<hr>
-
-<table><tr><td>
-<h3 id="removeOnGoToLocationStatusChangedListener">◆&nbsp;</span>移除跟随模式监听器</h3>
-<table>
-  <tbody><tr>
-  <td>
-      <table>
-        <tbody><tr>
-          <td>com.robotemi.sdk.Robot.removeOnGoToLocationStatusChangedListener</td>
-          <td>(</td>
-          <td>OnBeWithMeStatusChangedListener&nbsp;</td>
-          <td><em>listener</em></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-        </tr>
-      </tbody></table>
-  </td>
-  <td>
-<span>void</span>  </td>
-  </tr>
-</tbody></table>
-<p>用这个方法来移除一个指定的跟随模式状态变化监听器。</p>
-<dl><dt>参数</dt><dd>
-  <table>
-    <tbody><tr><td>listener</td><td>你要从已添加注册监听器列表中移除的这个 <a href="https://github.com/robotemi/sdk/wiki/Movement#onBeWithMeStatusChangedListener">OnBeWithMeStatusChangedListener</a> 监听器</td></tr></tbody></table>
-  </dd>
-</dl>
-<dl><dt>返回值</dt><dd>无返回值。 </dd></dl>
-</td></tr></table>
-</dd>
-
-<hr>
-
-<table><tr><td>
 <h3 id="addOnGoToLocationStatusChangedListener">◆&nbsp;</span>添加goTo地点监听器</h3>
 <table>
   <tbody><tr>
@@ -349,33 +256,4 @@
 </td></tr></table>
 </dd>
 
-</dl>
-
-
-## 模型
-以下是移动相关方法中用到的模型。
-<dl>
-<table><tr><td>
-<h3 id="onBeWithMeStatusChangedListener">◆&nbsp;跟随模式下的状态变化监听器</h3>
-<dt>接口</dt>
-<table>
- <tr>
-          <td>com.robotemi.sdk.listeners.OnBeWithMeStatusChangedListener</td><td colspan=5>{</td>
-<tr>
-<td>void</td><td>onBeWithMeStatusChanged</td>
-          <td>(</td>
-          <td>String</td>
-          <td><em>status</em></td>
-<td>)</td><tr><td></td><td colspan=5>}</td>
-  </tr>
-</table>
-<p>在你的上下文中实现这个监听器接口，并重写接口中的方法以获取跟随过程中的最新状态信息。跟随模式中可能的状态为（括号中的值为返回的实际字符串值）：
-<li>ABORT("abort") - 用户或temi终止跟随指令</li>
-<li>CALCULATING("calculating") - temi被障碍物挡住并试图计算出绕过障碍物的路线</li>
-<li>SEARCH("search") - 跟随模式开启并正在搜索要跟随的人体</li>
-<li>START("start") - temi找到要跟随的人并开始跟随</li>
-<li>TRACK("track") - temi正在跟随</li>
-<li>OBSTACLE_DETECTED ("obstacle detected") - temi检测到障碍物</li>
-</p>
-</td></tr></table></dd>
 </dl>

@@ -35,7 +35,11 @@
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Movement_chn#beWithMe">beWithMe()</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Follow_chn#beWithMe">beWithMe()</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Follow_chn#constraintBeWith">constraintbeWith()</a></td>
 </tr>
 <tr>
 <td>void</td>
@@ -131,11 +135,19 @@
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Movement_chn#follow-mode-listener">addOnBeWithMeStatusChangedListener(OnBeWithMeStatusChangedListener listener)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Follow_chn#addOnBeWithMeStatusChangedListener">addOnBeWithMeStatusChangedListener(OnBeWithMeStatusChangedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Movement_chn#remove-follow-mode-listener">removeOnBeWithMeStatusChangedListener(OnBeWithMeStatusChangedListener listener)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Follow_chn#removeOnBeWithMeStatusChangedListener">removeOnBeWithMeStatusChangedListener(OnBeWithMeStatusChangedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Follow_chn#addOnConstraintBeWithStatusChangedListener">addOnConstraintBeWithStatusChangedListener(OnConstraintBeWithStatusChangedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Follow_chn#removeOnConstraintBeWithStatusChangedListener">removeOnConstraintBeWithStatusChangedListener(OnConstraintBeWithStatusChangedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
