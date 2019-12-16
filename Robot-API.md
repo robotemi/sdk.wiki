@@ -50,6 +50,10 @@
 <td><a href="https://github.com/robotemi/sdk/wiki/Utils#get-serial-number">getSerialNumber()</a></td>
 </tr>
 <tr>
+<td>boolean</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils#privacyMode">Privacy Mode - get(), set(on)</a></td>
+</tr>
+<tr>
 <td><a href="https://github.com/robotemi/sdk/wiki/Utils#battery-data">BatteryData</a></td>
 <td><a href="https://github.com/robotemi/sdk/wiki/Utils#get-battery-data">getBatteryData()</a></td>
 </tr>
@@ -180,6 +184,22 @@
 <tr>
 <td>void</td>
 <td><a href="https://github.com/robotemi/sdk/wiki/Locations#removeOnUsersUpdatedListener">removeOnUsersUpdatedListener(OnUsersUpdatedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils#addOnPrivacyModeStateChangedListener">addOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils#removeOnPrivacyModeStateChangedListener">removeOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils#addOnBatteryStatusChangedListener">addOnBatteryStatusChangedListener(OnBatteryStatusChangedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils#removeOnBatteryStatusChangedListener">removeOnBatteryStatusChangedListener(OnBatteryStatusChangedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
