@@ -1,6 +1,62 @@
 <dl>
 <table>
 <tr>
+<td colspan="2"><h3>版本 0.10.53</h3></td>
+</tr>
+<tr>
+<td>发布日期</td>
+<td>2019年12月10日</td>
+</tr>
+<tr>
+<td>Launcher兼容最低版本</td>
+<td><b>暂无</b></td>
+</tr>
+<tr>
+<td colspan="2"><b>发布说明</b></td>
+</tr>
+<tr>
+<td>功能</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Follow_chn#constraintBeWith">限制性跟随</a><br/>
+OnDetectionStateChangedListener <br/>
+OnPrivacyModeChangedListener <br/>
+OnBatteryStatusChangedListener </br>
+AsrListener </br>
+</td>
+</tr>
+<tr>
+<td>注意</td>
+<td>从0.10.53版本开始在使用temi SDK上不区分中文版和英文版的Launcher，中英文版的机器可使用同一SDK，集成方式：<br/>
+ implementation 'com.robotemi:sdk:0.10.53'
+</td>
+</tr>
+<hr>
+
+<table>
+<tr>
+<td colspan="2"><h3>版本 0.10.49</h3></td>
+</tr>
+<tr>
+<td>发布日期</td>
+<td>2019年11月14日</td>
+</tr>
+<tr>
+<td>Launcher兼容最低版本</td>
+<td><b>11642-chinaTencent</b></td>
+</tr>
+<tr>
+<td colspan="2"><b>发布说明</b></td>
+</tr>
+<tr>
+<td>功能</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Speech_chn#wakeup">唤醒</a> <br/>
+<a href="https://github.com/robotemi/sdk/wiki/Speech_chn#wakeword">获取唤醒词</a> <br/>
+    OnUserInteractionChangedListener <br/>
+    OnConstraintBeWithStatusChangedListener <br/>
+</td>
+</tr>
+<hr>
+<table>
+<tr>
 <td colspan="2"><h3>0.10.45 版本</h3></td>
 </tr>
 <tr>

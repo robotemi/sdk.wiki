@@ -1,6 +1,65 @@
 <dl>
 <table>
 <tr>
+<td colspan="2"><h3>Version 0.10.53</h3></td>
+</tr>
+<tr>
+<td>Release Date</td>
+<td>December 10, 2019</td>
+</tr>
+<tr>
+<td>Launcher compatibility</td>
+<td><b>Not compatible yet</b></td>
+</tr>
+<tr>
+<td colspan="2"><b>Release notes</b></td>
+</tr>
+<tr>
+<td>Features</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Follow#constraintBeWith">ConstraintBeWith</a><br/>
+OnDetectionStateChangedListener <br/>
+OnPrivacyModeChangedListener <br/>
+OnBatteryStatusChangedListener </br>
+AsrListener </br>
+</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>
+There is no distinction between Chinese and English Launchers in using temi SDK from 0.10.53 version. That is, the same SDK can be used for Chinese and English robots. The integration mode is as follow:<br/>
+implementation 'com.robotemi:sdk:0.10.53'
+</td>
+</tr>
+<hr>
+
+
+<table>
+<tr>
+<td colspan="2"><h3>Version 0.10.49</h3></td>
+</tr>
+<tr>
+<td>Release Date</td>
+<td>November 14, 2019</td>
+</tr>
+<tr>
+<td>Launcher compatibility</td>
+<td><b>11642</b></td>
+</tr>
+<tr>
+<td colspan="2"><b>Release notes</b></td>
+</tr>
+<tr>
+<td>Features</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Speech#wakeup">Wakeup</a> <br/>
+<a href="https://github.com/robotemi/sdk/wiki/Speech#wakeword">Get Wakeup Word</a> <br/>
+    OnUserInteractionChangedListener <br/>
+    OnConstraintBeWithStatusChangedListener <br/>
+</td>
+</tr>
+<hr>
+
+<table>
+<tr>
 <td colspan="2"><h3>Version 0.10.45</h3></td>
 </tr>
 <tr>
@@ -16,12 +75,11 @@
 </tr>
 <tr>
 <td>Features</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Welcoming-Mode">Welcoming Mode</a>
+<td><a href="https://github.com/robotemi/sdk/wiki/Welcoming-Mode">Welcoming Mode</a></td>
 </tr>
-
-</tr>
-
 <hr>
+
+
 <table>
 <tr>
 <td colspan="2"><h3>Version 0.10.44</h3></td>
