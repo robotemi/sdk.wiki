@@ -13,7 +13,7 @@ temi's SDK provides developers tools to utilize, customize and listen to any of 
 7. To listen for wakeup triggers you need to add [WakeupWordListener](https://github.com/robotemi/sdk/wiki/Speech#wakeupWordListener) to the [addWakeupWordListener](https://github.com/robotemi/sdk/wiki/Speech#addWakeupWordListener) method.
 8. To stop listening for wakeup triggers you need to remove the listener using the [removeWakeupWordListener](https://github.com/robotemi/sdk/wiki/Speech#removeWakeupWordListener) method.
 9. To listen for ASR results you need to add [ASRListener](https://github.com/robotemi/sdk/wiki/Speech#asrListener) to the [addAsrListener(ASRListener asrListener)](https://github.com/robotemi/sdk/wiki/Speech#addAsrListener) method.
-10. To stop listening for wakeup triggers you need to remove the listener using the [removeAsrListener(ASRListener asrListener)](https://github.com/robotemi/sdk/wiki/Speech#removeAsrListener) method.
+10. To stop listening for ASR results you need to remove the listener using the [removeAsrListener(ASRListener asrListener)](https://github.com/robotemi/sdk/wiki/Speech#removeAsrListener) method.
 
 ***
 
