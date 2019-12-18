@@ -1,7 +1,7 @@
 ## Overview
 User detection and interaction are two state machines which allow us to monitor when temi has detected a person and when a user is interacting with temi.
 
-To make use of these state machines temi has to have the Welcoming Mode turned on, see integration instructions below.
+To make use of these state machines temi has to have the Welcoming Mode turned on, see integration instructions below.<br/>
 In welcoming mode temi will:
 - Constantly look for users
 - Distance 0.8 meter in frame of RGB camera
@@ -74,13 +74,13 @@ To configure the skill can use Welcoming mode you must take the following steps:
   <table>
     <tr>
       <td>
-        <h3 id="removeOnBeWithMeStatusChangedListener">◆&nbsp;</span>Remove User Detection Listener</h3>
+        <h3 id="removeDetectionStateChangedListener">◆&nbsp;</span>Remove User Detection Listener</h3>
         <table>
           <tr>
             <td>
               <table>
                 <tr>
-                  <td>com.robotemi.sdk.Robot.removeOnBeWithMeStatusChangedListener</td>
+                  <td>com.robotemi.sdk.Robot.removeDetectionStateChangedListener</td>
                   <td>(</td>
                   <td>OnDetectionStateChangedListener&nbsp;</td>
                   <td><em>listener</em></td>
@@ -199,11 +199,11 @@ Below are the details regarding models used in the listeners above.
   <table>
     <tr>
       <td>
-        <h3 id="onUserInteractionChangedListener">◆&nbsp;User Detection Change Listener</h3>
+        <h3 id="onDetectionStateChangedListener">◆&nbsp;User Detection Change Listener</h3>
         <dt>Interface</dt>
         <table>
           <tr>
-            <td>com.robotemi.sdk.listeners.OnUserInteractionChangedListener</td>
+            <td>com.robotemi.sdk.listeners.OnDetectionStateChangedListener</td>
             <td colspan=5>{</td>
           </tr>
           <tr>
