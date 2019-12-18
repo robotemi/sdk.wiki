@@ -16,12 +16,13 @@
 </tr>
 <tr>
 <td>Features</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Follow#constraintBeWith">ConstraintBeWith</a><br/>
+<td>
+<a href="https://github.com/robotemi/sdk/wiki/Follow#constraintBeWith">ConstraintBeWith</a><br/>
 <a href="https://github.com/robotemi/sdk/wiki/Utils#privacyMode">Privacy Mode</a> <br/>
-OnDetectionStateChangedListener <br/>
-OnPrivacyModeChangedListener <br/>
-OnBatteryStatusChangedListener </br>
-AsrListener </br>
+<a href="https://github.com/robotemi/sdk/wiki/Speech#asrListener">AsrListener</a> </br>
+<a href="https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#onDetectionStateChangedListener">OnDetectionStateChangedListener</a> <br/>
+<a href="https://github.com/robotemi/sdk/wiki/Utils#onPrivacyModeChangedListener">OnPrivacyModeChangedListener</a> <br/>
+<a href="https://github.com/robotemi/sdk/wiki/Utils#addOnBatteryStatusChangedListener">OnBatteryStatusChangedListener</a> </br>
 </td>
 </tr>
 <tr>
@@ -51,35 +52,14 @@ implementation 'com.robotemi:sdk:0.10.53'
 </tr>
 <tr>
 <td>Features</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Speech#wakeup">Wakeup</a> <br/>
+<td>
+<a href="https://github.com/robotemi/sdk/wiki/Speech#wakeup">Wakeup</a> <br/>
 <a href="https://github.com/robotemi/sdk/wiki/Speech#wakeword">Get Wakeup Word</a> <br/>
-    OnUserInteractionChangedListener <br/>
-    OnConstraintBeWithStatusChangedListener <br/>
+    <a href="https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#onUserInteractionChangedListener">OnUserInteractionChangedListener</a> <br/>
+    <a href="https://github.com/robotemi/sdk/wiki/Follow#onConstraintBeWithStatusChangedListener">OnConstraintBeWithStatusChangedListener</a> <br/>
 </td>
 </tr>
 <hr>
-
-<table>
-<tr>
-<td colspan="2"><h3>Version 0.10.45</h3></td>
-</tr>
-<tr>
-<td>Release Date</td>
-<td>November 5, 2019</td>
-</tr>
-<tr>
-<td>Launcher compatibility</td>
-<td><b>Not compatible yet</b></td>
-</tr>
-<tr>
-<td colspan="2"><b>Release notes</b></td>
-</tr>
-<tr>
-<td>Features</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Welcoming-Mode">Welcoming Mode</a></td>
-</tr>
-<hr>
-
 
 <table>
 <tr>
