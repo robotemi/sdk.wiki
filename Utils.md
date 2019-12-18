@@ -3,7 +3,7 @@ In this page we will outline all the SDK util methods
 
 ***
 
-## Methods
+## Applications
 The following utility methods are provided in the SDK
 1. To get the temi **Serial Number** use the [getSerialNumber()](https://github.com/robotemi/sdk/wiki/Utils#get-serial-number) method.
 2. To get information on temi's **Battery** use the [getBatteryData()](https://github.com/robotemi/sdk/wiki/Utils#get-battery-data) method.
@@ -14,6 +14,7 @@ The following utility methods are provided in the SDK
 7. To listen for **privacy mode status changes**  you need to add [OnPrivacyModeChangedListener](https://github.com/robotemi/sdk/wiki/Utils#onPrivacyModeChangedListener) to the [addOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener)](https://github.com/robotemi/sdk/wiki/Utils#addOnPrivacyModeStateChangedListener) method.
 8. To stop listening for privacy mode status changes you need to remove listener using the [removeOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener)](https://github.com/robotemi/sdk/wiki/Utils#removeOnPrivacyModeStateChangedListener) method.
 
+## Methods
 <dl>
 <table><tr><td width=10%>
 <h3 id="getSerialNumber">◆&nbsp;</span>Get Serial Number</h3>
@@ -167,7 +168,7 @@ The following utility methods are provided in the SDK
 </dl>
 
 ***
-## Utils Listeners
+## Listeners
 Below are details regarding utils listeners.
 
 <dl>

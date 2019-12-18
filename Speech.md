@@ -3,7 +3,7 @@ temi's speech flow is comprised of four main components - wakeup, ASR (Automatic
 
 temi's SDK provides developers tools to utilize, customize and listen to any of the components.
 
-## Implementation
+## Applications
 1. To ask temi to speak use the [speak(TtsRequest ttsRequest)](https://github.com/robotemi/sdk/wiki/Speech#speak)  method and pass a [TtsRequest](https://github.com/robotemi/sdk/wiki/Speech#ttsRequest) which amongst other attributes will include the text string to be spoken.
 2. To cancel a [TtsRequest](https://github.com/robotemi/sdk/wiki/Speech#ttsRequest) use the [cancelAllTtsRequests()](https://github.com/robotemi/sdk/wiki/Speech#cancelSpeak) method.
 3. To trigger the wakeup programmatically use the method [wakeup()](https://github.com/robotemi/sdk/wiki/Speech#wakeup).
@@ -17,7 +17,7 @@ temi's SDK provides developers tools to utilize, customize and listen to any of 
 
 ***
 
-## Speech Methods
+## Methods
 Below are the details regarding the speech methods you can use from SDK.
 <dl>
 
@@ -172,7 +172,7 @@ Below are the details regarding the speech methods you can use from SDK.
 
 ***
 
-## Speech Listeners
+## Listeners
 Below are the details regarding how to listen for speech changes.
 <dl>
 <table><tr><td>
@@ -391,7 +391,7 @@ Below are the details regarding how to listen for wakeup triggers.
 
 ***
 
-## Speech models
+## Models
 Below are the details regarding models used in speech methods
 <dl>
 <table><tr><td>
