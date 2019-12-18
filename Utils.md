@@ -275,7 +275,7 @@ Below are details regarding utils listeners.
                 <table>
                   <tbody>
                     <tr>
-                      <td>com.robotemi.sdk.Robot.addOnBatteryStatusChangedListener</td>
+                      <td>com.robotemi.sdk.Robot.addOnPrivacyModeStateChangedListener</td>
                       <td>(</td>
                       <td>OnPrivacyModeChangedListener&nbsp;</td>
                       <td><em>listener</em></td>

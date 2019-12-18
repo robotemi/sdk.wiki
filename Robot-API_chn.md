@@ -35,7 +35,11 @@
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Movement_chn#beWithMe">beWithMe()</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Follow_chn#beWithMe">beWithMe()</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Follow_chn#constraintBeWith">constraintbeWith()</a></td>
 </tr>
 <tr>
 <td>void</td>
@@ -43,19 +47,22 @@
 </tr>
 <tr>
 <td>String</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#get-serial-number">getSerialNumber()</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#getSerialNumber">getSerialNumber()</a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#battery-data">BatteryData</a></td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#get-battery-data">getBatteryData()</a></td>
+<td>boolean</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#privacyMode">Privacy Mode - get(), set(on)</a></td>
+<tr>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#batteryData">BatteryData</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#getBatteryData">getBatteryData()</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#show-top-bar">showTopBar()</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#showTopBar">showTopBar()</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#hide-top-bar">hideTopBar()</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#hideTopBar">hideTopBar()</a></td>
 </tr>
 <tr>
 <td>void</td>
@@ -131,11 +138,19 @@
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Movement_chn#follow-mode-listener">addOnBeWithMeStatusChangedListener(OnBeWithMeStatusChangedListener listener)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Follow_chn#addOnBeWithMeStatusChangedListener">addOnBeWithMeStatusChangedListener(OnBeWithMeStatusChangedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Movement_chn#remove-follow-mode-listener">removeOnBeWithMeStatusChangedListener(OnBeWithMeStatusChangedListener listener)</a></td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Follow_chn#removeOnBeWithMeStatusChangedListener">removeOnBeWithMeStatusChangedListener(OnBeWithMeStatusChangedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Follow_chn#addOnConstraintBeWithStatusChangedListener">addOnConstraintBeWithStatusChangedListener(OnConstraintBeWithStatusChangedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Follow_chn#removeOnConstraintBeWithStatusChangedListener">removeOnConstraintBeWithStatusChangedListener(OnConstraintBeWithStatusChangedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>
@@ -168,6 +183,22 @@
 <tr>
 <td>void</td>
 <td><a href="https://github.com/robotemi/sdk/wiki/Locations_chn#removeOnUsersUpdatedListener">removeOnUsersUpdatedListener(OnUsersUpdatedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#addOnPrivacyModeStateChangedListener">addOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#removeOnPrivacyModeStateChangedListener">removeOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#addOnBatteryStatusChangedListener">addOnBatteryStatusChangedListener(OnBatteryStatusChangedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#removeOnBatteryStatusChangedListener">removeOnBatteryStatusChangedListener(OnBatteryStatusChangedListener listener)</a></td>
 </tr>
 <tr>
 <td>void</td>

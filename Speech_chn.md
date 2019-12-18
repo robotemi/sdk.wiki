@@ -1,13 +1,19 @@
 ## 概要
-temi的SDK提供了两种主要的语音相关工具，第一个是文本转语音（TTS），第二个是语言唤醒。temi的SDK可以将发送文本转语音（TTS）请求到语音引擎进而让temi说话。另外，你的技能还可以通过SDK监听文本转语音（TTS）播报过程中的状态变化。temi每一次被唤醒，都可以通过SDK进行监听，以便用户可以在temi被唤醒后执行一些特定的操作。
+temi的语音流由四个主要部分组成：唤醒、自动语音识别（ASR）、自然语言处理（NLP）和文本到语音转换（TTS）。
+
+temi的SDK为开发人员提供了使用、自定义和监听任何组件的工具。
 
 ## 实现
 1. 用 [speak](https://github.com/robotemi/sdk/wiki/Speech_chn#speak)([TtsRequest](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsRequest) ttsRequest)  方法并传递一个包含要播报的语音文本字符串变量的 [TtsRequest](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsRequest) 对象作为参数，来让temi说话。
 2. 用 [cancelAllTtsRequests()](https://github.com/robotemi/sdk/wiki/Speech_chn#cancelSpeak) 方法来取消 [TtsRequest](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsRequest) 请求对象。
-3. 用 [addTtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#addSpeechListener)([TtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsListener) ttsListener) 方法来添加一个可以监听TTS状态变化的 [TtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsListener) 监听器。
-4. 用 [removeTtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#removeSpeechListener)([TtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsListener) ttsListener) 方法来移除监听TTS状态变化的监听器。
-5. 用 [addWakeupWordListener](xxx)([WakeupWordListener](xxx) wakeupWordListener) 方法来添加一个可监听唤醒的 [WakeupWordListener](xxx) 监听器。
-6. 用 [removeWakeupWordListener](xxx)([WakeupWordListener](xxx) wakeupWordListener)  方法来移除监听唤醒的监听器。
+3. 用 [wakeup()](https://github.com/robotemi/sdk/wiki/Speech_chn#wakeup) 方法来触发唤醒。
+4. 用 [wakeWord()](https://github.com/robotemi/sdk/wiki/Speech_chn#wakeWord) 方法来获取temi的唤醒词。
+5. 用 [addTtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#addSpeechListener)([TtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsListener) ttsListener) 方法来添加一个可以监听TTS状态变化的 [TtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsListener) 监听器。
+6. 用 [removeTtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#removeSpeechListener)([TtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsListener) ttsListener) 方法来移除监听TTS状态变化的监听器。
+7. 用 [addWakeupWordListener](xxx)([WakeupWordListener](xxx) wakeupWordListener) 方法来添加一个可监听唤醒的 [WakeupWordListener](xxx) 监听器。
+8. 用 [removeWakeupWordListener](xxx)([WakeupWordListener](xxx) wakeupWordListener)  方法来移除监听唤醒的监听器。
+9. 用 [ASRListener](https://github.com/robotemi/sdk/wiki/Speech_chn#asrListener) to the [addAsrListener(ASRListener asrListener)](https://github.com/robotemi/sdk/wiki/Speech_chn#addAsrListener) 方法来添加一个可监听ASR结果的监听器。
+10. 用 [removeAsrListener(ASRListener asrListener)](https://github.com/robotemi/sdk/wiki/Speech_chn#removeAsrListener) 方法来移除对ASR结果的监听。
 
 ***
 
@@ -71,7 +77,82 @@ temi的SDK提供了两种主要的语音相关工具，第一个是文本转语�
   </tbody></table>
   </dd>
 </td></tr></table>
-</dd></td></tr></table></dl>
+</dd></td></tr></table>
+<hr>
+
+<table><tr><td width=10%>
+<h3 id="wakeup">◆&nbsp;</span>唤醒</h3>
+<table>
+  <tbody><tr>
+  <td>
+      <table>
+        <tbody><tr>
+          <td>com.robotemi.sdk.Robot.wakeup</td>
+          <td>(</td>
+          <td>)</td>
+        </tr>
+</table>
+  </td>
+  <td>
+<span>void</span>  </td>
+  </tr>
+</tbody></table>
+<p>使用此方法以编程方式触发temi的唤醒。</p>
+<dt>返回值</dt><dd>无返回值。</dd>
+<dt>异常</dt><dd>
+  <table>
+    <tbody><tr><td>Exception</td><td>wakeup() 失败</td></tr>
+  </tbody></table>
+  </dd>
+</dd></td></tr></table>
+
+<hr>
+
+<table>
+  <tr>
+    <td width=10%>
+      <h3 id="wakeWord">◆&nbsp;</span>获取唤醒词</h3>
+      <table>
+        <tbody>
+          <tr>
+            <td>
+              <table>
+                <tr>
+                  <td>com.robotemi.sdk.Robot.wakeupWord</td>
+                  <td>(</td>
+                  <td>)</td>
+                </tr>
+              </table>
+            </td>
+            <td>
+              <span>String</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>使用此方法获取temi的唤醒词。</p>
+      <dt>返回值</dt>
+      <p> 字符串对象，包含以下的其中一个唤醒词：
+        <li>Alexa</li>
+        <li>Ding Dang</li>
+        <li>Hey, temi</li>
+      </p>
+      <dt>异常</dt>
+      <dd>
+        <table>
+          <tbody>
+            <tr>
+              <td>Exception</td>
+              <td>getWakeupWord() 错误</td>
+            </tr>
+          </tbody>
+        </table>
+      </dd>
+    </td>
+  </tr>
+</table>
+
+</dl>
 
 ***
 
@@ -200,10 +281,98 @@ temi的SDK提供了两种主要的语音相关工具，第一个是文本转语�
 <p>用这个方法来移除一个指定的唤醒监听器，从而停止监听唤醒。</p>
 <dl><dt>参数</dt><dd>
   <table>
-    <tr><td>wakeupWordListener</td><td>你想要移除的 (<a href="https://github.com/robotemi/sdk/wiki/Speech_chn#wakeupWordListener">WakeWordListener</a> 类型的) 监听器</td></tr></table>
+    <tr><td>wakeupWordListener</td><td>你想要移除的 (<a href="https://github.com/robotemi/sdk/wiki/Speech_chn#wakeupWordListener">WakeWordListener</a> 类型) 监听器</td></tr></table>
   </dd>
 </dl>
-<dl><dt>返回值</dt><dd>无返回值。</dd></td></tr></table></dl>
+<dl><dt>返回值</dt><dd>无返回值。</dd></td></tr></table>
+
+<table>
+    <tr>
+      <td>
+        <h3 id="addAsrListener">◆&nbsp;</span>添加ASR监听器</h3>
+        <table>
+          <tbody>
+            <tr>
+              <td>
+                <table>
+                  <tbody>
+                    <tr>
+                      <td>com.robotemi.sdk.Robot.addAsrListener</td>
+                      <td>(</td>
+                      <td>AsrListener&nbsp;</td>
+                      <td><em>asrListener</em></td>
+                    </tr>
+                    <tr>
+                      <td></td>
+                      <td>)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+              <td>
+                <span>void</span>  
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p>使用此方法添加可以监听在ASR返回结果的监听器。
+        </p>
+        <dl>
+          <dt>参数</dt>
+          <dd>
+            <table>
+              <tbody>
+                <tr>
+                  <td>asrListener</td>
+                  <td>一个有空返回值方法 onAsrResult(String asrResult) 的 <a href="https://github.com/robotemi/sdk/wiki/Speech_chn#asrListener">AsrListener</a> 类型的监听器，它的回调方法中包含ASR的结果。<td>
+                </tr>
+              </tbody>
+            </table>
+          </dd>
+        </dl>
+      </td>
+    </tr>
+  </table>
+
+  <table>
+    <tr>
+      <td>
+        <h3 id="removeAsrListener">◆&nbsp;移除ASR结果监听器</h3>
+        <table>
+          <tr>
+            <td>
+              <table>
+                <tr>
+                  <td>com.robotemi.sdk.Robot.removeAsrListener</td>
+                  <td>(</td>
+                    <td>AsrListener&nbsp;</td>
+                    <td><em>asrListener</em></td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>)</td>
+                </tr>
+              </table>
+            </td>
+            <td>
+              <span>void</span>
+            </td>
+          </tr>
+        </table>
+        <p>用这个方法可以移除对ASR结果的监听。</p>
+        <dt>参数</dt>
+          <table>
+            <tr>
+              <td>asrListener</td>
+              <td>你想要移除的这个 (<a href="https://github.com/robotemi/sdk/wiki/Speech#asrListener">AsrListener</a> 类型) 的监听器对象以停止对ASR结果的监听。</td>
+            </tr>
+          </table>
+        <dt>返回值</dt>
+        <dd>无返回值。</dd>
+      </td>
+    </tr>
+  </table>
+</dl>
 
 ***
 
@@ -266,19 +435,106 @@ temi的SDK提供了两种主要的语音相关工具，第一个是文本转语�
 ***
 
 <dl>
-<table><tr><td>
-<h3 id="wakeupWordListener">◆&nbsp;唤醒词监听器</h3>
-<dt>接口</dt>
-<table>
- <tr>
-          <td>com.robotemi.sdk.Robot.WakeupWordListener</td><td colspan=5>{</td>
-<tr>
-<td>void</td><td>onWakeupWord</td>
-          <td>(</td>
-          <td>String&nbsp;</td>
-          <td><em>wakeupWord</em></td>
-<td>)</td><tr><td></td><td colspan=5>}</td>
-  </tr>
-</table>
-<p>让你的上下文实现这个监听器接口，并重写相关方法以在用户触发唤醒词可获取到唤醒词的内容。</p>
-</td></tr></table></dl>
+  <table>
+    <tr>  
+      <td>
+        <h3 id="wakeupWordListener">◆&nbsp;唤醒监听器</h3>
+        <dt>接口</dt>
+        <table>
+          <tr>
+            <td>com.robotemi.sdk.Robot.WakeupWordListener</td>
+            <td colspan=5>{</td>
+          </tr>
+          <tr>
+            <td/>
+            <td>onWakeupWord</td>
+            <td>(</td>
+            <td>String&nbsp;</td>
+            <td><em>wakeupWord</em></td>
+            <td>,</td>
+          </tr>
+          <tr>
+            <td colspan = 3/>
+            <td>int&nbsp;</td>
+            <td><em>direction</em></td>
+            <td>)</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td colspan=5>}</td>
+          </tr>
+        </table>
+        <dl>
+          <dt>参数</dt>
+          <dd>
+            <table>
+              <tbody>
+                <tr>
+                  <td>wakeupWord</td>
+                  <td>包含用于触发的唤醒词的字符串对象</td>
+                </tr>
+                <tr>
+                  <td>direction</td>
+                  <td>唤醒来自哪个方向，或者换句话说，当触发唤醒时，用户相对于temi站在哪个方向。方向返回为整数，表示0-360的角度。
+                  <li>0 - temi被正前方唤醒</li>
+                  <li>90 - temi被左边唤醒</li>
+                  <li>180 - temi被后方唤醒</li>
+                  <li>270 - temi被右边唤醒</li>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </dd>
+        </dl>
+        <p>让你的上下文实现这个监听器接口，并重写相关方法以在用户触发唤醒词可获取到唤醒词的内容以及方向角度。
+        </p>
+      </td>
+    </tr>
+  </table>
+</dl>
+
+***
+
+<dl>
+  <table>
+    <tr>  
+      <td>
+        <h3 id="asrListener">◆&nbsp;ASR监听器</h3>
+        <dt>接口</dt>
+        <table>
+          <tr>
+            <td>com.robotemi.sdk.Robot.AsrListener</td>
+            <td colspan=5>{</td>
+          </tr>
+          <tr>
+            <td/>
+            <td>onAsrResult</td>
+            <td>(</td>
+            <td>String&nbsp;</td>
+            <td><em>asrResult</em></td>
+            <td>)</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td colspan=5>}</td>
+          </tr>
+        </table>
+        <dl>
+          <dt>参数</dt>
+          <dd>
+            <table>
+              <tbody>
+                <tr>
+                  <td>asrResult</td>
+                  <td>temi被唤醒后收听到的语音转成文字内容之后的字符串对象。</td>
+                </tr>
+              </tbody>
+            </table>
+          </dd>
+        </dl>
+        <p>让你的上下文实现这个监听器接口，并重写相关方法以获取ASR结果。
+        </p>
+      </td>
+    </tr>
+  </table>
+</dl>

@@ -27,9 +27,10 @@
 * [Java文档] 待定
 
 ##### 功能
-* [语音](https://github.com/robotemi/sdk/wiki/Speech_chn)
+* [跟随](https://github.com/robotemi/sdk/wiki/Follow_chn)
 * [地点](https://github.com/robotemi/sdk/wiki/Locations_chn)
-* [移动与跟随](https://github.com/robotemi/sdk/wiki/Movement_chn)
+* [移动](https://github.com/robotemi/sdk/wiki/Movement_chn)
+* [语音](https://github.com/robotemi/sdk/wiki/Speech_chn)
 * [用户与视频通话](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn)
 * [工具](https://github.com/robotemi/sdk/wiki/Utils_chn)
 
