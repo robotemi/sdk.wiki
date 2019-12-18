@@ -17,6 +17,7 @@
 <tr>
 <td>Features</td>
 <td><a href="https://github.com/robotemi/sdk/wiki/Follow#constraintBeWith">ConstraintBeWith</a><br/>
+<a href="https://github.com/robotemi/sdk/wiki/Utils#privacyMode">Privacy Mode</a> <br/>
 OnDetectionStateChangedListener <br/>
 OnPrivacyModeChangedListener <br/>
 OnBatteryStatusChangedListener </br>

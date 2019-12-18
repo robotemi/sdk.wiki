@@ -17,6 +17,7 @@
 <tr>
 <td>功能</td>
 <td><a href="https://github.com/robotemi/sdk/wiki/Follow_chn#constraintBeWith">限制性跟随</a><br/>
+<a href="https://github.com/robotemi/sdk/wiki/Utils_chn#privacyMode">隐私模式</a><br/>
 OnDetectionStateChangedListener <br/>
 OnPrivacyModeChangedListener <br/>
 OnBatteryStatusChangedListener </br>
