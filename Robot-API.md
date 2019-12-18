@@ -203,6 +203,22 @@
 </tr>
 <tr>
 <td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#addOnUserInteractionChangedListener">addOnUserInteractionChangedListener(OnUserInteractionChangedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#removeOnUserInteractionChangedListener">removeOnUserInteractionChangedListener(OnUserInteractionChangedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#addOnDetectionStateChangedListener">addOnDetectionStateChangedListener(OnDetectionStateChangedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#removeDetectionStateChangedListener">removeDetectionStateChangedListener(OnDetectionStateChangedListener listener)</a></td>
+</tr>
+<tr>
+<td>void</td>
 <td>addOnRobotReadyListener(@NonNull final OnRobotReadyListener onRobotReadyListener)</td>
 </tr>
 <tr>

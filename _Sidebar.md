@@ -15,7 +15,7 @@
 ##### Advanced Features
 * [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode)
 * [Activity Stream] TBD
-* [Welcoming Mode](https://github.com/robotemi/sdk/wiki/Welcoming-Mode)
+* [Detection & Interaction](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction)
 
 ### 中文版
 ##### 概要
