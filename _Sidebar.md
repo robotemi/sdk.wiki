@@ -37,4 +37,4 @@
 ##### 高级功能
 * [Kiosk模式](https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn)
 * [活动] 待定
-* [欢迎模式](https://github.com/robotemi/sdk/wiki/Welcoming-Mode_chn)
+* [用户检测与用户交互](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn)
