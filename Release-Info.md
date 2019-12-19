@@ -19,8 +19,8 @@
       <td><a href="https://github.com/robotemi/sdk/wiki/Follow#constraintBeWith">Constraint Follow</a><br/>
       Privacy Mode - <a href="https://github.com/robotemi/sdk/wiki/Utils#privacyMode">toggle</a> & <a href="https://github.com/robotemi/sdk/wiki/Utils#onPrivacyModeChangedListener"> listener</a><br/>
       <a href="https://github.com/robotemi/sdk/wiki/Detection-&-Interaction">User Interaction and Detection</a> <br/>
-      <a href="https://github.com/robotemi/sdk/wiki/Utils#addOnBatteryStatusChangedListener">Battery Status Listener </br>
-      <a href="https://github.com/robotemi/sdk/wiki/Speech#addAsrListener">ASR Listener</a> </br>
+      <a href="https://github.com/robotemi/sdk/wiki/Utils#addOnBatteryStatusChangedListener">Battery Status Listener <br/>
+      <a href="https://github.com/robotemi/sdk/wiki/Speech#addAsrListener">ASR Listener</a> <br/>
       </td>
     </tr>
     <tr>
