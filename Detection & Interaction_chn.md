@@ -199,7 +199,7 @@ temi要开启欢迎模式才能使用这些状态机，请参考如下的集成�
   <table>
     <tr>
       <td>
-        <h3 id="nDetectionStateChangedListener">◆&nbsp;用户检测事件监听器</h3>
+        <h3 id="onDetectionStateChangedListener">◆&nbsp;用户检测事件监听器</h3>
         <dt>接口</dt>
         <table>
           <tr>
@@ -221,7 +221,7 @@ temi要开启欢迎模式才能使用这些状态机，请参考如下的集成�
         <p>在你的上下文中实现这个监听器接口，并重写接口中的方法以获取用户检测事件的最新状态信息。 用户检测事件可能存在的值 (括号中的值是将返回的实际整型值) :
           <li>DETECTED (2) - 人体被检测到</li>
           <li>LOST (1) - 检测到的目标丢失</li>
-          <li>IDLE (0) - 自上次检测到的目标丢失后，未发生活动检测已超过10秒</li>
+          <li>IDLE (0) - 自上次检测到的目标丢失后，未检测到新目标超过10秒</li>
         </p>
         <br>
         <dt>最小SDK版本</dt>
@@ -229,6 +229,8 @@ temi要开启欢迎模式才能使用这些状态机，请参考如下的集成�
       </td>
     </tr>
   </table>
+
+  <br/>
 
   <table>
     <tr>
