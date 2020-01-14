@@ -9,7 +9,7 @@
     </tr>
     <tr>
       <td>Launcher compatibility</td>
-      <td><b>Not compatible yet</b></td>
+      <td><b>January 9, 2020</b></td>
     </tr>
     <tr>
       <td colspan="2"><b>Release notes</b></td>
