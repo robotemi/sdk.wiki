@@ -9,7 +9,7 @@
     </tr>
     <tr>
       <td>Launcher compatibility</td>
-      <td><b>January 9, 2020</b></td>
+      <td><b>Supported from version 11969</b></td>
     </tr>
     <tr>
       <td colspan="2"><b>Release notes</b></td>
@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td>Launcher compatibility</td>
-<td><b>11642</b></td>
+<td><b>Supported from version 11642</b></td>
 </tr>
 <tr>
 <td colspan="2"><b>Release notes</b></td>
