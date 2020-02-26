@@ -10,8 +10,8 @@ temi的SDK为开发人员提供了使用、自定义和监听任何组件的工�
 4. 用 [wakeWord()](https://github.com/robotemi/sdk/wiki/Speech_chn#wakeWord) 方法来获取temi的唤醒词。
 5. 用 [addTtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#addSpeechListener)([TtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsListener) ttsListener) 方法来添加一个可以监听TTS状态变化的 [TtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsListener) 监听器。
 6. 用 [removeTtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#removeSpeechListener)([TtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsListener) ttsListener) 方法来移除监听TTS状态变化的监听器。
-7. 用 [addWakeupWordListener](xxx)([WakeupWordListener](xxx) wakeupWordListener) 方法来添加一个可监听唤醒的 [WakeupWordListener](xxx) 监听器。
-8. 用 [removeWakeupWordListener](xxx)([WakeupWordListener](xxx) wakeupWordListener)  方法来移除监听唤醒的监听器。
+7. 用 [addWakeupWordListener](https://github.com/robotemi/sdk/wiki/Speech_chn#添加唤醒监听器)([WakeupWordListener](https://github.com/robotemi/sdk/wiki/Speech_chn#唤醒监听器) wakeupWordListener) 方法来添加一个可监听唤醒的 [WakeupWordListener](https://github.com/robotemi/sdk/wiki/Speech_chn#唤醒监听器) 监听器。
+8. 用 [removeWakeupWordListener](https://github.com/robotemi/sdk/wiki/Speech_chn#移除唤醒监听器)([WakeupWordListener](https://github.com/robotemi/sdk/wiki/Speech_chn#唤醒监听器) wakeupWordListener)  方法来移除监听唤醒的监听器。
 9. 用 [ASRListener](https://github.com/robotemi/sdk/wiki/Speech_chn#asrListener) to the [addAsrListener(ASRListener asrListener)](https://github.com/robotemi/sdk/wiki/Speech_chn#addAsrListener) 方法来添加一个可监听ASR结果的监听器。
 10. 用 [removeAsrListener(ASRListener asrListener)](https://github.com/robotemi/sdk/wiki/Speech_chn#removeAsrListener) 方法来移除对ASR结果的监听。
 
