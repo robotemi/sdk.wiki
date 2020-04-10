@@ -8,11 +8,12 @@ The following utility methods are provided in the SDK
 1. To get the temi **Serial Number** use the [getSerialNumber()](https://github.com/robotemi/sdk/wiki/Utils#get-serial-number) method.
 2. To get information on temi's **Battery** use the [getBatteryData()](https://github.com/robotemi/sdk/wiki/Utils#get-battery-data) method.
 3. To show and hide temi's **top bar** use [showTopBar()](https://github.com/robotemi/sdk/wiki/Utils#show-top-bar) and [hideTopBar()](https://github.com/robotemi/sdk/wiki/Utils#hide-top-bar) methods.
-4. To toggle temi's **privacy mode** or fetch its' current value use [privacyMode](https://github.com/robotemi/sdk/wiki/Utils#privacyMode) property  getter and setter.
+4. To toggle temi's **privacy mode** or fetch its' current value use [privacyMode](https://github.com/robotemi/sdk/wiki/Utils#privacyMode) property  `getter` and `setter`.
 5. To listen for **battery status changes** you need to add [OnBatteryStatusChangedListener](https://github.com/robotemi/sdk/wiki/Utils#onBatteryStatusChangedListener) to the [addOnBatteryStatusChangedListener(OnBatteryStatusChangedListener listener)](https://github.com/robotemi/sdk/wiki/Utils#addOnBatteryStatusChangedListener) method.
 6. To stop listening for battery status changes you need to remove listener using the [removeOnBatteryStatusChangedListener(OnBatteryStatusChangedListener listener)](https://github.com/robotemi/sdk/wiki/Utils#removeOnBatteryStatusChangedListener) method.
 7. To listen for **privacy mode status changes**  you need to add [OnPrivacyModeChangedListener](https://github.com/robotemi/sdk/wiki/Utils#onPrivacyModeChangedListener) to the [addOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener)](https://github.com/robotemi/sdk/wiki/Utils#addOnPrivacyModeStateChangedListener) method.
 8. To stop listening for privacy mode status changes you need to remove listener using the [removeOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener)](https://github.com/robotemi/sdk/wiki/Utils#removeOnPrivacyModeStateChangedListener) method.
+9. To disable/enable temi's **Hard Buttons** or fetch its' current value use [isHardButtonsDiabled](https://github.com/robotemi/sdk/wiki/Utils#hardButtonsDisabled) property  `getter` and `setter`.
 
 ## Methods
 <dl>
@@ -36,7 +37,7 @@ The following utility methods are provided in the SDK
   </dd>
 </dd></td></tr></table>
 
-<br>
+***
 
 <table><tr><td width=10%>
 <h3 id="getBatteryData">◆&nbsp;</span>Get Battery Data</h3>
@@ -58,7 +59,7 @@ The following utility methods are provided in the SDK
   </dd>
 </dd></td></tr></table>
 
-<br>
+***
 
 <table><tr><td width=10%>
 <h3 id="showTopBar">◆&nbsp;</span>Show Top Bar</h3>
@@ -80,7 +81,7 @@ The following utility methods are provided in the SDK
   </dd>
 </dd></td></tr></table>
 
-<br>
+***
 
 <table><tr><td width=10%>
 <h3 id="hideTopBar">◆&nbsp;</span>Hide Top Bar</h3>
@@ -102,7 +103,7 @@ The following utility methods are provided in the SDK
   </dd>
 </dd></td></tr></table>
 
-  <br>
+  ***
 
   <table>
     <tr>
@@ -164,6 +165,70 @@ The following utility methods are provided in the SDK
       </td>
     </tr>
   </table>
+
+  ***
+
+  <table>
+    <tr>
+      <td width=10%>
+        <h3 id="hardButtonsDisabled">◆&nbsp;</span>Hard Buttons</h3>
+        <table>
+          <tr>
+            <td>
+              <table>
+                <tr>
+                  <td>com.robotemi.sdk.Robot.isHardButtonsDiabled</td>
+                  <td>:</td>
+                  <td>Boolean</td>
+                  </td>
+                </tr>
+                <tr>
+                  <td/>
+                  <td colspan = 2>get()</td>
+                </tr>
+                <tr>
+                  <td/>
+                  <td colspan = 2>set(disable)</td>
+                </tr>
+              </table>
+            </td>
+            <td>var</td>
+          </tr>
+        </table>
+        <p>Use this property to get whether the hardware button is currently disabled.</p>
+        <dt>Params</dt>
+        <table>
+          <tr>
+            <td><b>Setter</td>
+            <td>Boolean</td>
+            <td> <em>true</em> to disable the hard buttons, <em>false</em> to enable hard buttons</td>
+          </tr>
+        </table>
+        <dt>Returns</dt>
+        <table>
+          <tr>
+            <td><b>Getter</td>
+            <td>Boolean</td>
+            <td><em>true</em> if hard buttons is disabled, <em>false</em> otherwise</td>
+          </tr>
+        </table>
+        <dt>Exceptions</dt>
+        <table>
+          <tr>
+            <td><b>Setter</td>
+            <td>RemoteException</td>
+            <td>isHardButtonsEnabled()  error</td>
+          </tr>
+          <tr>
+            <td><b>Getter</td>
+            <td>RemoteException</td>
+            <td>isHardButtonsEnabled()  error</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
 
 </dl>
 

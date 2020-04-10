@@ -14,7 +14,8 @@ temi's SDK provides developers tools to utilize, customize and listen to any of 
 8. To stop listening for wakeup triggers you need to remove the listener using the [removeWakeupWordListener](https://github.com/robotemi/sdk/wiki/Speech#removeWakeupWordListener) method.
 9. To listen for ASR results you need to add [ASRListener](https://github.com/robotemi/sdk/wiki/Speech#asrListener) to the [addAsrListener(ASRListener asrListener)](https://github.com/robotemi/sdk/wiki/Speech#addAsrListener) method.
 10. To stop listening for ASR results you need to remove the listener using the [removeAsrListener(ASRListener asrListener)](https://github.com/robotemi/sdk/wiki/Speech#removeAsrListener) method.
-
+11. To let temi actively speak to the user and wait for the user to answer use the [askQuestion(String question)](https://github.com/robotemi/sdk/wiki/Speech#askQuestion) method.
+12. To finish a conversation use the [finishConversation()](https://github.com/robotemi/sdk/wiki/Speech#finishConversation) method.
 ***
 
 ## Methods
@@ -167,6 +168,79 @@ Below are the details regarding the speech methods you can use from SDK.
     </td>
   </tr>
 </table>
+
+***
+
+<table>
+  <tr>
+    <td width=10%>
+      <h3 id="askQuestion">◆&nbsp;</span>temi speak actively and wait for the user to answer</h3>
+      <table>
+        <tbody>
+          <tr>
+            <td>
+              <table>
+                <tr>
+                  <td>com.robotemi.sdk.Robot.askQuestion</td>
+                  <td>(</td>
+                  <td>String</td>
+                  <td>question</td>
+                  <td>)</td>
+                </tr>
+              </table>
+            </td>
+            <td>
+              <span>void</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Use this method to let temi actively speak to the user and wait for the user to answer.</p>
+      <dt>Returns</dt><dd>void object.</dd>
+      <dt>Exceptions</dt>
+      <dd>
+        <table>
+          <tbody>
+            <tr>
+              <td>Exception</td>
+              <td>askQuestion() error</td>
+            </tr>
+          </tbody>
+        </table>
+      </dd>
+      <dt>Tips</dt>
+      <p>A custom dialog flow can be realized by cooperating with <a href="https://github.com/robotemi/sdk/wiki/Speech_chn#asrListener">AsrListener</a>. For details, please refer to <a href="https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.java">Sample</a> code.</p>
+    </td>
+  </tr>
+</table>
+
+***
+
+<table><tr><td width=10%>
+<h3 id="finishConversation">◆&nbsp;</span>Finish Conversation</h3>
+<table>
+  <tbody><tr>
+  <td>
+      <table>
+        <tbody><tr>
+          <td>com.robotemi.sdk.Robot.finishConversation</td>
+          <td>(</td>
+          <td>)</td>
+        </tr>
+</table>
+  </td>
+  <td>
+<span>void</span>  </td>
+  </tr>
+</tbody></table>
+<p>Use this method to finish the conversation (Stop recording for ASR).</p>
+<dt>Returns</dt><dd>void object.</dd>
+<dt>Exceptions</dt><dd>
+  <table>
+    <tbody><tr><td>Exception</td><td>finishConversation() error</td></tr>
+  </tbody></table>
+  </dd>
+</dd></td></tr></table>
 
 </dl>
 
@@ -343,6 +417,16 @@ Below are the details regarding how to listen for wakeup triggers.
               </tbody>
             </table>
           </dd>
+          <dl><dt>Returns</dt><dd>void object. </dd></dl>
+          <dt>Tips</dt>
+          <p>After version 0.10.63, developers can add the following &lt;meta-data&gt; under the &lt;application&gt; tag of AndroidManifest.xml to cover temi’s original voice flow, so developers can access their own NLP service here, and take asrResult as its input:<br>
+            &lt;meta-data
+                android:name="@string/metadata_kiosk"
+                android:value="TRUE" /&gt;<br>
+            &lt;meta-data
+                android:name="@string/metadata_override_nlu"
+                android:value="TRUE" /&gt;
+          </p>
         </dl>
       </td>
     </tr>

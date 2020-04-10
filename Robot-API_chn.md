@@ -52,7 +52,7 @@
 <tr>
 <td>boolean</td>
 <td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#privacyMode">Privacy Mode - get(), set(on)</a></td>
-<tr>
+</tr>
 <td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#batteryData">BatteryData</a></td>
 <td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#getBatteryData">getBatteryData()</a></td>
 </tr>
@@ -104,6 +104,16 @@
 <td>void</td>
 <td><a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn#toggleBillboard">toggleNavigationBillboard(boolean hide)</a></td>
 </tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Speech_chn#wakeup">wakeup()</a></td>
+</tr>
+
+<tr>
+<td>boolean</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#hardButtonsDisabled">Hard Buttons Disabled - get(), set(on)</a></td>
+</tr>
+
 </table>
 
 <hr>

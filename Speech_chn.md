@@ -14,7 +14,8 @@ temi的SDK为开发人员提供了使用、自定义和监听任何组件的工�
 8. 用 [removeWakeupWordListener](https://github.com/robotemi/sdk/wiki/Speech_chn#移除唤醒监听器)([WakeupWordListener](https://github.com/robotemi/sdk/wiki/Speech_chn#唤醒监听器) wakeupWordListener)  方法来移除监听唤醒的监听器。
 9. 用 [ASRListener](https://github.com/robotemi/sdk/wiki/Speech_chn#asrListener) to the [addAsrListener(ASRListener asrListener)](https://github.com/robotemi/sdk/wiki/Speech_chn#addAsrListener) 方法来添加一个可监听ASR结果的监听器。
 10. 用 [removeAsrListener(ASRListener asrListener)](https://github.com/robotemi/sdk/wiki/Speech_chn#removeAsrListener) 方法来移除对ASR结果的监听。
-
+11. 用 [askQuestion(String question)](https://github.com/robotemi/sdk/wiki/Speech_chn#askQuestion) 方法来让temi主动说话，并会等待用户回答。
+12. 用 [finishConversation()](https://github.com/robotemi/sdk/wiki/Speech_chn#finishConversation) 方法来结束一个对话。
 ***
 
 ## 语音方法
@@ -152,6 +153,78 @@ temi的SDK为开发人员提供了使用、自定义和监听任何组件的工�
   </tr>
 </table>
 
+***
+
+<table>
+  <tr>
+    <td width=10%>
+      <h3 id="askQuestion">◆&nbsp;</span>temi主动说话，并等待用户回答</h3>
+      <table>
+        <tbody>
+          <tr>
+            <td>
+              <table>
+                <tr>
+                  <td>com.robotemi.sdk.Robot.askQuestion</td>
+                  <td>(</td>
+                  <td>String</td>
+                  <td>question</td>
+                  <td>)</td>
+                </tr>
+              </table>
+            </td>
+            <td>
+              <span>void</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>使用此方法让temi主动向用户说话，并等待用户回答。</p>
+      <dt>返回值</dt><dd>无返回值。</dd>
+      <dt>异常</dt>
+      <dd>
+        <table>
+          <tbody>
+            <tr>
+              <td>Exception</td>
+              <td>askQuestion() 错误</td>
+            </tr>
+          </tbody>
+        </table>
+      </dd>
+      <dt>提示</dt>
+      <p>可通过配合 <a href="https://github.com/robotemi/sdk/wiki/Speech_chn#asrListener">AsrListener</a> 来实现一个自定义的对话流，具体可参考 <a href="https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.java">Sample</a> 的代码。</p>
+    </td>
+  </tr>
+</table>
+
+***
+
+<table><tr><td width=10%>
+<h3 id="finishConversation">◆&nbsp;</span>结束会话</h3>
+<table>
+  <tbody><tr>
+  <td>
+      <table>
+        <tbody><tr>
+          <td>com.robotemi.sdk.Robot.finishConversation</td>
+          <td>(</td>
+          <td>)</td>
+        </tr>
+</table>
+  </td>
+  <td>
+<span>void</span>  </td>
+  </tr>
+</tbody></table>
+<p>使用此方法以结束会话（关闭ASR收音等）。</p>
+<dt>返回值</dt><dd>无返回值。</dd>
+<dt>异常</dt><dd>
+  <table>
+    <tbody><tr><td>Exception</td><td>finishConversation() 错误</td></tr>
+  </tbody></table>
+  </dd>
+</dd></td></tr></table>
 </dl>
 
 ***
@@ -329,6 +402,16 @@ temi的SDK为开发人员提供了使用、自定义和监听任何组件的工�
               </tbody>
             </table>
           </dd>
+          <dl><dt>返回值</dt><dd>无返回值。 </dd></dl>
+          <dt>提示</dt>
+          <p>在0.10.63版本以后，可以在AndroidManifest.xml的 &lt;application&gt; 标签下添加如下 &lt;meta-data&gt; 来覆盖temi原有的语音流，因此开发者可以在此接入自己的NLP服务，并以asrResult作为其输入内容：<br>
+          &lt;meta-data
+              android:name="@string/metadata_kiosk"
+              android:value="TRUE" /&gt;<br>
+          &lt;meta-data
+              android:name="@string/metadata_override_nlu"
+              android:value="TRUE" /&gt;
+          </p>
         </dl>
       </td>
     </tr>

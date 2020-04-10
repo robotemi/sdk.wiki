@@ -4,15 +4,16 @@
 ***
 
 ## 方法
-在SDK中提供了一下这些实用的方法。
+在SDK中提供了以下这些实用的方法。
 1. 用 [getSerialNumber()](https://github.com/robotemi/sdk/wiki/Utils_chn#getSerialNumber) 方法来获取temi的 **序列号** 。
 2. 用 [getBatteryData()](https://github.com/robotemi/sdk/wiki/Utils_chn#getBatteryData) 方法来获取temi的 **电池** 信息
 3. 用 [showTopBar()](https://github.com/robotemi/sdk/wiki/Utils_chn#showTopBar) 和 [hideTopBar()](https://github.com/robotemi/sdk/wiki/Utils_chn#hideTopBar) 方法来显示和隐藏temi的顶部栏 **Tob Bar** 。
-4. 用 [privacyMode](https://github.com/robotemi/sdk/wiki/Utils#privacyMode) 属性的 `getter` 和 `setter` 方法获取或开（关）temi的 **隐私模式** 。
-5. 用 [addOnBatteryStatusChangedListener(OnBatteryStatusChangedListener listener)](https://github.com/robotemi/sdk/wiki/Utils#addOnBatteryStatusChangedListener) 方法来注册添加可以监听 **电池状态变化** 的 [OnBatteryStatusChangedListener](https://github.com/robotemi/sdk/wiki/Utils#onBatteryStatusChangedListener) 类型的监听器。
-6. 用 [removeOnBatteryStatusChangedListener(OnBatteryStatusChangedListener listener)](https://github.com/robotemi/sdk/wiki/Utils#removeOnBatteryStatusChangedListener) 方法来移除监听器以停止对电池状态变化的监听。
-7. 用 [addOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener)](https://github.com/robotemi/sdk/wiki/Utils#addOnPrivacyModeStateChangedListener) 方法来注册添加可以监听 **隐私模式状态变化** 的 [OnPrivacyModeChangedListener](https://github.com/robotemi/sdk/wiki/Utils#onPrivacyModeChangedListener) 类型的监听器。
-8. 用 [removeOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener)](https://github.com/robotemi/sdk/wiki/Utils#removeOnPrivacyModeStateChangedListener) 方法来移除监听器以停止对隐私模式状态变化的监听。
+4. 用 [privacyMode](https://github.com/robotemi/sdk/wiki/Utils_chn#privacyMode) 属性的 `getter` 和 `setter` 方法获取或开（关）temi的 **隐私模式** 。
+5. 用 [addOnBatteryStatusChangedListener(OnBatteryStatusChangedListener listener)](https://github.com/robotemi/sdk/wiki/Utils_chn#addOnBatteryStatusChangedListener) 方法来注册添加可以监听 **电池状态变化** 的 [OnBatteryStatusChangedListener](https://github.com/robotemi/sdk/wiki/Utils_chn#onBatteryStatusChangedListener) 类型的监听器。
+6. 用 [removeOnBatteryStatusChangedListener(OnBatteryStatusChangedListener listener)](https://github.com/robotemi/sdk/wiki/Utils_chn#removeOnBatteryStatusChangedListener) 方法来移除监听器以停止对电池状态变化的监听。
+7. 用 [addOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener)](https://github.com/robotemi/sdk/wiki/Utils_chn#addOnPrivacyModeStateChangedListener) 方法来注册添加可以监听 **隐私模式状态变化** 的 [OnPrivacyModeChangedListener](https://github.com/robotemi/sdk/wiki/Utils_chn#onPrivacyModeChangedListener) 类型的监听器。
+8. 用 [removeOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener)](https://github.com/robotemi/sdk/wiki/Utils_chn#removeOnPrivacyModeStateChangedListener) 方法来移除监听器以停止对隐私模式状态变化的监听。
+9. 用 [isHardButtonsDiabled](https://github.com/robotemi/sdk/wiki/Utils_chn#hardButtonsDisabled) 属性的 `getter` 和 `setter` 方法获取或禁用（开启）temi的 **硬件按钮** 。
 <dl>
 
 <hr>
@@ -37,7 +38,7 @@
   </dd>
 </dd></td></tr></table>
 
-<br>
+***
 
 <table><tr><td width=10%>
 <h3 id="getBatteryData">◆&nbsp;</span>获取电池数据</h3>
@@ -59,7 +60,7 @@
   </dd>
 </dd></td></tr></table>
 
-<br>
+***
 
 <table><tr><td width=10%>
 <h3 id="showTopBar">◆&nbsp;</span>显示顶部栏</h3>
@@ -81,7 +82,7 @@
   </dd>
 </dd></td></tr></table>
 
-<br>
+***
 
 <table><tr><td width=10%>
 <h3 id="hideTopBar">◆&nbsp;</span>隐藏顶部栏</h3>
@@ -102,7 +103,7 @@
   </dd>
 </dd></td></tr></table>
 
-<br>
+***
 
   <table>
     <tr>
@@ -131,7 +132,7 @@
             <td>var</td>
           </tr>
         </table>
-        <p>通过这个属性来获取隐私模式的当前状态已经开（关）隐私模式。</p>
+        <p>通过这个属性来获取隐私模式当前是否开启。</p>
         <dt>参数</dt>
         <table>
           <tr>
@@ -159,6 +160,69 @@
             <td><b>Getter</td>
             <td>RemoteException</td>
             <td>getPrivacyModeState() 错误</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+  ***
+
+  <table>
+    <tr>
+      <td width=10%>
+        <h3 id="hardButtonsDisabled">◆&nbsp;</span>硬件按钮</h3>
+        <table>
+          <tr>
+            <td>
+              <table>
+                <tr>
+                  <td>com.robotemi.sdk.Robot.isHardButtonsDiabled</td>
+                  <td>:</td>
+                  <td>Boolean</td>
+                  </td>
+                </tr>
+                <tr>
+                  <td/>
+                  <td colspan = 2>get()</td>
+                </tr>
+                <tr>
+                  <td/>
+                  <td colspan = 2>set(disable)</td>
+                </tr>
+              </table>
+            </td>
+            <td>var</td>
+          </tr>
+        </table>
+        <p>通过这个属性来获取硬件按钮当前是否被禁用。</p>
+        <dt>参数</dt>
+        <table>
+          <tr>
+            <td><b>Setter</td>
+            <td>Boolean</td>
+            <td>设置为 <em>true</em> 来禁用硬件按钮，设置为<em>false</em> 来开启硬件按钮</td>
+          </tr>
+        </table>
+        <dt>返回值</dt>
+        <table>
+          <tr>
+            <td><b>Getter</td>
+            <td>Boolean</td>
+            <td><em>true</em> 表示硬件按钮被禁用， <em>false</em> 表示被开启使用</td>
+          </tr>
+        </table>
+        <dt>异常</dt>
+        <table>
+          <tr>
+            <td><b>Setter</td>
+            <td>RemoteException</td>
+            <td>isHardButtonsEnabled()  错误</td>
+          </tr>
+          <tr>
+            <td><b>Getter</td>
+            <td>RemoteException</td>
+            <td>isHardButtonsEnabled()  错误</td>
           </tr>
         </table>
       </td>

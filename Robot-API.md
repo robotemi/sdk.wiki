@@ -105,6 +105,16 @@
 <td>void</td>
 <td><a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode#toggleBillboard">toggleNavigationBillboard(boolean hide)</a></td>
 </tr>
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Speech#wakeup">wakeup()</a></td>
+</tr>
+
+<tr>
+<td>boolean</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils#hardButtonsDisabled">Hard Buttons Disabled - get(), set(on)</a></td>
+</tr>
+
 </table>
 
 <hr>
