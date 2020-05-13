@@ -112,8 +112,6 @@ Temi SDK是你通过机器人独特能力开发temi技能的途径！通过创�
    ``` java    
        public class MainActivity extends AppCompatActivity implements OnRobotReadyListener, Robot.NlpListener {
 
-           public static final String KEY_TEMI_NLP_RESPONSE = "TemiNlpResponse";
-
            private Robot robot;
 
            @Override
