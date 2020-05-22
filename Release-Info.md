@@ -12,7 +12,7 @@
     </tr>
     <tr>
       <td>Launcher compatibility</td>
-      <td><b>Not compatible yet</b></td>
+      <td><b>Supported from version 13146</b></td>
     </tr>
     <tr>
       <td colspan="2"><b>Release notes</b></td>
