@@ -12,7 +12,7 @@
     </tr>
     <tr>
       <td>Launcher兼容最低版本</td>
-      <td><b>暂无</b></td>
+      <td><b>13146-chinaTencent</b></td>
     </tr>
     <tr>
       <td colspan="2"><b>发布说明</b></td>
