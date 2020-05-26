@@ -7,13 +7,13 @@ temi's SDK provides developers tools to utilize, customize and listen to any of 
 1. To ask temi to speak use the [speak(TtsRequest ttsRequest)](https://github.com/robotemi/sdk/wiki/Speech#speak)  method and pass a [TtsRequest](https://github.com/robotemi/sdk/wiki/Speech#ttsRequest) which amongst other attributes will include the text string to be spoken.
 2. To cancel a [TtsRequest](https://github.com/robotemi/sdk/wiki/Speech#ttsRequest) use the [cancelAllTtsRequests()](https://github.com/robotemi/sdk/wiki/Speech#cancelSpeak) method.
 3. To trigger the wakeup programmatically use the method [wakeup()](https://github.com/robotemi/sdk/wiki/Speech#wakeup).
-4. To get temi's wakeup word use the method [wakeWord()](https://github.com/robotemi/sdk/wiki/Speech#wakeWord).
+4. To get temi's wakeup word use the method [getWakeWord()](https://github.com/robotemi/sdk/wiki/Speech#getWakeWord).
 5. To listen for tts changes you need to add [TtsListener](https://github.com/robotemi/sdk/wiki/Speech#ttsListener) to the [addTtsListener(TtsListener ttsListener)](https://github.com/robotemi/sdk/wiki/Speech#addSpeechListener) method.
 6. To stop listening for tts changes you need to remove listener using the [removeTtsListener(TtsListener ttsListener)](https://github.com/robotemi/sdk/wiki/Speech#removeSpeechListener) method.
 7. To listen for wakeup triggers you need to add [WakeupWordListener](https://github.com/robotemi/sdk/wiki/Speech#wakeupWordListener) to the [addWakeupWordListener](https://github.com/robotemi/sdk/wiki/Speech#addWakeupWordListener) method.
 8. To stop listening for wakeup triggers you need to remove the listener using the [removeWakeupWordListener](https://github.com/robotemi/sdk/wiki/Speech#removeWakeupWordListener) method.
-9. To listen for ASR results you need to add [ASRListener](https://github.com/robotemi/sdk/wiki/Speech#asrListener) to the [addAsrListener(ASRListener asrListener)](https://github.com/robotemi/sdk/wiki/Speech#addAsrListener) method.
-10. To stop listening for ASR results you need to remove the listener using the [removeAsrListener(ASRListener asrListener)](https://github.com/robotemi/sdk/wiki/Speech#removeAsrListener) method.
+9. To listen for ASR results you need to add [AsrListener](https://github.com/robotemi/sdk/wiki/Speech#asrListener) to the [addAsrListener(AsrListener asrListener)](https://github.com/robotemi/sdk/wiki/Speech#addAsrListener) method.
+10. To stop listening for ASR results you need to remove the listener using the [removeAsrListener(AsrListener asrListener)](https://github.com/robotemi/sdk/wiki/Speech#removeAsrListener) method.
 11. To let temi actively speak to the user and wait for the user to answer use the [askQuestion(String question)](https://github.com/robotemi/sdk/wiki/Speech#askQuestion) method.
 12. To finish a conversation use the [finishConversation()](https://github.com/robotemi/sdk/wiki/Speech#finishConversation) method.
 ***
@@ -128,14 +128,14 @@ Below are the details regarding the speech methods you can use from SDK.
 <table>
   <tr>
     <td width=10%>
-      <h3 id="wakeWord">◆&nbsp;</span>Get Wake Word</h3>
+      <h3 id="getWakeWord">◆&nbsp;</span>Get Wake Word</h3>
       <table>
         <tbody>
           <tr>
             <td>
               <table>
                 <tr>
-                  <td>com.robotemi.sdk.Robot.wakeupWord</td>
+                  <td>com.robotemi.sdk.Robot.getWakeupWord</td>
                   <td>(</td>
                   <td>)</td>
                 </tr>

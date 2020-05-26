@@ -3,6 +3,35 @@
   <table>
     <tr>
       <td colspan="2">
+        <h3>版本 0.10.65</h3>
+      </td>
+    </tr>
+    <tr>
+      <td>发布日期</td>
+      <td>2020年5月19日</td>
+    </tr>
+    <tr>
+      <td>Launcher兼容最低版本</td>
+      <td><b>待定</b></td>
+    </tr>
+    <tr>
+      <td colspan="2"><b>发布说明</b></td>
+    </tr>
+    <tr>
+      <td>功能</td>
+      <td>
+        <a href="https://github.com/robotemi/sdk/wiki/Utils_chn#getLauncherVersion">获取 Launcher 版本</a><br />
+        <a href="https://github.com/robotemi/sdk/wiki/Utils_chn#getRoboxVersion">获取 Robox 版本</a> <br />
+        <a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#addOnTelepresenceEventChangedListener">视频电话事件变化监听器</a> <br />
+      </td>
+    </tr>
+  </table>
+
+  <hr>
+
+  <table>
+    <tr>
+      <td colspan="2">
         <h3>版本 0.10.63</h3>
       </td>
     </tr>

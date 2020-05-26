@@ -1,5 +1,34 @@
 <dl>
 
+<table>
+  <tr>
+    <td colspan="2">
+      <h3>Version 0.10.65</h3>
+    </td>
+  </tr>
+  <tr>
+    <td>Release Date</td>
+    <td>May 19, 2020</td>
+  </tr>
+  <tr>
+    <td>Launcher compatibility</td>
+    <td><b>TBD</b></td>
+  </tr>
+  <tr>
+    <td colspan="2"><b>Release notes</b></td>
+  </tr>
+  <tr>
+    <td>Features</td>
+    <td>
+      <a href="https://github.com/robotemi/sdk/wiki/Utils#getLauncherVersion">Get Version of Launcher</a><br />
+      <a href="https://github.com/robotemi/sdk/wiki/Utils#getRoboxVersion">Get Version of Robox</a> <br />
+      <a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#addOnTelepresenceEventChangedListener">Telepresence Event Listener</a> <br />
+    </td>
+  </tr>
+</table>
+
+<hr>
+
   <table>
     <tr>
       <td colspan="2">

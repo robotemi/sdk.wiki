@@ -115,6 +115,16 @@
 <td><a href="https://github.com/robotemi/sdk/wiki/Utils#hardButtonsDisabled">Hard Buttons Disabled - get(), set(on)</a></td>
 </tr>
 
+<tr>
+<td>String</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils#getLauncherVersion">getLauncherVersion()</a></td>
+</tr>
+
+<tr>
+<td>String</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils#getRoboxVersion">getRoboxVersion()</a></td>
+</tr>
+
 </table>
 
 <hr>
@@ -227,6 +237,17 @@
 <td>void</td>
 <td><a href="https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#removeDetectionStateChangedListener">removeDetectionStateChangedListener(OnDetectionStateChangedListener listener)</a></td>
 </tr>
+
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils#addOnTelepresenceEventChangedListener">addOnTelepresenceEventChangedListener(OnTelepresenceEventChangedListener listener)</a></td>
+</tr>
+
+<tr>
+<td>void</td>
+<td><a href="https://github.com/robotemi/sdk/wiki/Utils#removeOnTelepresenceEventChangedListener">removeOnTelepresenceEventChangedListener(OnTelepresenceEventChangedListener listener)</a></td>
+</tr>
+
 <tr>
 <td>void</td>
 <td>addOnRobotReadyListener(@NonNull final OnRobotReadyListener onRobotReadyListener)</td>

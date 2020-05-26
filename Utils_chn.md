@@ -14,6 +14,8 @@
 7. 用 [addOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener)](https://github.com/robotemi/sdk/wiki/Utils_chn#addOnPrivacyModeStateChangedListener) 方法来注册添加可以监听 **隐私模式状态变化** 的 [OnPrivacyModeChangedListener](https://github.com/robotemi/sdk/wiki/Utils_chn#onPrivacyModeChangedListener) 类型的监听器。
 8. 用 [removeOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener)](https://github.com/robotemi/sdk/wiki/Utils_chn#removeOnPrivacyModeStateChangedListener) 方法来移除监听器以停止对隐私模式状态变化的监听。
 9. 用 [isHardButtonsDiabled](https://github.com/robotemi/sdk/wiki/Utils_chn#hardButtonsDisabled) 属性的 `getter` 和 `setter` 方法获取或禁用（开启）temi的 **硬件按钮** 。
+10. 用 [getLauncherVersion()](https://github.com/robotemi/sdk/wiki/Utils_chn#getLauncherVersion) 方法来获取 **Launcher** 的版本名。
+11. 用 [getRoboxVersion()](https://github.com/robotemi/sdk/wiki/Utils_chn#getRoboxVersion) 方法来获取 **Robox** 的版本名。
 <dl>
 
 <hr>
@@ -229,6 +231,49 @@
     </tr>
   </table>
 
+  ***
+
+  <table><tr><td width=10%>
+  <h3 id="getLauncherVersion">◆&nbsp;</span>获取 Launcher 版本</h3>
+  <table>
+  <tr>
+  <td>com.robotemi.sdk.Robot.getLauncherVersion</td>
+  <td>(</td>
+  <td>)</td>
+  </td>
+  <td><span>String</span></td>
+  </tr>
+  </tbody></table>
+  <p>用这个方法来获取 Launcher 的版本。</p>
+  <dt>返回值</dt><dd><li>String</li></dd>
+  <dt>异常</dt><dd>
+    <table class="exception">
+      <tbody><tr><td class="paramname">RemoteException</td><td>getLauncherVersion() 错误</td></tr>
+    </tbody></table>
+    </dd>
+  </dd></td></tr></table>
+
+  ***
+
+  <table><tr><td width=10%>
+  <h3 id="getRoboxVersion">◆&nbsp;</span>获取 Robox 版本</h3>
+  <table>
+  <tr>
+  <td>com.robotemi.sdk.Robot.getRoboxVersion</td>
+  <td>(</td>
+  <td>)</td>
+  </td>
+  <td><span>String</span></td>
+  </tr>
+  </tbody></table>
+  <p>用这个方法来获取 Robox 的版本。</p>
+  <dt>返回值</dt><dd><li>String</li></dd>
+  <dt>异常</dt><dd>
+    <table class="exception">
+      <tbody><tr><td class="paramname">RemoteException</td><td>getRoboxVersion() 错误</td></tr>
+    </tbody></table>
+    </dd>
+  </dd></td></tr></table>
 </dl>
 
 ***

@@ -14,7 +14,8 @@ The following utility methods are provided in the SDK
 7. To listen for **privacy mode status changes**  you need to add [OnPrivacyModeChangedListener](https://github.com/robotemi/sdk/wiki/Utils#onPrivacyModeChangedListener) to the [addOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener)](https://github.com/robotemi/sdk/wiki/Utils#addOnPrivacyModeStateChangedListener) method.
 8. To stop listening for privacy mode status changes you need to remove listener using the [removeOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener)](https://github.com/robotemi/sdk/wiki/Utils#removeOnPrivacyModeStateChangedListener) method.
 9. To disable/enable temi's **Hard Buttons** or fetch its' current value use [isHardButtonsDiabled](https://github.com/robotemi/sdk/wiki/Utils#hardButtonsDisabled) property  `getter` and `setter`.
-
+10. To get the version of Launcher via method [getLauncherVersion()](https://github.com/robotemi/sdk/wiki/Utils#getLauncherVersion).
+11. To get the version of Robox via method [getRoboxVersion()](https://github.com/robotemi/sdk/wiki/Utils#getRoboxVersion).
 ## Methods
 <dl>
 <table><tr><td width=10%>
@@ -229,7 +230,49 @@ The following utility methods are provided in the SDK
     </tr>
   </table>
 
+  ***
 
+  <table><tr><td width=10%>
+  <h3 id="getLauncherVersion">◆&nbsp;</span>Get Launcher Version</h3>
+  <table>
+  <tr>
+  <td>com.robotemi.sdk.Robot.getLauncherVersion</td>
+  <td>(</td>
+  <td>)</td>
+  </td>
+  <td><span>String</span></td>
+  </tr>
+  </tbody></table>
+  <p>Use this method to get the version of Launcher.</p>
+  <dt>Returns</dt><dd><li>String</li></dd>
+  <dt>Exceptions</dt><dd>
+    <table class="exception">
+      <tbody><tr><td class="paramname">RemoteException</td><td>getLauncherVersion() error</td></tr>
+    </tbody></table>
+    </dd>
+  </dd></td></tr></table>
+
+  ***
+
+  <table><tr><td width=10%>
+  <h3 id="getRoboxVersion">◆&nbsp;</span>Get Robox Version</h3>
+  <table>
+  <tr>
+  <td>com.robotemi.sdk.Robot.getRoboxVersion</td>
+  <td>(</td>
+  <td>)</td>
+  </td>
+  <td><span>String</span></td>
+  </tr>
+  </tbody></table>
+  <p>Use this method to get the version of Robox.</p>
+  <dt>Returns</dt><dd><li>String</li></dd>
+  <dt>Exceptions</dt><dd>
+    <table class="exception">
+      <tbody><tr><td class="paramname">RemoteException</td><td>getRoboxVersion() error</td></tr>
+    </tbody></table>
+    </dd>
+  </dd></td></tr></table>
 </dl>
 
 ***

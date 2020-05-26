@@ -11,7 +11,8 @@
 5. 用 [startTelepresence()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#startTelepresence) 方法来开启一个 **视频电话** 。
 6. 用 [addOnTelepresenceStatusChangedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#addOnTelepresenceStatusChangedListener) 方法来添加一个 OnTelepresenceStatusChangedListener 监听器来监听 **视频电话状态** 变化。
 7. 用 [removeOnTelepresenceStatusChangedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#removeOnTelepresenceStatusChangedListener) 方法来移除对视频电话状态变化的监听。
-
+8. 用 [addOnTelepresenceEventChangedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#addOnTelepresenceEventChangedListener) 方法来添加一个 OnTelepresenceEventChangedListener 监听器来监听 **视频电话事件的变化** 。
+9. 用 [removeOnTelepresenceEventChangedListener()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#removeOnTelepresenceEventChangedListener) 方法来移除对视频电话事件的变化的监听 。
 
 ***
 
@@ -219,7 +220,6 @@
 
 <hr>
 
-
 <table><tr><td>
 <h3 id="removeOnTelepresenceStatusChangedListener">◆&nbsp;</span>移除视频电话状态变化监听器</h3>
 <table>
@@ -246,6 +246,75 @@
 <dl><dt>参数</dt><dd>
   <table>
     <tbody><tr><td>listener</td><td>你要从已添加注册监听器列表中移除的这个 OnTelepresenceStatusChangedListener 监听器</td></tr></tbody></table>
+  </dd>
+</dl>
+<dl><dt>返回值</dt><dd>无返回值。</dd></dl>
+</td></tr></table>
+</dd>
+</dl>
+
+<hr>
+
+<table><tr><td>
+<h3 id="addOnTelepresenceEventChangedListener">◆&nbsp;</span>添加视频电话事件变化监听器</h3>
+<table>
+  <tbody><tr>
+  <td>
+      <table>
+        <tbody><tr>
+          <td>com.robotemi.sdk.Robot.addOnTelepresenceEventChangedListener</td>
+          <td>(</td>
+          <td>OnTelepresenceEventChangedListener&nbsp;</td>
+          <td><em>listener</em></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+        </tr>
+      </tbody></table>
+  </td>
+  <td>
+<span>void</span>  </td>
+  </tr>
+</tbody></table>
+<p>用这个方法添加一个监听视频电话的事件变化的监听器。通过这个监听器你可以监听所有的来电（开始和结束）、去电（开始和结束）事件。</p>
+<dl><dt>参数</dt><dd>
+  <table>
+    <tbody><tr><td>listener</td><td>一个有空返回值方法 onTelepresenceEventChanged(<a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#callEventModel">CallEventModel</a> callEventModel) 的 OnTelepresenceEventChangedListener 对象，当视频通话的事件发生变化时会触发回调这个方法，并回传一个包含状态信息的<a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#callEventModel">CallEventModel</a>对象。</td></tr></tbody></table>
+  </dd>
+</dl>
+<dl><dt>返回值</dt><dd>无返回值。</dd></dl>
+</td></tr></table>
+</dd>
+
+<hr>
+
+<table><tr><td>
+<h3 id="removeOnTelepresenceEventChangedListener">◆&nbsp;</span>移除视频电话事件变化监听器</h3>
+<table>
+  <tbody><tr>
+  <td>
+      <table>
+        <tbody><tr>
+          <td>com.robotemi.sdk.Robot.removeOnTelepresenceEventChangedListener</td>
+          <td>(</td>
+          <td>OnTelepresenceEventChangedListener&nbsp;</td>
+          <td><em>listener</em></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+        </tr>
+      </tbody></table>
+  </td>
+  <td>
+<span>void</span>  </td>
+  </tr>
+</tbody></table>
+<p>用这个方法来移除一个指定的视频电话事件变化监听器。</p>
+<dl><dt>参数</dt><dd>
+  <table>
+    <tbody><tr><td>listener</td><td>你要从已添加注册监听器列表中移除的这个 OnTelepresenceEventChangedListener 监听器</td></tr></tbody></table>
   </dd>
 </dl>
 <dl><dt>返回值</dt><dd>无返回值。</dd></dl>
@@ -311,4 +380,43 @@
 <tr><td>state</td><td>State</td><td>State具有以下三个值的枚举类型：<br><li>ENDED - 通话结束</li><li>DECLINED - 呼叫被被叫方拒绝</li><li>STARTED - 被叫方已接受呼叫并开始通话</li></td></tr>
 </table>
   </dd></td></tr></table>
+
+  <hr>
+
+  <table>
+    <tr>
+      <td>
+        <h3 id="callEventModel">◆&nbsp;电话事件模型</h3>
+        <table>
+          <tr>
+            <td>com.robotemi.sdk.model.CallEventModel</td>
+            <td>(</td>
+            <td>String&nbsp;</td>
+            <td><em>sessionId</em></td>
+          <tr>
+      <td colspan=2>
+      <td>int</td>
+      <td><em>type</em></td>
+      <tr>
+        <td colspan=2></td><td>int</td>
+        <td colspan=2><em>state</em></td>
+      </tr>
+      <tr>
+        <td colspan=2></td><td>)</td>
+        <td colspan=2></td>
+      </tr>
+    </tr>
+  </table>
+  <p>用于保存视频电话事件的信息。</p>
+  <dt>属性</dt><dd>
+    <table>
+      <tr><td>sessionId</td><td>String</td><td>视频电话的唯一ID</td></tr>
+      <tr>
+        <td>type</td><td>int</td><td><li>CallEventModel.TYPE_INCOMING - 来电</li><li>CallEventModel.TYPE_OUTGOING - 去电</li></td>
+      </tr>
+      <tr>
+        <td>state</td><td>int</td><td><li>CallEventModel.STATE_STARTED - 视频电话开始</li><li>CallEventModel.STATE_ENDED - 视频电话结束</li></td>
+      </tr>
+  </table>
+    </dd></td></tr></table>
 </dl>

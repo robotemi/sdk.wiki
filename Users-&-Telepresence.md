@@ -186,7 +186,7 @@ Below are the details regarding how to listen for user and telepresence status c
 <hr>
 
 <table><tr><td>
-<h3 id="addOnTelepresenceStatusChangedListener">◆&nbsp;</span>Telepresence Status Listener</h3>
+<h3 id="addOnTelepresenceStatusChangedListener">◆&nbsp;</span>Add Telepresence Status Listener</h3>
 <table>
   <tbody><tr>
   <td>
@@ -252,6 +252,74 @@ Below are the details regarding how to listen for user and telepresence status c
 </td></tr></table>
 </dd>
 </dl>
+<hr>
+
+<table><tr><td>
+<h3 id="addOnTelepresenceEventChangedListener">◆&nbsp;</span>Add Telepresence Event Listener</h3>
+<table>
+  <tbody><tr>
+  <td>
+      <table>
+        <tbody><tr>
+          <td>com.robotemi.sdk.Robot.addOnTelepresenceEventChangedListener</td>
+          <td>(</td>
+          <td>OnTelepresenceEventChangedListener&nbsp;</td>
+          <td><em>listener</em></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+        </tr>
+      </tbody></table>
+  </td>
+  <td>
+<span>void</span>  </td>
+  </tr>
+</tbody></table>
+<p>Use this method to add a listener for telepresence status changes. Through this listener you can listen to all incoming (start and end) and outgoing (start and end) events.</p>
+<dl><dt>Parameters</dt><dd>
+  <table>
+    <tbody><tr><td>listener</td><td>A listener object of type OnTelepresenceEventChangedListener that contains a void method onTelepresenceEventChanged(<a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#callEventModel">CallEventModel</a> callEventModel) which is triggered whenever there's a change to the telepresence event with an object that contains information on that object.</td></tr></tbody></table>
+  </dd>
+</dl>
+<dl><dt>Returns</dt><dd>void object</dd></dl>
+</td></tr></table>
+</dd>
+
+<hr>
+
+<table><tr><td>
+<h3 id="removeOnTelepresenceEventChangedListener">◆&nbsp;</span>Remove Telepresence Event Listener</h3>
+<table>
+  <tbody><tr>
+  <td>
+      <table>
+        <tbody><tr>
+          <td>com.robotemi.sdk.Robot.removeOnTelepresenceEventChangedListener</td>
+          <td>(</td>
+          <td>OnTelepresenceEventChangedListener&nbsp;</td>
+          <td><em>listener</em></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+        </tr>
+      </tbody></table>
+  </td>
+  <td>
+<span>void</span>  </td>
+  </tr>
+</tbody></table>
+<p>Use this method to remove a specific listener for temi telepresence event changes.</p>
+<dl><dt>Parameters</dt><dd>
+  <table>
+    <tbody><tr><td>listener</td><td>The OnTelepresenceEventChangedListener that you wish to remove from the list of telepresence status changes listeners registered</td></tr></tbody></table>
+  </dd>
+</dl>
+<dl><dt>Returns</dt><dd>void object</dd></dl>
+</td></tr></table>
+</dd>
+</dl>
 
 ***
 
@@ -304,11 +372,61 @@ Below are the details regarding models used in the methods above
 <tr><td colspan=2></td><td>)</td> <td colspan=2></td>    </tr>
   </tr>
 </table>
-<p>Object used to hold information regarding the state of the telepresence session</p>
+<p>Object used to hold information regarding the state of the telepresence session.</p>
 <dt>Attributes</dt><dd>
   <table>
     <tr><td>sessionId</td><td>String</td><td>Unique id for the telepresence call</td></tr>
 <tr><td>state</td><td>State</td><td>State is an enum which holds three values:<br><li>ENDED - A call has ended</li><li>DECLINED - A call attempt was declined by the other callee</li><li>STARTED - Call was accepted by the callee and has started</li></td></tr>
 </table>
   </dd></td></tr></table>
+
+<hr>
+
+<table>
+  <tr>
+    <td>
+      <h3 id="callEventModel">◆&nbsp;Call Event Model</h3>
+      <table>
+        <tr>
+          <td>com.robotemi.sdk.model.CallEventModel</td>
+          <td>(</td>
+          <td>String&nbsp;</td>
+          <td><em>sessionId</em></td>
+        <tr>
+    <td colspan=2>
+    <td>int</td>
+    <td><em>type</em></td>
+    <tr>
+      <td colspan=2></td><td>int</td>
+      <td colspan=2><em>state</em></td>
+    </tr>
+    <tr>
+      <td colspan=2></td><td>)</td>
+      <td colspan=2></td>
+    </tr>
+  </tr>
+</table>
+<p>Object used to hold information regarding the event of the telepresence session.</p>
+<dt>Attributes</dt><dd>
+  <table>
+    <tr><td>sessionId</td><td>String</td><td>Unique id for the telepresence call</td></tr>
+    <tr>
+      <td>type</td>
+      <td>int</td>
+      <td>
+        <li>CallEventModel.TYPE_INCOMING - Incoming Call</li>
+        <li>CallEventModel.TYPE_OUTGOING - Outgoing Call</li>
+      </td>
+    </tr>
+    <tr>
+      <td>state</td>
+      <td>int</td>
+      <td>
+        <li>CallEventModel.STATE_STARTED - Call Started</li>
+        <li>CallEventModel.STATE_ENDED - Call Ended</li>
+      </td>
+    </tr>
+</table>
+</dd></td></tr></table>
+
 </dl>

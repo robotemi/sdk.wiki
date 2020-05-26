@@ -7,13 +7,13 @@ temi的SDK为开发人员提供了使用、自定义和监听任何组件的工�
 1. 用 [speak](https://github.com/robotemi/sdk/wiki/Speech_chn#speak)([TtsRequest](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsRequest) ttsRequest)  方法并传递一个包含要播报的语音文本字符串变量的 [TtsRequest](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsRequest) 对象作为参数，来让temi说话。
 2. 用 [cancelAllTtsRequests()](https://github.com/robotemi/sdk/wiki/Speech_chn#cancelSpeak) 方法来取消 [TtsRequest](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsRequest) 请求对象。
 3. 用 [wakeup()](https://github.com/robotemi/sdk/wiki/Speech_chn#wakeup) 方法来触发唤醒。
-4. 用 [wakeWord()](https://github.com/robotemi/sdk/wiki/Speech_chn#wakeWord) 方法来获取temi的唤醒词。
+4. 用 [getWakeWord()](https://github.com/robotemi/sdk/wiki/Speech_chn#getWakeWord) 方法来获取temi的唤醒词。
 5. 用 [addTtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#addSpeechListener)([TtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsListener) ttsListener) 方法来添加一个可以监听TTS状态变化的 [TtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsListener) 监听器。
 6. 用 [removeTtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#removeSpeechListener)([TtsListener](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsListener) ttsListener) 方法来移除监听TTS状态变化的监听器。
 7. 用 [addWakeupWordListener](https://github.com/robotemi/sdk/wiki/Speech_chn#添加唤醒监听器)([WakeupWordListener](https://github.com/robotemi/sdk/wiki/Speech_chn#唤醒监听器) wakeupWordListener) 方法来添加一个可监听唤醒的 [WakeupWordListener](https://github.com/robotemi/sdk/wiki/Speech_chn#唤醒监听器) 监听器。
 8. 用 [removeWakeupWordListener](https://github.com/robotemi/sdk/wiki/Speech_chn#移除唤醒监听器)([WakeupWordListener](https://github.com/robotemi/sdk/wiki/Speech_chn#唤醒监听器) wakeupWordListener)  方法来移除监听唤醒的监听器。
-9. 用 [ASRListener](https://github.com/robotemi/sdk/wiki/Speech_chn#asrListener) to the [addAsrListener(ASRListener asrListener)](https://github.com/robotemi/sdk/wiki/Speech_chn#addAsrListener) 方法来添加一个可监听ASR结果的监听器。
-10. 用 [removeAsrListener(ASRListener asrListener)](https://github.com/robotemi/sdk/wiki/Speech_chn#removeAsrListener) 方法来移除对ASR结果的监听。
+9. 用 [AsRListener](https://github.com/robotemi/sdk/wiki/Speech_chn#asrListener) to the [addAsrListener(AsrListener asrListener)](https://github.com/robotemi/sdk/wiki/Speech_chn#addAsrListener) 方法来添加一个可监听ASR结果的监听器。
+10. 用 [removeAsrListener(AsrListener asrListener)](https://github.com/robotemi/sdk/wiki/Speech_chn#removeAsrListener) 方法来移除对ASR结果的监听。
 11. 用 [askQuestion(String question)](https://github.com/robotemi/sdk/wiki/Speech_chn#askQuestion) 方法来让temi主动说话，并会等待用户回答。
 12. 用 [finishConversation()](https://github.com/robotemi/sdk/wiki/Speech_chn#finishConversation) 方法来结束一个对话。
 ***
@@ -112,14 +112,14 @@ temi的SDK为开发人员提供了使用、自定义和监听任何组件的工�
 <table>
   <tr>
     <td width=10%>
-      <h3 id="wakeWord">◆&nbsp;</span>获取唤醒词</h3>
+      <h3 id="getWakeWord">◆&nbsp;</span>获取唤醒词</h3>
       <table>
         <tbody>
           <tr>
             <td>
               <table>
                 <tr>
-                  <td>com.robotemi.sdk.Robot.wakeupWord</td>
+                  <td>com.robotemi.sdk.Robot.getWakeupWord</td>
                   <td>(</td>
                   <td>)</td>
                 </tr>
