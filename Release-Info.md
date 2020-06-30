@@ -12,7 +12,7 @@
   </tr>
   <tr>
     <td>Launcher compatibility</td>
-    <td><b>TBD</b></td>
+    <td><b>13365</b></td>
   </tr>
   <tr>
     <td colspan="2"><b>Release notes</b></td>
