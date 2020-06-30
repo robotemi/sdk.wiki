@@ -6,7 +6,7 @@ Movement control or in the case of the SDK manual movement control, is essential
 2. To <b>turn by</b> by a specific degree use the method [turnBy()](https://github.com/robotemi/sdk/wiki/Movement#turnBy).
 3. To <b>tilt</b> temi's head to a specific angle use the method [tiltAngle()](https://github.com/robotemi/sdk/wiki/Movement#tiltAngle).
 4. To <b>tilt</b> temi's head to by a specific degree use the method [tiltBy()](https://github.com/robotemi/sdk/wiki/Movement#tiltBy).
-5. To <b>stop</b> all movement use the method [stopMovement()](https://github.com/robotemi/sdk/wiki/Movement#stopMovement)
+5. To <b>stop</b> all movement use the method [stopMovement()](https://github.com/robotemi/sdk/wiki/Movement#stopMovement).
 
 ***
 
