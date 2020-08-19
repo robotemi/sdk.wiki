@@ -16,6 +16,7 @@
 * [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode)
 * [Activity Stream] TBD
 * [Detection & Interaction](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction)
+* [Permissions](https://github.com/robotemi/sdk/wiki/permissions)
 
 ### 中文版
 ##### 概要
@@ -38,3 +39,4 @@
 * [Kiosk模式](https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn)
 * [活动] 待定
 * [用户检测与用户交互](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn)
+* [权限](https://github.com/robotemi/sdk/wiki/permissions_chn)
