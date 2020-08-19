@@ -7,7 +7,7 @@
 
 ##### Methods
 
-- [temi Permissions](https://github.com/robotemi/sdk/wiki/permissions)
+- [temi Permission](https://github.com/robotemi/sdk/wiki/permission)
 - [Request to be the selected Kiosk skill](https://github.com/robotemi/sdk/wiki/kiosk-mode#requestToBeKioskApp)
 - [Top movement status green badge(Enable/Disable, Get wheather it is enabled)]()
 - [Detection mode(Enable/Disable, Get wheather it is enabled, Set the max distance for detecting)]()
@@ -24,7 +24,7 @@
 - [Override default ASR]()
 
 ##### Interfaces
-- [temi permission request result callback](https://github.com/robotemi/sdk/wiki/permissions#onRequestPermissionResultListener)
+- [temi permission request result callback](https://github.com/robotemi/sdk/wiki/permission#onRequestPermissionResultListener)
 - [Distance from current position to locations changed listener]()
 - [Current position changed listener]()
 - [Sequence playing status changed listener]()

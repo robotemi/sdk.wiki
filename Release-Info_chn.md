@@ -7,7 +7,7 @@
 
 ##### 方法
 
-- [temi 权限机制（检查、请求权限）](https://github.com/robotemi/sdk/wiki/permissions_chn)
+- [temi 权限机制（检查、请求权限）](https://github.com/robotemi/sdk/wiki/permission_chn)
 - [请求成为选中的商店模式技能](https://github.com/robotemi/sdk/wiki/kiosk-mode_chn#requestToBeKioskApp)
 - [顶部移动状态徽章（开、关、获取其是否可用）]()
 - [用户检测模式（开、关、获取其是否可用、指定检测范围）]()
@@ -25,7 +25,7 @@
 
 ##### 接口
 
-- [temi 权限请求结果回调](https://github.com/robotemi/sdk/wiki/permissions_chn#onRequestPermissionResultListener)
+- [temi 权限请求结果回调](https://github.com/robotemi/sdk/wiki/permission_chn#onRequestPermissionResultListener)
 - [机器人当前距其他地点的距离变化监听器]()
 - [当前机器人位置坐标变化监听器]()
 - [导览播放的状态变化监听器]()
