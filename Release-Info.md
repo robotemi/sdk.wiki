@@ -155,4 +155,4 @@
 
 - [Get Battery Data](https://github.com/robotemi/sdk/wiki/Utils#getBatteryData)
 - [Get Robot Serial Number](https://github.com/robotemi/sdk/wiki/Utils#getSerialNumber)
-- [Stop Movent](https://github.com/robotemi/sdk/wiki/Movement#stopMovement)
+- [Stop Movement](https://github.com/robotemi/sdk/wiki/Movement#stopMovement)
