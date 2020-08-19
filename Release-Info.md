@@ -100,7 +100,7 @@
 ##### Interfaces
 
 - [Privacy mode status changed listener](https://github.com/robotemi/sdk/wiki/Utils#onPrivacyModeChangedListener)
--[User Interaction and Detection](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction)
+- [User Interaction and Detection](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction)
 - [Battery Status Listener](https://github.com/robotemi/sdk/wiki/Utils#addOnBatteryStatusChangedListener)
 - [ASR Listener](https://github.com/robotemi/sdk/wiki/Speech#addAsrListener)
 
