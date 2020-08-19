@@ -23,7 +23,9 @@
 |-|-|
 |[BatteryData](#batteryData)|电池数据|
 
-</br>  
+</br>
+
+## 方法
 
 ### <span id="getSerialNumber">获取序列号</span>
 用这个方法来获取 temi 的序列号。如果需要用一个唯一编号来标识你的temi，那么可以使用这个方法。
@@ -183,7 +185,7 @@
 
 </br>
 
-## 监听器
+## 接口
 以下是工具相关的监听器详细信息。
 
 ### <span id="OnBatteryStatusChangedListener">电池状态变化监听器</span>
@@ -195,7 +197,7 @@ package com.robotemi.sdk.listener;
 interface OnBatteryStatusChangedListener{};
 ```
 
-**回调方法**
+**抽象方法**
 
 - 参数
 
@@ -248,7 +250,7 @@ package com.robotemi.sdk.listener;
 interface OnPrivacyModeChangedListener {};
 ```
 
-**回调方法**
+**抽象方法**
 
 - 参数
 

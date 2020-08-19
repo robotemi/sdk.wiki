@@ -1,3 +1,37 @@
+### Version 0.10.70
+|Date|Launcher compatibility|
+|:-:|:-:|
+|July 31, 2020|**TBD**|
+
+#### What's new
+
+##### Methods
+- [temi Permissions](https://github.com/robotemi/sdk/wiki/permissions)
+- [Request to be the selected Kiosk skill]()
+- [Top movement status green badge(Enable/Disable, Get wheather it is enabled)]()
+- [Detection mode(Enable/Disable, Get wheather it is enabled, Set the max distance for detecting)]()
+- [Auto return(Enable/Disable, Get wheather it is enabled)]()
+- [Set/Get current volume]()
+- [Set/Get navigation obstacles safety level]()
+- [Set/Get go to speed level]()
+- [Start/Stop face recognition]()
+- [Get/Play sequences]()
+- [Go to position]()
+- [Get map data]()
+- [Trigger default NLU service]()
+- [Get wheather wake-up is enabled]()
+- [Override default ASR]()
+
+##### Interfaces
+- [temi permission request result callback](https://github.com/robotemi/sdk/wiki/permissions#onRequestPermissionResultListener)
+- [Distance from current position to locations changed listener]()
+- [Current position changed listener]()
+- [Sequence playing status changed listener]()
+- [Robot lifted listener]()
+- [Detection mode data(Distance, angle..) changed listener]()
+- [Face recognized listener]()
+- [temi SDK error callback]()
+
 <dl>
 
 <table>
@@ -12,7 +46,7 @@
   </tr>
   <tr>
     <td>Launcher compatibility</td>
-    <td><b>TBD</b></td>
+    <td><b>Supported from version 13365</b></td>
   </tr>
   <tr>
     <td colspan="2"><b>Release notes</b></td>

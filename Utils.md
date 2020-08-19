@@ -1,7 +1,7 @@
 ## Overview
 In this page we will outline all the SDK util API.
 
-|Return|Method|Description|
+|Returns|Method|Description|
 |-|-|-|
 |String|[getSerialNumber()](#getSerialNumber)|Get temi's **Serial Number** |
 |[BatteryData](#batteryData)|[getBatteryData()](#getBatteryData)|Get temis's **Battery** information |
@@ -19,16 +19,18 @@ In this page we will outline all the SDK util API.
 |[OnBatteryStatusChangedListener](#OnBatteryStatusChangedListener)| **Battery Data Status Changed** listener|
 |[OnPrivacyModeChangedListener](#OnPrivacyModeChangedListener)| **Privacy Mode Changed** listener|
 
-|Model|Desc|
+|Model|Description|
 |-|-|
 |[BatteryData](#batteryData)|Battery Data|
 
 </br>  
 
+## Methods
+
 ### <span id="getSerialNumber">Get Serial Number</span>
 Use this method to fetch temi's serial number. This method can be used if you need to use a unique identifier for your temi.
 
-- Return
+- Returns
 
   |Type|Description|
   |-|-|
@@ -45,7 +47,7 @@ Use this method to fetch temi's serial number. This method can be used if you ne
 ### <span id="getBatteryData">Get Battery Data</span>
 Use this method to manually request information on temi's battery. This information includes: Battery percentage and charging status.
 
-- Return
+- Returns
 
   |Type|Description|
   |-|-|
@@ -84,7 +86,7 @@ Use this method to manually request to hide temi's top bar
 ### <span id="getPrivacyMode">Is Privacy Mode On</getPrivacyMode>
 Use this method to get temi's privacy mode status.
 
-- Return
+- Returns
 
   |Type|Description|
   |-|-|
@@ -118,7 +120,7 @@ Use this method to set the status programmatically.
 ### <span id="isHardButtonsDiabled">Is Hard Buttons Disabled</span>
 Use this method to get whether the hardware button is currently disabled.
 
-- Return
+- Returns
 
   |Type|Description|
   |-|-|
@@ -152,7 +154,7 @@ Use this method to disable or enable hard buttons.
 ### <span id="getLauncherVersion">Get Launcher Version</span>
 Use this method to get the version of Launcher.
 
-- Return
+- Returns
 
   |Type|Description|
   |-|-|
@@ -169,7 +171,7 @@ Use this method to get the version of Launcher.
 ### <span id="getRoboxVersion">Get Robox Version</span>
 Use this method to get the version of Robox.
 
-- Return
+- Returns
 
   |Type|Description|
   |-|-|
@@ -195,11 +197,11 @@ package com.robotemi.sdk.listener;
 interface OnBatteryStatusChangedListener{};
 ```
 
-**Callback**
+**Abstract methods**
 
 - Parameters
 
-  |Parameter|Type|Description|
+  |Parameters|Type|Description|
   |-|-|-|
   |batteryData|[BatteryData](#batteryData)|BatteryData object containing temi's battery status information|
 
@@ -248,7 +250,7 @@ package com.robotemi.sdk.listener;
 interface OnPrivacyModeChangedListener {};
 ```
 
-**Callback**
+**Abstract methods**
 
 - Parameters
 
@@ -262,13 +264,13 @@ interface OnPrivacyModeChangedListener {};
   void onPrivacyModeChanged(boolean state);
   ```
 
-**Add Listener**
+**Method for adding listener**
 
 - Parameters
 
   |Parameter|Type|Description|
   |-|-|-|
-  |listener|OnPrivacyModeChangedListener|实现了此接口的类的实例|
+  |listener|OnPrivacyModeChangedListener|The object of the class implements this listener interface|
 
 - Prototype
 
@@ -276,13 +278,13 @@ interface OnPrivacyModeChangedListener {};
   void addOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener);
   ```
 
-**Remove Listener**
+**Method for removing listener**
 
 - Parameters
 
   |Parameter|Type|Description|
   |-|-|-|
-  |listener|OnPrivacyModeChangedListener|实现了此接口的类的实例|
+  |listener|OnPrivacyModeChangedListener|The object of the class implements this listener interface|
 
 - Prototype
 
