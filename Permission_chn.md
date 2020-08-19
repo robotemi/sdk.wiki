@@ -22,6 +22,7 @@
 ## 请求权限
 
 ### 向清单添加元数据权限声明
+
 在申请权限之前，技能必须在 **AndroidManifest.xml** 的 `<application>` 下添加 `<meta-data>` 来声明所需的权限。例如，想要修改系统设置的技能须添加以下代码：
 
 ``` xml
@@ -46,69 +47,67 @@
   ···
 </application>
 ```
-目前有的权限：</br>
 
-|权限|值|是否为商店模式权限|
-|-|-|:-:|
-|人脸识别|com.robotemi.permission.face_recognition|是|
-|地图|com.robotemi.permission.map|是|
-|系统设置|com.robotemi.permission.settings|是|
-|导览|com.robotemi.permission.sequence|是|
-
-**注：只有商店模式技能才可以请求商店模式权限。**
+查看[目前所有的权限](#currentPermissions)。
 
 ### 检查权限
+
 如果调用一些需要权限才能使用的接口，那么都每次必须检查是否具有该权限。因为用户可随时从 Launcher 中的 *设置 > 权限* 中撤销任何技能所具有的任何权限，例如撤销人脸识别：*设置 > 权限 > 人脸识别 > 你的技能 > 关闭*。
 
 #### 确定技能是否已获得权限
+
 如需检查用户是否已向你的技能授予特定的权限，请将改权限传入 [`Robot.getInstance().checkSelfPermission()`](#checkSelfPermission) 方法。根据你的技能是否具有相应的权限，此方法会返回 [`GRANTED`](#granted)或 [`DENIED`](#denied)。
 
 #### 请求权限
+
 如果你的技能还没有相关权限，有两种方式来获得权限，一种是在 *设置 > 权限 > 点击所需权限 > 打开你的技能对应的开关*；另一种方式是通过 temi SDK 的接口来请求权限，然后系统弹出的对话框，用户可在其中选择是否向你的技能授予特定的权限；这里主要介绍第二种方式。
 
 通过调用[`Robot.getInstance().requestPermissions()`](#requestPermissions)来弹出权限请求对话框。和 Android 中的动态[权限请求](https://developer.android.google.cn/training/permissions/requesting)类似，可以在权限请求过程中自行管理请求代码，并将此请求代码包含在你的[权限请求回调](#onRequestPermissionResultListener)逻辑中。
 
 #### 监听权限请求的授予结果
+
 和监听其他监听器一样来监听[权限请求回调](#onRequestPermissionResultListener)，可结合[权限请求](#requestPermissions)时传入的请求代码，待权限被用户授予后，可以在你的技能中继续你的操作或工作流。
 
 </br>
 
 ## 方法
 
-### <span id="checkSelfPermission">检查权限</span>
+### <span id="checkSelfPermission">checkSelfPermission()</span>
+
 用这个方法来检查你的技能是否拥有该权限。
 
-- 参数
+- **参数**
 
   |参数|类型|说明|
   |-|-|-|
   |permission|[Permission](#permission)|所要检查的权限对象|
 
-- 返回值
+- **返回值**
 
   |类型|说明|
   |-|-|
   |int|授权结果：</br> [`GRANTED`](#granted)：已授权<br> [`DENIED`](#denied)：未授权|
 
-- 原型
+- **原型**
 
   ``` java
   int checkSelfPermission(Permission permission);
   ```
 
-#  
+---
 
-### <span id="requestPermissions">请求权限</span>
+### <span id="requestPermissions">requestPermissions()</span>
+
 用这个方法来请求技能所需要的权限。
 
-- 参数
+- **参数**
 
   |参数|类型|说明|
   |-|-|-|
   |permissions|List\<[Permission](#permission)\>|需要请求的权限集合|
   |requestCode|int|特定于应用程序的请求代码，以报告给[OnRequestPermissionResultListener](#onRequestPermissionResultListener)的结果相匹配|
 
-- 原型
+- **原型**
 
   ``` java
   void requestPermissions(List<Permission> permissions);
@@ -118,7 +117,8 @@
 
 ## 接口
 
-### <span id="onRequestPermissionResultListener">权限请求结果监听器</span>
+### <span id="onRequestPermissionResultListener">OnRequestPermissionResultListener</span>
+
 可监听所请求权限的授予与否结果。在你的上下文中实现这个监听器接口，并重写接口中的方法以获取权限请求结果。
 
 ``` java
@@ -127,9 +127,9 @@ package com.robotemi.sdk.permission;
 interface OnRequestPermissionResultListener {};
 ```
 
-**抽象方法**
+#### 抽象方法
 
-- 参数
+- **参数**
 
   |参数|类型|说明|
   |-|-|-|
@@ -137,7 +137,7 @@ interface OnRequestPermissionResultListener {};
   |grantResult|int|权限的授予状态|
   |requestCode|int|从[requestPermissions()](#requestPermissions)传入的请求代码|
 
-- 原型
+- **原型**
 
   ``` java
   abstract void onRequestPermissionResult(Permission permission,
@@ -145,41 +145,53 @@ interface OnRequestPermissionResultListener {};
                                           int requestCode);
   ```
 
-**添加监听器的方法**
+#### 添加监听器的方法
 
-  - 参数
+- **参数**
 
-    |参数|类型|说明|
-    |-|-|-|
-    |listener|OnRequestPermissionResultListener|实现了此接口的类的实例|
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnRequestPermissionResultListener|实现了此接口的类的实例|
 
-  - 原型
+- **原型**
 
-    ``` java
-    void addOnRequestPermissionResultListener(OnRequestPermissionResultListener listener);
-    ```
+  ``` java
+  void addOnRequestPermissionResultListener(OnRequestPermissionResultListener listener);
+  ```
 
-**移除监听器的方法**
+#### 移除监听器的方法
 
-  - 参数
+- **参数**
 
-    |参数|类型|说明|
-    |-|-|-|
-    |listener|OnRequestPermissionResultListener|实现了此接口的类的实例|
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnRequestPermissionResultListener|实现了此接口的类的实例|
 
-  - 原型
+- **原型**
 
-    ``` java
-    void removeOnRequestPermissionResultListener(OnRequestPermissionResultListener listener);
-    ```
+  ``` java
+  void removeOnRequestPermissionResultListener(OnRequestPermissionResultListener listener);
+  ```
 
 </br>
 
 ## 模型
 以下是上述方法、接口中用到的数据模型。
 
-### <span id="permission">权限</span>
-枚举了目前 temi 所有的权限（人脸识别、地图、设置和导览）。
+### <span id="permission">Permission</span>
+
+<span id="currentPermissions">目前所有的权限</span>：</br>
+
+|权限|枚举值|值|是否为商店模式权限|
+|-|-|-|:-:|
+|人脸识别|FACE_RECOGNITION|com.robotemi.permission.face_recognition|是|
+|地图|MAP|com.robotemi.permission.map|是|
+|系统设置|SETTINGS|com.robotemi.permission.settings|是|
+|导览|SEQUENCE|com.robotemi.permission.sequence|是|
+
+***注：只有商店模式技能才可以请求商店模式权限。***
+
+#### 原型
 
 ``` java
 package com.robotemi.sdk.permission;
@@ -192,7 +204,7 @@ enum Permission {
 }
 ```
 
-**静态常量**
+##### 静态常量
 
 - <span id="granted">用户已授权</span>
 

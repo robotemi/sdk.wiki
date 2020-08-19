@@ -1,23 +1,30 @@
+# System Settings Related
+
 ## Overview
+
 In this page we will outline all the SDK util API.
 
-|Returns|Method|Description|
+|Return|Method|Description|
 |-|-|-|
-|String|[getSerialNumber()](#getSerialNumber)|Get temi's **Serial Number** |
-|[BatteryData](#batteryData)|[getBatteryData()](#getBatteryData)|Get temis's **Battery** information |
-|void|[showTopBar()](#showTopBar)|Show **Top Bar** |
-|void|[hideTopBar()](#hideTopBar)|Hide **Top Bar** |
-|boolean|[isHardButtonsDiabled()](#isHardButtonsDiabled)|Is **Hard Buttons** disabled |
-|void|[setHardButtonsDisabled(boolean disable)](#setHardButtonsDisabled)|Disable/Enable **Hard Buttons** |
-|boolean|[getPrivacyMode()](#getPrivacyMode)|Is **Privacy Mode** on|
-|void|[setPrivacyMode(boolean on)](#setPrivacyMode)|Turn on/off **Privacy Mode** |
-|String|[getLauncherVersion()](#getLauncherVersion)|Get the version of **Launcher** |
-|String|[getRoboxVersion()](#getRoboxVersion)|Get the version of **Robox** |
+|String|[getSerialNumber()](#getSerialNumber)|Get temi's Serial Number|
+|[BatteryData](#batteryData)|[getBatteryData()](#getBatteryData)|Get temis's Battery information |
+|void|[showTopBar()](#showTopBar)|Show Top Bar|
+|void|[hideTopBar()](#hideTopBar)|Hide Top Bar|
+|boolean|[isHardButtonsDiabled()](#isHardButtonsDiabled)|Is Hard Buttons disabled |
+|void|[setHardButtonsDisabled(boolean disable)](#setHardButtonsDisabled)|Disable/Enable Hard Buttons|
+|boolean|[getPrivacyMode()](#getPrivacyMode)|Is Privacy Mode on|
+|void|[setPrivacyMode(boolean on)](#setPrivacyMode)|Turn on/off Privacy Mode|
+|String|[getLauncherVersion()](#getLauncherVersion)|Get the version of Launcher|
+|String|[getRoboxVersion()](#getRoboxVersion)|Get the version of Robox|
+|void|[toggleWakeup()](#toggleWakeup)|Disable(Enable) wake-up|
+|boolean|[isWakeupDisabled()](#isWakeupDisabled)|Check is wake-up disabled|
+|void|[toggleNavigationBillboard()](#toggleNavigationBillboard)|Hide(show) billboard during go to|
+|boolean|[isNavigationBillboardDisabled()](#isBillboardDisabled)|Check is billboard invisible during go to|
 
 |Listener|Description|
 |-|-|
-|[OnBatteryStatusChangedListener](#OnBatteryStatusChangedListener)| **Battery Data Status Changed** listener|
-|[OnPrivacyModeChangedListener](#OnPrivacyModeChangedListener)| **Privacy Mode Changed** listener|
+|[OnBatteryStatusChangedListener](#OnBatteryStatusChangedListener)|Battery Data Status Changed listener|
+|[OnPrivacyModeChangedListener](#OnPrivacyModeChangedListener)|Privacy Mode Changed listener|
 
 |Model|Description|
 |-|-|
@@ -27,168 +34,364 @@ In this page we will outline all the SDK util API.
 
 ## Methods
 
-### <span id="getSerialNumber">Get Serial Number</span>
+### <span id="getSerialNumber">getSerialNumber()</span>
+
 Use this method to fetch temi's serial number. This method can be used if you need to use a unique identifier for your temi.
 
-- Returns
+- **Return**
 
   |Type|Description|
   |-|-|
   |String|temi's serial number|
 
-- Prototype
+- **Prototype**
 
   ``` java
   String getSerialNumber();
   ```
 
-#  
+- **Required permissions**
 
-### <span id="getBatteryData">Get Battery Data</span>
+  None.
+
+- **Support from**
+
+  0.10.43
+
+---
+
+### <span id="getBatteryData">getBatteryData()</span>
+
 Use this method to manually request information on temi's battery. This information includes: Battery percentage and charging status.
 
-- Returns
+- **Return**
 
   |Type|Description|
   |-|-|
   |[BatteryData](#batteryData)|Battery data|
 
-- Prototype
+- **Prototype**
 
   ``` java
   BatteryData getBatteryData();
   ```
 
-#  
+- **Required permissions**
 
-### <span id="showTopBar">Show Top Bar</span>
+  None.
+
+- **Support from**
+
+  0.10.43
+
+---
+
+### <span id="showTopBar">showTopBar()</span>
+
 Use this method to manually request to show temi's top bar.
 
-- Prototype
+- **Prototype**
 
   ``` java
   void showTopBar();
   ```
 
-#  
+- **Required permissions**
 
-### <span id="hideTopBar">Hide Top Bar</hideTopBar>
+  None.
+
+- **Support from**
+
+  0.10.43
+
+---
+
+### <span id="hideTopBar">hideTopBar()</span>
+
 Use this method to manually request to hide temi's top bar
 
-- Prototype
+- **Prototype**
 
   ``` java
   void hideTopBar();
   ```
 
-#  
+- **Required permissions**
 
-### <span id="getPrivacyMode">Is Privacy Mode On</getPrivacyMode>
+  None.
+
+- **Support from**
+
+  0.10.43
+
+---
+
+### <span id="getPrivacyMode">getPrivacyMode()</span>
+
 Use this method to get temi's privacy mode status.
 
-- Returns
+- **Return**
 
   |Type|Description|
   |-|-|
   |boolean|true if privacy mode is on, false otherwise|
 
-- Prototype
+- **Prototype**
 
   ``` java
   boolean getPrivacyMode();
   ```
 
-#  
+- **Required permissions**
 
-### <span id="setPrivacyMode">Turn On/Off Privacy Mode</span>
+  None.
+
+- **Support from**
+
+  0.10.53
+
+---
+
+### <span id="setPrivacyMode">setPrivacyMode()</span>
+
 Use this method to set the status programmatically.
 
-- Parameters
+- **Parameters**
 
   |Parameter|Type|Description|
   |-|-|-|
   |on|boolean|true to turn on privacy mode, false to turn off|
 
-- Prototype
+- **Prototype**
 
   ``` java
   void setPrivacyMode(boolean on);
   ```
 
-#  
+- **Required permissions**
 
-### <span id="isHardButtonsDiabled">Is Hard Buttons Disabled</span>
+  None.
+
+- **Support from**
+
+  0.10.53
+
+---
+
+### <span id="isHardButtonsDiabled">isHardButtonsDisabled()</span>
+
 Use this method to get whether the hardware button is currently disabled.
 
-- Returns
+- **Return**
 
   |Type|Description|
   |-|-|
   |boolean|true if hard buttons is disabled, false otherwise|
 
-- Prototype
+- **Prototype**
 
   ``` java
   boolean isHardButtonsDisabled();
   ```
 
-#  
+- **Required permissions**
 
-### <span id="setHardButtonsDisabled">Disable/Enable Hard Buttons</span>
+  None.
+
+- **Support from**
+
+  0.10.53
+
+---
+
+### <span id="setHardButtonsDisabled">setHardButtonsDisabled()</span>
+
 Use this method to disable or enable hard buttons.
 
-- Parameters
+- **Parameters**
 
   |Parameter|Type|Description|
   |-|-|-|
   |disable|boolean|true to disable the hard buttons, false to enable hard buttons|
 
-- Prototype
+- **Prototype**
 
   ``` java
   void setHardButtonsDisabled(boolean disable);
   ```
 
-#  
+- **Required permissions**
 
-### <span id="getLauncherVersion">Get Launcher Version</span>
+  Selected Kiosk, Settings
+
+- **Support from**
+
+  0.10.53
+
+---
+
+### <span id="getLauncherVersion">getLauncherVersion()</span>
+
 Use this method to get the version of Launcher.
 
-- Returns
+- **Return**
 
   |Type|Description|
   |-|-|
   |String|The version of Launcher|
 
-- Prototype
+- **Prototype**
 
   ``` java
   String getLauncherVersion();
   ```
 
-#  
+- **Required permissions**
 
-### <span id="getRoboxVersion">Get Robox Version</span>
+  None.
+
+- **Support from**
+
+  0.10.65
+
+---
+
+### <span id="getRoboxVersion">getRoboxVersion()</span>
+
 Use this method to get the version of Robox.
 
-- Returns
+- **Return**
 
   |Type|Description|
   |-|-|
   |String|The version of Robox|
 
-- Prototype
+- **Prototype**
 
   ``` java
   String getRoboxVersion();
   ```
 
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.65
+  
+---
+
+### <span id="toggleWakeup">toggleWakeup()</span>
+
+In kiosk mode you have the option of toggling the wakeup trigger on and off to your liking.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |disabled|boolean|Set true(false) to disable(enable)|
+
+- **Prototype**
+
+  ``` java
+  void toggleWakeup(boolean disabled);
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Settings
+
+- **Support from**
+
+  0.10.44
+
+---
+
+### <span id="isWakeupDisabled">isWakeupDisabled()</span>
+
+Check wheather wake-up is disabled.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |boolean|true(false) means disabled(enabled)|
+
+- **Prototype**
+
+  ``` java
+  boolean isWakeupDisabled();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.70
+
+---
+
+### <span id="toggleBillboard">toggleBillboard()</span>
+
+In kiosk mode you have the option of toggling the visibility of the navigation billboard when you perform goTo commands.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |disabled|boolean|Set true(false) to hide(show)|
+
+- **Prototype**
+
+  ``` java
+  void toggleNavigationBillboard(boolean disabled);
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Settings
+
+- **Support from**
+
+  0.10.44
+
+---
+
+### <span id="isBillboardDisabled">isNavigationBillboardDisabled()</span>
+
+Check wheather navigation billboard is invisible.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |boolean|true(false) means invisible(visible)|
+
+- **Prototype**
+
+  ``` java
+  boolean isNavigationBillboardDisabled();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.70
+
 </br>
 
 ## Listeners
+
 Below are details regarding utils listeners.
 
-### <span id="OnBatteryStatusChangedListener">Battery Status Listener</span>
+### <span id="OnBatteryStatusChangedListener">OnBatteryStatusChangedListener</span>
+
 This listener will listen to the status of battery data changed. Set your context to implement this listener and add the override method to get the battery status changes.
 
 ``` java
@@ -197,51 +400,52 @@ package com.robotemi.sdk.listener;
 interface OnBatteryStatusChangedListener{};
 ```
 
-**Abstract methods**
+#### Abstract methods
 
-- Parameters
+- **Parameters**
 
   |Parameters|Type|Description|
   |-|-|-|
   |batteryData|[BatteryData](#batteryData)|BatteryData object containing temi's battery status information|
 
-- Prototype
+- **Prototype**
 
   ``` java
   void onBatteryStatusChanged(BatteryData batteryData);
   ```
 
-**Add Listener**
+#### Method for adding listener
 
-- Parameters
+- **Parameters**
 
   |Parameter|Type|Description|
   |-|-|-|
   |listener|OnBatteryStatusChangedListener|The object of the class implements this listener interface|
 
-- Prototype
+- **Prototype**
 
   ``` java
   void addOnBatteryStatusChangedListener(OnBatteryStatusChangedListener listener);
   ```
 
-**Remove Listener**
+#### Method for removing listener
 
-- Parameters
+- **Parameters**
 
   |Parameter|Type|Description|
   |-|-|-|
   |listener|OnBatteryStatusChangedListener|The object of the class implements this listener interface|
 
-- Prototype
+- **Prototype**
 
   ``` java
   void removeOnBatteryStatusChangedListener(OnBatteryStatusChangedListener listener);
   ```
 
-#  
+---
 
-### <span id="OnPrivacyModeChangedListener">Privacy Mode Listener</span>
+### <span id="OnPrivacyModeChangedListener">OnPrivacyModeChangedListener</span>
+
 This listener will listen to the status of privacy mode changed. Set your context to implement this listener and add the override method to get the privacy mode state changes.
 
 ``` java
@@ -250,43 +454,43 @@ package com.robotemi.sdk.listener;
 interface OnPrivacyModeChangedListener {};
 ```
 
-**Abstract methods**
+#### Abstract methods
 
-- Parameters
+- **Parameters**
 
   |Parameter|Type|Description|
   |-|-|-|
   |state|boolean|state will be true if privacy mode is on else flase|
 
-- Prototype
+- **Prototype**
 
   ``` java
   void onPrivacyModeChanged(boolean state);
   ```
 
-**Method for adding listener**
+#### Method for removing listener
 
-- Parameters
+- **Parameters**
 
   |Parameter|Type|Description|
   |-|-|-|
   |listener|OnPrivacyModeChangedListener|The object of the class implements this listener interface|
 
-- Prototype
+- **Prototype**
 
   ``` java
   void addOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener);
   ```
 
-**Method for removing listener**
+#### Method for removing listener
 
-- Parameters
+- **Parameters**
 
   |Parameter|Type|Description|
   |-|-|-|
   |listener|OnPrivacyModeChangedListener|The object of the class implements this listener interface|
 
-- Prototype
+- **Prototype**
 
   ``` java
   void removeOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener);
@@ -295,9 +499,11 @@ interface OnPrivacyModeChangedListener {};
 </br>
 
 ## Models
+
 Below are the list of models used in the utils methods
 
-### <span id="batteryData">Battery Data</span>
+### <span id="batteryData">BatteryData</span>
+
 Object used to hold information regarding temi's battery.
 
 ``` java
@@ -306,7 +512,7 @@ package com.robotemi.sdk;
 class BatteryData {};
 ```
 
-**Attributes**
+#### Attributes
 
 |Attribute|Type|Description|
 |-|-|-|

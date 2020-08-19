@@ -1,23 +1,30 @@
+# 系统设置相关
+
 ## 概要
+
 在这一页，我们将会概述 SDK 中所有的 Util 相关的API。
 
 |返回值|方法|说明|
 |-|-|-|
-|String|[getSerialNumber()](#getSerialNumber)|获取 **序列号** |
-|[BatteryData](#batteryData)|[getBatteryData()](#getBatteryData)|获取 **电池数据** |
-|void|[showTopBar()](#showTopBar)|显示 **顶部栏** |
-|void|[hideTopBar()](#hideTopBar)|隐藏 **顶部栏** |
-|boolean|[isHardButtonsDiabled()](#isHardButtonsDiabled)|获取 **硬件按钮** 是否被禁用 |
-|void|[setHardButtonsDisabled(boolean disable)](#setHardButtonsDisabled)|禁用（启用）**硬件按钮** |
-|boolean|[getPrivacyMode()](#getPrivacyMode)|获取 **隐私模式** 是否开启|
-|void|[setPrivacyMode(boolean on)](#setPrivacyMode)|开启（关闭） **隐私模式** |
-|String|[getLauncherVersion()](#getLauncherVersion)|获取 **Launcher** 版本|
-|String|[getRoboxVersion()](#getRoboxVersion)|获取 **Robox** 版本|
+|String|[getSerialNumber()](#getSerialNumber)|获取序列号|
+|[BatteryData](#batteryData)|[getBatteryData()](#getBatteryData)|获取电池数据 |
+|void|[showTopBar()](#showTopBar)|显示顶部栏 |
+|void|[hideTopBar()](#hideTopBar)|隐藏顶部栏 |
+|boolean|[isHardButtonsDiabled()](#isHardButtonsDiabled)|获取硬件按钮是否被禁用 |
+|void|[setHardButtonsDisabled(boolean disable)](#setHardButtonsDisabled)|禁用（启用）硬件按钮|
+|boolean|[getPrivacyMode()](#getPrivacyMode)|查看隐私模式是否开启|
+|void|[setPrivacyMode(boolean on)](#setPrivacyMode)|开启（关闭）隐私模式|
+|String|[getLauncherVersion()](#getLauncherVersion)|获取Launcher版本|
+|String|[getRoboxVersion()](#getRoboxVersion)|获取Robox版本|
+|void|[toggleWakeup()](#toggleWakeup)|禁用（启用）唤醒|
+|boolean|[isWakeupDisabled()](#isWakeupDisabled)|查看唤醒是否被禁用|
+|void|[toggleNavigationBillboard()](#toggleNavigationBillboard)|禁用（启用）go to 显示的大字|
+|boolean|[isNavigationBillboardDisabled()](#isBillboardDisabled)|查看 go to 时是否会显示大字|
 
 |监听器|说明|
 |-|-|
-|[OnBatteryStatusChangedListener](#OnBatteryStatusChangedListener)| **电池状态变化** 监听器|
-|[OnPrivacyModeChangedListener](#OnPrivacyModeChangedListener)| **隐私模式状态变化**监听器|
+|[OnBatteryStatusChangedListener](#OnBatteryStatusChangedListener)|电池状态变化监听器|
+|[OnPrivacyModeChangedListener](#OnPrivacyModeChangedListener)|隐私模式状态变化监听器|
 
 |模型|说明|
 |-|-|
@@ -27,168 +34,354 @@
 
 ## 方法
 
-### <span id="getSerialNumber">获取序列号</span>
+### <span id="getSerialNumber">getSerialNumber()</span>
+
 用这个方法来获取 temi 的序列号。如果需要用一个唯一编号来标识你的temi，那么可以使用这个方法。
 
-- 返回值
+- **返回值**
 
   |类型|说明|
   |-|-|
   |String|temi 的序列号|
 
-- 原型
+- **原型**
 
   ``` java
   String getSerialNumber();
   ```
 
-#  
+- **所需权限**
 
-### <span id="getBatteryData">获取电池数据</span>
+  无。
+
+- **最小支持版本**
+
+  0.10.43
+
+---
+
+### <span id="getBatteryData">getBatteryData()</span>
+
 用这个方法可以请求获取temi的电池相关信息，信息包括剩余电量的百分比以及充电状态。
 
-- 返回值
+- **返回值**
 
   |类型|说明|
   |-|-|
   |[BatteryData](#batteryData)|电池数据|
 
-- 原型
+- **原型**
 
   ``` java
   BatteryData getBatteryData();
   ```
 
-#  
+- **所需权限**
 
-### <span id="showTopBar">显示顶部栏</span>
+  无。
+
+- **最小支持版本**
+
+  0.10.43
+
+---
+
+### <span id="showTopBar">showTopBar()</span>
+
 用这个方法来显示 Launcher 的顶部栏。
 
-- 原型
+- **原型**
 
   ``` java
   void showTopBar();
   ```
 
-#  
+- **所需权限**
 
-### <span id="hideTopBar">隐藏顶部栏</hideTopBar>
+  无。
+
+- **最小支持版本**
+
+  0.10.43
+
+---
+
+### <span id="hideTopBar">hideTopBar()</span>
+
 用这个方法可以隐藏 Launcher 的顶部栏。
 
-- 原型
+- **原型**
 
   ``` java
   void hideTopBar();
   ```
 
-#  
+- **所需权限**
 
-### <span id="getPrivacyMode">获取隐私模式是否开启</getPrivacyMode>
+  无。
+
+- **最小支持版本**
+
+  0.10.43
+
+---
+
+### <span id="getPrivacyMode">getPrivacyMode()</span>
+
 通过这个方法来获取隐私模式当前是否开启。
 
-- 返回值
+- **返回值**
 
   |类型|说明|
   |-|-|
   |boolean|是否已开启隐私模式，true 表示隐私模式已开启，false 表示已关闭|
 
-- 原型
+- **原型**
 
   ``` java
   boolean getPrivacyMode();
   ```
 
-#  
+- **所需权限**
 
-### <span id="setPrivacyMode">开启或关闭隐私模式</span>
+  无。
+
+- **最小支持版本**
+
+  0.10.53
+
+---
+
+### <span id="setPrivacyMode">setPrivacyMode()</span>
+
 通过这个方法来开启或关闭隐私模式。
 
-- 参数
+- **参数**
 
   |参数|类型|说明|
   |-|-|-|
   |on|boolean|开启或关闭隐私模式，true 表示开启隐私模式，false 表示关闭|
 
-- 原型
+- **原型**
 
   ``` java
   void setPrivacyMode(boolean on);
   ```
 
-#  
+- **所需权限**
 
-### <span id="isHardButtonsDiabled">获取硬件按钮是否被禁用</span>
+  作为选中的Kiosk、设置
+
+- **最小支持版本**
+
+  0.10.53
+
+---
+
+### <span id="isHardButtonsDiabled">isHardButtonsDisabled()</span>
+
 通过这个方法来获取硬件按钮当前是否被禁用。
 
-- 返回值
+- **返回值**
 
   |类型|说明|
   |-|-|
   |boolean|是否已禁用硬件按钮，true 表示硬件按钮已禁用，false 表示未禁用|
 
-- 原型
+- **原型**
 
   ``` java
   boolean isHardButtonsDisabled();
   ```
 
-#  
+- **所需权限**
 
-### <span id="setHardButtonsDisabled">禁用或开启硬件按钮</span>
+  无。
+
+- **最小支持版本**
+
+  0.10.53
+
+---
+
+### <span id="setHardButtonsDisabled">setHardButtonsDisabled()</span>
+
 通过这个方法来禁用或启用硬件按钮。
 
-- 参数
+- **参数**
 
   |参数|类型|说明|
   |-|-|-|
   |disable|boolean|禁用或启用硬件按钮，**true** 表示禁用，**false** 表示启用|
 
-- 原型
+- **原型**
 
   ``` java
   void setHardButtonsDisabled(boolean disable);
   ```
 
-#  
+---
 
-### <span id="getLauncherVersion">获取 Launcher 版本</span>
+### <span id="getLauncherVersion">getLauncherVersion()</span>
+
 用这个方法来获取 Launcher 的版本。
 
-- 返回值
+- **返回值**
 
   |类型|说明|
   |-|-|
   |String|Launcher 的版本|
 
-- 原型
+- **原型**
 
   ``` java
   String getLauncherVersion();
   ```
 
-#  
+- **所需权限**
 
-### <span id="getRoboxVersion">获取 Robox 版本</span>
+  无。
+
+- **最小支持版本**
+
+  0.10.65
+
+---
+
+### <span id="getRoboxVersion">getRoboxVersion()</span>
+
 用这个方法来获取 Robox 的版本。
 
-- 返回值
+- **返回值**
 
   |类型|说明|
   |-|-|
   |String|Robox 的版本|
 
-- 原型
+- **原型**
 
   ``` java
   String getRoboxVersion();
   ```
 
-</br>
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.65
+
+---
+
+### <span id="toggleWakeup">toggleWakeup()</span>
+
+在Kiosk模式下你可以根据自己的喜好选择开启或者禁用唤醒。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |disabled|boolean|true禁用唤醒，false启用。|
+
+- **原型**
+
+  ``` java
+  void toggleWakeup(boolean disabled);
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk、设置
+
+- **最小支持版本**
+
+  0.10.44
+
+---
+
+### <span id="isWakeupDisabled">isWakeupDisabled()</span>
+
+查看唤醒是否被禁用。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |boolean|true: 禁用，false：启用|
+
+- **原型**
+
+  ``` java
+  boolean isWakeupDisabled();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.70
+
+---
+
+### <span id="toggleNavigationBillboard">toggleNavigationBillboard()</span>
+
+在Kiosk模式下，你可以选择在执行goTo命令时切换大字提示（正在前往xxx地点）的可见性。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |disabled|boolean|传入true（false）隐藏（显示）大字|
+
+- **原型**
+
+  ``` java
+  void toggleNavigationBillboard(boolean disabled);
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk、设置
+
+- **最小支持版本**
+
+  0.10.44
+
+---
+
+### <span id="isBillboardDisabled">isNavigationBillboardDisabled()</span>
+
+查看 go to 导航时大字是否可见。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |boolean|true（false）表示大字不可见（可见）|
+
+- **原型**
+
+  ``` java
+  boolean isNavigationBillboardDisabled();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.70
 
 ## 接口
+
 以下是工具相关的监听器详细信息。
 
-### <span id="OnBatteryStatusChangedListener">电池状态变化监听器</span>
+### <span id="OnBatteryStatusChangedListener">OnBatteryStatusChangedListener</span>
+
 可监听电池电量、充电状态的变化。在你的上下文中实现这个监听器接口，并重写接口中的方法以获取电池状态变化信息。
 
 ``` java
@@ -197,51 +390,52 @@ package com.robotemi.sdk.listener;
 interface OnBatteryStatusChangedListener{};
 ```
 
-**抽象方法**
+#### 抽象方法
 
-- 参数
+- **参数**
 
   |参数|类型|说明|
   |-|-|-|
   |batteryData|[BatteryData](#batteryData)|电池数据发生变化后的对象|
 
-- 原型
+- **原型**
 
   ``` java
   void onBatteryStatusChanged(BatteryData batteryData);
   ```
 
-**添加监听的方法**
+#### 添加监听的方法
 
-- 参数
+- **参数**
 
   |参数|类型|说明|
   |-|-|-|
   |listener|OnBatteryStatusChangedListener|实现了此接口的类的实例|
 
-- 原型
+- **原型**
 
   ``` java
   void addOnBatteryStatusChangedListener(OnBatteryStatusChangedListener listener);
   ```
 
-**移除监听的方法**
+#### 移除监听的方法
 
-- 参数
+- **参数**
 
   |参数|类型|说明|
   |-|-|-|
   |listener|OnBatteryStatusChangedListener|实现了此接口的类的实例|
 
-- 原型
+- **原型**
 
   ``` java
   void removeOnBatteryStatusChangedListener(OnBatteryStatusChangedListener listener);
   ```
 
-#  
+---
 
-### <span id="OnPrivacyModeChangedListener">隐私模式状态变化监听器</span>
+### <span id="OnPrivacyModeChangedListener">OnPrivacyModeChangedListener</span>
+
 可监听隐私模式开关状态的变化。在你的上下文中实现这个监听器接口，并重写接口中的方法以获取隐私模式状态变化。
 
 ``` java
@@ -250,54 +444,54 @@ package com.robotemi.sdk.listener;
 interface OnPrivacyModeChangedListener {};
 ```
 
-**抽象方法**
+#### 抽象方法
 
-- 参数
+- **参数**
 
   |参数|类型|说明|
   |-|-|-|
   |state|boolean|隐私模式是否开启，true 为已开启，false 为已关闭|
 
-- 原型
+- **原型**
 
   ``` java
   void onPrivacyModeChanged(boolean state);
   ```
 
-**添加监听的方法**
+#### 添加监听的方法
 
-- 参数
+- **参数**
 
   |参数|类型|说明|
   |-|-|-|
   |listener|OnPrivacyModeChangedListener|实现了此接口的类的实例|
 
-- 原型
+- **原型**
 
   ``` java
   void addOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener);
   ```
 
-**移除监听的方法**
+#### 移除监听的方法
 
-- 参数
+- **参数**
 
   |参数|类型|说明|
   |-|-|-|
   |listener|OnPrivacyModeChangedListener|实现了此接口的类的实例|
 
-- 原型
+- **原型**
 
   ``` java
   void removeOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener);
   ```
 
-</br>
-
 ## 模型
+
 以下是上述方法中用到的数据模型。
 
-### <span id="batteryData">电池数据</span>
+### <span id="batteryData">BatteryData</span>
+
 用于保存电池相关的信息的类。
 
 ``` java
@@ -306,7 +500,7 @@ package com.robotemi.sdk;
 class BatteryData {};
 ```
 
-**属性**
+#### 属性
 
 |属性|类型|说明|
 |-|-|-|
