@@ -106,7 +106,12 @@
 
 ##### Note
 
-- There is no distinction between Chinese and English Launchers in using temi SDK from 0.10.53 version. That is, the same SDK can be used for Chinese and English robots. The integration mode is as follow: `implementation 'com.robotemi:sdk:0.10.53'`
+- There is no distinction between Chinese and English Launchers in using temi SDK from 0.10.53 version. That is, the same SDK can be used for Chinese and English robots. The integration mode is as follow:
+
+  ``` groovy
+  implementation 'com.robotemi:sdk:0.10.53'
+  ```
+  
 - Welcoming Mode Listeners that were released in previous SDK versions are now replaced with User Detection & Interaction listeners. This is to provide more feedback on temi's state machines and more flexibility for development.
 
 ---
