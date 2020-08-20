@@ -20,6 +20,16 @@ In this page we will outline all the SDK util API.
 |boolean|[isWakeupDisabled()](#isWakeupDisabled)|Check is wake-up disabled|
 |void|[toggleNavigationBillboard()](#toggleNavigationBillboard)|Hide(show) billboard during go to|
 |boolean|[isNavigationBillboardDisabled()](#isBillboardDisabled)|Check is billboard invisible during go to|
+|void|[setTopBadgeEnabled(boolean enabled)](#setTopBadgeEnabled)|Enable(Disable) top badge|
+|boolean|[isTopBadgeEnabled()](#isTopBadgeEnabled)|Check is top badge enabled|
+|void|[setAutoReturnOn(boolean on)](#setAutoReturnOn)|Turn on(off) auto-return|
+|boolean|[isAutoReturnOn()](#isAutoReturnOn)|Check is auto-return on|
+|void|[setVolume(int volume)](#setVolume)|Set system volume|
+|int|[getVolume()](#getVolume)|Get system volume|
+|void|[setNavigationSafety(SafetyLevel level)](#setNavigationSafety)|Set obstacles avoidance sensitivity level of navigation|
+|[SafetyLevel](#safetyLevel)|[getNavigationSafetyLevel()](#getNavigationSafetyLevel)|Get obstacles avoidance sensitivity level of navigation|
+|void|[setGoToSpeed(SpeedLevel level)](#setGoTOSpeed)|Set speed level of go-to|
+|[SpeedLevel](#speedLevel)|[getGoToSpeed()](#getGoToSpeed)|Get speed level of go-to|
 
 |Listener|Description|
 |-|-|
@@ -29,6 +39,8 @@ In this page we will outline all the SDK util API.
 |Model|Description|
 |-|-|
 |[BatteryData](#batteryData)|Battery Data|
+|[SafetyLevel](#safetyLevel)|Obstacles avoidance sensitivity level|
+|[SpeedLevel](#speedLevel)|Go to speed level|
 
 </br>  
 
@@ -384,7 +396,265 @@ Check wheather navigation billboard is invisible.
 
   0.10.70
 
-</br>
+---
+
+### <span id="setTopBadgeEnabled">setTopBadgeEnabled()</span>
+
+Enable(Disable) top green badge. When badge is enabled, the movement status will be displayed in the top badge in real time when following, navigating, etc.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |enabled|boolean|Set true(false) to enable(disable) top badge|
+
+- **Prototype**
+
+  ``` java
+  void setTopBadgeEnabled(boolean enabled);
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Settings
+
+- **Support from**
+
+  0.10.70
+
+---
+
+### <span id="isTopBadgeEnabled">isTopBadgeEnabled()</span>
+
+Check wheather top badge is enabled. Enabled is as the default.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |boolean|true(false) means enabled(disabled)|
+
+- **Prototype**
+
+  ``` java
+  boolean isTopBadgeEnabled();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.70
+
+---
+
+### <span id="setAutoReturnOn">setAutoReturnOn()</span>
+
+Enable(disable) auto return. With Auto Return ON, temi will return to one of your locations after a predefined amount of time. How to set up in Launcher: *Settings > General > Auto Return > Duration or Locations*.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |on|boolean|Set true(false) to turn on(off) auto return|
+
+- **Prototype**
+
+  ``` java
+  void setAutoReturnOn(boolean on);
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Settings
+
+- **Support from**
+
+  0.10.70
+
+---
+
+### <span id="isAutoReturnOn">isAutoReturnOn()</span>
+
+Check wheather auto return is on. On is as the default.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |boolean|ture(false) means auto return is on(off)|
+
+- **Prototype**
+
+  ``` java
+  boolean isAutoReturnOn();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.70
+
+---
+
+### <span id="setVolume">setVolume()</span>
+
+Set the volume of system, the value range is 0-10. In the system, you can adjust the volume by touching the "+" and "-" buttons at the top of head, or by sliding up from the bottom edge of the screen to pop up the volume and brightness adjustment sliders, and sliding the volume adjustment slider left and right to adjust the volume.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |volume|int|volume|
+
+- **Prototype**
+
+  ``` java
+  void setVolume(int volume);
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Settings
+
+- **Support from**
+
+  0.10.70
+
+---
+
+### <span id="getVolume">getVolume()</span>
+
+Get the current system volume, the range is 0-10.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|Current volume|
+
+- **Prototype**
+
+  ``` java
+  int getVolume();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.70
+
+---
+
+### <span id="setNavigationSafety">setNavigationSafety()</span>
+
+Set the sensitivity level of obstacle avoidance during navigation. How to set in Launcher: *Settings > Navigation > Obstacle avoidance sensitivity*.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |level|[SafetyLevel](#safetyLevel)|Obstacle avoidance sensitivity level|
+
+- **Prototype**
+
+  ``` java
+  void setNavigationSafety(SafetyLevel level);
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Settings
+
+- **Support from**
+
+  0.10.70
+
+---
+
+### <span id="getNavigationSafety">getNavigationSafety()</span>
+
+Get current
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |[SafetyLevel](#safetyLevel)|Current obstacle avoidance sensitivity level|
+
+- **Prototype**
+
+  ``` java
+  SafetyLevel getNavigationSafety();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.70
+
+---
+
+### <span id="setGoToSpeed">setGoToSpeed()</span>
+
+Set speed level of go to. How to set in Launcher: *Launcher > Navigation > “Go To” configuration > Speed Control*.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |level|[SpeedLevel](#speedLevel)|Speed level|
+
+- **Prototype**
+
+  ``` java
+  void setGoToSpeed(SpeedLevel level);
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Settings
+
+- **Support from**
+
+  0.10.70
+
+---
+
+### <span id="getGoToSpeed">getGoToSpeed()</span>
+
+Get the speed level of go to.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |[SpeedLevel](#speedLevel)|Current speed level of go to|
+
+- **Prototype**
+
+  ``` java
+  SpeedLevel getGoToSpeed();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.70
 
 ## Listeners
 
@@ -397,7 +667,7 @@ This listener will listen to the status of battery data changed. Set your contex
 ``` java
 package com.robotemi.sdk.listener;
 
-interface OnBatteryStatusChangedListener{};
+interface OnBatteryStatusChangedListener {};
 ```
 
 #### Abstract methods
@@ -518,3 +788,38 @@ class BatteryData {};
 |-|-|-|
 |level|int|Battery level in percentage 1-100%|
 |isCharging|boolean|true if temi is charging else false|
+
+---
+
+### <span id="safetyLevel">SafetyLevel</span>
+
+Sensitivity level of obstacle avoidance during navigation.
+
+#### Prototype
+
+``` java
+package com.robotemi.navigation.model;
+
+enum SafetyLevel {
+   HIGH,
+   MEDIUM
+}
+```
+
+---
+
+### <span id="speedLevel">SpeedLevel</span>
+
+Speed level of go to.
+
+#### Prototype
+
+``` java
+package com.robotemi.navigation.model;
+
+enum SafetyLevel {
+   HIGH,
+   MEDIUM,
+   SLOW
+}
+```

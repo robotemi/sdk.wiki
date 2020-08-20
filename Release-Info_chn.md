@@ -9,30 +9,30 @@
 
 - [temi 权限机制（检查、请求权限）](https://github.com/robotemi/sdk/wiki/permission_chn)
 - [请求成为选中的商店模式技能](https://github.com/robotemi/sdk/wiki/kiosk-mode_chn#requestToBeKioskApp)
-- [顶部移动状态徽章（开、关、获取其是否可用）]()
-- [用户检测模式（开、关、获取其是否可用、指定检测范围）]()
-- [自主返回（开、关、获取其是否可用）]()
-- [设置、获取当前音量]()
-- [设置、获取导航避障安全等级]()
-- [设置、获取导航速度等级]()
-- [开启、关闭人脸识别]()
-- [获取、播放导览]()
-- [前往某个坐标]()
-- [获取地图数据]()
-- [触发系统默认的自然语言理解]()
-- [判断当前唤醒是否可用]()
-- [覆盖原语音识别（ASR）]()
+- [顶部移动状态徽章（开、关、获取其是否可用）](https://github.com/robotemi/sdk/wiki/Utils_chn#setTopBadgeEnabled)
+- 用户检测模式（开、关、获取其是否可用、指定检测范围）
+- [自主返回（开、关、获取其是否可用）](https://github.com/robotemi/sdk/wiki/Utils_chn#setAutoReturnOn)
+- [设置、获取当前音量](https://github.com/robotemi/sdk/wiki/Utils_chn#setVolume)
+- [设置、获取导航避障安全等级](https://github.com/robotemi/sdk/wiki/Utils_chn#setNavigationSafetyLevel)
+- [设置、获取导航速度等级](https://github.com/robotemi/sdk/wiki/Utils_chn#setGoToSpeed)
+- 开启、关闭人脸识别
+- 获取、播放导览
+- 前往某个坐标
+- 获取地图数据
+- 触发系统默认的自然语言理解
+- [查看当前唤醒是否可用](https://github.com/robotemi/sdk/wiki/Utils_chn#isWakeupDisabled)
+- 覆盖原语音识别（ASR）
 
 ##### 接口
 
 - [temi 权限请求结果回调](https://github.com/robotemi/sdk/wiki/permission_chn#onRequestPermissionResultListener)
-- [机器人当前距其他地点的距离变化监听器]()
-- [当前机器人位置坐标变化监听器]()
-- [导览播放的状态变化监听器]()
-- [机器人是否被抬起监听器]()
-- [用户检测模式的数据（距离、角度等）变化监听器]()
-- [人脸识别监听器]()
-- [temi SDK 错误信息回调]()
+- 机器人当前距其他地点的距离变化监听器
+- 当前机器人位置坐标变化监听器
+- 导览播放的状态变化监听器
+- 机器人是否被抬起监听器
+- 用户检测模式的数据（距离、角度等）变化监听器
+- 人脸识别监听器
+- temi SDK 错误信息回调
 
 ---
 
@@ -139,8 +139,8 @@
 ##### 方法
 
 - [Kiosk模式](https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn)
-- [禁用（启用）唤醒](https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn#toggleWakeup)
-- [隐藏（显示）go to 过程中的大字](https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn#toggleBillboard)
+- [禁用（启用）唤醒](https://github.com/robotemi/sdk/wiki/Utils_chn#toggleWakeup)
+- [隐藏（显示）go to 过程中的大字](https://github.com/robotemi/sdk/wiki/Utils_chn#toggleBillboard)
 - [删除地点](https://github.com/robotemi/sdk/wiki/Locations_chn#delete-location)
 
 ---

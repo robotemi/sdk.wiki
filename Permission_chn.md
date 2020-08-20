@@ -17,7 +17,7 @@
 |-|-|
 |[Permission](#permission)|权限|
 
-</br>
+---
 
 ## 请求权限
 
@@ -68,8 +68,6 @@
 
 和监听其他监听器一样来监听[权限请求回调](#onRequestPermissionResultListener)，可结合[权限请求](#requestPermissions)时传入的请求代码，待权限被用户授予后，可以在你的技能中继续你的操作或工作流。
 
-</br>
-
 ## 方法
 
 ### <span id="checkSelfPermission">checkSelfPermission()</span>
@@ -86,7 +84,7 @@
 
   |类型|说明|
   |-|-|
-  |int|授权结果：</br> [`GRANTED`](#granted)：已授权<br> [`DENIED`](#denied)：未授权|
+  |int|授权结果：</br> [`GRANTED`](#granted)：已授权 </br> [`DENIED`](#denied)：未授权|
 
 - **原型**
 
@@ -112,8 +110,6 @@
   ``` java
   void requestPermissions(List<Permission> permissions);
   ```
-
-</br>
 
 ## 接口
 
@@ -173,9 +169,8 @@ interface OnRequestPermissionResultListener {};
   void removeOnRequestPermissionResultListener(OnRequestPermissionResultListener listener);
   ```
 
-</br>
-
 ## 模型
+
 以下是上述方法、接口中用到的数据模型。
 
 ### <span id="permission">Permission</span>
@@ -213,6 +208,7 @@ enum Permission {
   ```
 
 - <span id="denied">用户未授权或已拒绝</span>
+
   ``` java
   static final int DENIED = 0;
   ```

@@ -16,10 +16,20 @@
 |void|[setPrivacyMode(boolean on)](#setPrivacyMode)|开启（关闭）隐私模式|
 |String|[getLauncherVersion()](#getLauncherVersion)|获取Launcher版本|
 |String|[getRoboxVersion()](#getRoboxVersion)|获取Robox版本|
-|void|[toggleWakeup()](#toggleWakeup)|禁用（启用）唤醒|
+|void|[toggleWakeup(boolean disabled)](#toggleWakeup)|禁用（启用）唤醒|
 |boolean|[isWakeupDisabled()](#isWakeupDisabled)|查看唤醒是否被禁用|
-|void|[toggleNavigationBillboard()](#toggleNavigationBillboard)|禁用（启用）go to 显示的大字|
+|void|[toggleNavigationBillboard(boolean disabled)](#toggleNavigationBillboard)|禁用（启用）go to 显示的大字|
 |boolean|[isNavigationBillboardDisabled()](#isBillboardDisabled)|查看 go to 时是否会显示大字|
+|void|[setTopBadgeEnabled(boolean enabled)](#setTopBadgeEnabled)|启用（禁用）顶部状态徽章|
+|boolean|[isTopBadgeEnabled()](#isTopBadgeEnabled)|查看顶部状态徽章是否可用|
+|void|[setAutoReturnOn(boolean on)](#setAutoReturnOn)|打开（关闭）自主返回|
+|boolean|[isAutoReturnOn()](#isAutoReturnOn)|查看自主返回是否已打开|
+|void|[setVolume(int volume)](#setVolume)|设置系统音量|
+|int|[getVolume()](#getVolume)|获取当前系统音量|
+|void|[setNavigationSafety(SafetyLevel level)](#setNavigationSafety)|设置导航避障灵敏度等级|
+|[SafetyLevel](#safetyLevel)|[getNavigationSafetyLevel()](#getNavigationSafetyLevel)|获取当前导航避障灵敏度等级|
+|void|[setGoToSpeed(SpeedLevel level)](#setGoTOSpeed)|设置 go to 速度等级|
+|[SpeedLevel](#speedLevel)|[getGoToSpeed()](#getGoToSpeed)|获取 go to 速度等级|
 
 |监听器|说明|
 |-|-|
@@ -29,6 +39,8 @@
 |模型|说明|
 |-|-|
 |[BatteryData](#batteryData)|电池数据|
+|[SafetyLevel](#safetyLevel)|导航避障灵敏度等级|
+|[SpeedLevel](#speedLevel)|go to 速度等级|
 
 </br>
 
@@ -376,6 +388,269 @@
 
   0.10.70
 
+---
+
+### <span id="setTopBadgeEnabled">setTopBadgeEnabled()</span>
+
+启用（禁用）位于顶部绿色徽章。启用后，当进行跟随、导航等时会将运动状态实时显示在顶部徽章中。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |enabled|boolean|传入true（false）启用（禁用）顶部徽章|
+
+- **原型**
+
+  ``` java
+  void setTopBadgeEnabled(boolean enabled);
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk、设置
+
+- **最小支持版本**
+
+  0.10.70
+
+---
+
+### <span id="isTopBadgeEnabled">isTopBadgeEnabled()</span>
+
+查看顶部徽章是否可用，默认为可用。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |boolean|true（false）表示顶部徽章可用（不可用）|
+
+- **原型**
+
+  ``` java
+  boolean isTopBadgeEnabled();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.70
+
+---
+
+### <span id="setAutoReturnOn">setAutoReturnOn()</span>
+
+开启（关闭）自主返回功能。开启后，在系统进入无交互状态一定时间后（可配置）返回指定地点（可配置），配置方法为 *设置 > 通用设定 > 自主返回 > 时间间隔或地点名称*。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |on|boolean|传入true（false）打开（关闭）自主返回|
+
+- **原型**
+
+  ``` java
+  void setAutoReturnOn(boolean on);
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk、设置
+
+- **最小支持版本**
+
+  0.10.70
+
+---
+
+### <span id="isAutoReturnOn">isAutoReturnOn()</span>
+
+查看自主返回是否已打开，默认为关闭。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |boolean|true（false）表示自主返回已打开（关闭）|
+
+- **原型**
+
+  ``` java
+  boolean isAutoReturnOn();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.70
+
+---
+
+### <span id="setVolume">setVolume()</span>
+
+设置当前系统的音量，取值范围为 0 ~ 10。在系统中可通过触摸顶部的 “+”、“-” 按钮来调节音量，或者通过从屏幕底部边缘向上滑动弹出音量、亮度调节滑块，通过左右滑动音量调节滑块来调节音量。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |volume|int|音量|
+
+- **原型**
+
+  ``` java
+  void setVolume(int volume);
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk、设置
+
+- **最小支持版本**
+
+  0.10.70
+
+---
+
+### <span id="getVolume">getVolume()</span>
+
+获取当前系统音量，范围为 0 ~ 10。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int|当前系统音量|
+
+- **原型**
+
+  ``` java
+  int getVolume();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.70
+
+---
+
+### <span id="setNavigationSafety">setNavigationSafety()</span>
+
+设置导航时避障的灵敏度等级。系统中可在 *设置 > 导航 > 避障灵敏度* 中设置。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |level|[SafetyLevel](#safetyLevel)|避障灵敏度等级|
+
+- **原型**
+
+  ``` java
+  void setNavigationSafety(SafetyLevel level);
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk、设置
+
+- **最小支持版本**
+
+  0.10.70
+
+---
+
+### <span id="getNavigationSafety">getNavigationSafety()</span>
+
+获取当前导航避障灵敏度等级。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |[SafetyLevel](#safetyLevel)|当前避障灵敏度等级|
+
+- **原型**
+
+  ``` java
+  SafetyLevel getNavigationSafety();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.70
+
+---
+
+### <span id="setGoToSpeed">setGoToSpeed()</span>
+
+设置 go to 时的速度等级。系统中可在 *设置 > 导航 > 地点导航设置 > 导航速度控制* 中设置。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |level|[SpeedLevel](#speedLevel)|go to 速度等级|
+
+- **原型**
+
+  ``` java
+  void setGoToSpeed(SpeedLevel level);
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk、设置
+
+- **最小支持版本**
+
+  0.10.70
+
+---
+
+### <span id="getGoToSpeed">getGoToSpeed()</span>
+
+获取当前 go to 的速度等级。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |[SpeedLevel](#speedLevel)|当前 go to 速度等级|
+
+- **原型**
+
+  ``` java
+  SpeedLevel getGoToSpeed();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.70
+
+
+
+
 ## 接口
 
 以下是工具相关的监听器详细信息。
@@ -387,7 +662,7 @@
 ``` java
 package com.robotemi.sdk.listener;
 
-interface OnBatteryStatusChangedListener{};
+interface OnBatteryStatusChangedListener {};
 ```
 
 #### 抽象方法
@@ -494,6 +769,8 @@ interface OnPrivacyModeChangedListener {};
 
 用于保存电池相关的信息的类。
 
+#### 原型
+
 ``` java
 package com.robotemi.sdk;
 
@@ -506,3 +783,38 @@ class BatteryData {};
 |-|-|-|
 |level|int|电池电量的百分比 1~100 %|
 |isCharging|boolean|是否在充电中，true 表示正在充电，false 反之|
+
+---
+
+### <span id="safetyLevel">SafetyLevel</span>
+
+导航中的避障灵敏度等级，用于接收或设置导航避障灵敏度。
+
+#### 原型
+
+``` java
+package com.robotemi.navigation.model;
+
+enum SafetyLevel {
+   HIGH,
+   MEDIUM
+}
+```
+
+---
+
+### <span id="speedLevel">SpeedLevel</span>
+
+Go to 的速度等级，用于接收或设置 go to 速度。
+
+#### 原型
+
+``` java
+package com.robotemi.navigation.model;
+
+enum SafetyLevel {
+   HIGH,
+   MEDIUM,
+   SLOW
+}
+```

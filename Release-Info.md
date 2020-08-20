@@ -9,29 +9,29 @@
 
 - [temi Permission](https://github.com/robotemi/sdk/wiki/permission)
 - [Request to be the selected Kiosk skill](https://github.com/robotemi/sdk/wiki/kiosk-mode#requestToBeKioskApp)
-- [Top movement status green badge(Enable/Disable, Get wheather it is enabled)]()
-- [Detection mode(Enable/Disable, Get wheather it is enabled, Set the max distance for detecting)]()
-- [Auto return(Enable/Disable, Get wheather it is enabled)]()
-- [Set/Get current volume]()
-- [Set/Get navigation obstacles safety level]()
-- [Set/Get go to speed level]()
-- [Start/Stop face recognition]()
-- [Get/Play sequences]()
-- [Go to position]()
-- [Get map data]()
-- [Trigger default NLU service]()
-- [Get wheather wake-up is enabled]()
-- [Override default ASR]()
+- [Top movement status green badge(Enable/Disable, Get wheather it is enabled)](https://github.com/robotemi/sdk/wiki/Utils#setTopBadgeEnabled)
+- Detection mode(Enable/Disable, Get wheather it is enabled, Set the max distance for detecting)
+- [Auto return(Enable/Disable, Get wheather it is enabled)](https://github.com/robotemi/sdk/wiki/Utils#setAutoReturnOn)
+- [Set/Get current volume](https://github.com/robotemi/sdk/wiki/Utils#setVolume)
+- [Set/Get navigation obstacles safety level](https://github.com/robotemi/sdk/wiki/Utils#setGoToSpeed)
+- Set/Get go to speed level
+- Start/Stop face recognition
+- Get/Play sequences
+- Go to position
+- Get map data
+- Trigger default NLU service
+- [Get wheather wake-up is enabled](https://github.com/robotemi/sdk/wiki/Utils#isWakeupDisabled)
+- Override default ASR
 
 ##### Interfaces
 - [temi permission request result callback](https://github.com/robotemi/sdk/wiki/permission#onRequestPermissionResultListener)
-- [Distance from current position to locations changed listener]()
-- [Current position changed listener]()
-- [Sequence playing status changed listener]()
-- [Robot lifted listener]()
-- [Detection mode data(Distance, angle..) changed listener]()
-- [Face recognized listener]()
-- [temi SDK error callback]()
+- Distance from current position to locations changed listener
+- Current position changed listener
+- Sequence playing status changed listener
+- Robot lifted listener
+- Detection mode data(Distance, angle..) changed listener
+- Face recognized listener
+- temi SDK error callback
 
 ---
 
@@ -107,7 +107,7 @@
   ``` groovy
   implementation 'com.robotemi:sdk:0.10.53'
   ```
-  
+
 - Welcoming Mode Listeners that were released in previous SDK versions are now replaced with User Detection & Interaction listeners. This is to provide more feedback on temi's state machines and more flexibility for development.
 
 ---
@@ -136,8 +136,8 @@
 ##### Methods
 
 - [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode)
-- [Toggle Wakeup](https://github.com/robotemi/sdk/wiki/Kiosk-Mode#toggleWakeup)
-- [Toggle Navigation Billboard](https://github.com/robotemi/sdk/wiki/Kiosk-Mode#toggleBillboard)
+- [Toggle Wakeup](https://github.com/robotemi/sdk/wiki/Utils#toggleWakeup)
+- [Toggle Navigation Billboard](https://github.com/robotemi/sdk/wiki/Utils#toggleBillboard)
 - [Delete Location](https://github.com/robotemi/sdk/wiki/Locations#delete-location)
 
 ---

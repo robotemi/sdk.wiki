@@ -68,8 +68,6 @@ To invoke [`Robot.getInstance().requestPermissions()`](#requestPermissions) meth
 #### Listen to the grant results
 You can listen to [permission request callback](#onRequestPermissionResultListener) like listen to other listeners. It can be combined with the request code passed in [permission request](#requestPermissions), you can continue the action or workflow in your skill after the permission is granted by user.
 
-</br>
-
 ## Methods
 
 ### <span id="checkSelfPermission">checkSelfPermission()</span>
@@ -85,7 +83,7 @@ Use this method to check wheather your skill has the permission.
 
   |Type|Description|
   |-|-|
-  |int|Grant result:</br> [`GRANTED`](#granted): Granted<br> [`DENIED`](#denied): Denied|
+  |int|Grant result: </br> [`GRANTED`](#granted): Granted </br> [`DENIED`](#denied): Denied|
 
 - **Prototype**
 
@@ -93,7 +91,7 @@ Use this method to check wheather your skill has the permission.
   int checkSelfPermission(Permission permission);
   ```
 
-#  
+---
 
 ### <span id="requestPermissions">requestPermissions()</span>
 
@@ -111,8 +109,6 @@ Use this method to request the permissions you want.
   ``` java
   void requestPermissions(List<Permission> permissions);
   ```
-
-</br>
 
 ## Interfaces
 
@@ -172,9 +168,9 @@ interface OnRequestPermissionResultListener {};
   void removeOnRequestPermissionResultListener(OnRequestPermissionResultListener listener);
   ```
 
-</br>
 
 ## Model
+
 The following is the data model used in the above methods and interfaces.
 
 ### <span id="permission">Permission</span>
@@ -212,6 +208,7 @@ enum Permission {
   ```
 
 - <span id="denied">Denied by user</span>
+
   ``` java
   static final int DENIED = 0;
   ```
