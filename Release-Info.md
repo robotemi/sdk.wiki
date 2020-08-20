@@ -1,7 +1,7 @@
 ### Version 0.10.70
-|Date|Launcher compatibility|
-|:-:|:-:|
-|July 31, 2020|**TBD**|
+
+- Released on **July 31, 2020**.
+- Required minimum version of Launcher is **TBD**.
 
 #### What's new
 
@@ -37,9 +37,8 @@
 
 ### Version 0.10.65
 
-|Date|Launcher compatibility|
-|:-:|:-:|
-|May 19, 2020|**Supported from version 13365**|
+- Released on **May 19, 2020**.
+- Required minimum version of Launcher is **13365**.
 
 #### What's new
 
@@ -56,9 +55,8 @@
 
 ### Version 0.10.63
 
-|Date|Launcher compatibility|
-|:-:|:-:|
-|April 8, 2020|**Supported from version 13146**|
+- Released on **April 8, 2020**.
+- Required minimum version of Launcher is **13146**.
 
 #### What's new
 
@@ -72,9 +70,8 @@
 
 ### Version 0.10.6
 
-|Date|Launcher compatibility|
-|:-:|:-:|
-|January 22, 2020|**Supported from version 12668**|
+- Released on **January 22, 2020**.
+- Required minimum version of Launcher is **12668**.
 
 #### What's new
 
@@ -86,9 +83,8 @@
 
 ### Version 0.10.53
 
-|Date|Launcher compatibility|
-|:-:|:-:|
-|December 10, 2019|**Supported from version 11969**|
+- Released on **December 10, 2019**.
+- Required minimum version of Launcher is **11969**.
 
 #### What's new
 
@@ -118,9 +114,8 @@
 
 ### Version 0.10.49
 
-|Date|Launcher compatibility|
-|:-:|:-:|
-|November 14, 2019|**Supported from version 11642**|
+- Released on **November 14, 2019**.
+- Required minimum version of Launcher is **11642**.
 
 #### What's new
 
@@ -133,9 +128,8 @@
 
 ### Version 0.10.44
 
-|Date|Launcher compatibility|
-|:-:|:-:|
-|September 19, 2019|**Supported from version 11254**|
+- Released on **September 19, 2019**.
+- Required minimum version of Launcher is **11254**.
 
 #### What's new
 
@@ -150,9 +144,8 @@
 
 ### Version 0.10.43
 
-|Date|Launcher compatibility|
-|:-:|:-:|
-|September 5, 2019|**Supported from version 10723**|
+- Released on **September 5, 2019**.
+- Required minimum version of Launcher is **10723**.
 
 #### What's new
 
