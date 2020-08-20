@@ -100,7 +100,7 @@
 ##### Interfaces
 
 - [Privacy mode status changed listener](https://github.com/robotemi/sdk/wiki/Utils#onPrivacyModeChangedListener)
--[User Interaction and Detection](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction)
+- [User Interaction and Detection](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction)
 - [Battery Status Listener](https://github.com/robotemi/sdk/wiki/Utils#addOnBatteryStatusChangedListener)
 - [ASR Listener](https://github.com/robotemi/sdk/wiki/Speech#addAsrListener)
 
@@ -160,4 +160,4 @@
 
 - [Get Battery Data](https://github.com/robotemi/sdk/wiki/Utils#getBatteryData)
 - [Get Robot Serial Number](https://github.com/robotemi/sdk/wiki/Utils#getSerialNumber)
-- [Stop Movent](https://github.com/robotemi/sdk/wiki/Movement#stopMovement)
+- [Stop Movement](https://github.com/robotemi/sdk/wiki/Movement#stopMovement)
