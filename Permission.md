@@ -1,5 +1,5 @@
 
-  # temi Permission
+# temi Permission
 
 In order to better protect user privacy and temi's data security, a permission mechanism came into being. This is a bit like the dynamic permission application mechanism in Android. When you want to access or modify some sensitive information, you need to apply for these permissions dynamically. The permission mechanism is applicable to **0.10.70** and higher versions.
 
@@ -12,7 +12,7 @@ In order to better protect user privacy and temi's data security, a permission m
 
 |Interface|Description|
 |-|-|
-|[OnRequestPermissionResultListener]()|Listener for listening to the result of permission request|
+|[OnRequestPermissionResultListener](#onRequestPermissionResultListener)|Listener for listening to the result of permission request|
 
 |Model|Description|
 |-|-|
@@ -71,7 +71,8 @@ You can listen to [permission request callback](#onRequestPermissionResultListen
 
 ## Methods
 
-### <span id="checkSelfPermission">checkSelfPermission()</span>
+### checkSelfPermission()
+
 Use this method to check wheather your skill has the permission.
 
 - **Parameters**
@@ -94,7 +95,7 @@ Use this method to check wheather your skill has the permission.
 
 ---
 
-### <span id="requestPermissions">requestPermissions()</span>
+### requestPermissions()
 
 Use this method to request the permissions you want.
 
@@ -113,7 +114,7 @@ Use this method to request the permissions you want.
 
 ## Interfaces
 
-### <span id="onRequestPermissionResultListener">OnRequestPermissionResultListener</span>
+### OnRequestPermissionResultListener
 
 You can listen to the results of the grant of the requested permissions. Implement this listener interface in your context, and override the methods in the interface to get the permission request result.
 
@@ -173,9 +174,9 @@ interface OnRequestPermissionResultListener {};
 
 The following is the data model used in the above methods and interfaces.
 
-### <span id="permission">Permission</span>
+### Permission
 
-#### <span id="currentPermissions">Current permissions</span>
+#### Current permissions <a name="currentPermissions" />
 
 |Permission|Enum Value|Value|Is Kiosk Permission|
 |-|-|-|:-:|
@@ -201,13 +202,13 @@ enum Permission {
 
 #### Static constant
 
-- <span id="granted">Granted by user</span>
+- Granted by user <a name="granted" />
 
   ``` java
   static final int GRANTED = 1;
   ```
 
-- <span id="denied">Denied by user</span>
+- Denied by user <a name="denied" />
 
   ``` java
   static final int DENIED = 0;

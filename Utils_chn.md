@@ -46,7 +46,7 @@
 
 ## 方法
 
-### <span id="getSerialNumber">getSerialNumber()</span>
+### getSerialNumber()
 
 用这个方法来获取 temi 的序列号。如果需要用一个唯一编号来标识你的temi，那么可以使用这个方法。
 
@@ -72,7 +72,7 @@
 
 ---
 
-### <span id="getBatteryData">getBatteryData()</span>
+### getBatteryData()
 
 用这个方法可以请求获取temi的电池相关信息，信息包括剩余电量的百分比以及充电状态。
 
@@ -98,7 +98,7 @@
 
 ---
 
-### <span id="showTopBar">showTopBar()</span>
+### showTopBar()
 
 用这个方法来显示 Launcher 的顶部栏。
 
@@ -118,7 +118,7 @@
 
 ---
 
-### <span id="hideTopBar">hideTopBar()</span>
+### hideTopBar()
 
 用这个方法可以隐藏 Launcher 的顶部栏。
 
@@ -138,7 +138,7 @@
 
 ---
 
-### <span id="getPrivacyMode">getPrivacyMode()</span>
+### getPrivacyMode()
 
 通过这个方法来获取隐私模式当前是否开启。
 
@@ -164,7 +164,7 @@
 
 ---
 
-### <span id="setPrivacyMode">setPrivacyMode()</span>
+### setPrivacyMode()
 
 通过这个方法来开启或关闭隐私模式。
 
@@ -190,7 +190,7 @@
 
 ---
 
-### <span id="isHardButtonsDiabled">isHardButtonsDisabled()</span>
+### isHardButtonsDisabled()
 
 通过这个方法来获取硬件按钮当前是否被禁用。
 
@@ -216,7 +216,7 @@
 
 ---
 
-### <span id="setHardButtonsDisabled">setHardButtonsDisabled()</span>
+### setHardButtonsDisabled()
 
 通过这个方法来禁用或启用硬件按钮。
 
@@ -234,7 +234,7 @@
 
 ---
 
-### <span id="getLauncherVersion">getLauncherVersion()</span>
+### getLauncherVersion()
 
 用这个方法来获取 Launcher 的版本。
 
@@ -260,7 +260,7 @@
 
 ---
 
-### <span id="getRoboxVersion">getRoboxVersion()</span>
+### getRoboxVersion()
 
 用这个方法来获取 Robox 的版本。
 
@@ -286,7 +286,7 @@
 
 ---
 
-### <span id="toggleWakeup">toggleWakeup()</span>
+### toggleWakeup()
 
 在Kiosk模式下你可以根据自己的喜好选择开启或者禁用唤醒。
 
@@ -312,7 +312,7 @@
 
 ---
 
-### <span id="isWakeupDisabled">isWakeupDisabled()</span>
+### isWakeupDisabled()
 
 查看唤醒是否被禁用。
 
@@ -338,7 +338,7 @@
 
 ---
 
-### <span id="toggleNavigationBillboard">toggleNavigationBillboard()</span>
+### toggleNavigationBillboard()
 
 在Kiosk模式下，你可以选择在执行goTo命令时切换大字提示（正在前往xxx地点）的可见性。
 
@@ -364,7 +364,7 @@
 
 ---
 
-### <span id="isBillboardDisabled">isNavigationBillboardDisabled()</span>
+### isNavigationBillboardDisabled()
 
 查看 go to 导航时大字是否可见。
 
@@ -390,7 +390,7 @@
 
 ---
 
-### <span id="setTopBadgeEnabled">setTopBadgeEnabled()</span>
+### setTopBadgeEnabled()
 
 启用（禁用）位于顶部绿色徽章。启用后，当进行跟随、导航等时会将运动状态实时显示在顶部徽章中。
 
@@ -416,7 +416,7 @@
 
 ---
 
-### <span id="isTopBadgeEnabled">isTopBadgeEnabled()</span>
+### isTopBadgeEnabled()
 
 查看顶部徽章是否可用，默认为可用。
 
@@ -442,7 +442,7 @@
 
 ---
 
-### <span id="setAutoReturnOn">setAutoReturnOn()</span>
+### setAutoReturnOn()
 
 开启（关闭）自主返回功能。开启后，在系统进入无交互状态一定时间后（可配置）返回指定地点（可配置），配置方法为 *设置 > 通用设定 > 自主返回 > 时间间隔或地点名称*。
 
@@ -468,7 +468,7 @@
 
 ---
 
-### <span id="isAutoReturnOn">isAutoReturnOn()</span>
+### isAutoReturnOn()
 
 查看自主返回是否已打开，默认为关闭。
 
@@ -494,7 +494,7 @@
 
 ---
 
-### <span id="setVolume">setVolume()</span>
+### setVolume()
 
 设置当前系统的音量，取值范围为 0 ~ 10。在系统中可通过触摸顶部的 “+”、“-” 按钮来调节音量，或者通过从屏幕底部边缘向上滑动弹出音量、亮度调节滑块，通过左右滑动音量调节滑块来调节音量。
 
@@ -520,7 +520,7 @@
 
 ---
 
-### <span id="getVolume">getVolume()</span>
+### getVolume()
 
 获取当前系统音量，范围为 0 ~ 10。
 
@@ -546,7 +546,7 @@
 
 ---
 
-### <span id="setNavigationSafety">setNavigationSafety()</span>
+### setNavigationSafety()
 
 设置导航时避障的灵敏度等级。系统中可在 *设置 > 导航 > 避障灵敏度* 中设置。
 
@@ -572,7 +572,7 @@
 
 ---
 
-### <span id="getNavigationSafety">getNavigationSafety()</span>
+### getNavigationSafety()
 
 获取当前导航避障灵敏度等级。
 
@@ -598,7 +598,7 @@
 
 ---
 
-### <span id="setGoToSpeed">setGoToSpeed()</span>
+### setGoToSpeed()
 
 设置 go to 时的速度等级。系统中可在 *设置 > 导航 > 地点导航设置 > 导航速度控制* 中设置。
 
@@ -624,7 +624,7 @@
 
 ---
 
-### <span id="getGoToSpeed">getGoToSpeed()</span>
+### getGoToSpeed()
 
 获取当前 go to 的速度等级。
 
@@ -655,7 +655,7 @@
 
 以下是工具相关的监听器详细信息。
 
-### <span id="OnBatteryStatusChangedListener">OnBatteryStatusChangedListener</span>
+### OnBatteryStatusChangedListener
 
 可监听电池电量、充电状态的变化。在你的上下文中实现这个监听器接口，并重写接口中的方法以获取电池状态变化信息。
 
@@ -709,7 +709,7 @@ interface OnBatteryStatusChangedListener {};
 
 ---
 
-### <span id="OnPrivacyModeChangedListener">OnPrivacyModeChangedListener</span>
+### OnPrivacyModeChangedListener
 
 可监听隐私模式开关状态的变化。在你的上下文中实现这个监听器接口，并重写接口中的方法以获取隐私模式状态变化。
 
@@ -765,7 +765,7 @@ interface OnPrivacyModeChangedListener {};
 
 以下是上述方法中用到的数据模型。
 
-### <span id="batteryData">BatteryData</span>
+### BatteryData
 
 用于保存电池相关的信息的类。
 
@@ -786,7 +786,7 @@ class BatteryData {};
 
 ---
 
-### <span id="safetyLevel">SafetyLevel</span>
+### SafetyLevel
 
 导航中的避障灵敏度等级，用于接收或设置导航避障灵敏度。
 
@@ -803,7 +803,7 @@ enum SafetyLevel {
 
 ---
 
-### <span id="speedLevel">SpeedLevel</span>
+### SpeedLevel
 
 Go to 的速度等级，用于接收或设置 go to 速度。
 

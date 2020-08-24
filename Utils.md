@@ -46,7 +46,7 @@ In this page we will outline all the SDK util API.
 
 ## Methods
 
-### <span id="getSerialNumber">getSerialNumber()</span>
+### getSerialNumber()
 
 Use this method to fetch temi's serial number. This method can be used if you need to use a unique identifier for your temi.
 
@@ -72,7 +72,7 @@ Use this method to fetch temi's serial number. This method can be used if you ne
 
 ---
 
-### <span id="getBatteryData">getBatteryData()</span>
+### getBatteryData()
 
 Use this method to manually request information on temi's battery. This information includes: Battery percentage and charging status.
 
@@ -98,7 +98,7 @@ Use this method to manually request information on temi's battery. This informat
 
 ---
 
-### <span id="showTopBar">showTopBar()</span>
+### showTopBar()
 
 Use this method to manually request to show temi's top bar.
 
@@ -118,7 +118,7 @@ Use this method to manually request to show temi's top bar.
 
 ---
 
-### <span id="hideTopBar">hideTopBar()</span>
+### hideTopBar()
 
 Use this method to manually request to hide temi's top bar
 
@@ -138,7 +138,7 @@ Use this method to manually request to hide temi's top bar
 
 ---
 
-### <span id="getPrivacyMode">getPrivacyMode()</span>
+### getPrivacyMode()
 
 Use this method to get temi's privacy mode status.
 
@@ -164,7 +164,7 @@ Use this method to get temi's privacy mode status.
 
 ---
 
-### <span id="setPrivacyMode">setPrivacyMode()</span>
+### setPrivacyMode()
 
 Use this method to set the status programmatically.
 
@@ -190,7 +190,7 @@ Use this method to set the status programmatically.
 
 ---
 
-### <span id="isHardButtonsDiabled">isHardButtonsDisabled()</span>
+### isHardButtonsDisabled()
 
 Use this method to get whether the hardware button is currently disabled.
 
@@ -216,7 +216,7 @@ Use this method to get whether the hardware button is currently disabled.
 
 ---
 
-### <span id="setHardButtonsDisabled">setHardButtonsDisabled()</span>
+### setHardButtonsDisabled()
 
 Use this method to disable or enable hard buttons.
 
@@ -242,7 +242,7 @@ Use this method to disable or enable hard buttons.
 
 ---
 
-### <span id="getLauncherVersion">getLauncherVersion()</span>
+### getLauncherVersion()
 
 Use this method to get the version of Launcher.
 
@@ -268,7 +268,7 @@ Use this method to get the version of Launcher.
 
 ---
 
-### <span id="getRoboxVersion">getRoboxVersion()</span>
+### getRoboxVersion()
 
 Use this method to get the version of Robox.
 
@@ -294,7 +294,7 @@ Use this method to get the version of Robox.
   
 ---
 
-### <span id="toggleWakeup">toggleWakeup()</span>
+### toggleWakeup()
 
 In kiosk mode you have the option of toggling the wakeup trigger on and off to your liking.
 
@@ -320,7 +320,7 @@ In kiosk mode you have the option of toggling the wakeup trigger on and off to y
 
 ---
 
-### <span id="isWakeupDisabled">isWakeupDisabled()</span>
+### isWakeupDisabled()
 
 Check wheather wake-up is disabled.
 
@@ -346,7 +346,7 @@ Check wheather wake-up is disabled.
 
 ---
 
-### <span id="toggleBillboard">toggleBillboard()</span>
+### toggleBillboard()
 
 In kiosk mode you have the option of toggling the visibility of the navigation billboard when you perform goTo commands.
 
@@ -372,7 +372,7 @@ In kiosk mode you have the option of toggling the visibility of the navigation b
 
 ---
 
-### <span id="isBillboardDisabled">isNavigationBillboardDisabled()</span>
+### isNavigationBillboardDisabled()
 
 Check wheather navigation billboard is invisible.
 
@@ -398,7 +398,7 @@ Check wheather navigation billboard is invisible.
 
 ---
 
-### <span id="setTopBadgeEnabled">setTopBadgeEnabled()</span>
+### setTopBadgeEnabled()
 
 Enable(Disable) top green badge. When badge is enabled, the movement status will be displayed in the top badge in real time when following, navigating, etc.
 
@@ -424,7 +424,7 @@ Enable(Disable) top green badge. When badge is enabled, the movement status will
 
 ---
 
-### <span id="isTopBadgeEnabled">isTopBadgeEnabled()</span>
+### isTopBadgeEnabled()
 
 Check wheather top badge is enabled. Enabled is as the default.
 
@@ -450,7 +450,7 @@ Check wheather top badge is enabled. Enabled is as the default.
 
 ---
 
-### <span id="setAutoReturnOn">setAutoReturnOn()</span>
+### setAutoReturnOn()
 
 Enable(disable) auto return. With Auto Return ON, temi will return to one of your locations after a predefined amount of time. How to set up in Launcher: *Settings > General > Auto Return > Duration or Locations*.
 
@@ -476,7 +476,7 @@ Enable(disable) auto return. With Auto Return ON, temi will return to one of you
 
 ---
 
-### <span id="isAutoReturnOn">isAutoReturnOn()</span>
+### isAutoReturnOn()
 
 Check wheather auto return is on. On is as the default.
 
@@ -502,7 +502,7 @@ Check wheather auto return is on. On is as the default.
 
 ---
 
-### <span id="setVolume">setVolume()</span>
+### setVolume()
 
 Set the volume of system, the value range is 0-10. In the system, you can adjust the volume by touching the "+" and "-" buttons at the top of head, or by sliding up from the bottom edge of the screen to pop up the volume and brightness adjustment sliders, and sliding the volume adjustment slider left and right to adjust the volume.
 
@@ -528,7 +528,7 @@ Set the volume of system, the value range is 0-10. In the system, you can adjust
 
 ---
 
-### <span id="getVolume">getVolume()</span>
+### getVolume()
 
 Get the current system volume, the range is 0-10.
 
@@ -554,7 +554,7 @@ Get the current system volume, the range is 0-10.
 
 ---
 
-### <span id="setNavigationSafety">setNavigationSafety()</span>
+### setNavigationSafety()
 
 Set the sensitivity level of obstacle avoidance during navigation. How to set in Launcher: *Settings > Navigation > Obstacle avoidance sensitivity*.
 
@@ -580,7 +580,7 @@ Set the sensitivity level of obstacle avoidance during navigation. How to set in
 
 ---
 
-### <span id="getNavigationSafety">getNavigationSafety()</span>
+### getNavigationSafety()
 
 Get current
 
@@ -606,7 +606,7 @@ Get current
 
 ---
 
-### <span id="setGoToSpeed">setGoToSpeed()</span>
+### setGoToSpeed()
 
 Set speed level of go to. How to set in Launcher: *Launcher > Navigation > “Go To” configuration > Speed Control*.
 
@@ -632,7 +632,7 @@ Set speed level of go to. How to set in Launcher: *Launcher > Navigation > “Go
 
 ---
 
-### <span id="getGoToSpeed">getGoToSpeed()</span>
+### getGoToSpeed()
 
 Get the speed level of go to.
 
@@ -660,7 +660,7 @@ Get the speed level of go to.
 
 Below are details regarding utils listeners.
 
-### <span id="OnBatteryStatusChangedListener">OnBatteryStatusChangedListener</span>
+### OnBatteryStatusChangedListener
 
 This listener will listen to the status of battery data changed. Set your context to implement this listener and add the override method to get the battery status changes.
 
@@ -714,7 +714,7 @@ interface OnBatteryStatusChangedListener {};
 
 ---
 
-### <span id="OnPrivacyModeChangedListener">OnPrivacyModeChangedListener</span>
+### OnPrivacyModeChangedListener
 
 This listener will listen to the status of privacy mode changed. Set your context to implement this listener and add the override method to get the privacy mode state changes.
 
@@ -772,7 +772,7 @@ interface OnPrivacyModeChangedListener {};
 
 Below are the list of models used in the utils methods
 
-### <span id="batteryData">BatteryData</span>
+### BatteryData
 
 Object used to hold information regarding temi's battery.
 
@@ -791,7 +791,7 @@ class BatteryData {};
 
 ---
 
-### <span id="safetyLevel">SafetyLevel</span>
+### SafetyLevel
 
 Sensitivity level of obstacle avoidance during navigation.
 
@@ -808,7 +808,7 @@ enum SafetyLevel {
 
 ---
 
-### <span id="speedLevel">SpeedLevel</span>
+### SpeedLevel
 
 Speed level of go to.
 

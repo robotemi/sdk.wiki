@@ -11,7 +11,7 @@
 
 |接口|说明|
 |-|-|
-|[OnRequestPermissionResultListener]()|权限请求结果监听器|
+|[OnRequestPermissionResultListener](#onRequestPermissionResultListener)|权限请求结果监听器|
 
 |模型|说明|
 |-|-|
@@ -48,7 +48,7 @@
 </application>
 ```
 
-查看[目前所有的权限](#current-Permissions)。
+查看[目前所有的权限](#currentPermissions)。
 
 ### 检查权限
 
@@ -70,7 +70,7 @@
 
 ## 方法
 
-### <span id="checkSelfPermission">checkSelfPermission()</span>
+### checkSelfPermission()
 
 用这个方法来检查你的技能是否拥有该权限。
 
@@ -94,7 +94,7 @@
 
 ---
 
-### <span id="requestPermissions">requestPermissions()</span>
+### requestPermissions()
 
 用这个方法来请求技能所需要的权限。
 
@@ -113,7 +113,7 @@
 
 ## 接口
 
-### <span id="onRequestPermissionResultListener">OnRequestPermissionResultListener</span>
+### OnRequestPermissionResultListener
 
 可监听所请求权限的授予与否结果。在你的上下文中实现这个监听器接口，并重写接口中的方法以获取权限请求结果。
 
@@ -173,9 +173,9 @@ interface OnRequestPermissionResultListener {};
 
 以下是上述方法、接口中用到的数据模型。
 
-### <span id="permission">Permission</span>
+### Permission
 
-#### <span id="currentPermissions">目前所有的权限</span>
+#### 目前所有的权限 <a name="currentPermissions"/>
 
 |权限|枚举值|值|是否为商店模式权限|
 |-|-|-|:-:|
@@ -201,13 +201,13 @@ enum Permission {
 
 ##### 静态常量
 
-- <span id="granted">用户已授权</span>
+- 用户已授权 <a name="granted" />
 
   ``` java
   static final int GRANTED = 1;
   ```
 
-- <span id="denied">用户未授权或已拒绝</span>
+- 用户未授权或已拒绝 <a name="denied" />
 
   ``` java
   static final int DENIED = 0;
