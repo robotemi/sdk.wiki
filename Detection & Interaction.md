@@ -1,8 +1,9 @@
 ## Overview
+
 User detection and interaction are two state machines which allow us to monitor when temi has detected a person and when a user is interacting with temi.
 
-To make use of these state machines temi has to have the Welcoming Mode turned on, see integration instructions below.<br/>
-In welcoming mode temi will:
+To make use of these state machines temi has to have the Welcoming Mode turned on, see integration instructions below. In welcoming mode temi will:
+
 - Constantly look for users
 - Distance 0.8 meter in frame of RGB camera
 - If there is more than 1 user - pick the closest one and the most center one
@@ -12,16 +13,6 @@ temi will start the welcoming mode session if Launcher in a state without user i
 For more information on the detection and interaction state machines see below the Listeners section.
 
 **Note: There's a [Welcoming Mode app](https://github.com/ROBOTEAM-HOME/temi-welcomingmode-b2b) already developed that would satisfy most B2B needs, and can provide a good reference for anyone who like to develop an app using the welcoming abilities.**
-
-## Integration
-To configure the skill can use Welcoming mode you must take the following steps:
-1. The skill should be a [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode) skill first. Please learn how to configure skill into a [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode) from [here](https://github.com/robotemi/sdk/wiki/Kiosk-Mode).
-
-2. Return temi and go to Settings -> General Settings -> Turn on the Welcoming Mode.
-
-3. Return to home page.
-
-4. Compile and run your skill.
 
 ## API Overview
 
@@ -39,6 +30,18 @@ To configure the skill can use Welcoming mode you must take the following steps:
 |Model|Description|
 |-|-|
 |[DetectionData](#detectionData)|Detection data in detection mode|
+
+## Integration
+
+To configure the skill can use Welcoming mode you must take the following steps:
+
+1. The skill should be a [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode) skill first. Please learn how to configure skill into a [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode) from [here](https://github.com/robotemi/sdk/wiki/Kiosk-Mode).
+
+2. Return temi and go to *Settings > General Settings > Turn on the Welcoming Mode*.
+
+3. Return to home page.
+
+4. Compile and run your skill.
 
 ## Methods
 

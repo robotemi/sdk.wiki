@@ -1,8 +1,6 @@
 # System Settings Related
 
-## Overview
-
-In this page we will outline all the SDK util API.
+## API Overview
 
 |Return|Method|Description|
 |-|-|-|
