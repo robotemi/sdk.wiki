@@ -10,7 +10,7 @@
 - [temi Permission](https://github.com/robotemi/sdk/wiki/permission)
 - [Request to be the selected Kiosk skill](https://github.com/robotemi/sdk/wiki/kiosk-mode#requestToBeKioskApp)
 - [Top movement status green badge(Enable/Disable, Get wheather it is enabled)](https://github.com/robotemi/sdk/wiki/Utils#setTopBadgeEnabled)
-- Detection mode(Enable/Disable, Get wheather it is enabled, Set the max distance for detecting)
+- [Detection mode(Enable/Disable, Get wheather it is enabled, Set the max distance for detecting)](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#setDetectionModeOn)
 - [Auto return(Enable/Disable, Get wheather it is enabled)](https://github.com/robotemi/sdk/wiki/Utils#setAutoReturnOn)
 - [Set/Get current volume](https://github.com/robotemi/sdk/wiki/Utils#setVolume)
 - [Set/Get navigation obstacles safety level](https://github.com/robotemi/sdk/wiki/Utils#setNavigationSafetyLevel)
@@ -30,7 +30,7 @@
 - Current position changed listener
 - Sequence playing status changed listener
 - Robot lifted listener
-- Detection mode data(Distance, angle..) changed listener
+- [Detection mode data(Distance, angle..) changed listener](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#onDetectionModeDataChangedListener)
 - Face recognized listener
 - temi SDK error callback
 

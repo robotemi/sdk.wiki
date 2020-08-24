@@ -10,7 +10,7 @@
 - [temi 权限机制（检查、请求权限）](https://github.com/robotemi/sdk/wiki/permission_chn)
 - [请求成为选中的商店模式技能](https://github.com/robotemi/sdk/wiki/kiosk-mode_chn#requestToBeKioskApp)
 - [顶部移动状态徽章（开、关、获取其是否可用）](https://github.com/robotemi/sdk/wiki/Utils_chn#setTopBadgeEnabled)
-- 用户检测模式（开、关、获取其是否可用、指定检测范围）
+- [用户检测模式（开、关、获取其是否可用、指定检测范围）](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn#setDetectionModeOn)
 - [自主返回（开、关、获取其是否可用）](https://github.com/robotemi/sdk/wiki/Utils_chn#setAutoReturnOn)
 - [设置、获取当前音量](https://github.com/robotemi/sdk/wiki/Utils_chn#setVolume)
 - [设置、获取导航避障安全等级](https://github.com/robotemi/sdk/wiki/Utils_chn#setNavigationSafetyLevel)
@@ -30,7 +30,7 @@
 - 当前机器人位置坐标变化监听器
 - 导览播放的状态变化监听器
 - 机器人是否被抬起监听器
-- 用户检测模式的数据（距离、角度等）变化监听器
+- [用户检测模式的数据（距离、角度等）变化监听器](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn#OnDetectionDataChangedListener)
 - 人脸识别监听器
 - temi SDK 错误信息回调
 

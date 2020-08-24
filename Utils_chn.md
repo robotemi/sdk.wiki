@@ -662,7 +662,7 @@
 ``` java
 package com.robotemi.sdk.listener;
 
-interface OnBatteryStatusChangedListener {};
+interface OnBatteryStatusChangedListener {}
 ```
 
 #### 抽象方法
@@ -716,7 +716,7 @@ interface OnBatteryStatusChangedListener {};
 ``` java
 package com.robotemi.sdk.listener;
 
-interface OnPrivacyModeChangedListener {};
+interface OnPrivacyModeChangedListener {}
 ```
 
 #### 抽象方法
@@ -774,7 +774,7 @@ interface OnPrivacyModeChangedListener {};
 ``` java
 package com.robotemi.sdk;
 
-class BatteryData {};
+class BatteryData {}
 ```
 
 #### 属性

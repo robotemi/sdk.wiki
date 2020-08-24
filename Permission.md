@@ -85,7 +85,7 @@ Use this method to check wheather your skill has the permission.
 
   |Type|Description|
   |-|-|
-  |int|Grant result: </br> [`GRANTED`](#granted): Granted </br> [`DENIED`](#denied): Denied|
+  |int|Grant result, possible value is [`GRANTED`](#granted) or [`DENIED`](#denied)|
 
 - **Prototype**
 
@@ -121,7 +121,7 @@ You can listen to the results of the grant of the requested permissions. Impleme
 ``` java
 package com.robotemi.sdk.permission;
 
-interface OnRequestPermissionResultListener {};
+interface OnRequestPermissionResultListener {}
 ```
 
 #### Abstract methods
@@ -200,16 +200,9 @@ enum Permission {
 }
 ```
 
-#### Static constant
+#### Static constants
 
-- Granted by user <a name="granted" />
-
-  ``` java
-  static final int GRANTED = 1;
-  ```
-
-- Denied by user <a name="denied" />
-
-  ``` java
-  static final int DENIED = 0;
-  ```
+|Constant|Type|Description|
+|-|-|-|
+|GRANTED <a name="granted"/>|int|Granted by user|
+|DENIED <a name="denied"/>|int|Denied by user|

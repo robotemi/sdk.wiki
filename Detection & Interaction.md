@@ -23,244 +23,288 @@ To configure the skill can use Welcoming mode you must take the following steps:
 
 4. Compile and run your skill.
 
-## Applications
-1. To listen for user detection events add [OnDetectionStateChangedListener](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#onDetectionStateChangedListener) to the [addOnDetectionStateChangedListener(OnDetectionStateChangedListener listener)](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#addOnDetectionStateChangedListener) method.
-2. To stop listening for user detection events remove the listener using the [removeDetectionStateChangedListener(OnDetectionStateChangedListener listener)](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#removeDetectionStateChangedListener) method.
-3. To listen for user interaction events add [OnUserInteractionChangedListener](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#onUserInteractionChangedListener) to the [addOnUserInteractionChangedListener(OnUserInteractionChangedListener listener)](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#addOnUserInteractionChangedListener) method.
-4. To stop listening for user interaction events remove the listener using the [removeOnUserInteractionChangedListener(OnUserInteractionChangedListener listener)](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#removeOnUserInteractionChangedListener) method.
+## API Overview
+
+|Return|Method|Description|
+|-|-|-|
+|void|[setDetectionModeOn(boolean on)](#setDetectionModeOn)|Turn on(off) detection mode|
+|void|[setDetectionModeOn(boolean on, float distance)](#setDetectionModeOnWithDistance)|Turn on detection mode with the maximum dection distance|
+
+|Interface|Description|
+|-|-|
+|[OnDetectionStateChangedListener](#onDetectionStateChangedListener)|Detection mode state changed listener|
+|[OnUserInteractionChangedListener](#onUserInteractionChangedListener)|User interaction state changed listener|
+|[OnDetectionModeDataChangedListener](#onDetectionModeDataChangedListener)|Detection mode data changed listener|
+
+|Model|Description|
+|-|-|
+|[DetectionData](#detectionData)|Detection data in detection mode|
+
+## Methods
+
+### setDetectionModeOn()
+
+Use this method to turn on (off) the detection mode. If use this method to turn on the detection mode, the maximum detection distance would be the default( **0.8** meters).
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |on|boolean|`true`(`false`) to turn on(off) the detection mode|
+
+- **Prototype**
+
+  ``` java
+  void setDectionModeOn(boolean on);
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Settings
+
+- **Support from**
+
+  0.10.70
+
+---
+
+### setDetectionModeOn() <a name="setDetectionModeWithDistance" />
+
+Use this method to turn on(off) the detection mode. If you use this method to turn on the detection mode, you can set its maximum detection distance at the same time.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |on|boolean|`true`(`false`) to turn on(off) the detection mode|
+  |distance|float|The maximum distance that the detection mode can detect (only works when `on` is `true`)|
+
+- **Prototype**
+
+  ``` java
+  void setDectionModeOn(boolean on, float distance);
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Settings
+
+- **Support from**
+
+  0.10.70
 
 ## Listeners
-<dl>
-  <table>
-    <tr>
-      <td>
-        <h3 id="addOnDetectionStateChangedListener">◆&nbsp;</span>Add User Detection Listener</h3>
-        <table>
-          <tr>
-            <td>
-              <table>
-                <tr>
-                  <td>com.robotemi.sdk.Robot.addOnDetectionStateChangedListener</td>
-                  <td>(</td>
-                  <td>OnDetectionStateChangedListener&nbsp;</td>
-                  <td><em>listener</em></td>
-                </tr>
-                <tr>
-                  <td></td>
-                  <td>)</td>
-                </tr>
-              </table>
-            </td>
-            <td>void</td>
-          </tr>
-        </table>
-        <p>Use this method to add a listener for temi user detection.</p>
-        <dt>Parameters</dt>
-        <table>
-          <tr>
-            <td>listener</td>
-            <td>A listener object of type <a href="https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#onDetectionStateChangedListener">OnDetectionStateChangedListener</a> that contains a void method onDetectionStateChanged(@DetectionStatus state: Int) which returns an int value representing the detection state. For more information click on the method link above<td>
-          </tr>
-        </table>
-        <dt>Returns</dt>
-        <dd>void object. </dd>
-        <br>
-        <dt>Min SDK Version</dt>
-        <dd>0.10.53</dd>
-      </td>
-    </tr>
-  </table>
 
-  <table>
-    <tr>
-      <td>
-        <h3 id="removeDetectionStateChangedListener">◆&nbsp;</span>Remove User Detection Listener</h3>
-        <table>
-          <tr>
-            <td>
-              <table>
-                <tr>
-                  <td>com.robotemi.sdk.Robot.removeDetectionStateChangedListener</td>
-                  <td>(</td>
-                  <td>OnDetectionStateChangedListener&nbsp;</td>
-                  <td><em>listener</em></td>
-                </tr>
-                <tr>
-                  <td></td>
-                  <td>)</td>
-                </tr>
-              </table>
-            </td>
-            <td>void</td>
-          </tr>
-        </table>
-        <p>Use this method to remove a specific listener for temi user detection events.</p>
-        <dt>Parameters</dt>
-        <table>
-          <tr>
-            <td>listener</td>
-            <td>The <a href="https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#onDetectionStateChangedListener">OnDetectionStateChangedListener</a> that you wish to remove from the list of user detection listeners registered</td>
-          </tr>
-        </table>
-        <dt>Returns</dt>
-        <dd>void object. </dd>
-        <br>
-        <dt>Min SDK Version</dt>
-        <dd>0.10.53</dd>
-      </td>
-    </tr>
-  </table>
+### OnDetectionStateChangedListener
 
-  <table>
-    <tr>
-      <td>
-        <h3 id="addOnUserInteractionChangedListener">◆&nbsp;</span>Add User Interaction Listener</h3>
-        <table>
-          <tr>
-            <td>
-              <table>
-                <tr>
-                  <td>com.robotemi.sdk.Robot.addOnUserInteractionChangedListener</td>
-                  <td>(</td>
-                  <td>OnUserInteractionChangedListener&nbsp;</td>
-                  <td><em>listener</em></td>
-                </tr>
-                <tr>
-                  <td></td>
-                  <td>)</td>
-                </tr>
-              </table>
-            </td>
-            <td>void</td>
-          </tr>
-        </table>
-        <p>Use this method to add a listener for temi user interaction status change.</p>
-        <dt>Parameters</dt>
-        <table>
-          <tr>
-            <td>listener</td>
-            <td>A listener object of type <a href="https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#onUserInteractionChangedListener">OnUserInteractionChangedListener</a> that contains a void method onUserInteraction(boolean isInteracting) which returns a boolean value indicating whether temi a user is interacting with temi or note. For more information regarding the listener and what interaction exactly means click on the method link above</td>
-          </tr>
-        </table>
-        <dt>Returns</dt>
-        <dd>void object</dd>
-        <br>
-        <dt>Min SDK Version</dt>
-        <dd>0.10.53</dd>
-      </td>
-    </tr>
-  </table>
+Set your context to implement this listener and add the override method to get the latest state regarding the user detection.
 
-  <table>
-    <tr>
-      <td>
-        <h3 id="removeOnUserInteractionChangedListener">◆&nbsp;</span>Remove User Interaction Listener</h3>
-        <table>
-          <tr>
-            <td>
-              <table>
-                <tr>
-                  <td>com.robotemi.sdk.Robot.removeOnUserInteractionChangedListener</td>
-                  <td>(</td>
-                  <td>OnUserInteractionChangedListener&nbsp;</td>
-                  <td><em>listener</em></td>
-                </tr>
-                <tr>
-                  <td></td>
-                  <td>)</td>
-                </tr>
-              </table>
-            </td>
-            <td>void</td>
-          </tr>
-        </table>
-        <p>Use this method to remove a specific listener for temi user interaction state changes.</p>
-        <dt>Parameters</dt>
-        <table>
-          <tr>
-            <td>listener</td>
-            <td>The <a href="https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#onUserInteractionChangedListener">OnUserInteractionChangedListener</a> that you wish to remove from the list of user interaction listeners registered</td>
-          </tr>
-        </table>
-        <dt>Returns</dt>
-        <dd>void object. </dd>
-        <br>
-        <dt>Min SDK Version</dt>
-        <dd>0.10.53</dd>
-      </td>
-    </tr>
-  </table>
-</dl>
+#### Prototype
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnDetectionStateChangedListener {}
+```
+
+#### Static constants
+
+|Constant|Type|Description|
+|-|-|-|
+|DETECTED <a name="detected" />|int|When a human body is detected|
+|LOST <a name="lost" />|int|Target detected lost|
+|IDLE <a name="idle" />|int|No active detection occurring and/or 10 seconds have passed since last detection was lost|
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |state|int|Detection mode state, possible states are [`DETECTED`](#detected), [`LOST`](#lost), [`IDLE`](#idle)|
+
+- **Prototype**
+
+  ``` java
+  abstract void onDetectionStateChanged(int state);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnDetectionStateChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnDetectionStateChangedListener(OnDetectionStateChangedListener listener)
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnDetectionStateChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnDetectionStateChangedListener(OnDetectionStateChangedListener listener)
+  ```
+
+#### Support from
+
+0.10.53
+
+---
+
+### OnUserInteractionChangedListener
+
+Set your context to implement this listener and add the override method to get the latest state regarding the user interaction. `isInteracting` will be returned `true` if the user is interacting otherwise it will be false. The interaction state machine will become active if one of the following condition is met:
+
+- User is detected
+- User is interacting with temi by touch or voice, or is in telepresence
+- temi is in motion
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnUserInteractionChangedListener {}
+```
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |isInteracting|boolean|`true`(`false`) means that user is(is not) interacting|
+
+- **Prototype**
+
+  ``` java
+  abstract void onUserInteraction(boolean isInteracting);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnUserInteractionChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnUserInteractionChangedListener(OnUserInteractionChangedListener listener)
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnUserInteractionChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnUserInteractionChangedListener(OnUserInteractionChangedListener listener)
+  ```
+
+#### Support from
+
+0.10.53
+
+---
+
+### OnDetectionDataChangedListener
+
+After the detection mode is turned on, data related to detection mode can be received in its subclass.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnDetectionDataChangedListener {}
+```
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |detectionData|[DetectionData](#detectionData)|Detected data|
+
+- **Prototype**
+
+  ``` java
+  abstract void onDetectionDataChanged(DetectionData detectionData);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnDetectionDataChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnDetectionDataChangedListener(OnDetectionDataChangedListener listener)
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnDetectionDataChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnDetectionDataChangedListener(OnDetectionDataChangedListener listener)
+  ```
+
+#### Support from
+
+0.10.70
 
 ## Models
 
-Below are the details regarding models used in the listeners above.
-<dl>
-  <table>
-    <tr>
-      <td>
-        <h3 id="onDetectionStateChangedListener">◆&nbsp;User Detection Change Listener</h3>
-        <dt>Interface</dt>
-        <table>
-          <tr>
-            <td>com.robotemi.sdk.listeners.OnDetectionStateChangedListener</td>
-            <td colspan=5>{</td>
-          </tr>
-          <tr>
-            <td>void</td>
-            <td>onDetectionStateChanged</td>
-            <td>(</td>
-            <td>@DetectionStatus int</td>
-            <td><em>state</em></td>
-            <td>)</td>
-          </tr>
-          <tr>
-            <td/><td colspan=5>}</td>
-          </tr>
-        </table>
-        <p>Set your context to implement this listener and add the override method to get the latest state regarding the user detection. Possible states for user detection are (value in parenthesis is the actual int value that will be returned) :
-          <li>DETECTED (2) - When a human body is detected</li>
-          <li>LOST (1) - Target detected lost</li>
-          <li>IDLE (0) - No active detection occurring  and/or 10 seconds have passed since last detection was lost</li>
-        </p>
-        <br>
-        <dt>Min SDK Version</dt>
-        <dd>0.10.53</dd>
-      </td>
-    </tr>
-  </table>
+Below are the list of models used in the utils methods.
 
-  <table>
-    <tr>
-      <td>
-        <h3 id="onUserInteractionChangedListener">◆ User Interaction Change Listener</h3>
-        <dt>Interface</dt>
-        <table>
-          <tr>
-            <td>com.robotemi.sdk.listeners.OnUserInteractionChangedListener</td>
-            <td colspan=5>{</td>
-          </tr>
-          <tr>
-            <td>void</td>
-            <td>onUserInteraction</td>
-            <td>(</td>
-            <td>boolean</td>
-            <td><em>isInteracting</em></td>
-            <td>)</td>
-          </tr>
-          <tr>
-            <td/><td colspan=5>}</td>
-          </tr>
-        </table>
-        <p>Set your context to implement this listener and add the override method to get the latest state regarding the user interaction. isInteracting will be returned true if the user is interacting otherwise it will be false. The interaction state machine will become active if one of the following condition is met:
-          <li>User is detected</li>
-          <li>User is interacting with temi by touch or voice, or is in telepresence</li>
-          <li>temi is in motion</li>
-        </p>
-        <br>
-        <dt>Min SDK Version</dt>
-        <dd>0.10.53</dd>
-      </td>
-    </tr>
-  </table>
-</dl>
+### DetectionData
+
+Used to hold the data related detection mode.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.model;
+
+class DetectionData {}
+```
+
+#### Attributes
+
+|Attribute|Type|Description|
+|-|-|-|
+|angle|double|-|
+|distance|double|The distance from temi to the detected user|
+|isDetected|boolean|`true`(`false`) means temi did(did not) detect someone|

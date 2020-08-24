@@ -291,7 +291,7 @@ Use this method to get the version of Robox.
 - **Support from**
 
   0.10.65
-  
+
 ---
 
 ### toggleWakeup()
@@ -667,7 +667,7 @@ This listener will listen to the status of battery data changed. Set your contex
 ``` java
 package com.robotemi.sdk.listener;
 
-interface OnBatteryStatusChangedListener {};
+interface OnBatteryStatusChangedListener {}
 ```
 
 #### Abstract methods
@@ -721,7 +721,7 @@ This listener will listen to the status of privacy mode changed. Set your contex
 ``` java
 package com.robotemi.sdk.listener;
 
-interface OnPrivacyModeChangedListener {};
+interface OnPrivacyModeChangedListener {}
 ```
 
 #### Abstract methods
@@ -770,7 +770,7 @@ interface OnPrivacyModeChangedListener {};
 
 ## Models
 
-Below are the list of models used in the utils methods
+Below are the list of models used in the utils methods.
 
 ### BatteryData
 
@@ -779,7 +779,7 @@ Object used to hold information regarding temi's battery.
 ``` java
 package com.robotemi.sdk;
 
-class BatteryData {};
+class BatteryData {}
 ```
 
 #### Attributes

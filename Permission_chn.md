@@ -84,7 +84,7 @@
 
   |类型|说明|
   |-|-|
-  |int|授权结果：</br> [`GRANTED`](#granted)：已授权 </br> [`DENIED`](#denied)：未授权|
+  |int|授权结果，可能的值为 [`GRANTED`](#granted) 或 [`DENIED`](#denied)|
 
 - **原型**
 
@@ -120,7 +120,7 @@
 ``` java
 package com.robotemi.sdk.permission;
 
-interface OnRequestPermissionResultListener {};
+interface OnRequestPermissionResultListener {}
 ```
 
 #### 抽象方法
@@ -199,16 +199,9 @@ enum Permission {
 }
 ```
 
-##### 静态常量
+#### 静态常量
 
-- 用户已授权 <a name="granted" />
-
-  ``` java
-  static final int GRANTED = 1;
-  ```
-
-- 用户未授权或已拒绝 <a name="denied" />
-
-  ``` java
-  static final int DENIED = 0;
-  ```
+|常量|类型|说明|
+|-|-|-|
+|GRANTED <a name="granted" />|int|用户已授权|
+|DENIED <a name="denied" />|int|用户未授权或已拒绝|
