@@ -13,8 +13,8 @@
 - Detection mode(Enable/Disable, Get wheather it is enabled, Set the max distance for detecting)
 - [Auto return(Enable/Disable, Get wheather it is enabled)](https://github.com/robotemi/sdk/wiki/Utils#setAutoReturnOn)
 - [Set/Get current volume](https://github.com/robotemi/sdk/wiki/Utils#setVolume)
-- [Set/Get navigation obstacles safety level](https://github.com/robotemi/sdk/wiki/Utils#setGoToSpeed)
-- Set/Get go to speed level
+- [Set/Get navigation obstacles safety level](https://github.com/robotemi/sdk/wiki/Utils#setNavigationSafetyLevel)
+- [Set/Get go to speed level](https://github.com/robotemi/sdk/wiki/Utils#setGoToSpeed)
 - Start/Stop face recognition
 - Get/Play sequences
 - Go to position
@@ -24,6 +24,7 @@
 - Override default ASR
 
 ##### Interfaces
+
 - [temi permission request result callback](https://github.com/robotemi/sdk/wiki/permission#onRequestPermissionResultListener)
 - Distance from current position to locations changed listener
 - Current position changed listener

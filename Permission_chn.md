@@ -175,7 +175,7 @@ interface OnRequestPermissionResultListener {};
 
 ### <span id="permission">Permission</span>
 
-<span id="currentPermissions">目前所有的权限</span>：</br>
+#### <span id="currentPermissions">目前所有的权限</span>
 
 |权限|枚举值|值|是否为商店模式权限|
 |-|-|-|:-:|

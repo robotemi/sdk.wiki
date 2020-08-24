@@ -175,7 +175,7 @@ The following is the data model used in the above methods and interfaces.
 
 ### <span id="permission">Permission</span>
 
-<span id="currentPermissions">Current permissions</span>:</br>
+#### <span id="currentPermissions">Current permissions</span>
 
 |Permission|Enum Value|Value|Is Kiosk Permission|
 |-|-|-|:-:|
