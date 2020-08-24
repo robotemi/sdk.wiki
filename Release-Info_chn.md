@@ -17,7 +17,7 @@
 - [设置、获取导航速度等级](https://github.com/robotemi/sdk/wiki/Utils_chn#setGoToSpeed)
 - 开启、关闭人脸识别
 - 获取、播放导览
-- 前往某个坐标
+- [前往某个坐标](https://github.com/robotemi/sdk/wiki/Locations_chn#goToPosition)
 - 获取地图数据
 - 触发系统默认的自然语言理解
 - [查看当前唤醒是否可用](https://github.com/robotemi/sdk/wiki/Utils_chn#isWakeupDisabled)

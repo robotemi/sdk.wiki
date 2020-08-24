@@ -202,7 +202,7 @@ enum Permission {
 
 #### Static constants
 
-|Constant|Type|Description|
-|-|-|-|
-|GRANTED <a name="granted"/>|int|Granted by user|
-|DENIED <a name="denied"/>|int|Denied by user|
+|Constant|Type|Value|Description|
+|-|-|-|-|
+|GRANTED <a name="granted"/>|int|1|Granted by user|
+|DENIED <a name="denied"/>|int|0|Denied by user|

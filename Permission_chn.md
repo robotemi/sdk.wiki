@@ -201,7 +201,7 @@ enum Permission {
 
 #### 静态常量
 
-|常量|类型|说明|
-|-|-|-|
-|GRANTED <a name="granted" />|int|用户已授权|
-|DENIED <a name="denied" />|int|用户未授权或已拒绝|
+|常量|类型|值|说明|
+|-|-|-|-|
+|GRANTED <a name="granted" />|int|1|用户已授权|
+|DENIED <a name="denied" />|int|0|用户未授权或已拒绝|

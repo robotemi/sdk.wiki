@@ -112,11 +112,11 @@ interface OnDetectionStateChangedListener {}
 
 #### Static constants
 
-|Constant|Type|Description|
-|-|-|-|
-|DETECTED <a name="detected" />|int|When a human body is detected|
-|LOST <a name="lost" />|int|Target detected lost|
-|IDLE <a name="idle" />|int|No active detection occurring and/or 10 seconds have passed since last detection was lost|
+|Constant|Type|Value|Description|
+|-|-|-|-|
+|DETECTED <a name="detected" />|int|2|When a human body is detected|
+|LOST <a name="lost" />|int|1|Target detected lost|
+|IDLE <a name="idle" />|int|0|No active detection occurring and/or 10 seconds have passed since last detection was lost|
 
 #### Abstract methods
 

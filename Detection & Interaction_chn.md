@@ -112,11 +112,11 @@ interface OnDetectionStateChangedListener {}
 
 #### 静态常量
 
-|常量|类型|说明|
-|-|-|-|
-|DETECTED <a name="detected" />|int|检测到人体|
-|LOST <a name="lost" />|int|检测到的人体目标丢失|
-|IDLE <a name="idle" />|int|丢失目标后，十秒内未检测到人体|
+|常量|类型|值|说明|
+|-|-|-|-|
+|DETECTED <a name="detected" />|int|2|检测到人体|
+|LOST <a name="lost" />|int|1|检测到的人体目标丢失|
+|IDLE <a name="idle" />|int|0|丢失目标后，十秒内未检测到人体|
 
 #### 抽象方法
 
