@@ -49,7 +49,7 @@ If you need to request for multiple permissions, please append and separate them
 </application>
 ```
 
-Check [all current permissions](#currentPermissions).
+Check [all current permissions](#current-Permissions).
 
 ### Check for permissions
 
@@ -66,6 +66,7 @@ If your skills does not have the relevant permissions, there are two ways to obt
 To invoke [`Robot.getInstance().requestPermissions()`](#requestPermissions) method to pop up the permissions request dialog box. Similar to the dynamic [permission request](https://developer.android.google.cn/training/permissions/requesting), you can manage the request code yourself as part of the permission request and include this request code in your [permission request callback](#onRequestPermissionResultListener) logic.
 
 #### Listen to the grant results
+
 You can listen to [permission request callback](#onRequestPermissionResultListener) like listen to other listeners. It can be combined with the request code passed in [permission request](#requestPermissions), you can continue the action or workflow in your skill after the permission is granted by user.
 
 ## Methods
@@ -167,7 +168,6 @@ interface OnRequestPermissionResultListener {};
   ``` java
   void removeOnRequestPermissionResultListener(OnRequestPermissionResultListener listener);
   ```
-
 
 ## Model
 

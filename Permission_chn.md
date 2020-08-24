@@ -48,7 +48,7 @@
 </application>
 ```
 
-查看[目前所有的权限](#currentPermissions)。
+查看[目前所有的权限](#current-Permissions)。
 
 ### 检查权限
 
