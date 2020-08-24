@@ -49,7 +49,7 @@ If you need to request for multiple permissions, please append and separate them
 </application>
 ```
 
-Check [all current permissions](#current-Permissions).
+Check [all current permissions](#currentPermissions).
 
 ### Check for permissions
 
