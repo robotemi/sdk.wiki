@@ -80,7 +80,7 @@ Use this method to turn on(off) the detection mode. If you use this method to tu
   |Parameter|Type|Description|
   |-|-|-|
   |on|boolean|`true`(`false`) to turn on(off) the detection mode|
-  |distance|float|The maximum distance that the detection mode can detect (only works when `on` is `true`)|
+  |distance|float|The maximum distance that the detection mode can detect (only works when `on` is `true`). **0.5 - 2.0** are valid.|
 
 - **Prototype**
 
