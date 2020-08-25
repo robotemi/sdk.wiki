@@ -17,7 +17,7 @@
 - [Set/Get go to speed level](https://github.com/robotemi/sdk/wiki/Utils#setGoToSpeed)
 - Start/Stop face recognition
 - Get/Play sequences
-- Go to position
+- [Go to position](https://github.com/robotemi/sdk/wiki/Locations#goToPosition)
 - Get map data
 - Trigger default NLU service
 - [Get wheather wake-up is enabled](https://github.com/robotemi/sdk/wiki/Utils#isWakeupDisabled)
@@ -26,8 +26,8 @@
 ##### Interfaces
 
 - [temi permission request result callback](https://github.com/robotemi/sdk/wiki/permission#onRequestPermissionResultListener)
-- Distance from current position to locations changed listener
-- Current position changed listener
+- [Distance from current position to locations changed listener](https://github.com/robotemi/sdk/wiki/Locations#onDistanceToLocationChangedListener)
+- [Current position changed listener](https://github.com/robotemi/sdk/wiki/Locations#onCurrentPositionChangedListener)
 - Sequence playing status changed listener
 - Robot lifted listener
 - [Detection mode data(Distance, angle..) changed listener](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#onDetectionModeDataChangedListener)

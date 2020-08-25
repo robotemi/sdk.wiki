@@ -15,7 +15,7 @@
 |接口|说明|
 |-|-|
 |[OnLocationsUpdatedListener](#onLocationsUpdatedListener)|地点变化监听器|
-|[OnGoToLocationStatusChangedListener](#onGoToLocationStatusChangedListener)|go to 导航时的状态变化监听器|
+|[OnGoToLocationStatusChangedListener](#onGoToLocationStatusChangedListener)|go to 地点（位置坐标）时的状态变化监听器|
 
 |模型|说明|
 |-|-|
@@ -36,7 +36,7 @@
 - **返回值**
 
   |类型|说明|
-  |-|-|-|
+  |-|-|
   |boolean|`true`（`false`）表示保存地点成功（失败）|
 
 - **原型**
@@ -68,7 +68,7 @@
 - **返回值**
 
   |类型|说明|
-  |-|-|-|
+  |-|-|
   |boolean|`true`（`false`）表示删除地点成功（失败）|
 
 - **原型**
@@ -147,7 +147,7 @@
 
   |参数|类型|说明|
   |-|-|-|
-  |position|[Position](#position)|目的位置坐标|
+  |position|[Position](#position)|目的位置坐标。在此方法中，忽略其 `tiltAngle` 属性。|
 
 - **原型**
 
@@ -270,12 +270,12 @@ interface OnGoToLocationStatusChangedListener {}
 
   |参数|类型|说明|
   |-|-|-|
-  |listener|onGoToLocationStatusChanged|实现了这个接口的类的实例|
+  |listener|OnGoToLocationStatusChangedListener|实现了这个接口的类的实例|
 
 - **原型**
 
   ``` java
-  void addonGoToLocationStatusChanged(onGoToLocationStatusChanged listener);
+  void addOnGoToLocationStatusChangedListener(OnGoToLocationStatusChangedListener listener);
   ```
 
 #### 移除监听器的方法
@@ -284,17 +284,137 @@ interface OnGoToLocationStatusChangedListener {}
 
   |参数|类型|说明|
   |-|-|-|
-  |listener|onGoToLocationStatusChanged|实现了这个接口的类的实例|
+  |listener|OnGoToLocationStatusChangedListener|实现了这个接口的类的实例|
 
 - **原型**
 
   ``` java
-  void removeonGoToLocationStatusChanged(onGoToLocationStatusChanged listener);
+  void removeOnGoToLocationStatusChangedListener(OnGoToLocationStatusChangedListener listener);
   ```
 
 - **最小支持版本**
 
   0.10.36
+
+---
+
+### OnDistanceToLocationChangedListener
+
+在你的上下文中实现这个监听器接口，并重写接口中的方法以获取当前位置距离其他已保存地点的直线距离。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.navigation.listener;
+
+interface OnDistanceToLocationChangedListener {}
+```
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |distances|Map\<String, Float\>|`key` 为 `String` 类型的地点名，`value` 为 `Float` 类型的距离的键值对集合。|
+
+- **原型**
+
+  ``` java
+  voidvoid onDistanceToLocationChanged(Map<String, Float> distances);
+  ```
+
+#### 添加监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnDistanceToLocationChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnDistanceToLocationChangedListener(OnDistanceToLocationChangedListener listener);
+  ```
+
+#### 移除监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnDistanceToLocationChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnDistanceToLocationChangedListener(OnDistanceToLocationChangedListener listener);
+  ```
+
+- **最小支持版本**
+
+  0.10.70
+
+---
+
+### OnCurrentPositionChangedListener
+
+在你的上下文中实现这个监听器接口，并重写接口中的方法以获取当前位置坐标信息。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.navigation.listener;
+
+interface OnCurrentPositionChangedListener {}
+```
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |position|[Position](#position)|当前位置坐标信息|
+
+- **原型**
+
+  ``` java
+  voidvoid onCurrentPositionChanged(Position position);
+  ```
+
+#### 添加监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnCurrentPositionChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnCurrentPositionChangedListener(OnCurrentPositionChangedListener listener);
+  ```
+
+#### 移除监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnCurrentPositionChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnCurrentPositionChangedListener(OnCurrentPositionChangedListener listener);
+  ```
+
+- **最小支持版本**
+
+  0.10.70
 
 ## 模型
 

@@ -26,8 +26,8 @@
 ##### 接口
 
 - [temi 权限请求结果回调](https://github.com/robotemi/sdk/wiki/permission_chn#onRequestPermissionResultListener)
-- 机器人当前距其他地点的距离变化监听器
-- 当前机器人位置坐标变化监听器
+- [机器人当前距其他地点的距离变化监听器](https://github.com/robotemi/sdk/wiki/Locations_chn#onDistanceToLocationChangedListener)
+- [当前机器人位置坐标变化监听器](https://github.com/robotemi/sdk/wiki/Locations_chn#onCurrentPositionChangedListener)
 - 导览播放的状态变化监听器
 - 机器人是否被抬起监听器
 - [用户检测模式的数据（距离、角度等）变化监听器](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn#OnDetectionDataChangedListener)
