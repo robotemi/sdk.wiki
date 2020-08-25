@@ -141,7 +141,7 @@ Use this method to manually tilt temi's head by a certain degree.
 
 - **Notes**
 
-  - Take into account that the tilt range is from **-25** degrees which means temi is looking all the way down until **+55* degrees which means it's looking all the way up.
+  - Take into account that the tilt range is from **-25** degrees which means temi is looking all the way down until **+55** degrees which means it's looking all the way up.
   - 0 degrees means temi is looking straight ahead.
   - It's recommended to use this method to make small tilt adjustments and not big ones, if you want temi to make bigger adjustments use [tiltAngle()](#tiltAngle) instead.
 
