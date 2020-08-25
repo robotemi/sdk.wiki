@@ -36,7 +36,7 @@ Use this method to manually navigate temi on its' axis in a similat fashion to t
 
 - **Required permissions**
 
-  无。
+  None.
 
 - **Support from**
 
