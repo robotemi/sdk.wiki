@@ -162,7 +162,7 @@ Use this method to manually stop temi from moving.
 
 ## Interfaces
 
-### OnRobotReadyListener
+### OnRobotLiftedListener
 
 Set your context to implement this listener and add the override method to perceive whether the robot is lifted.
 

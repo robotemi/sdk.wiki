@@ -163,7 +163,7 @@
 
 ## 接口
 
-### OnRobotReadyListener
+### OnRobotLiftedListener
 
 在你的上下文中实现这个监听器接口，并重写接口中的方法以感知机器人是否被抬起。
 
