@@ -1,259 +1,222 @@
 ## Overview
 Movement control or in the case of the SDK manual movement control, is essentially a set of methods used in temi's telepresence that allow the user to manually control temi's movement. These movements are explained in further details below.
 
-## Applications
-1. To manually move temi using the <b>joystick</b> functionalities use the method [skidJoy()](https://github.com/robotemi/sdk/wiki/Movement#skidJoy).
-2. To <b>turn by</b> by a specific degree use the method [turnBy()](https://github.com/robotemi/sdk/wiki/Movement#turnBy).
-3. To <b>tilt</b> temi's head to a specific angle use the method [tiltAngle()](https://github.com/robotemi/sdk/wiki/Movement#tiltAngle).
-4. To <b>tilt</b> temi's head to by a specific degree use the method [tiltBy()](https://github.com/robotemi/sdk/wiki/Movement#tiltBy).
-5. To <b>stop</b> all movement use the method [stopMovement()](https://github.com/robotemi/sdk/wiki/Movement#stopMovement).
+## API Overview
 
-***
+|Return|Method|Description|
+|-|-|-|
+|void|[skidJoy(float x, float y)](#skidJoy)|Manually move temi|
+|void|[turnBy(int degrees)](#turnBy)|Turn by by a specific degree|
+|void|[tiltAngle(int degrees)](#tiltAngle)|Tilt temi's head to a specific angle|
+|void|[tiltBy(int degrees)](#tiltBy)|Tilt temi's head to by a specific degree|
+|void|[stopMovement()](#stopMovement)|Stop all movement|
+
+|Interface|Description|
+|-|-|
+|[OnRobotLiftedListener](#onRobotLiftedListener)|Robot lifted listener|
 
 ## Methods
-Below are the details regarding the movement methods you can use from SDK.
-<dl>
-<table><tr><td width=10%>
-<h3 id="skidJoy">◆&nbsp;</span>Joystick</h3>
-<table><tr>
-  <td>
-      <table>
-<tr>
-          <td>com.robotemi.sdk.Robot.skidJoy</td>
-          <td>(</td>
-          <td>float&nbsp;</td>
-          <td><em>x</em></td>
-        </tr>
-<tr>
-<td colspan=2></td>
-          <td>float&nbsp;</td>
-          <td><em>y</em></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td colspan=3>)</td>
-        </tr>
-</table>
-  </td>
-  <td>
-<span>void</span>  </td>
-  </tr>
-</table>
 
-<p>Use this method to manually navigate temi on its' axis in a similat fashion to the way it's done in the video call</p>
-<dt>Parameters</dt><dd>
-  <table>
-    <tbody><tr><td>x</td><td>float value of distance to cover on temi's x axis. The range of values is from 1-(-)1, where 1 is a complete step forward and -1 is complete step backwards on the axis.</td></tr>
-<tr><td>y</td><td>float value of distance to cover on temi's y axis. The range of values is from 1-(-)1, where 1 is a complete step forward and -1 is complete step backwards on the axis.</td></tr></tbody></table>
-  </dd>
-<dt>Returns</dt><dd><li>void object</li></dd>
-<dt>Exceptions</dt><dd>
-  <table>
-    <tbody><tr><td class="paramname">RemoteException</td><td>Failed to skidJoy()</td></tr>
-  </tbody></table>
-  </dd>
-</dd>
-<dt>Notes</dt><dd><li>Use the graph below to better understand temi's axis.</li>
-<li>It's best to use the values 1 and -1 as since values in between will not be noticeable to the untrained eye.</li>
-<li>It's recommended to give a buffer of at least 500 milliseconds between each command for the best outcome.</li>
-<li>Backwards speed is lower than forward's since there are less sensors and we want to reduce the risk of damage.</li>
-</dd>
+### skidJoy()
 
-<dt>Examples</dt><dd><li>Forward - robot.skidJoy(1,0) for how long as you want it to move forward</li>
-<li>Left - robot.skidJoy(0,1) until the robot is facing the direction you want it to move to and then send the
-</dd>
-<p><img src="https://github.com/robotemi/sdk/blob/master/images/Unknown.png"></p>
-</dd></td></tr></table>
+Use this method to manually navigate temi on its' axis in a similat fashion to the way it's done in the video call.
 
-<hr>
+- **Parameters**
 
-<table><tr><td width=10%>
-<h3 id="turnBy">◆&nbsp;</span>Turn By</h3>
-<table>
-<tr>
-<td>com.robotemi.sdk.Robot.turnBy</td>
-<td>(</td>
-<td>int&nbsp;</td>
-          <td><em>degrees</em></td>
-<td>)</td>
-<td><span>void</span>  </td>
-</tr>
-</tbody></table>
-<p>Use this method to manually turn temi's body by a certain degree.</p>
-<dt>Parameters</dt><dd>
-  <table>
-    <tbody><tr><td>degrees</td><td>int value of the degrees you want to temi's body to turn.</td></tr></tbody></table>
-  </dd>
-<dt>Returns</dt><dd><li>void object</li></dd>
-<dt>Exceptions</dt><dd>
-  <table>
-    <tbody><tr><td class="paramname">RemoteException</td><td>Failed to start turnBy()</td></tr>
-  </tbody></table>
-  </dd>
-</dd>
-<dt>Notes</dt><dd><li>To turn <b>left</b> use positive degrees, to turn <b>right</b> use negative degrees</li>
-</dd>
-</td></tr></table>
+  |Parameter|Type|Description|
+  |-|-|-|
+  |x|float|float value of distance to cover on temi's x axis. The range of values is from 1-(-)1, where 1 is a complete step forward and -1 is complete step backwards on the axis.|
+  |y|float|float value of distance to cover on temi's y axis. The range of values is from 1-(-)1, where 1 is a complete step forward and -1 is complete step backwards on the axis.|
 
-<hr>
+- **Prototype**
 
-<table><tr><td width=10%>
-<h3 id="tiltAngle">◆&nbsp;</span>Tilt Angle</h3>
-<table>
-<tr>
-<td>com.robotemi.sdk.Robot.tiltAngle</td>
-<td>(</td>
-<td>int&nbsp;</td>
-          <td><em>degrees</em></td>
-<td>)</td>
-<td><span>void</span>  </td>
-</tr>
-</tbody></table>
-<p>Use this method to manually tilt temi's head to a certain degree.</p>
-<dt>Parameters</dt><dd>
-  <table>
-    <tbody><tr><td>degrees</td><td>int value of the degrees you want to temi's head to tilt to.</td></tr></tbody></table>
-  </dd>
-<dt>Returns</dt><dd><li>void object</li></dd>
-<dt>Exceptions</dt><dd>
-  <table>
-    <tbody><tr><td class="paramname">RemoteException</td><td>Failed to start tiltAngle()</td></tr>
-  </tbody></table>
-  </dd>
-</dd>
-<dt>Notes</dt><dd><li>Take into account that the tilt range is from <b>-25</b> degrees which means temi is looking all the way down until <b>+55</b> degrees which means it's looking all the way up.</li>
-<li>0 degrees means temi is looking straight ahead</li>
-</dd>
-</td></tr></table>
+  ``` java
+  void skidJoy(float x, float y);
+  ```
 
-<hr>
+- **Required permissions**
 
-<table><tr><td width=10%>
-<h3 id="tiltBy">◆&nbsp;</span>Tilt By</h3>
-<table>
-<tr>
-<td>com.robotemi.sdk.Robot.tiltBy</td>
-<td>(</td>
-<td>int&nbsp;</td>
-          <td><em>degrees</em></td>
-<td>)</td>
-<td><span>void</span>  </td>
-</tr>
-</tbody></table>
-<p>Use this method to manually tilt temi's head by a certain degree.</p>
-<dt>Parameters</dt><dd>
-  <table>
-    <tbody><tr><td>degrees</td><td>int value of the amount of degrees you want to tilt by.</td></tr></tbody></table>
-  </dd>
-<dt>Returns</dt><dd><li>void object</li></dd>
-<dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tbody><tr><td class="paramname">RemoteException</td><td>Failed to start tiltBy()</td></tr>
-  </tbody></table>
-  </dd>
-</dd>
-<dt>Notes</dt><dd><li>Take into account that the tilt range is from <b>-25</b> degrees which means temi is looking all the way down until <b>+55</b> degrees which means it's looking all the way up.</li>
-<li>0 degrees means temi is looking straight ahead</li>
-<li>It's recommended to use this method to make small tilt adjustments and not big ones, if you want temi to make bigger adjustments use <a href="https://github.com/robotemi/sdk/wiki/Movement#tiltAngle">tiltAngle()</a> instead.</li>
-</dd>
-</td></tr></table>
+  无。
 
-<hr>
+- **Support from**
 
-<table><tr><td width=10%>
-<h3 id="stopMovent">◆&nbsp;</span>Stop Movement</h3>
-<table>
-<tr>
-<td>com.robotemi.sdk.Robot.stopMovement</td>
-<td>(</td>
-<td>)</td>
-<td><span>void</span></td>
-</tr>
-</tbody></table>
-<p>Use this method to manually stop temi from moving.</p>
-<dt>Returns</dt><dd><li>void object</li></dd>
-<dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tbody><tr><td class="paramname">RemoteException</td><td>Failed to start stopMovement()</td></tr>
-  </tbody></table>
-  </dd>
-</dd>
-<dt>Notes</dt><dd><li>Use this method to abort any of the actions taken by the methods above.</li>
-<li>Use this method to stop <a href="https://github.com/robotemi/sdk/wiki/Locations#go-to-location">go to navigation</a> commands as well.</li>
-</dd>
-</td></tr></table>
-</dl>
+  0.10.36
 
-***
+- **Recommendation**
 
-## Listeners
-Below are the details regarding how to listen for movement changes.
-<dl>
-<table><tr><td>
-<h3 id="addOnGoToLocationStatusChangedListener">◆&nbsp;</span>Add Go To Location Listener</h3>
-<table>
-  <tbody><tr>
-  <td>
-      <table>
-        <tbody><tr>
-          <td>com.robotemi.sdk.Robot.addOnGoToLocationStatusChangedListener</td>
-          <td>(</td>
-          <td>OnGoToLocationStatusChangedListener&nbsp;</td>
-          <td><em>listener</em></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-        </tr>
-      </tbody></table>
-  </td>
-  <td>
-<span>void</span>  </td>
-  </tr>
-</tbody></table>
-<p>Use this method to listen for go to navigation status changes, while temi is navigating to a specific location</p>
-<dl><dt>Parameters</dt><dd>
-  <table>
-    <tbody><tr><td>listener</td><td>A listener object of type <a href="https://github.com/robotemi/sdk/wiki/Locations#onGoToLocationStatusChangedListener">OnGoToLocationStatusChangedListener</a> that contains a void method onGoToLocationStatusChanged(String location, String status, int descriptionId, String description) which contains information regarding temi's navigation to a location</td></tr></tbody></table>
-  </dd>
-</dl>
-<dl><dt>Returns</dt><dd>void object. </dd></dl>
+  - Use the graph below to better understand temi's axis.
+  - It's best to use the values 1 and -1 as since values in between will not be noticeable to the untrained eye.
+  - It's recommended to give a buffer of at least 500 milliseconds between each command for the best outcome.
+  - Backwards speed is lower than forward's since there are less sensors and we want to reduce the risk of damage.
 
-<dt>Notes</dt><dd><li>See <a href="https://github.com/robotemi/sdk/wiki/Locations#onGoToLocationStatusChangedListener">OnGoToLocationStatusChangedListener</a> for more information on the different navigation statuses</li>
-</td></tr></table></dd>
+  ![](https://github.com/robotemi/sdk/blob/master/images/Unknown.png)
 
-<hr>
+- **Examples**
 
-<table><tr><td>
-<h3 id="removeOnGoToLocationStatusChangedListener">◆&nbsp;</span>Remove Go To Location Listener</h3>
-<table>
-  <tbody><tr>
-  <td>
-      <table>
-        <tbody><tr>
-          <td>com.robotemi.sdk.Robot.removeOnGoToLocationStatusChangedListener</td>
-          <td>(</td>
-          <td>OnGoToLocationStatusChangedListener&nbsp;</td>
-          <td><em>listener</em></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-        </tr>
-      </tbody></table>
-  </td>
-  <td>
-<span>void</span>  </td>
-  </tr>
-</tbody></table>
-<p>Use this method to remove a specific listener for go to navigation changes</p>
-<dl><dt>Parameters</dt><dd>
-  <table>
-    <tbody><tr><td>listener</td><td>The <a href="https://github.com/robotemi/sdk/wiki/Locations#onGoToLocationStatusChangedListener">OnGoToLocationStatusChangedListener</a> that you wish to remove from the list of go to listeners registered</td></tr></tbody></table>
-  </dd>
-</dl>
-<dl><dt>Returns</dt><dd>void object. </dd></dl>
-</td></tr></table>
-</dd>
+  - Forward - robot.skidJoy(1,0) for how long as you want it to move forward.
+  - Left - robot.skidJoy(0,1) until the robot is facing the direction you want it to move to and then send the
 
-</dl>
+---
+
+### turnBy()
+
+Use this method to manually turn temi's body by a certain degree.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |degrees|int|The degrees you want to temi's body to turn.|
+
+- **Prototype**
+
+  ``` java
+  void turnBy(int degrees);
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.36
+
+---
+
+### tiltAngle()
+
+Use this method to manually tilt temi's head to a certain degree.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |degrees|int|The degrees you want to temi's head to tilt to.|
+
+- **Prototype**
+
+  ``` java
+  void tiltAngle(int degrees);
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.36
+
+- **Notes**
+
+  - Take into account that the tilt range is from **-25** degrees which means temi is looking all the way down until **+55** degrees which means it's looking all the way up.
+  - 0 degrees means temi is looking straight ahead.
+
+---
+
+### tiltBy()
+
+Use this method to manually tilt temi's head by a certain degree.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |degrees|int|The amount of degrees you want to tilt by|
+
+- **Prototype**
+
+  ``` java
+  void tiltBy(int degrees);
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.36
+
+- **Notes**
+
+  - Take into account that the tilt range is from **-25** degrees which means temi is looking all the way down until **+55* degrees which means it's looking all the way up.
+  - 0 degrees means temi is looking straight ahead.
+  - It's recommended to use this method to make small tilt adjustments and not big ones, if you want temi to make bigger adjustments use [tiltAngle()](#tiltAngle) instead.
+
+### stopMovement()
+
+Use this method to manually stop temi from moving.
+
+- **Prototype**
+
+  ``` java
+  void stopMovement();
+  ```
+
+- **Notes**
+
+  - Use this method to abort any of the actions taken by the methods above.
+  - Use this method to stop navigation commands as well.
+
+## Interfaces
+
+### OnRobotReadyListener
+
+Set your context to implement this listener and add the override method to perceive whether the robot is lifted.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnRobotLiftedListener {}
+```
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |isLifted|boolean|`true` means robot is lifted, `false` otherwise|
+  |reason|String|-|
+
+- **Prototype**
+
+  ``` java
+  void onRobotLifted(boolean isLifted, String reason);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnRobotLiftedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnRobotLiftedListener(OnRobotLiftedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnRobotLiftedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnRobotLiftedListener(OnRobotLiftedListener listener);
+  ```
+
+- **Support from**
+
+  0.10.70

@@ -29,7 +29,7 @@
 - [Distance from current position to locations changed listener](https://github.com/robotemi/sdk/wiki/Locations#onDistanceToLocationChangedListener)
 - [Current position changed listener](https://github.com/robotemi/sdk/wiki/Locations#onCurrentPositionChangedListener)
 - Sequence playing status changed listener
-- Robot lifted listener
+- [Robot lifted listener](https://github.com/robotemi/sdk/wiki/Movement#onRobotLiftedListener)
 - [Detection mode data(Distance, angle..) changed listener](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#onDetectionModeDataChangedListener)
 - Face recognized listener
 - temi SDK error callback
