@@ -321,7 +321,7 @@ interface OnDistanceToLocationChangedListener {}
 - **原型**
 
   ``` java
-  voidvoid onDistanceToLocationChanged(Map<String, Float> distances);
+  void onDistanceToLocationChanged(Map<String, Float> distances);
   ```
 
 #### 添加监听器的方法
@@ -381,7 +381,7 @@ interface OnCurrentPositionChangedListener {}
 - **原型**
 
   ``` java
-  voidvoid onCurrentPositionChanged(Position position);
+  void onCurrentPositionChanged(Position position);
   ```
 
 #### 添加监听器的方法

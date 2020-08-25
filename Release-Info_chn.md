@@ -1,7 +1,7 @@
 ### 版本 0.10.70
 
 - 发布于 **2020年7月31日**。
-- Launcher 暂无支持版本。
+- 要求最小 Launcher 版本为 **13582-chinaTencent**。
 
 #### 新增
 
@@ -29,7 +29,7 @@
 - [机器人当前距其他地点的距离变化监听器](https://github.com/robotemi/sdk/wiki/Locations_chn#onDistanceToLocationChangedListener)
 - [当前机器人位置坐标变化监听器](https://github.com/robotemi/sdk/wiki/Locations_chn#onCurrentPositionChangedListener)
 - 导览播放的状态变化监听器
-- 机器人是否被抬起监听器
+- [机器人是否被抬起监听器](https://github.com/robotemi/sdk/wiki/Movement_chn#onRobotLiftedListener)
 - [用户检测模式的数据（距离、角度等）变化监听器](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn#OnDetectionDataChangedListener)
 - 人脸识别监听器
 - temi SDK 错误信息回调

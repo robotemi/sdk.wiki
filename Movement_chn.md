@@ -1,185 +1,222 @@
 ## 概要
 手动控制移动实际上是temi远程控制中使用的一个方法集合，这个方法可以让用户手动控制temi的移动，下面会对这些移动做进一步详细说明。
 
-## 应用
-1. 用 [skidJoy()](https://github.com/robotemi/sdk/wiki/Movement_chn#skidJoy) 方法来手动操纵temi移动。
-2. 用 [turnBy()](https://github.com/robotemi/sdk/wiki/Movement_chn#turnBy) 方法来让temi按指定的角度转身。
-3. 用 [tiltAngle()](https://github.com/robotemi/sdk/wiki/Movement_chn#tiltAngle) 方法来让temi的头部倾斜到指定的角度。
-4. 用 [tiltBy()](https://github.com/robotemi/sdk/wiki/Movement_chn#tiltBy) 方法来让temi的头部在现在的基础上再倾斜指定的角度。
-5. 用 [stopMovement()](https://github.com/robotemi/sdk/wiki/Movement_chn#stopMovement)方法来让temi停止所有的移动。
+## API 概览
 
-***
+|返回值|方法|说明|
+|-|-|-|
+|void|[skidJoy(float x, float y)](#skidJoy)|手动操纵temi移动|
+|void|[turnBy(int degrees)](#turnBy)|让temi按指定的角度转身|
+|void|[tiltAngle(int degrees)](#tiltAngle)|让temi的头部倾斜到指定的角度|
+|void|[tiltBy(int degrees)](#tiltBy)|让temi的头部在现在的基础上再倾斜指定的角度|
+|void|[stopMovement()](#stopMovement)|停止移动|
+
+|接口|说明|
+|-|-|
+|[OnRobotLiftedListener](#onRobotLiftedListener)|机器人被抬起监听器|
 
 ## 方法
-以下是你可以通过SDK使用的有关移动的方法接口详情。
-<dl>
-<table><tr><td width=10%>
-<h3 id="skidJoy">◆&nbsp;</span>Joystick</h3>
-<table><tr>
-  <td>
-      <table>
-<tr>
-          <td>com.robotemi.sdk.Robot.skidJoy</td>
-          <td>(</td>
-          <td>float&nbsp;</td>
-          <td><em>x</em></td>
-        </tr>
-<tr>
-<td colspan=2></td>
-          <td>float&nbsp;</td>
-          <td><em>y</em></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td colspan=3>)</td>
-        </tr>
-</table>
-  </td>
-  <td>
-<span>void</span>  </td>
-  </tr>
-</table>
 
-<p>用这个方法以与视频通话中类似的方式手动让temi在其轴线移动。</p>
-<dt>参数</dt><dd>
-  <table>
-    <tbody><tr><td>x</td><td>线速度，取值范围是 -1 ~ 1</td></tr>
-<tr><td>y</td><td>角速度，取值范围是 -1 ~ 1</td></tr></tbody></table>
-  </dd>
-<dt>返回值</dt><dd><li>无返回值。</li></dd>
-<dt>异常</dt><dd>
-  <table>
-    <tbody><tr><td class="paramname">RemoteException</td><td>skidJoy()失败</td></tr>
-  </tbody></table>
-  </dd>
-</dd>
-<dt>注意</dt><dd><li>使用下图可以更好的理解temi的坐标系。</li>
-<li>最好使用1和-1。</li>
-<li>为了获得最佳效果，建议在每个命令之间至少留出500ms的缓冲时间</li>
-<li>因为后部传感器较少，为了降低机器损坏的风险，后退时会比前进时的速度小。</li>
-</dd>
+### skidJoy()
 
-<dt>例子</dt><dd><li>前进 - robot.skidJoy(1,0) 持续调用直到前进至你想要它直线到达的位置。</li>
-<li>向左转 - robot.skidJoy(0,1) 持续调用直到转到你想要的方位。
-</dd>
-<p><img src="https://github.com/robotemi/sdk/blob/master/images/Unknown.png"></p>
-</dd></td></tr></table>
+用这个方法以与视频通话中类似的方式手动让temi在其轴线移动。
 
-<hr>
+- **参数**
 
-<table><tr><td width=10%>
-<h3 id="turnBy">◆&nbsp;</span>转身</h3>
-<table>
-<tr>
-<td>com.robotemi.sdk.Robot.turnBy</td>
-<td>(</td>
-<td>int&nbsp;</td>
-          <td><em>degrees</em></td>
-<td>)</td>
-<td><span>void</span>  </td>
-</tr>
-</tbody></table>
-<p>用这个方法让temi转身指定的角度。</p>
-<dt>参数</dt><dd>
-  <table>
-    <tbody><tr><td>degrees</td><td>你要temi转身的角度</td></tr></tbody></table>
-  </dd>
-<dt>返回值</dt><dd><li>无返回值。</li></dd>
-<dt>异常</dt><dd>
-  <table>
-    <tbody><tr><td class="paramname">RemoteException</td><td>转身失败</td></tr>
-  </tbody></table>
-  </dd>
-</dd>
-<dt>注意</dt><dd><li>向 <b>左</b> 转用正（+）角度值, 向 <b>右</b> 转用负（-）角度值。</li>
-</dd>
-</td></tr></table>
+  |参数|类型|说明|
+  |-|-|-|
+  |x|float|线速度，取值范围为 -1 ~ 1|
+  |y|float|角速度，取值范围为 -1 ~ 1|
 
-<hr>
+- **原型**
 
-<table><tr><td width=10%>
-<h3 id="tiltAngle">◆&nbsp;</span>让头部倾斜到指定角度</h3>
-<table>
-<tr>
-<td>com.robotemi.sdk.Robot.tiltAngle</td>
-<td>(</td>
-<td>int&nbsp;</td>
-          <td><em>degrees</em></td>
-<td>)</td>
-<td><span>void</span>  </td>
-</tr>
-</tbody></table>
-<p>用这个方法可以将temi的头部倾斜到一个指定的角度（绝对角度）。</p>
-<dt>参数</dt><dd>
-  <table>
-    <tbody><tr><td>degrees</td><td>你要temi的头部倾斜的角度，取值范围为 -25 ~ 55</td></tr></tbody></table>
-  </dd>
-<dt>返回值</dt><dd><li>无返回值</li></dd>
-<dt>异常</dt><dd>
-  <table>
-    <tbody><tr><td class="paramname">RemoteException</td><td>倾斜头部失败</td></tr>
-  </tbody></table>
-  </dd>
-</dd>
-<dt>注意</dt><dd><li>temi头部的倾斜角度取值范围为 -25 ~ 55，-25度意味着temi会一直向下看，+55度则意味着temi会一直向上看。</li>
-<li>0度则意味着temi会直视前方。</li>
-</dd>
-</td></tr></table>
+  ``` java
+  void skidJoy(float x, float y);
+  ```
 
-<hr>
+- **所需权限**
 
-<table><tr><td width=10%>
-<h3 id="tiltBy">◆&nbsp;</span>让头部倾斜一定的角度</h3>
-<table>
-<tr>
-<td>com.robotemi.sdk.Robot.tiltBy</td>
-<td>(</td>
-<td>int&nbsp;</td>
-          <td><em>degrees</em></td>
-<td>)</td>
-<td><span>void</span>  </td>
-</tr>
-</tbody></table>
-<p>用这个方法可以让temi的头部在当前的角度基础上再倾斜指定的角度（相对角度）。</p>
-<dt>参数</dt><dd>
-  <table>
-    <tbody><tr><td>degrees</td><td>你要temi继续倾斜的角度值</td></tr></tbody></table>
-  </dd>
-<dt>返回值</dt><dd><li>无返回值。</li></dd>
-<dt>异常</dt><dd>
-  <table class="exception">
-    <tbody><tr><td class="paramname">RemoteException</td><td>倾斜失败</td></tr>
-  </tbody></table>
-  </dd>
-</dd>
-<dt>注意</dt><dd><li>temi头部的倾斜角度取值范围为 -25 ~ 55，-25度意味着temi会一直向下看，+55度则意味着temi会一直向上看。</li>
-<li>0度则意味着temi会直视前方。</li>
-<li>建议用这个方法进行较小角度的调整，而不要进行较大的角度调整。如果一定要进行大角度调整请使用 <a href="https://github.com/robotemi/sdk/wiki/Movement_chn#tiltAngle">tiltAngle()</a> 方法代替。</li>
-</dd>
-</td></tr></table>
+  无。
 
-<hr>
+- **最小支持版本**
 
-<table><tr><td width=10%>
-<h3 id="stopMovement">◆&nbsp;</span>停止移动</h3>
-<table>
-<tr>
-<td>com.robotemi.sdk.Robot.stopMovement</td>
-<td>(</td>
-<td>)</td>
-<td><span>void</span></td>
-</tr>
-</tbody></table>
-<p>用这个方法让temi停止移动。</p>
-<dt>返回值</dt><dd><li>无返回值。</li></dd>
-<dt>异常</dt><dd>
-  <table class="exception">
-    <tbody><tr><td class="paramname">RemoteException</td><td>停止移动失败</td></tr>
-  </tbody></table>
-  </dd>
-</dd>
-<dt>注意</dt><dd><li>可以通过这个方法终止上述的任何移动动作。</li>
-<li>也可以通过这个方法来终止 <a href="https://github.com/robotemi/sdk/wiki/Locations_chn#go-to-location">goTo</a> 命令。</li>
-</dd>
-</td></tr></table>
-</dl>
+  0.10.36
+
+- **推荐**
+
+  - 使用下图可以更好的理解temi的坐标系。
+  - 参数最好使用 1 或者 -1。
+  - 为了获得最佳效果，建议在每个命令之间至少留出500ms的缓冲时间
+  - 因为后部传感器较少，为了降低机器损坏的风险，后退时会比前进时的速度小。
+
+  ![](https://github.com/robotemi/sdk/blob/master/images/Unknown.png)
+
+- **示例**
+
+  - 前进 - robot.skidJoy(1,0) 持续调用直到前进至你想要它直线到达的位置。
+  - 向左转 - robot.skidJoy(0,1) 持续调用直到转到你想要的方位。
+
+---
+
+### turnBy()
+
+用这个方法让temi转身指定的角度。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |degrees|int|你要temi转身的角度。向 左 转用正（+）角度值, 向 右 转用负（-）角度值。|
+
+- **原型**
+
+  ``` java
+  void turnBy(int degrees);
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.36
+
+---
+
+### tiltAngle()
+
+用这个方法可以将temi的头部倾斜到一个指定的角度（绝对角度）。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |degrees|int|你要temi的头部倾斜的角度，取值范围为 -25 ~ 55|
+
+- **原型**
+
+  ``` java
+  void tiltAngle(int degrees);
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.36
+
+- **注意**
+
+  - temi头部的倾斜角度取值范围为 -25 ~ 55，-25度意味着temi会一直向下看，+55度则意味着temi会一直向上看。
+  - 0度则意味着temi会直视前方。
+
+---
+
+### tiltBy()
+
+用这个方法可以让temi的头部在当前的角度基础上再倾斜指定的角度（相对角度）。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |degrees|int|你要temi继续倾斜的角度值|
+
+- **原型**
+
+  ``` java
+  void tiltBy(int degrees);
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.36
+
+- **注意**
+
+  - temi头部的倾斜角度取值范围为 -25 ~ 55，-25度意味着temi会一直向下看，+55度则意味着temi会一直向上看。
+  - 0度则意味着temi会直视前方。
+  - 建议用这个方法进行较小角度的调整，而不要进行较大的角度调整。如果一定要进行大角度调整请使用 [tiltAngle()](#tiltAngle) 方法代替。
+
+### stopMovement()
+
+用这个方法让temi停止移动。
+
+- **原型**
+
+  ``` java
+  void stopMovement();
+  ```
+
+- **注意**
+
+  - 可以通过这个方法终止上述的任何移动动作。
+  - 也可以通过这个方法来终止 [goTo()](#goTo) 命令。
+
+## 接口
+
+### OnRobotReadyListener
+
+在你的上下文中实现这个监听器接口，并重写接口中的方法以感知机器人是否被抬起。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnRobotLiftedListener {}
+```
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |isLifted|boolean|`true` 表示机器人被抬起，否则为 `false`|
+  |reason|String|目前暂无内容，预留用|
+
+- **原型**
+
+  ``` java
+  void onRobotLifted(boolean isLifted, String reason);
+  ```
+
+#### 添加监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnRobotLiftedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnRobotLiftedListener(OnRobotLiftedListener listener);
+  ```
+
+#### 移除监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnRobotLiftedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnRobotLiftedListener(OnRobotLiftedListener listener);
+  ```
+
+- **最小支持版本**
+
+  0.10.70

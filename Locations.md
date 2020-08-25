@@ -321,7 +321,7 @@ interface OnDistanceToLocationChangedListener {}
 - **Prototype**
 
   ``` java
-  voidvoid onDistanceToLocationChanged(Map<String, Float> distances);
+  void onDistanceToLocationChanged(Map<String, Float> distances);
   ```
 
 #### Method for adding listener
@@ -381,7 +381,7 @@ interface OnCurrentPositionChangedListener {}
 - **Prototype**
 
   ``` java
-  voidvoid onDistanceToLocationChanged(Map<String, Float> distances);
+  void onDistanceToLocationChanged(Map<String, Float> distances);
   ```
 
 #### Method for adding listener
