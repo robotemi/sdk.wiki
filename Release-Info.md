@@ -32,7 +32,7 @@
 - [Robot lifted listener](https://github.com/robotemi/sdk/wiki/Movement#onRobotLiftedListener)
 - [Detection mode data(Distance, angle..) changed listener](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#onDetectionModeDataChangedListener)
 - Face recognized listener
-- temi SDK error callback
+- [temi SDK error callback](https://github.com/robotemi/sdk/wiki/Utils#onSdkExceptionListener)
 
 ---
 

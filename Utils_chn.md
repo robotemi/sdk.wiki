@@ -33,6 +33,7 @@
 |-|-|
 |[OnBatteryStatusChangedListener](#OnBatteryStatusChangedListener)|电池状态变化监听器|
 |[OnPrivacyModeChangedListener](#OnPrivacyModeChangedListener)|隐私模式状态变化监听器|
+|[OnSdkExceptionListener](#onSdkExceptionListener)|temi SDK 错误信息回调|
 
 |模型|说明|
 |-|-|
@@ -646,9 +647,6 @@
 
   0.10.70
 
-
-
-
 ## 接口
 
 以下是工具相关的监听器详细信息。
@@ -656,6 +654,8 @@
 ### OnBatteryStatusChangedListener
 
 可监听电池电量、充电状态的变化。在你的上下文中实现这个监听器接口，并重写接口中的方法以获取电池状态变化信息。
+
+#### 原型
 
 ``` java
 package com.robotemi.sdk.listener;
@@ -705,11 +705,17 @@ interface OnBatteryStatusChangedListener {}
   void removeOnBatteryStatusChangedListener(OnBatteryStatusChangedListener listener);
   ```
 
+#### 最小支持版本
+
+  0.10.53
+
 ---
 
 ### OnPrivacyModeChangedListener
 
 可监听隐私模式开关状态的变化。在你的上下文中实现这个监听器接口，并重写接口中的方法以获取隐私模式状态变化。
+
+#### 原型
 
 ``` java
 package com.robotemi.sdk.listener;
@@ -758,6 +764,70 @@ interface OnPrivacyModeChangedListener {}
   ``` java
   void removeOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener);
   ```
+
+#### 最小支持版本
+
+  0.10.53
+
+---
+
+### OnSdkExceptionListener
+
+在你的上下文中实现这个监听器接口，并重写接口中的方法以获取在 temi SDK API 使用上出现的异常问题（例如没有权限，调用过于频繁等），从而可快速定位问题以提高开发效率。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.exception;
+
+interface OnSdkExceptionListener {}
+```
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |sdkException|[SdkException](#sdkException)|SDK 异常信息|
+
+- **原型**
+
+  ``` java
+  void onSdkError(SdkException sdkException);
+  ```
+
+#### 添加监听的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnSdkExceptionListener|实现了此接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnSdkExceptionListener(OnSdkExceptionListener listener);
+  ```
+
+#### 移除监听的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnSdkExceptionListener|实现了此接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnSdkExceptionListener(OnSdkExceptionListener listener);
+  ```
+
+#### 最小支持版本
+
+  0.10.70
 
 ## 模型
 
@@ -816,3 +886,33 @@ enum SafetyLevel {
    SLOW
 }
 ```
+
+---
+
+### SdkException
+
+temi SDK 使用异常信息，例如没有权限、调用过于频繁等。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.exception;
+
+class SdkException {}
+```
+
+#### 属性
+
+|属性|类型|说明|
+|-|-|-|
+|code|int|异常错误代码|
+|message|String|异常信息|
+
+#### 静态常量
+
+|常量|类型|值|说明|
+|-|-|-|-|
+|CODE_ILLEGAL_ARGUMENT|int|400|参数非法|
+|CODE_PERMISSION_DENIED|int|403|没有权限|
+|CODE_OPERATION_CONFLICT|int|409|操作冲突|
+|CODE_LAUNCHER_ERROR|int|500|Launcher 内部异常|

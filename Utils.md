@@ -662,6 +662,8 @@ Below are details regarding utils listeners.
 
 This listener will listen to the status of battery data changed. Set your context to implement this listener and add the override method to get the battery status changes.
 
+#### Prototype
+
 ``` java
 package com.robotemi.sdk.listener;
 
@@ -710,11 +712,17 @@ interface OnBatteryStatusChangedListener {}
   void removeOnBatteryStatusChangedListener(OnBatteryStatusChangedListener listener);
   ```
 
+#### Support from
+
+  0.10.53
+
 ---
 
 ### OnPrivacyModeChangedListener
 
 This listener will listen to the status of privacy mode changed. Set your context to implement this listener and add the override method to get the privacy mode state changes.
+
+#### Prototype
 
 ``` java
 package com.robotemi.sdk.listener;
@@ -736,7 +744,7 @@ interface OnPrivacyModeChangedListener {}
   void onPrivacyModeChanged(boolean state);
   ```
 
-#### Method for removing listener
+#### Method for adding listener
 
 - **Parameters**
 
@@ -764,7 +772,69 @@ interface OnPrivacyModeChangedListener {}
   void removeOnPrivacyModeStateChangedListener(OnPrivacyModeChangedListener listener);
   ```
 
-</br>
+#### Support from
+
+  0.10.53
+
+---
+
+### OnSdkExceptionListener
+
+Set your context to implement this listener and add the override method to get the exception message in using temi SDK API(Such as permission denied, invoke too frequently), so that developers can quickly locate the problem to improve development efficiency.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.exception;
+
+interface OnSdkExceptionListener {}
+```
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |sdkException|[SdkException](#sdkException)|temi SDK exception information|
+
+- **Prototype**
+
+  ``` java
+  void onSdkError(SdkException sdkException);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnSdkExceptionListener|The object of the class implements this listener interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnSdkExceptionListener(OnSdkExceptionListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnSdkExceptionListener|The object of the class implements this listener interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnSdkExceptionListener(OnSdkExceptionListener listener);
+  ```
+
+#### Support from
+
+  0.10.70
 
 ## Models
 
@@ -821,3 +891,33 @@ enum SafetyLevel {
    SLOW
 }
 ```
+
+---
+
+### SdkException
+
+Exception information in using temi SDK, such as permission denied, invoke too frequently.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.exception;
+
+class SdkException {}
+```
+
+#### Attributes
+
+|Attribute|Type|Description|
+|-|-|-|
+|code|int|Exception code|
+|message|String|Exception message|
+
+#### Static constants
+
+|Constant|Type|Value|Description|
+|-|-|-|-|
+|CODE_ILLEGAL_ARGUMENT|int|400|Illgeal arguments|
+|CODE_PERMISSION_DENIED|int|403|Permission denied|
+|CODE_OPERATION_CONFLICT|int|409|Operation conflict|
+|CODE_LAUNCHER_ERROR|int|500|Interal error in Launcher|
