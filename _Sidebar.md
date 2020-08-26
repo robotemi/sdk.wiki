@@ -22,6 +22,7 @@
 - [Activity Stream] TBD
 - [Detection & Interaction](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction)
 - [Permission](https://github.com/robotemi/sdk/wiki/permission)
+- [Face Recognition & Seqeunce](https://github.com/robotemi/sdk/wiki/temi-Center)
 
 ### 中文版
 
@@ -49,3 +50,4 @@
 - [活动] 待定
 - [用户检测与用户交互](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn)
 - [权限](https://github.com/robotemi/sdk/wiki/permission_chn)
+- [人脸识别 & 导览](https://github.com/robotemi/sdk/wiki/temi-Center_chn)
