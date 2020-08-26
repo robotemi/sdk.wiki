@@ -11,6 +11,7 @@
 |List\<String\>|[getLocations()](#getLocations)|获取所有已保存的地点|
 |void|[goTo(String location)](#goTo)|让 temi 前往某个指定地点|
 |void|[goToPosition(Position position)](#goToPosition)|让 temi 前往某个位置（坐标）|
+|[MapDataModel](#mapDataModel)|[getMapData()](#getMapData)|获取地图数据|
 
 |接口|说明|
 |-|-|
@@ -20,6 +21,8 @@
 |模型|说明|
 |-|-|
 |[Position](#position)|位置坐标|
+|[MapDataModel](#mapDataModel)|地图数据|
+|[MapImage](#mapImage)|地图图片数据|
 
 ## 方法
 
@@ -162,6 +165,36 @@
 - **最小支持版本**
 
   0.10.70
+
+---
+
+### getMapData()
+
+用这个方法来获取地图数据。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |MapDataModel|地图数据|
+
+- **原型**
+
+  ``` java
+  MapDataModel getMapData();
+  ```
+
+- **所需权限**
+
+  地图
+
+- **最小支持版本**
+
+  0.10.70
+
+- **注意**
+
+  这个方法是耗时操作，建议在非主线程中使用。可参考[示例代码](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MapActivity.kt)。
 
 ## 接口
 
@@ -438,3 +471,45 @@ class Position {}
 |y|float|位置坐标 y|
 |yaw|float|-|
 |tiltAngle|Int|头部倾斜角度|
+
+---
+
+### MapDataModel
+
+用于存放地图数据。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.map;
+
+class MapDataModel {}
+```
+
+#### 属性
+
+|属性|类型|说明|
+|-|-|-|
+|mapImage|[MapImage](#mapImage)|地图图片数据|
+
+### MapImage
+
+用于存放地图的图片数据。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.map;
+
+class MapImage {}
+```
+
+#### 属性
+
+|属性|类型|说明|
+|-|-|-|
+|typeId|String|-|
+|rows|int|地图数据矩阵的行数|
+|cols|int|地图数据矩阵的列数|
+|dt|String|-|
+|data|List\<Integer\>|地图数据矩阵转换成的一维数组|

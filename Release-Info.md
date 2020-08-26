@@ -18,7 +18,7 @@
 - Start/Stop face recognition
 - Get/Play sequences
 - [Go to position](https://github.com/robotemi/sdk/wiki/Locations#goToPosition)
-- Get map data
+- [Get map data](https://github.com/robotemi/sdk/wiki/Locations#getMapData)
 - [Trigger default NLU service](https://github.com/robotemi/sdk/wiki/Speech#startDefaultNlu)
 - [Get wheather wake-up is enabled](https://github.com/robotemi/sdk/wiki/Utils#isWakeupDisabled)
 - [Override default ASR](https://github.com/robotemi/sdk/wiki/Speech#overrideAsr)

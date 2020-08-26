@@ -11,6 +11,7 @@ Location management allows you to control temi's locations by saving, deleting, 
 |List\<String\>|[getLocations()](#getLocations)|Fetch all saved locations|
 |void|[goTo(String location)](#goTo)|Send temi to a specific location|
 |void|[goToPosition(Position position)](#goToPosition)|Send temi to a specific position(coordinate)|
+|[MapDataModel](#mapDataModel)|[getMapData()](#getMapData)|Get the map data|
 
 |Interface|Description|
 |-|-|
@@ -20,6 +21,8 @@ Location management allows you to control temi's locations by saving, deleting, 
 |Model|Description|
 |-|-|
 |[Position](#position)|Position(coordinate) in the map|
+|[MapDataModel](#mapDataModel)|The map data|
+|[MapImage](#mapImage)|The map image data|
 
 ## Methods
 
@@ -136,6 +139,36 @@ Use this method to send temi to one of your saved locations.
 - **Support from**
 
   0.10.36
+
+---
+
+### getMapData()
+
+Use this method to get the map data.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |MapDataModel|The map data|
+
+- **Prototype**
+
+  ``` java
+  MapDataModel getMapData();
+  ```
+
+- **Required permissions**
+
+  Map
+
+- **Support from**
+
+  0.10.70
+
+- **Note**
+
+  This method is a time-consuming operation and is recommended to be used in a non-main thread. For more details please refer to the [Sampe code](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MapActivity.kt).
 
 ---
 
@@ -438,3 +471,45 @@ class Position {}
 |y|float|Position coordinate y|
 |yaw|float|-|
 |tiltAngle|Int|Head tilt angle|
+
+---
+
+### MapDataModel
+
+Used to hold the map data.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.map;
+
+class MapDataModel {}
+```
+
+#### Attributes
+
+|Attribute|Type|Description|
+|-|-|-|
+|mapImage|[MapImage](#mapImage)|The map image data|
+
+### MapImage
+
+Used to hold the map image data.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.map;
+
+class MapImage {}
+```
+
+#### Attributes
+
+|Attribute|Type|Description|
+|-|-|-|
+|typeId|String|-|
+|rows|int|The size of the rows of the map data matrix|
+|cols|int|The size of the columns of the map data matrix|
+|dt|String|-|
+|data|List\<Integer\>|The one-dimensional array converted from map data matrix|
