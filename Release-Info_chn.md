@@ -1,11 +1,11 @@
-### 版本 0.10.70
+## 版本 0.10.70
 
 - 发布于 **2020年7月31日**。
 - 要求最小 Launcher 版本为 **13582-chinaTencent**。
 
-#### 新增
+### 新增
 
-##### 方法
+#### 方法
 
 - [temi 权限机制（检查、请求权限）](https://github.com/robotemi/sdk/wiki/permission_chn)
 - [请求成为选中的商店模式技能](https://github.com/robotemi/sdk/wiki/kiosk-mode_chn#requestToBeKioskApp)
@@ -15,35 +15,35 @@
 - [设置、获取当前音量](https://github.com/robotemi/sdk/wiki/Utils_chn#setVolume)
 - [设置、获取导航避障安全等级](https://github.com/robotemi/sdk/wiki/Utils_chn#setNavigationSafetyLevel)
 - [设置、获取导航速度等级](https://github.com/robotemi/sdk/wiki/Utils_chn#setGoToSpeed)
-- 开启、关闭人脸识别
-- 获取、播放导览
+- [开启、关闭人脸识别](https://github.com/robotemi/sdk/wiki/temi-Center_chn#startFaceRecognition)
+- [获取、播放导览](https://github.com/robotemi/sdk/wiki/temi-Center_chn#getAllSequences)
 - [前往某个坐标](https://github.com/robotemi/sdk/wiki/Locations_chn#goToPosition)
 - [获取地图数据](https://github.com/robotemi/sdk/wiki/Locations_chn#getMapData)
 - [触发系统默认的自然语言理解](https://github.com/robotemi/sdk/wiki/Speech_chn#startDefaultNlu)
 - [查看当前唤醒是否可用](https://github.com/robotemi/sdk/wiki/Utils_chn#isWakeupDisabled)
 - [覆盖原语音识别（ASR）](https://github.com/robotemi/sdk/wiki/Speech_chn#overrideAsr)
 
-##### 接口
+#### 接口
 
 - [temi 权限请求结果回调](https://github.com/robotemi/sdk/wiki/permission_chn#onRequestPermissionResultListener)
 - [机器人当前距其他地点的距离变化监听器](https://github.com/robotemi/sdk/wiki/Locations_chn#onDistanceToLocationChangedListener)
 - [当前机器人位置坐标变化监听器](https://github.com/robotemi/sdk/wiki/Locations_chn#onCurrentPositionChangedListener)
-- 导览播放的状态变化监听器
+- [导览播放的状态变化监听器](https://github.com/robotemi/sdk/wiki/temi-Center_chn#onSequencePlayStatusChangedListener)
 - [机器人是否被抬起监听器](https://github.com/robotemi/sdk/wiki/Movement_chn#onRobotLiftedListener)
 - [用户检测模式的数据（距离、角度等）变化监听器](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn#OnDetectionDataChangedListener)
-- 人脸识别监听器
+- [人脸识别监听器](https://github.com/robotemi/sdk/wiki/temi-Center_chn#onFaceRecognizedListener)
 - [temi SDK 错误信息回调](https://github.com/robotemi/sdk/wiki/Utils_chn#onSdkExceptionListener)
 
 ---
 
-### 版本 0.10.65
+## 版本 0.10.65
 
 - 发布于 **2020年5月19日**。
 - 要求最小 Launcher 版本为 **13365-chinaTencent**。
 
-#### 新增
+### 新增
 
-##### 方法
+#### 方法
 
 - [获取 Launcher 版本](https://github.com/robotemi/sdk/wiki/Utils_chn#getLauncherVersion")
 - [获取 Robox 版本](https://github.com/robotemi/sdk/wiki/Utils_chn#getRoboxVersion)
@@ -51,14 +51,14 @@
 
 ---
 
-### 版本 0.10.63
+## 版本 0.10.63
 
 - 发布于 **2020年4月8日**。
 - 要求最小 Launcher 版本为 **13146-chinaTencent**。
 
-#### 新增
+### 新增
 
-##### 方法
+#### 方法
 
 - [temi主动说话并等待用户回应](https://github.com/robotemi/sdk/wiki/Speech_chn#askQuestion)
 - [结束会话（关闭ASR收音等）](https://github.com/robotemi/sdk/wiki/Speech_chn#finishConversation)
@@ -66,39 +66,39 @@
 
 ---
 
-### 版本 0.10.6
+## 版本 0.10.6
 
 - 发布于 **2020年1月22日**。
 - 要求最小 Launcher 版本为 **12668-chinaTencent**。
 
-#### 新增
+### 新增
 
-##### 方法
+#### 方法
 
 - [禁用（开启）硬件按钮](https://github.com/robotemi/sdk/wiki/Utils_chn#hardButtonsDisabled)
 
 ---
 
-### 版本 0.10.53
+## 版本 0.10.53
 
 - 发布于 **2019年12月10日**。
 - 要求最小 Launcher 版本为 **11969-chinaTencent**。
 
-#### 新增
+### 新增
 
-##### 方法
+#### 方法
 
 - [限制性跟随](https://github.com/robotemi/sdk/wiki/Follow_chn#constraintBeWith)
 - [隐私模式开关](https://github.com/robotemi/sdk/wiki/Utils_chn#privacyMode)
 
-##### 接口
+#### 接口
 
 - [ASR监听器](https://github.com/robotemi/sdk/wiki/Speech_chn#asrListener)
 - [用户检测状态变化监听器](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn#onDetectionStateChangedListener)
 - [隐私模式状态变化监听器](https://github.com/robotemi/sdk/wiki/Utils_chn#onPrivacyModeChangedListener)
 - [电池状态变化监听器](https://github.com/robotemi/sdk/wiki/Utils_chn#addOnBatteryStatusChangedListener)
 
-##### 注意
+#### 注意
 
 - 从0.10.53版本开始在使用temi SDK上不区分中文版和英文版的Launcher，中英文版的机器可使用同一SDK，集成方式:
 
@@ -110,33 +110,33 @@
 
 ---
 
-### 版本 0.10.49
+## 版本 0.10.49
 
 - 发布于 **2019年11月14日**。
 - 要求最小 Launcher 版本为 **11642-chinaTencent**。
 
-#### 新增
+### 新增
 
-##### 方法
+#### 方法
 
 - [唤醒](https://github.com/robotemi/sdk/wiki/Speech_chn#wakeup)
 - [获取唤醒词](https://github.com/robotemi/sdk/wiki/Speech_chn#wakeword)
 
-##### 接口
+#### 接口
 
 - [用户交互事件变化监听器](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn#onUserInteractionChangedListener)
 - [限制性跟随状态变化监听器](https://github.com/robotemi/sdk/wiki/Follow_chn#onConstraintBeWithStatusChangedListener)
 
 ---
 
-### 版本 0.10.44
+## 版本 0.10.44
 
 - 发布于 **2019年9月19日** 。
 - 要求最小 Launcher 版本为 **11167-chinaTencent**。
 
-#### 新增
+### 新增
 
-##### 方法
+#### 方法
 
 - [Kiosk模式](https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn)
 - [禁用（启用）唤醒](https://github.com/robotemi/sdk/wiki/Utils_chn#toggleWakeup)
@@ -145,14 +145,14 @@
 
 ---
 
-### 版本 0.10.43
+## 版本 0.10.43
 
 - 发布于 **2019年9月5日**。
 - 要求最小 Launcher 版本为 **10723-chinaTencent**。
 
-#### 新增
+### 新增
 
-##### 方法
+#### 方法
 
 - [获取电池信息](https://github.com/robotemi/sdk/wiki/Utils_chn#getBatteryData)
 - [获取机器人序列号](https://github.com/robotemi/sdk/wiki/Utils_chn#getSerialNumber)

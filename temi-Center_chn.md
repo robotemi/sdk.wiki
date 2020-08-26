@@ -1,0 +1,340 @@
+## Overview
+
+The features here need to be configured in the [temi Center][center] before they can be used.
+
+## API Overview
+
+|Return|Method|Description|
+|-|-|-|
+|void|[startFaceRecognition()](#startFaceRecognition)|Start face recognition|
+|void|[stopFaceRecognition()](#stopFaceRecognition)|Stop face recognition|
+|List\<[SequenceModel](#sequenceModel)\>|[getAllSequences()](#getAllSequences)|Get all sequences|
+|void|[playSequence(String sequenceId)](#playSequence)|Play specific sequence by `sequenceId`|
+|InputStream|[getInputStreamByMediaKey()](#getInputStreamByMediaKey)|Obtain the input stream of the file by `mediaKey` (currently only used to obtain the contact photo for face recognition)|
+
+|Interface|Description|
+|-|-|
+|[OnSequencePlayStatusChangedListener](#onSequencePlayStatusChangedListener)|Sequence status changed listener|
+|[OnFaceRecognizedListener](#onFaceRecognizedListener)|Face recognition listener|
+
+|Models|Description|
+|-|-|
+|[ContactModel](#contactModel)|Contact data|
+|[SequenceModel](#sequenceModel)|Seqeunce data|
+
+## Methods
+
+### startFaceRecognition()
+
+Use this method to start temi's face recognition and send the face data back to the callback method of[OnFaceRecognizedListener](#onFaceRecognizedListener).
+
+- **Prototype**
+
+  ``` java
+  void startFaceRecognition();
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Face Recognition
+
+- **Support from**
+
+  0.10.70
+
+---
+
+### stopFaceRecognition()
+
+Use this method to stop the face recognition.
+
+- **Prototype**
+
+  ``` java
+  void stopFaceRecognition();
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Face Recognition
+
+- **Support from**
+
+  0.10.70
+
+---
+
+### getAllSequences()
+
+Use this method to get all the sequences that configured on [temi Center][center].
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |List\<[SequenceModel](#sequenceModel)\>|All seqeunces list|
+
+- **Prototype**
+
+  ``` java
+  List<SequenceModel> stopFaceRecognition();
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Face Recognition
+
+- **Support from**
+
+  0.10.70
+
+- **Note**
+
+  This method is a time-consuming operation and is recommended to be used in a non-main thread.
+
+---
+
+### playSequence()
+
+Use this method to play a specific sequence.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |sequenceId|String|ID of the sequence|
+
+- **Prototype**
+
+  ``` java
+  void playSequence(String sequenceId);
+  ```
+
+- **Required permissions**
+
+  Sequence
+
+- **Support from**
+
+  0.10.70
+
+### getInputStreamByMediaKey()
+
+Use this method to obtain the input stream of the file by `mediaKey`, currently only used to obtain the contact photo for face recognition.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |mediaKey|String|Media key of the file|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |InputStream|Input stream of the file|
+
+- **Prototype**
+
+  ``` java
+  InputStream getInputStreamByMediaKey(String mediaKey);
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.70
+
+- **Note**
+
+  This method is a time-consuming operation and is recommended to be used in a non-main thread.
+
+## Interfaces
+
+### OnFaceRecognizedListener
+
+Set your context to implement this listener and add the override method to get the contact information when someone is recognized. When the recognized face has been configured in the [temi Center][center], other information of the corresponding [contact](contactModel) will be returned; and if it has not been configured in the [temi Center][center], an empty [ContactModel](contactModel) object will be returned.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.face;
+
+interface OnFaceRecognizedListener {
+```
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |contactModelList|List\<[ContactModel](#contactModel)\>|Contact set corresponding to the recognized face|
+
+- **Prototype**
+
+  ``` java
+  void onFaceRecognized(List<ContactModel> contactModelList);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|ConversationViewAttachesListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnFaceRecognizedListener(OnFaceRecognizedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnFaceRecognizedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnFaceRecognizedListener(OnFaceRecognizedListener listener);
+  ```
+
+- **Required permissions**
+
+  Face Recognition
+
+- **Support from**
+
+  0.10.70
+
+---
+
+### OnSequencePlayStatusChangedListener
+
+Set your context to implement this listener and add the override method to listen to the status of the sequence.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.sequence;
+
+interface OnSequencePlayStatusChangedListener {
+```
+
+#### Static constant <a name="sequenceStatus" />
+
+|Constant|Type|Value|Description|
+|-|-|-|-|
+|IDLE|int|0|Finish playing|
+|PREPARING|int|1|Source preparing|
+|PLAYING|int|2|Playing|
+|ERROR|int|-1|Errors occurred while playing|
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |status|int|Sequence's [status](#sequenceStatus)|
+
+- **Prototype**
+
+  ``` java
+  void onSequencePlayStatusChanged(int status);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnSequencePlayStatusChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnSequencePlayStatusChangedListener(OnSequencePlayStatusChangedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnSequencePlayStatusChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnSequencePlayStatusChangedListener(OnSequencePlayStatusChangedListener listener);
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.70
+
+## Models
+
+### ContactModel
+
+Used to hold the contact data.
+
+#### Prototype
+
+  ``` java
+  package com.robotemi.sdk.face;
+
+  class ContactModel {}
+  ```
+
+#### Attributes
+
+|Attribute|Type|Description|
+|-|-|-|
+|firstName|String|First name of contact|
+|lastName|String|Last name of contact|
+|gender|String|Gender|
+|imageKey|String|The media key for the contact photo, Obtain the corresponding file input stream through the [getInputStreamByMediaKey(String mediaKey)](#getInputStreamByMediaKey) method.|
+|description|String|Description information|
+
+#### Sample
+
+Please refer to the [sample code](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.java#L1044-L1056) for more details.
+
+### SequenceModel
+
+Used to hold the sequence data.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.sequence;
+
+class SequenceModel {}
+```
+
+#### Attributes
+
+|Attribute|Type|Description|
+|-|-|-|
+|id|String|ID of sequence|
+|name|String|Name of sequence|
+|description|String|Description of sequence|
+
+[center]: https://center.robotemi.com

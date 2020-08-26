@@ -464,7 +464,7 @@ class TtsRequest {}
     |-|-|
     |STARTED|Start playing|
     |COMPLETED|Finish playing|
-    |ERROR|An error occurred while playing|
+    |ERROR|Errors occurred while playing|
     |NOT_ALLOWED|Play is not allowed|
 
   - **Prototype**

@@ -1,0 +1,338 @@
+## 概览
+
+这里的特性都需要提前在 [temi 管理平台]() 进行配置之后才能使用。
+
+## API 概览
+
+|返回值|方法|说明|
+|-|-|-|
+|void|[startFaceRecognition()](#startFaceRecognition)|开始人脸识别|
+|void|[stopFaceRecognition()](#stopFaceRecognition)|停止人脸识别|
+|List\<[SequenceModel](#sequenceModel)\>|[getAllSequences()](#getAllSequences)|获取所有导览数据|
+|void|[playSequence(String sequenceId)](#playSequence)|播放指定导览|
+|InputStream|[getInputStreamByMediaKey()](#getInputStreamByMediaKey)|根据 `mediaKey` 获取文件的输入流（目前仅用于获取人脸识别的联系人照片）|
+
+|接口|说明|
+|-|-|
+|[OnSequencePlayStatusChangedListener](#onSequencePlayStatusChangedListener)|导览播放状态变化监听器|
+|[OnFaceRecognizedListener](#onFaceRecognizedListener)|人脸识别监听器|
+
+|模型|说明|
+|-|-|
+|[ContactModel](#contactModel)|联系人数据|
+|[SequenceModel](#sequenceModel)|导览数据|
+
+## 方法
+
+### startFaceRecognition()
+
+用这个方法来开启 temi 的人脸识别，并在识别到人脸后将人脸数据回传到 [OnFaceRecognizedListener](#onFaceRecognizedListener) 的回调方法中。
+
+- **原型**
+
+  ``` java
+  void startFaceRecognition();
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk，人脸识别
+
+- **最小支持版本**
+
+  0.10.70
+
+---
+
+### stopFaceRecognition()
+
+用这个方法来停止 temi 的人脸识别服务。
+
+- **原型**
+
+  ``` java
+  void stopFaceRecognition();
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk，人脸识别
+
+- **最小支持版本**
+
+  0.10.70
+
+---
+
+### getAllSequences()
+
+用这个方法来获取所有在 temi 管理平台中配置好的导览。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |List\<[SequenceModel](#sequenceModel)\>|所有的导览集合|
+
+- **原型**
+
+  ``` java
+  List<SequenceModel> stopFaceRecognition();
+  ```
+
+- **所需权限**
+
+  导览
+
+- **最小支持版本**
+
+  0.10.70
+
+- **注意**
+
+  这个方法是耗时操作，建议在非主线程中使用。
+
+---
+
+### playSequence()
+
+用这个方法来获播放一个指定的导览。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |sequenceId|String|导览ID|
+
+- **原型**
+
+  ``` java
+  void playSequence(String sequenceId);
+  ```
+
+- **所需权限**
+
+  导览
+
+- **最小支持版本**
+
+  0.10.70
+
+### getInputStreamByMediaKey()
+
+用这个方法来根据传入的 `mediaKey` 获取文件的输入流，目前用于获取人脸识别中的联系人照片文件。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |mediaKey|String|文件的媒体秘钥|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |InputStream|文件的输入流|
+
+- **原型**
+
+  ``` java
+  InputStream getInputStreamByMediaKey(String mediaKey);
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.70
+
+- **注意**
+
+  这个方法是耗时操作，建议在非主线程中使用。
+
+## 接口
+
+### OnFaceRecognizedListener
+
+让你的上下文实现这个监听器接口，并重写相关方法以获取识别到的人脸对应的联系人信息。当识别到的人脸已经在 temi 管理平台中配置过时，会返回所对应的[联系人](#contactModel)的其他信息；而如果未在 temi 管理平台配置过，则会返回空的 [ContactModel](#contactModel) 对象。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.face;
+
+interface OnFaceRecognizedListener {
+```
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |contactModelList|List\<[ContactModel](#contactModel)\>|识别到的人脸对应的联系人集合|
+
+- **原型**
+
+  ``` java
+  void onFaceRecognized(List<ContactModel> contactModelList);
+  ```
+
+#### 添加监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|ConversationViewAttachesListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnFaceRecognizedListener(OnFaceRecognizedListener listener);
+  ```
+
+#### 移除监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnFaceRecognizedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnFaceRecognizedListener(OnFaceRecognizedListener listener);
+  ```
+
+- **所需权限**
+
+  人脸识别
+
+- **最小支持版本**
+
+  0.10.70
+
+---
+
+### OnSequencePlayStatusChangedListener
+
+让你的上下文实现这个监听器接口，并重写相关方法以监听导览播放的状态。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.sequence;
+
+interface OnSequencePlayStatusChangedListener {
+```
+
+#### 静态常量 <a name="sequenceStatus" />
+
+|常量|类型|值|说明|
+|-|-|-|-|
+|IDLE|int|0|播放完成|
+|PREPARING|int|1|资源准备中|
+|PLAYING|int|2|播放中|
+|ERROR|int|-1|播放错误|
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |status|int|导览的播放[状态](#sequenceStatus)|
+
+- **原型**
+
+  ``` java
+  void onSequencePlayStatusChanged(int status);
+  ```
+
+#### 添加监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnSequencePlayStatusChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnSequencePlayStatusChangedListener(OnSequencePlayStatusChangedListener listener);
+  ```
+
+#### 移除监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnSequencePlayStatusChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnSequencePlayStatusChangedListener(OnSequencePlayStatusChangedListener listener);
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.70
+
+## 模型
+
+### ContactModel
+
+用于存放人脸识别中的联系人信息。
+
+#### 原型
+
+  ``` java
+  package com.robotemi.sdk.face;
+
+  class ContactModel {}
+  ```
+
+#### 属性
+
+|属性|类型|说明|
+|-|-|-|
+|firstName|String|联系人的名|
+|lastName|String|联系人的姓|
+|gender|String|性别|
+|imageKey|String|联系人照片的媒体秘钥，通过[getInputStreamByMediaKey(String mediaKey)](#getInputStreamByMediaKey) 获取对应的文件输入流|
+|description|String|描述信息|
+
+#### 示例
+
+使用方法可参考[示例代码](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.java#L1044-L1056)。
+
+### SequenceModel
+
+用于存放导览数据。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.sequence;
+
+class SequenceModel {}
+```
+
+#### 属性
+
+|属性|类型|说明|
+|-|-|-|
+|id|String|导览ID|
+|name|String|导览名称|
+|description|String|导览描述|

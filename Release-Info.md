@@ -1,11 +1,11 @@
-### Version 0.10.70
+## Version 0.10.70
 
 - Released on **July 31, 2020**.
 - Required minimum version of Launcher is **13582**.
 
-#### What's new
+### What's new
 
-##### Methods
+#### Methods
 
 - [temi Permission](https://github.com/robotemi/sdk/wiki/permission)
 - [Request to be the selected Kiosk skill](https://github.com/robotemi/sdk/wiki/kiosk-mode#requestToBeKioskApp)
@@ -15,53 +15,53 @@
 - [Set/Get current volume](https://github.com/robotemi/sdk/wiki/Utils#setVolume)
 - [Set/Get navigation obstacles safety level](https://github.com/robotemi/sdk/wiki/Utils#setNavigationSafetyLevel)
 - [Set/Get go to speed level](https://github.com/robotemi/sdk/wiki/Utils#setGoToSpeed)
-- Start/Stop face recognition
-- Get/Play sequences
+- [Start/Stop face recognition](https://github.com/robotemi/sdk/wiki/temi-Center#startFaceRecognition)
+- [Get/Play sequences](https://github.com/robotemi/sdk/wiki/temi-Center#getAllSequences)
 - [Go to position](https://github.com/robotemi/sdk/wiki/Locations#goToPosition)
 - [Get map data](https://github.com/robotemi/sdk/wiki/Locations#getMapData)
 - [Trigger default NLU service](https://github.com/robotemi/sdk/wiki/Speech#startDefaultNlu)
 - [Get wheather wake-up is enabled](https://github.com/robotemi/sdk/wiki/Utils#isWakeupDisabled)
 - [Override default ASR](https://github.com/robotemi/sdk/wiki/Speech#overrideAsr)
 
-##### Interfaces
+#### Interfaces
 
 - [temi permission request result callback](https://github.com/robotemi/sdk/wiki/permission#onRequestPermissionResultListener)
 - [Distance from current position to locations changed listener](https://github.com/robotemi/sdk/wiki/Locations#onDistanceToLocationChangedListener)
 - [Current position changed listener](https://github.com/robotemi/sdk/wiki/Locations#onCurrentPositionChangedListener)
-- Sequence playing status changed listener
+- [Sequence playing status changed listener](https://github.com/robotemi/sdk/wiki/temi-Center#onSequencePlayStatusChangedListener)
 - [Robot lifted listener](https://github.com/robotemi/sdk/wiki/Movement#onRobotLiftedListener)
 - [Detection mode data(Distance, angle..) changed listener](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#onDetectionModeDataChangedListener)
-- Face recognized listener
+- [Face recognized listener](https://github.com/robotemi/sdk/wiki/temi-Center#onFaceRecognizedListener)
 - [temi SDK error callback](https://github.com/robotemi/sdk/wiki/Utils#onSdkExceptionListener)
 
 ---
 
-### Version 0.10.65
+## Version 0.10.65
 
 - Released on **May 19, 2020**.
 - Required minimum version of Launcher is **13365**.
 
-#### What's new
+### What's new
 
-##### Methods
+#### Methods
 
 - [Get Version of Launcher](https://github.com/robotemi/sdk/wiki/Utils#getLauncherVersion)
 - [Get Version of Robox](https://github.com/robotemi/sdk/wiki/Utils#getRoboxVersion)
 
-##### Interfaces
+#### Interfaces
 
 - [Telepresence Event Listener](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#addOnTelepresenceEventChangedListener)
 
 ---
 
-### Version 0.10.63
+## Version 0.10.63
 
 - Released on **April 8, 2020**.
 - Required minimum version of Launcher is **13146**.
 
-#### What's new
+### What's new
 
-##### Methods
+#### Methods
 
 - [temi speak actively and wait for the user to answer](https://github.com/robotemi/sdk/wiki/Speech#askQuestion)
 - [Finish Conversation (Stop recording for ASR)](https://github.com/robotemi/sdk/wiki/Speech#finishConversation)
@@ -69,39 +69,39 @@
 
 ---
 
-### Version 0.10.6
+## Version 0.10.6
 
 - Released on **January 22, 2020**.
 - Required minimum version of Launcher is **12668**.
 
-#### What's new
+### What's new
 
-##### Methods
+#### Methods
 
 - [Disable(Enable) Hard Buttons](https://github.com/robotemi/sdk/wiki/Utils#hardButtonsDisabled)
 
 ---
 
-### Version 0.10.53
+## Version 0.10.53
 
 - Released on **December 10, 2019**.
 - Required minimum version of Launcher is **11969**.
 
-#### What's new
+### What's new
 
-##### Methods
+#### Methods
 
 - [Constraint Follow](https://github.com/robotemi/sdk/wiki/Follow#constraintBeWith)
 - [Toggle Privacy Mode](https://github.com/robotemi/sdk/wiki/Utils#privacyMode)
 
-##### Interfaces
+#### Interfaces
 
 - [Privacy mode status changed listener](https://github.com/robotemi/sdk/wiki/Utils#onPrivacyModeChangedListener)
 - [User Interaction and Detection](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction)
 - [Battery Status Listener](https://github.com/robotemi/sdk/wiki/Utils#addOnBatteryStatusChangedListener)
 - [ASR Listener](https://github.com/robotemi/sdk/wiki/Speech#addAsrListener)
 
-##### Note
+#### Note
 
 - There is no distinction between Chinese and English Launchers in using temi SDK from 0.10.53 version. That is, the same SDK can be used for Chinese and English robots. The integration mode is as follow:
 
@@ -113,28 +113,28 @@
 
 ---
 
-### Version 0.10.49
+## Version 0.10.49
 
 - Released on **November 14, 2019**.
 - Required minimum version of Launcher is **11642**.
 
-#### What's new
+### What's new
 
-##### Methods
+#### Methods
 
 - [Wakeup](https://github.com/robotemi/sdk/wiki/Speech#wakeup)
 - [Get Wakeup Word](https://github.com/robotemi/sdk/wiki/Speech#wakeword)
 
 ---
 
-### Version 0.10.44
+## Version 0.10.44
 
 - Released on **September 19, 2019**.
 - Required minimum version of Launcher is **11254**.
 
-#### What's new
+### What's new
 
-##### Methods
+#### Methods
 
 - [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode)
 - [Toggle Wakeup](https://github.com/robotemi/sdk/wiki/Utils#toggleWakeup)
@@ -143,14 +143,14 @@
 
 ---
 
-### Version 0.10.43
+## Version 0.10.43
 
 - Released on **September 5, 2019**.
 - Required minimum version of Launcher is **10723**.
 
-#### What's new
+### What's new
 
-##### Methods
+#### Methods
 
 - [Get Battery Data](https://github.com/robotemi/sdk/wiki/Utils#getBatteryData)
 - [Get Robot Serial Number](https://github.com/robotemi/sdk/wiki/Utils#getSerialNumber)
