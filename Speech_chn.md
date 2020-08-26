@@ -533,6 +533,10 @@ class TtsRequest {}
 
 作为选中的Kiosk
 
+#### 最小支持版本
+
+  0.10.63
+
 ---
 
 ### 覆盖语音识别（ASR）<a name="overrideAsr" />
@@ -551,3 +555,11 @@ class TtsRequest {}
 - [监听唤醒事件](#wakeupWordListener) 并在回调方法中接入你自己的 ASR 服务。
 
 - 在 Launcher 的 *设置 > 商店模式 > 选中你的技能*。
+
+#### 所需权限
+
+作为选中的Kiosk
+
+#### 最小支持版本
+
+  0.10.70
