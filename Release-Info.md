@@ -19,9 +19,9 @@
 - Get/Play sequences
 - [Go to position](https://github.com/robotemi/sdk/wiki/Locations#goToPosition)
 - Get map data
-- Trigger default NLU service
+- [Trigger default NLU service](https://github.com/robotemi/sdk/wiki/Speech#startDefaultNlu)
 - [Get wheather wake-up is enabled](https://github.com/robotemi/sdk/wiki/Utils#isWakeupDisabled)
-- Override default ASR
+- [Override default ASR](https://github.com/robotemi/sdk/wiki/Speech#overrideAsr)
 
 ##### Interfaces
 
@@ -65,7 +65,7 @@
 
 - [temi speak actively and wait for the user to answer](https://github.com/robotemi/sdk/wiki/Speech#askQuestion)
 - [Finish Conversation (Stop recording for ASR)](https://github.com/robotemi/sdk/wiki/Speech#finishConversation)
-- [Cover temi’s original voice flow](https://github.com/robotemi/sdk/wiki/Speech#addAsrListener)
+- [Cover temi’s original voice flow(NLP)](https://github.com/robotemi/sdk/wiki/Speech#overrideNlu)
 
 ---
 
