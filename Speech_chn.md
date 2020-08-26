@@ -464,18 +464,18 @@ class TtsRequest {}
     |ERROR| TTS 播报错误|
     |NOT_ALLOWED|TTS 播报不被允许|
 
-- **原型**
+  - **原型**
 
-  ``` java
-  enum Status {
-      PENDING,
-      PROCESSING,
-      STARTED,
-      COMPLETED,
-      ERROR,
-      NOT_ALLOWED
-  }
-  ```
+    ``` java
+    enum Status {
+        PENDING,
+        PROCESSING,
+        STARTED,
+        COMPLETED,
+        ERROR,
+        NOT_ALLOWED
+    }
+    ```
 
 #### 属性
 
@@ -516,7 +516,7 @@ class TtsRequest {}
 
 #### 实现步骤
 
-- 在 AndroidManifest.xml 清单文件中的 `<application>` 元素下添加如下元数据 `<meta-data>`:
+- 在 AndroidManifest.xml 清单文件中的 `<application>` 元素下添加如下元数据 `<meta-data>`：
 
   ``` java
   <!-- 必须是 Kiosk 技能 -->
@@ -543,7 +543,7 @@ class TtsRequest {}
 
 ### 实现步骤
 
-- 在 AndroidManifest.xml 清单文件中的 `<application>` 元素下添加如下元数据 `<meta-data>`:
+- 在 AndroidManifest.xml 清单文件中的 `<application>` 元素下添加如下元数据 `<meta-data>`：
 
   ``` java
   <!-- 必须是 Kiosk 技能 -->
