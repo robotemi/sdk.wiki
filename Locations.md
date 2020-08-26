@@ -150,7 +150,7 @@ Use this method to get the map data.
 
   |Type|Description|
   |-|-|
-  |MapDataModel|The map data|
+  |[MapDataModel](mapDataModel)|The map data|
 
 - **Prototype**
 
