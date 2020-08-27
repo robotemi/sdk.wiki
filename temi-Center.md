@@ -127,7 +127,7 @@ Use this method to obtain the input stream of the file by `mediaKey`, currently 
 
   |Parameter|Type|Description|
   |-|-|-|
-  |contentType|[ContentType](#contentType)|Content ty[e|
+  |contentType|[ContentType](#contentType)|Content type|
   |mediaKey|String|Media key of the file|
 
 - **Return**
