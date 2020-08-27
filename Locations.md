@@ -453,7 +453,7 @@ interface OnCurrentPositionChangedListener {}
 
 ### Position
 
-Used to hold the position information.
+Used for holding the position information.
 
 #### Prototype
 
@@ -476,7 +476,7 @@ class Position {}
 
 ### MapDataModel
 
-Used to hold the map data.
+Used for holding the map data.
 
 #### Prototype
 
@@ -494,7 +494,7 @@ class MapDataModel {}
 
 ### MapImage
 
-Used to hold the map image data.
+Used for holding the map image data.
 
 #### Prototype
 

@@ -10,7 +10,7 @@
 |void|[stopFaceRecognition()](#stopFaceRecognition)|停止人脸识别|
 |List\<[SequenceModel](#sequenceModel)\>|[getAllSequences()](#getAllSequences)|获取所有导览数据|
 |void|[playSequence(String sequenceId)](#playSequence)|播放指定导览|
-|InputStream|[getInputStreamByMediaKey()](#getInputStreamByMediaKey)|根据 `mediaKey` 获取文件的输入流（目前仅用于获取人脸识别的联系人照片）|
+|InputStream|[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getInputStreamByMediaKey)|根据 `contentType` 和 `mediaKey` 获取文件的输入流（目前仅用于获取人脸识别的联系人照片）|
 
 |接口|说明|
 |-|-|
@@ -21,6 +21,7 @@
 |-|-|
 |[ContactModel](#contactModel)|联系人数据|
 |[SequenceModel](#sequenceModel)|导览数据|
+|[ContentType](#contentType)|内容类型|
 
 ## 方法
 
@@ -120,12 +121,13 @@
 
 ### getInputStreamByMediaKey()
 
-用这个方法来根据传入的 `mediaKey` 获取文件的输入流，目前用于获取人脸识别中的联系人照片文件。
+用这个方法来根据传入的 `contentType` 和 `mediaKey` 获取文件的输入流，目前用于获取人脸识别中的联系人照片文件。
 
 - **参数**
 
   |参数|类型|说明|
   |-|-|-|
+  |contentType|[ContentType](#contentType)|内容类型|
   |mediaKey|String|文件的媒体秘钥|
 
 - **返回值**
@@ -137,7 +139,7 @@
 - **原型**
 
   ``` java
-  InputStream getInputStreamByMediaKey(String mediaKey);
+  InputStream getInputStreamByMediaKey(ContentType contentType, String mediaKey);
   ```
 
 - **所需权限**
@@ -310,12 +312,28 @@ interface OnSequencePlayStatusChangedListener {}
 |firstName|String|联系人的名|
 |lastName|String|联系人的姓|
 |gender|String|性别|
-|imageKey|String|联系人照片的媒体秘钥，通过[getInputStreamByMediaKey(String mediaKey)](#getInputStreamByMediaKey) 获取对应的文件输入流|
+|imageKey|String|联系人照片的媒体秘钥，通过[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getInputStreamByMediaKey) 获取对应的文件输入流|
 |description|String|描述信息|
 
 #### 示例
 
 使用方法可参考[示例代码](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.java#L1044-L1056)。
+
+---
+
+### ContentType
+
+用于存放内容类型，目前只有人脸识别图片。
+
+#### 原型
+
+``` java
+enum class {
+    FACE_RECOGNITION_IMAGE
+}
+```
+
+---
 
 ### SequenceModel
 

@@ -294,7 +294,7 @@ Below are the list of models used in the utils methods.
 
 ### DetectionData
 
-Used to hold the data related detection mode.
+Used for holding the data related detection mode.
 
 #### Prototype
 

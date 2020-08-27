@@ -10,7 +10,7 @@ The features here need to be configured in the [temi Center][center] before they
 |void|[stopFaceRecognition()](#stopFaceRecognition)|Stop face recognition|
 |List\<[SequenceModel](#sequenceModel)\>|[getAllSequences()](#getAllSequences)|Get all sequences|
 |void|[playSequence(String sequenceId)](#playSequence)|Play specific sequence by `sequenceId`|
-|InputStream|[getInputStreamByMediaKey()](#getInputStreamByMediaKey)|Obtain the input stream of the file by `mediaKey` (currently only used to obtain the contact photo for face recognition)|
+|InputStream|[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getInputStreamByMediaKey)|Obtain the input stream of the file by `contentType` and `mediaKey` (currently only used to obtain the contact photo for face recognition)|
 
 |Interface|Description|
 |-|-|
@@ -21,6 +21,7 @@ The features here need to be configured in the [temi Center][center] before they
 |-|-|
 |[ContactModel](#contactModel)|Contact data|
 |[SequenceModel](#sequenceModel)|Seqeunce data|
+|[ContentType](#contentType)|Content type|
 
 ## Methods
 
@@ -293,7 +294,7 @@ interface OnSequencePlayStatusChangedListener {}
 
 ### ContactModel
 
-Used to hold the contact data.
+Userd for holding the contact data.
 
 #### Prototype
 
@@ -317,9 +318,25 @@ Used to hold the contact data.
 
 Please refer to the [sample code](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.java#L1044-L1056) for more details.
 
+---
+
+### ContentType
+
+Userd for holding the content type, Face recognition image only for now.
+
+#### 原型
+
+``` java
+enum class {
+    FACE_RECOGNITION_IMAGE
+}
+```
+
+---
+
 ### SequenceModel
 
-Used to hold the sequence data.
+Userd for holding the sequence data.
 
 #### Prototype
 
