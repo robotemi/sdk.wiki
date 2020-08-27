@@ -541,7 +541,7 @@ class TtsRequest {}
 
 ### 覆盖语音识别（ASR）<a name="overrideAsr" />
 
-### 实现步骤
+#### 实现步骤
 
 - 在 AndroidManifest.xml 清单文件中的 `<application>` 元素下添加如下元数据 `<meta-data>`：
 
