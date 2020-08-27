@@ -165,7 +165,7 @@ Set your context to implement this listener and add the override method to get t
 ``` java
 package com.robotemi.sdk.face;
 
-interface OnFaceRecognizedListener {
+interface OnFaceRecognizedListener {}
 ```
 
 #### Abstract methods
