@@ -139,7 +139,7 @@ Use this method to obtain the input stream of the file by `mediaKey`, currently 
 - **Prototype**
 
   ``` java
-  InputStream getInputStreamByMediaKey(String mediaKey);
+  InputStream getInputStreamByMediaKey(ContentType contentType, String mediaKey);
   ```
 
 - **Required permissions**
