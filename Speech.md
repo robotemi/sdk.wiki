@@ -544,7 +544,7 @@ Selected Kiosk
 
 ### Override the ASR <a name="overrideAsr" />
 
-### Steps
+#### Steps
 
 - Add the following `<meta-data>`s under the `<application>` element to AndroidManifest.xml file:
 
