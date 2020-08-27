@@ -78,7 +78,7 @@
 
 #### Methods
 
-- [Disable(Enable) Hard Buttons](https://github.com/robotemi/sdk/wiki/Utils#hardButtonsDisabled)
+- [Disable(Enable) Hard Buttons](https://github.com/robotemi/sdk/wiki/Utils#setHardButtonsDisabled)
 
 ---
 
@@ -92,14 +92,14 @@
 #### Methods
 
 - [Constraint Follow](https://github.com/robotemi/sdk/wiki/Follow#constraintBeWith)
-- [Toggle Privacy Mode](https://github.com/robotemi/sdk/wiki/Utils#privacyMode)
+- [Toggle Privacy Mode](https://github.com/robotemi/sdk/wiki/Utils#setPrivacyMode)
 
 #### Interfaces
 
 - [Privacy mode status changed listener](https://github.com/robotemi/sdk/wiki/Utils#onPrivacyModeChangedListener)
 - [User Interaction and Detection](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction)
-- [Battery Status Listener](https://github.com/robotemi/sdk/wiki/Utils#addOnBatteryStatusChangedListener)
-- [ASR Listener](https://github.com/robotemi/sdk/wiki/Speech#addAsrListener)
+- [Battery Status Listener](https://github.com/robotemi/sdk/wiki/Utils#OnBatteryStatusChangedListener)
+- [ASR Listener](https://github.com/robotemi/sdk/wiki/Speech#asrListener)
 
 #### Note
 
@@ -123,7 +123,7 @@
 #### Methods
 
 - [Wakeup](https://github.com/robotemi/sdk/wiki/Speech#wakeup)
-- [Get Wakeup Word](https://github.com/robotemi/sdk/wiki/Speech#wakeword)
+- [Get Wakeup Word](https://github.com/robotemi/sdk/wiki/Speech#getWakeupWord)
 
 ---
 
@@ -138,8 +138,8 @@
 
 - [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode)
 - [Toggle Wakeup](https://github.com/robotemi/sdk/wiki/Utils#toggleWakeup)
-- [Toggle Navigation Billboard](https://github.com/robotemi/sdk/wiki/Utils#toggleBillboard)
-- [Delete Location](https://github.com/robotemi/sdk/wiki/Locations#delete-location)
+- [Toggle Navigation Billboard](https://github.com/robotemi/sdk/wiki/Utils#toggleNavigationBillboard)
+- [Delete Location](https://github.com/robotemi/sdk/wiki/Locations#deleteLocation)
 
 ---
 

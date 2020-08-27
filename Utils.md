@@ -344,7 +344,7 @@ Check wheather wake-up is disabled.
 
 ---
 
-### toggleBillboard()
+### toggleNavigationBillboard()
 
 In kiosk mode you have the option of toggling the visibility of the navigation billboard when you perform goTo commands.
 

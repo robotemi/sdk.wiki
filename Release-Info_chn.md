@@ -75,7 +75,7 @@
 
 #### 方法
 
-- [禁用（开启）硬件按钮](https://github.com/robotemi/sdk/wiki/Utils_chn#hardButtonsDisabled)
+- [禁用（开启）硬件按钮](https://github.com/robotemi/sdk/wiki/Utils_chn#setHardButtonsDisabled)
 
 ---
 
@@ -89,14 +89,14 @@
 #### 方法
 
 - [限制性跟随](https://github.com/robotemi/sdk/wiki/Follow_chn#constraintBeWith)
-- [隐私模式开关](https://github.com/robotemi/sdk/wiki/Utils_chn#privacyMode)
+- [隐私模式开关](https://github.com/robotemi/sdk/wiki/Utils_chn#setPrivacyMode)
 
 #### 接口
 
 - [ASR监听器](https://github.com/robotemi/sdk/wiki/Speech_chn#asrListener)
 - [用户检测状态变化监听器](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn#onDetectionStateChangedListener)
 - [隐私模式状态变化监听器](https://github.com/robotemi/sdk/wiki/Utils_chn#onPrivacyModeChangedListener)
-- [电池状态变化监听器](https://github.com/robotemi/sdk/wiki/Utils_chn#addOnBatteryStatusChangedListener)
+- [电池状态变化监听器](https://github.com/robotemi/sdk/wiki/Utils_chn#OnBatteryStatusChangedListener)
 
 #### 注意
 
@@ -120,7 +120,7 @@
 #### 方法
 
 - [唤醒](https://github.com/robotemi/sdk/wiki/Speech_chn#wakeup)
-- [获取唤醒词](https://github.com/robotemi/sdk/wiki/Speech_chn#wakeword)
+- [获取唤醒词](https://github.com/robotemi/sdk/wiki/Speech_chn#getWakeupWord)
 
 #### 接口
 
@@ -140,8 +140,8 @@
 
 - [Kiosk模式](https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn)
 - [禁用（启用）唤醒](https://github.com/robotemi/sdk/wiki/Utils_chn#toggleWakeup)
-- [隐藏（显示）go to 过程中的大字](https://github.com/robotemi/sdk/wiki/Utils_chn#toggleBillboard)
-- [删除地点](https://github.com/robotemi/sdk/wiki/Locations_chn#delete-location)
+- [隐藏（显示）go to 过程中的大字](https://github.com/robotemi/sdk/wiki/Utils_chn#toggleNavigationBillboard)
+- [删除地点](https://github.com/robotemi/sdk/wiki/Locations_chn#deleteLocation)
 
 ---
 
