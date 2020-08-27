@@ -294,7 +294,7 @@ interface OnSequencePlayStatusChangedListener {}
 
 ### ContactModel
 
-Userd for holding the contact data.
+Used for holding the contact data.
 
 #### Prototype
 
@@ -322,7 +322,7 @@ Please refer to the [sample code](https://github.com/robotemi/sdk/blob/master/sa
 
 ### ContentType
 
-Userd for holding the content type, Face recognition image only for now.
+Used for holding the content type, Face recognition image only for now.
 
 #### 原型
 
@@ -336,7 +336,7 @@ enum class {
 
 ### SequenceModel
 
-Userd for holding the sequence data.
+Used for holding the sequence data.
 
 #### Prototype
 
