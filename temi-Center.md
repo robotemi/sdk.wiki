@@ -227,7 +227,7 @@ Set your context to implement this listener and add the override method to liste
 ``` java
 package com.robotemi.sdk.sequence;
 
-interface OnSequencePlayStatusChangedListener {
+interface OnSequencePlayStatusChangedListener {}
 ```
 
 #### Static constant <a name="sequenceStatus" />
