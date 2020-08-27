@@ -165,7 +165,7 @@
 ``` java
 package com.robotemi.sdk.face;
 
-interface OnFaceRecognizedListener {
+interface OnFaceRecognizedListener {}
 ```
 
 #### 抽象方法
