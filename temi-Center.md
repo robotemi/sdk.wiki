@@ -27,7 +27,7 @@ The features here need to be configured in the [temi Center][center] before they
 
 ### startFaceRecognition()
 
-Use this method to start temi's face recognition and send the face data back to the callback method of[OnFaceRecognizedListener](#onFaceRecognizedListener).
+Use this method to start temi's face recognition and send the face data back to the callback method of [OnFaceRecognizedListener](#onFaceRecognizedListener).
 
 - **Prototype**
 
