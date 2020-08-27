@@ -227,7 +227,7 @@ interface OnFaceRecognizedListener {
 ``` java
 package com.robotemi.sdk.sequence;
 
-interface OnSequencePlayStatusChangedListener {
+interface OnSequencePlayStatusChangedListener {}
 ```
 
 #### 静态常量 <a name="sequenceStatus" />
