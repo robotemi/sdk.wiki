@@ -324,7 +324,7 @@ Please refer to the [sample code](https://github.com/robotemi/sdk/blob/master/sa
 
 Used for holding the content type, Face recognition image only for now.
 
-#### 原型
+#### Prototype
 
 ``` java
 enum class {
