@@ -13,7 +13,7 @@ temi的SDK为开发人员提供了使用、自定义和监听任何组件的工�
 |String|[getWakeupWord()](#getWakeupWord)|获取当前唤醒词|
 |void|[askQuestion(String question)](#askQuestion)|让 temi 主动说话，并等待用户回答|
 |void|[finishConversation()](#finishConversation)|结束一个对话|
-|void|[startDefaultNlu](#startDefaultNlu)|触发系统默认的自然语言理解（NLU）|
+|void|[startDefaultNlu(String text)](#startDefaultNlu)|触发系统默认的自然语言理解（NLU）|
 
 |接口|说明|
 |-|-|
