@@ -8,7 +8,7 @@
 |[BatteryData](#batteryData)|[getBatteryData()](#getBatteryData)|获取电池数据 |
 |void|[showTopBar()](#showTopBar)|显示顶部栏 |
 |void|[hideTopBar()](#hideTopBar)|隐藏顶部栏 |
-|boolean|[isHardButtonsDiabled()](#isHardButtonsDiabled)|获取硬件按钮是否被禁用 |
+|boolean|[isHardButtonsDiabled()](#isHardButtonsDisabled)|获取硬件按钮是否被禁用 |
 |void|[setHardButtonsDisabled(boolean disable)](#setHardButtonsDisabled)|禁用（启用）硬件按钮|
 |boolean|[getPrivacyMode()](#getPrivacyMode)|查看隐私模式是否开启|
 |void|[setPrivacyMode(boolean on)](#setPrivacyMode)|开启（关闭）隐私模式|
@@ -17,7 +17,7 @@
 |void|[toggleWakeup(boolean disabled)](#toggleWakeup)|禁用（启用）唤醒|
 |boolean|[isWakeupDisabled()](#isWakeupDisabled)|查看唤醒是否被禁用|
 |void|[toggleNavigationBillboard(boolean disabled)](#toggleNavigationBillboard)|禁用（启用）go to 显示的大字|
-|boolean|[isNavigationBillboardDisabled()](#isBillboardDisabled)|查看 go to 时是否会显示大字|
+|boolean|[isNavigationBillboardDisabled()](#isNavigationBillboardDisabled)|查看 go to 时是否会显示大字|
 |void|[setTopBadgeEnabled(boolean enabled)](#setTopBadgeEnabled)|启用（禁用）顶部状态徽章|
 |boolean|[isTopBadgeEnabled()](#isTopBadgeEnabled)|查看顶部状态徽章是否可用|
 |void|[setAutoReturnOn(boolean on)](#setAutoReturnOn)|打开（关闭）自主返回|
