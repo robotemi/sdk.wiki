@@ -167,6 +167,8 @@ Use this method to finish the conversation (Stop recording for ASR).
 
   0.10.63
 
+---
+
 ### startDefaultNlu()
 
 Use this method to trigger the system's default natural language understanding (NLU). If you want to directly trigger system skills such as weather or music in your skill, you can directly pass in "What's the wheather today" or "Play Music" as a parameter and invoke this method to achieve it.
