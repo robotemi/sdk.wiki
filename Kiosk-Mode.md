@@ -6,8 +6,8 @@ Kiosk mode is a configuration for your temi skill that allows you to take contro
 
 |Return|Method|Description|
 |-|-|-|
-|void|requestToBeKioskApp()|Request to be the currently selected Kiosk skill|
-|boolean|isSelectedKioskApp()|Check whether the skill is the currently selected Kiosk skill|
+|void|[requestToBeKioskApp()](#requestToBeKioskApp)|Request to be the currently selected Kiosk skill|
+|boolean|[isSelectedKioskApp()](#isSelectedKioskApp)|Check whether the skill is the currently selected Kiosk skill|
 
 ## Integration
 
@@ -33,7 +33,7 @@ To configure the skill as a kiosk skill you must take the following steps:
 
 ## Methods
 
-### <span id="requestToBeKioskApp">requestToBeKioskApp()</span>
+### requestToBeKioskApp()
 
 Using this method to **dynamically apply** to become the currently selected Kiosk skill. Similar to requesting permission, the system will pop up a dialog box after the method is called. After user clicks the "Allow" button, your skill becomes the currently selected Kiosk skill.
 
@@ -53,7 +53,7 @@ Using this method to **dynamically apply** to become the currently selected Kios
 
 ---
 
-### <span id="isSelectedKioskApp">isSelectedKioskApp()</span>
+### isSelectedKioskApp()
 
 Check wheather your skill is the currently selected Kiosk skill.
 
