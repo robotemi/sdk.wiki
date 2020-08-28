@@ -17,7 +17,7 @@
 |void|[toggleWakeup()](#toggleWakeup)|Disable(Enable) wake-up|
 |boolean|[isWakeupDisabled()](#isWakeupDisabled)|Check is wake-up disabled|
 |void|[toggleNavigationBillboard()](#toggleNavigationBillboard)|Hide(show) billboard during go to|
-|boolean|[isNavigationBillboardDisabled()](#isBillboardDisabled)|Check is billboard invisible during go to|
+|boolean|[isNavigationBillboardDisabled()](#isNavigationBillboardDisabled)|Check is billboard invisible during go to|
 |void|[setTopBadgeEnabled(boolean enabled)](#setTopBadgeEnabled)|Enable(Disable) top badge|
 |boolean|[isTopBadgeEnabled()](#isTopBadgeEnabled)|Check is top badge enabled|
 |void|[setAutoReturnOn(boolean on)](#setAutoReturnOn)|Turn on(off) auto-return|
