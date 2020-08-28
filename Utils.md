@@ -8,7 +8,7 @@
 |[BatteryData](#batteryData)|[getBatteryData()](#getBatteryData)|Get temis's Battery information |
 |void|[showTopBar()](#showTopBar)|Show Top Bar|
 |void|[hideTopBar()](#hideTopBar)|Hide Top Bar|
-|boolean|[isHardButtonsDiabled()](#isHardButtonsDisbled)|Is Hard Buttons disabled |
+|boolean|[isHardButtonsDiabled()](#isHardButtonsDisabled)|Is Hard Buttons disabled |
 |void|[setHardButtonsDisabled(boolean disable)](#setHardButtonsDisabled)|Disable/Enable Hard Buttons|
 |boolean|[getPrivacyMode()](#getPrivacyMode)|Is Privacy Mode on|
 |void|[setPrivacyMode(boolean on)](#setPrivacyMode)|Turn on/off Privacy Mode|
