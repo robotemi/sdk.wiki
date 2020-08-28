@@ -71,7 +71,7 @@ Use this method to turn on (off) the detection mode. If use this method to turn 
 
 ---
 
-### setDetectionModeOn() <a name="setDetectionModeWithDistance" />
+### setDetectionModeOn() <a name="setDetectionModeOnWithDistance" />
 
 Use this method to turn on(off) the detection mode. If you use this method to turn on the detection mode, you can set its maximum detection distance at the same time.
 
