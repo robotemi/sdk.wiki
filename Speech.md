@@ -14,7 +14,7 @@ temi's SDK provides developers tools to utilize, customize and listen to any of 
 |String|[getWakeupWord()](#getWakeupWord)|Get current wake-up word|
 |void|[askQuestion(String question)](#askQuestion)|temi speak actively and wait for user's reply|
 |void|[finishConversation()](#finishConversation)|Finish a conversation(Stop recording for ASR)|
-|void|[startDefaultNlu](#startDefaultNlu)|Trigger default NLU service|
+|void|[startDefaultNlu(String text)](#startDefaultNlu)|Trigger default NLU service|
 
 |Interface|Description|
 |-|-|
