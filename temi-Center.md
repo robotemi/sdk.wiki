@@ -158,7 +158,7 @@ Use this method to obtain the input stream of the file by `mediaKey`, currently 
 
 ### OnFaceRecognizedListener
 
-Set your context to implement this listener and add the override method to get the contact information when someone is recognized. When the recognized face has been configured in the [temi Center][center], other information of the corresponding [contact](contactModel) will be returned; and if it has not been configured in the [temi Center][center], an empty [ContactModel](contactModel) object will be returned.
+Set your context to implement this listener and add the override method to get the contact information when someone is recognized. When the recognized face has been configured in the [temi Center][center], other information of the corresponding [contact](#contactModel) will be returned; and if it has not been configured in the [temi Center][center], an empty [ContactModel](#contactModel) object will be returned.
 
 #### Prototype
 
