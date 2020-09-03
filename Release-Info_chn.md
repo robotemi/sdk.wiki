@@ -1,7 +1,7 @@
 ## 版本 0.10.70
 
 - 发布于 **2020年7月31日**。
-- 要求最小 Launcher 版本为 **13582-chinaTencent**。
+- 要求最小 Launcher 版本为 **13646-chinaTencent**。
 
 ### 新增
 
