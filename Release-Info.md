@@ -1,7 +1,7 @@
 ## Version 0.10.70
 
 - Released on **July 31, 2020**.
-- Required minimum version of Launcher is **13582**.
+- Required minimum version of Launcher is **13646**.
 
 ### What's new
 
