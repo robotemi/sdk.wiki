@@ -78,7 +78,7 @@ Use this method to get all the sequences that configured on [temi Center][center
 - **Prototype**
 
   ``` java
-  List<SequenceModel> stopFaceRecognition();
+  List<SequenceModel> getAllSequences();
   ```
 
 - **Required permissions**
