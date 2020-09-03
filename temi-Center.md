@@ -83,7 +83,7 @@ Use this method to get all the sequences that configured on [temi Center][center
 
 - **Required permissions**
 
-  Selected Kiosk, Face Recognition
+  Selected Kiosk, Sequence
 
 - **Support from**
 
