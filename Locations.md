@@ -144,7 +144,9 @@ Use this method to send temi to one of your saved locations.
 
 ### getMapData()
 
-Use this method to get the map data.
+Use this method to get the map data. 
+
+**This method currently(0.10.70) only supports relatively small map, we will support large map in the next version**.
 
 - **Return**
 
