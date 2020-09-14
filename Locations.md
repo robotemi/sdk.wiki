@@ -17,6 +17,8 @@ Location management allows you to control temi's locations by saving, deleting, 
 |-|-|
 |[OnLocationsUpdatedListener](#onLocationsUpdatedListener)|Locations updated listener|
 |[OnGoToLocationStatusChangedListener](#onGoToLocationStatusChangedListener)|Go to location(position) status changed listener|
+|[OnDistanceToLocationChangedListener](#onDistanceToLocationChangedListener)|Distance to locations changed listener|
+|[OnCurrentPositionChangedListener](#onCurrentPositionChangedListener)|Current position changed listener|
 
 |Model|Description|
 |-|-|
