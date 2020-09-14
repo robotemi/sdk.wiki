@@ -416,7 +416,7 @@ interface OnCurrentPositionChangedListener {}
 - **Prototype**
 
   ``` java
-  void onDistanceToLocationChanged(Map<String, Float> distances);
+  void onCurrentPositionChanged(Position position);
   ```
 
 #### Method for adding listener
