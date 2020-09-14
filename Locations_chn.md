@@ -17,6 +17,8 @@
 |-|-|
 |[OnLocationsUpdatedListener](#onLocationsUpdatedListener)|地点变化监听器|
 |[OnGoToLocationStatusChangedListener](#onGoToLocationStatusChangedListener)|go to 地点（位置坐标）时的状态变化监听器|
+|[OnDistanceToLocationChangedListener](#onDistanceToLocationChangedListener)|当前位置坐标到其他已保存地点的距离变化监听器|
+|[OnCurrentPositionChangedListener](#onCurrentPositionChangedListener)|当前位置坐标变化监听器|
 
 |模型|说明|
 |-|-|
