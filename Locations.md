@@ -148,7 +148,7 @@ Use this method to send temi to one of your saved locations.
 
 Use this method to get the map data. 
 
-**This method currently(0.10.70) only supports relatively small map, we will support large map in the next version**.
+~~**This method currently(0.10.70) only supports relatively small map, we will support large map in the next version**.~~ - **Fixed in 0.10.71.**
 
 - **Return**
 
