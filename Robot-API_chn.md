@@ -1,12 +1,12 @@
-## Static Methods
+## 静态方法
 
-|Return|Method|
+|返回值|方法|
 |-|-|
 |Robot|getInstance()|
 
-## Public Member Methods
+## 公共成员方法
 
-|Return|Method|
+|返回值|方法|
 |-|-|
 |void|[askQuestion(String question)](https://github.com/robotemi/sdk/wiki/Speech_chn#askQuestion)|
 |void|[beWith()](https://github.com/robotemi/sdk/wiki/Follow_chn#beWith)|
