@@ -44,7 +44,7 @@ If you need to request for multiple permissions, please append and separate them
     <meta-data
         android:name="@string/metadata_permissions"
         android:value="com.robotemi.permission.settings,
-                       com.robotemi.permissions.face_recognition" />
+                       com.robotemi.permission.face_recognition" />
   ···
 </application>
 ```

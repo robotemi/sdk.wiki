@@ -6,8 +6,8 @@ Kiosk mode是给你的temi技能的一种配置，它允许你设置你的屏保
 
 |返回值|方法|说明|
 |-|-|-|
-|void|requestToBeKioskApp()|请求成为当前被选中的商店模式技能|
-|boolean|isSelectedKioskApp()|检查技能是否为当前被选中的商店模式技能|
+|void|[requestToBeKioskApp()](#requestToBeKioskApp)|请求成为当前被选中的商店模式技能|
+|boolean|[isSelectedKioskApp()](#isSelectedKioskApp)|检查技能是否为当前被选中的商店模式技能|
 
 ## 配置
 
@@ -33,7 +33,7 @@ Kiosk mode是给你的temi技能的一种配置，它允许你设置你的屏保
 
 ## 方法
 
-### <span id="requestToBeKioskApp">requestToBeKioskApp()</span>
+### requestToBeKioskApp()
 
 用这个方法来 **动态申请** 成为当前的商店模式技能，和请求权限类似，方法被调用后系统会弹出对话框，在用户点击“允许”按钮后便可成为当前的商店模式技能。
 
@@ -53,7 +53,7 @@ Kiosk mode是给你的temi技能的一种配置，它允许你设置你的屏保
 
 ---
 
-### <span id="isSelectedKioskApp">isSelectedKioskApp()</span>
+### isSelectedKioskApp()
 
 检查技能是否为当前选中的商店模式技能。
 

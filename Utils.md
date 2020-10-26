@@ -18,7 +18,7 @@
 |void|[toggleWakeup()](#toggleWakeup)|Disable(Enable) wake-up|
 |boolean|[isWakeupDisabled()](#isWakeupDisabled)|Check is wake-up disabled|
 |void|[toggleNavigationBillboard()](#toggleNavigationBillboard)|Hide(show) billboard during go to|
-|boolean|[isNavigationBillboardDisabled()](#isBillboardDisabled)|Check is billboard invisible during go to|
+|boolean|[isNavigationBillboardDisabled()](#isNavigationBillboardDisabled)|Check is billboard invisible during go to|
 |void|[setTopBadgeEnabled(boolean enabled)](#setTopBadgeEnabled)|Enable(Disable) top badge|
 |boolean|[isTopBadgeEnabled()](#isTopBadgeEnabled)|Check is top badge enabled|
 |void|[setAutoReturnOn(boolean on)](#setAutoReturnOn)|Turn on(off) auto-return|
@@ -26,7 +26,7 @@
 |void|[setVolume(int volume)](#setVolume)|Set system volume|
 |int|[getVolume()](#getVolume)|Get system volume|
 |void|[setNavigationSafety(SafetyLevel level)](#setNavigationSafety)|Set obstacles avoidance sensitivity level of navigation|
-|[SafetyLevel](#safetyLevel)|[getNavigationSafetyLevel()](#getNavigationSafetyLevel)|Get obstacles avoidance sensitivity level of navigation|
+|[SafetyLevel](#safetyLevel)|[getNavigationSafety()](#getNavigationSafety)|Get obstacles avoidance sensitivity level of navigation|
 |void|[setGoToSpeed(SpeedLevel level)](#setGoTOSpeed)|Set speed level of go-to|
 |[SpeedLevel](#speedLevel)|[getGoToSpeed()](#getGoToSpeed)|Get speed level of go-to|
 

@@ -17,6 +17,8 @@ Location management allows you to control temi's locations by saving, deleting, 
 |-|-|
 |[OnLocationsUpdatedListener](#onLocationsUpdatedListener)|Locations updated listener|
 |[OnGoToLocationStatusChangedListener](#onGoToLocationStatusChangedListener)|Go to location(position) status changed listener|
+|[OnDistanceToLocationChangedListener](#onDistanceToLocationChangedListener)|Distance to locations changed listener|
+|[OnCurrentPositionChangedListener](#onCurrentPositionChangedListener)|Current position changed listener|
 
 |Model|Description|
 |-|-|
@@ -144,13 +146,15 @@ Use this method to send temi to one of your saved locations.
 
 ### getMapData()
 
-Use this method to get the map data.
+Use this method to get the map data. 
+
+~~**This method currently(0.10.70) only supports relatively small map, we will support large map in the next version**.~~ <br/>(**Fixed in version 0.10.71**)
 
 - **Return**
 
   |Type|Description|
   |-|-|
-  |[MapDataModel](mapDataModel)|The map data|
+  |[MapDataModel](#mapDataModel)|The map data|
 
 - **Prototype**
 
@@ -414,7 +418,7 @@ interface OnCurrentPositionChangedListener {}
 - **Prototype**
 
   ``` java
-  void onDistanceToLocationChanged(Map<String, Float> distances);
+  void onCurrentPositionChanged(Position position);
   ```
 
 #### Method for adding listener

@@ -17,6 +17,8 @@
 |-|-|
 |[OnLocationsUpdatedListener](#onLocationsUpdatedListener)|地点变化监听器|
 |[OnGoToLocationStatusChangedListener](#onGoToLocationStatusChangedListener)|go to 地点（位置坐标）时的状态变化监听器|
+|[OnDistanceToLocationChangedListener](#onDistanceToLocationChangedListener)|当前位置坐标到其他已保存地点的距离变化监听器|
+|[OnCurrentPositionChangedListener](#onCurrentPositionChangedListener)|当前位置坐标变化监听器|
 
 |模型|说明|
 |-|-|
@@ -172,11 +174,15 @@
 
 用这个方法来获取地图数据。
 
+~~**目前（0.10.70）该方法仅支持较小的地图，我们将在下一版本中支持较大的地图**。~~<br/>(**已在版本0.10.71中修复**)
+
+
+
 - **返回值**
 
   |类型|说明|
   |-|-|
-  |[MapDataModel](mapDataModel)|地图数据|
+  |[MapDataModel](#mapDataModel)|地图数据|
 
 - **原型**
 

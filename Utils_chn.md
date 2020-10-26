@@ -18,7 +18,7 @@
 |void|[toggleWakeup(boolean disabled)](#toggleWakeup)|禁用（启用）唤醒|
 |boolean|[isWakeupDisabled()](#isWakeupDisabled)|查看唤醒是否被禁用|
 |void|[toggleNavigationBillboard(boolean disabled)](#toggleNavigationBillboard)|禁用（启用）go to 显示的大字|
-|boolean|[isNavigationBillboardDisabled()](#isBillboardDisabled)|查看 go to 时是否会显示大字|
+|boolean|[isNavigationBillboardDisabled()](#isNavigationBillboardDisabled)|查看 go to 时是否会显示大字|
 |void|[setTopBadgeEnabled(boolean enabled)](#setTopBadgeEnabled)|启用（禁用）顶部状态徽章|
 |boolean|[isTopBadgeEnabled()](#isTopBadgeEnabled)|查看顶部状态徽章是否可用|
 |void|[setAutoReturnOn(boolean on)](#setAutoReturnOn)|打开（关闭）自主返回|
@@ -26,7 +26,7 @@
 |void|[setVolume(int volume)](#setVolume)|设置系统音量|
 |int|[getVolume()](#getVolume)|获取当前系统音量|
 |void|[setNavigationSafety(SafetyLevel level)](#setNavigationSafety)|设置导航避障灵敏度等级|
-|[SafetyLevel](#safetyLevel)|[getNavigationSafetyLevel()](#getNavigationSafetyLevel)|获取当前导航避障灵敏度等级|
+|[SafetyLevel](#safetyLevel)|[getNavigationSafety()](#getNavigationSafety)|获取当前导航避障灵敏度等级|
 |void|[setGoToSpeed(SpeedLevel level)](#setGoTOSpeed)|设置 go to 速度等级|
 |[SpeedLevel](#speedLevel)|[getGoToSpeed()](#getGoToSpeed)|获取 go to 速度等级|
 

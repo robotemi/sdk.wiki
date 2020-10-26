@@ -71,7 +71,7 @@ temi要开启欢迎模式才能使用这些状态机，请参考如下的集成�
 
 ---
 
-### setDetectionModeOn() <a name="setDetectionModeWithDistance" />
+### setDetectionModeOn() <a name="setDetectionModeOnWithDistance" />
 
 用这个方法来打开（关闭）用户检测模式，用这个方法来打开用户检测模式可以同时设置其最大的检测距离。
 

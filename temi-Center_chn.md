@@ -78,7 +78,7 @@
 - **原型**
 
   ``` java
-  List<SequenceModel> stopFaceRecognition();
+  List<SequenceModel> getAllSequences();
   ```
 
 - **所需权限**
