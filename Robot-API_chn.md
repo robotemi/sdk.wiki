@@ -1,130 +1,73 @@
-<dl>
-<table>
-<tr class="heading">
-<td colspan="2"><b>静态方法</b></td>
-</tr>
-<tr>
-<td>Robot</td>
-<td>getInstance()</td>
+## Static Methods
 
-<hr>
+|Return|Method|
+|-|-|
+|Robot|getInstance()|
 
-<table>
-<tr class="heading">
-<td colspan="2"><b>Public 成员方法</b></td>
-</tr>
-<tr>
-<td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Speech_chn#speak">speak(Tts ttsRequest)</a></td>
-</tr>
-<tr>
-<td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Locations_chn#goTo">goTo(String location)</a></td>
-</tr>
-<tr>
-<td>List&lt;String&gt;</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Locations_chn#getLocations">getLocations()</a></td>
-</tr>
-<tr>
-<td>boolean</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Locations_chn#saveLocation">saveLocation(String name)</a></td>
-</tr>
-<tr>
-<td>boolean</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Locations_chn#deleteLocation">deleteLocation(String name)</a></td>
-</tr>
-<tr>
-<td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Follow_chn#beWithMe">beWithMe()</a></td>
-</tr>
-<tr>
-<td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Follow_chn#constraintBeWith">constraintbeWith()</a></td>
-</tr>
-<tr>
-<td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Movement_chn#stopMovement">stopMovement()</a></td>
-</tr>
-<tr>
-<td>String</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#getSerialNumber">getSerialNumber()</a></td>
-</tr>
-<tr>
-<td>boolean</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#privacyMode">Privacy Mode - get(), set(on)</a></td>
-</tr>
-<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#batteryData">BatteryData</a></td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#getBatteryData">getBatteryData()</a></td>
-</tr>
-<tr>
-<td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#showTopBar">showTopBar()</a></td>
-</tr>
-<tr>
-<td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#hideTopBar">hideTopBar()</a></td>
-</tr>
-<tr>
-<td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Movement_chn#skidJoy">skidJoy(float x, float y)</a></td>
-</tr>
-<tr>
-<td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Movement_chn#turnBy">turnBy(int degrees)</a></td>
-</tr>
-<tr>
-<td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Movement_chn#tiltAngle">tiltAngle(int degrees)</a></td>
-</tr>
-<tr>
-<td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Movement_chn#tiltBy">tiltBy(int degrees)</a></td>
-</tr>
-<tr>
-<td>String</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#startTelepresence">startTelepresence(String displayName, String peerId)</a></td>
-</tr>
-<tr>
-<td><a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#userInfo">UserInfo</a></td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#getAdminInfo">getAdminInfo()</a></td>
-</tr>
-<tr>
-<td>List&lt;<a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#userInfo">UserInfo</a>&gt;</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#getAllContact">getAllContact()</a></td>
-</tr>
-<tr>
-<td>List&lt;RecentCallModel&gt;</td>
-<td>getRecentCalls()</td>
-</tr>
-<tr>
-<td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn#toggleWakeup">toggleWakeup(boolean disable)</a></td>
-</tr>
-<tr>
-<td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn#toggleBillboard">toggleNavigationBillboard(boolean hide)</a></td>
-</tr>
-<tr>
-<td>void</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Speech_chn#wakeup">wakeup()</a></td>
-</tr>
+## Public Member Methods
 
-<tr>
-<td>boolean</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#hardButtonsDisabled">Hard Buttons Disabled - get(), set(on)</a></td>
-</tr>
-
-<tr>
-<td>String</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#getLauncherVersion">getLauncherVersion()</a></td>
-</tr>
-
-<tr>
-<td>String</td>
-<td><a href="https://github.com/robotemi/sdk/wiki/Utils_chn#getRoboxVersion">getRoboxVersion()</a></td>
-</tr>
-
-</table>
+|Return|Method|
+|-|-|
+|void|[askQuestion(String question)](https://github.com/robotemi/sdk/wiki/Speech_chn#askQuestion)|
+|void|[beWith()](https://github.com/robotemi/sdk/wiki/Follow_chn#beWith)|
+|void|[cancelAllTtsRequests()](https://github.com/robotemi/sdk/wiki/Speech_chn#cancelAllTtsRequests)|
+|int|[checkSelfPermission(Permission permission)](https://github.com/robotemi/sdk/wiki/permission_chn#checkSelfPermission)|
+|void|[constraintBeWith()](https://github.com/robotemi/sdk/wiki/Follow_chn#constraintBeWith)|
+|boolean|[deleteLocation(String location)](https://github.com/robotemi/sdk/wiki/Locations_chn#deleteLocation)|
+|void|[finishConversation()](https://github.com/robotemi/sdk/wiki/Speech_chn#finishConversation)|
+|[UserInfo](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#userInfo)|[getAdminInfo()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#getAdminInfo)|
+|List<[UserInfo](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#userInfo)>|[getAllContact()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#getAllContact)|
+|List<[SequenceModel](https://github.com/robotemi/sdk/wiki/temi-Center_chn#sequenceModel)>|[getAllSequences()](https://github.com/robotemi/sdk/wiki/temi-Center#getAllSequences)|
+|[Battery](https://github.com/robotemi/sdk/wiki/Utils_chn#batteryData)|[getBatteryData()](https://github.com/robotemi/sdk/wiki/Utils_chn#getBatteryData)|
+|[SpeedLevel](https://github.com/robotemi/sdk/wiki/Utils_chn#speedLevel)|[getGoToSpeed()](https://github.com/robotemi/sdk/wiki/Utils_chn#getGoToSpeed)|
+|InputStream|[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](https://github.com/robotemi/sdk/wiki/temi-Center_chn#getInputStreamByMediaKey)|
+|String|[getLauncherVersion()](https://github.com/robotemi/sdk/wiki/Utils_chn#getLauncherVersion)|
+|List\<String\>|[getLocations()](https://github.com/robotemi/sdk/wiki/Locations_chn#getLocations)|
+|[MapData](https://github.com/robotemi/sdk/wiki/Locations_chn#mapDataModel)|[getMapData()](https://github.com/robotemi/sdk/wiki/Locations_chn#getMapData)|
+|[SafetyLevel](https://github.com/robotemi/sdk/wiki/Utils_chn#safetyLevel)|[getNavigationSafety()](https://github.com/robotemi/sdk/wiki/Utils_chn#setNavigationSafety)|
+|boolean|[getPrivacyMode()](https://github.com/robotemi/sdk/wiki/Utils_chn#getPrivacyMode)|
+|List\<RecentCallModel\>|getRecentCalls()|
+|String|[getRoboxVersion()](https://github.com/robotemi/sdk/wiki/Utils_chn#getRoboxVersion)|
+|String|[getSerialNumber()](https://github.com/robotemi/sdk/wiki/Utils_chn#getSerialNumber)|
+|int|[getVolume()](https://github.com/robotemi/sdk/wiki/Utils_chn#getVolume)|
+|String|[getWakeupWord()](https://github.com/robotemi/sdk/wiki/Speech_chn#getWakeupWord)|
+|void|[hideTopBar()](https://github.com/robotemi/sdk/wiki/Utils_chn#hideTopBar)|
+|boolean|[isAutoReturnOn()](https://github.com/robotemi/sdk/wiki/Utils_chn#isAutoReturnOn)|
+|boolean|isDetectionModeOn()|
+|boolean|[isHardButtonsDisabled()](https://github.com/robotemi/sdk/wiki/Utils_chn#isHardButtonsDisabled)|
+|boolean|[isNavigationBillboardDisabled()](https://github.com/robotemi/sdk/wiki/Utils_chn#isNavigationBillboardDisabled)|
+|boolean|isReady()|
+|boolean|[isSelectedKioskApp()](https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn#isSelectedKioskApp)|
+|boolean|[isTopBadgeEnabled()](https://github.com/robotemi/sdk/wiki/Utils_chn#isTopBadgeEnabled)|
+|boolean|[isWakeupDisabled()](https://github.com/robotemi/sdk/wiki/Utils_chn#isWakeupDisabled)|
+|void|[playSequence(String sequenceId)](https://github.com/robotemi/sdk/wiki/temi-Center_chn#playSequence)|
+|void|[requestPermissions(List\<Permission\> permissions, int requestCode)](https://github.com/robotemi/sdk/wiki/permission_chn#requestPermissions)|
+|void|[requestToBeKioskApp()](https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn#requestToBeKioskApp)|
+|void|[saveLocation(String location)](https://github.com/robotemi/sdk/wiki/Locations_chn#saveLocation)|
+|void|[setAutoReturn(boolean on)](https://github.com/robotemi/sdk/wiki/Utils_chn#setAutoReturnOn)|
+|void|[setDetectionModeOn(boolean on)](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn#setDetectionModeOn)|
+|void|[setDetectionModeOn(boolean on, float distance)](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn#setDetectionModeOnWithDistance)|
+|void|[setGoToSpeed(SpeedLevel level)](https://github.com/robotemi/sdk/wiki/Utils_chn#setGoToSpeed)|
+|void|[setHardButtonsDisabled(boolean disabled)](https://github.com/robotemi/sdk/wiki/Utils_chn#setHardButtonsDisabled)|
+|void|[setNavigationSafety(SafetyLevel level)](https://github.com/robotemi/sdk/wiki/Utils_chn#setNavigationSafety)|
+|void|[setPrivacyMode(boolean on)](https://github.com/robotemi/sdk/wiki/Utils_chn#setPrivacyMode)|
+|void|[setTopBadgeEnabled(boolean enabled)](https://github.com/robotemi/sdk/wiki/Utils_chn#setTopBadgeEnabled)|
+|void|[setVolume(int volume)](https://github.com/robotemi/sdk/wiki/Utils_chn#setVolume)|
+|void|[showAppList()](https://github.com/robotemi/sdk/wiki/Utils_chn#showAppList)|
+|void|[showTopBar()](https://github.com/robotemi/sdk/wiki/Utils_chn#showTopBar)|
+|void|[skidJoy(float x, float y)](https://github.com/robotemi/sdk/wiki/Movement_chn#skidJoy)|
+|void|[speak(TtsRequest ttsRequest)](https://github.com/robotemi/sdk/wiki/Speech_chn#speak)|
+|void|[startDefaultNlu(String text)](https://github.com/robotemi/sdk/wiki/Speech_chn#startDefaultNlu)|
+|void|[startFaceRecognition()](https://github.com/robotemi/sdk/wiki/temi-Center_chn#startFaceRecognition)|
+|void|[startTelepresence(String displayName, String peerId)](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#startTelepresence)|
+|void|[stopFaceRecognition()](https://github.com/robotemi/sdk/wiki/temi-Center_chn#stopFaceRecognition)|
+|void|[stopMovement()](https://github.com/robotemi/sdk/wiki/Movement_chn#stopMovement)|
+|void|[tiltAngle(int degrees)](https://github.com/robotemi/sdk/wiki/Movement_chn#tiltAngle)|
+|void|[tiltBy(int degrees)](https://github.com/robotemi/sdk/wiki/Movement_chn#tiltBy)|
+|void|[toggleNavigationBillboard(boolean disabled)](https://github.com/robotemi/sdk/wiki/Utils_chn#toggleNavigationBillboard)|
+|void|[toggleWakeup(boolean disabled)](https://github.com/robotemi/sdk/wiki/Utils_chn#toggleWakeup)|
+|void|[turnBy(int degrees)](https://github.com/robotemi/sdk/wiki/Movement_chn#turnBy)|
+|void|[wakeup()](https://github.com/robotemi/sdk/wiki/Speech_chn#wakeup)|
 
 <hr>
 

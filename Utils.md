@@ -8,6 +8,7 @@
 |[BatteryData](#batteryData)|[getBatteryData()](#getBatteryData)|Get temis's Battery information |
 |void|[showTopBar()](#showTopBar)|Show Top Bar|
 |void|[hideTopBar()](#hideTopBar)|Hide Top Bar|
+|void|[showAppList()](#showAppList)|Show App List|
 |boolean|[isHardButtonsDiabled()](#isHardButtonsDiabled)|Is Hard Buttons disabled |
 |void|[setHardButtonsDisabled(boolean disable)](#setHardButtonsDisabled)|Disable/Enable Hard Buttons|
 |boolean|[getPrivacyMode()](#getPrivacyMode)|Is Privacy Mode on|
@@ -133,6 +134,26 @@ Use this method to manually request to hide temi's top bar
 - **Support from**
 
   0.10.43
+
+---
+
+### showAppList()
+
+Use this method to manually request to show temi's all apps.
+
+- **Prototype**
+
+  ``` java
+  void showAppList();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.36
 
 ---
 

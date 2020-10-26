@@ -8,6 +8,7 @@
 |[BatteryData](#batteryData)|[getBatteryData()](#getBatteryData)|获取电池数据 |
 |void|[showTopBar()](#showTopBar)|显示顶部栏 |
 |void|[hideTopBar()](#hideTopBar)|隐藏顶部栏 |
+|void|[showAppList()](#showAppList)|跳转至 temi 应用列表|
 |boolean|[isHardButtonsDiabled()](#isHardButtonsDiabled)|获取硬件按钮是否被禁用 |
 |void|[setHardButtonsDisabled(boolean disable)](#setHardButtonsDisabled)|禁用（启用）硬件按钮|
 |boolean|[getPrivacyMode()](#getPrivacyMode)|查看隐私模式是否开启|
@@ -125,6 +126,26 @@
 
   ``` java
   void hideTopBar();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.43
+
+---
+
+### showAppList()
+
+用这个方法来跳转到 temi 的应用列表。
+
+- **原型**
+
+  ``` java
+  void showTopBar();
   ```
 
 - **所需权限**
