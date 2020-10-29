@@ -1,6 +1,6 @@
 ## 概览
 
-这里的特性都需要提前在 [temi 管理平台]() 进行配置之后才能使用。
+这里的特性都需要提前在 [temi 管理平台](https://center.robotemi.cn/) 进行配置之后才能使用。
 
 ## API 概览
 
@@ -67,7 +67,7 @@
 
 ### getAllSequences()
 
-用这个方法来获取所有在 temi 管理平台中配置好的导览。
+用这个方法来获取所有在 [temi 管理平台](https://center.robotemi.cn/) 中配置好的导览。
 
 - **返回值**
 
@@ -158,7 +158,7 @@
 
 ### OnFaceRecognizedListener
 
-让你的上下文实现这个监听器接口，并重写相关方法以获取识别到的人脸对应的联系人信息。当识别到的人脸已经在 temi 管理平台中配置过时，会返回所对应的[联系人](#contactModel)的其他信息；而如果未在 temi 管理平台配置过，则会返回空的 [ContactModel](#contactModel) 对象。
+让你的上下文实现这个监听器接口，并重写相关方法以获取识别到的人脸对应的联系人信息。当识别到的人脸已经在 [temi 管理平台](https://center.robotemi.cn/) 中配置过时，会返回所对应的[联系人](#contactModel)的其他信息；而如果未在 [temi 管理平台](https://center.robotemi.cn/) 配置过，则会返回空的 [ContactModel](#contactModel) 对象。
 
 #### 原型
 
