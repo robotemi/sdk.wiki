@@ -294,10 +294,6 @@ Set your context to implement this listener and add the override method to get w
   |-|-|-|
   |listener|WakeupWordListener|An instance of a class that implements this interface|
 
-- **Parameters**
-
-  |Parameter|Type|Description||
-
 - **Prototype**
 
   ``` java
