@@ -29,6 +29,8 @@
 |[SafetyLevel](#safetyLevel)|[getNavigationSafety()](#getNavigationSafety)|Get obstacles avoidance sensitivity level of navigation|
 |void|[setGoToSpeed(SpeedLevel level)](#setGoTOSpeed)|Set speed level of go-to|
 |[SpeedLevel](#speedLevel)|[getGoToSpeed()](#getGoToSpeed)|Get speed level of go-to|
+|void|[restart()](#restart)|Restart temi|
+|void|[startPage(Page page)](#startPage)|Start system internal page|
 
 |Listener|Description|
 |-|-|
@@ -40,8 +42,9 @@
 |[BatteryData](#batteryData)|Battery Data|
 |[SafetyLevel](#safetyLevel)|Obstacles avoidance sensitivity level|
 |[SpeedLevel](#speedLevel)|Go to speed level|
+|[Page](#page)|System internal page|
 
-</br>  
+<br/>  
 
 ## Methods
 
@@ -539,7 +542,7 @@ Set the volume of system, the value range is 0-10. In the system, you can adjust
 
 - **Required permissions**
 
-  Selected Kiosk, Settings
+  Settings
 
 - **Support from**
 
@@ -675,7 +678,53 @@ Get the speed level of go to.
 
   0.10.70
 
-## Listeners
+### restart()
+
+Using this method to restart temi.
+
+- **Prototype**
+
+  ``` java
+  void restart();
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk
+
+- **Support from**
+
+  0.10.72
+
+---
+
+### startPage()
+
+Using this method to start system internal page.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |page|[Page](#page)|System page|
+
+- **Prototype**
+
+  ``` java
+  void startPage(Page page);
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.72
+
+---
+
+## Interfaces
 
 Below are details regarding utils listeners.
 
@@ -865,6 +914,8 @@ Below are the list of models used in the utils methods.
 
 Object used to hold information regarding temi's battery.
 
+#### Prototype
+
 ``` java
 package com.robotemi.sdk;
 
@@ -942,3 +993,33 @@ class SdkException {}
 |CODE_PERMISSION_DENIED|int|403|Permission denied|
 |CODE_OPERATION_CONFLICT|int|409|Operation conflict|
 |CODE_LAUNCHER_ERROR|int|500|Interal error in Launcher|
+
+### Page
+
+System internal page.
+
+#### The current system interface that can be started
+
+|Page|Enum Value|Value|
+|-|-|-|
+|Settings|SETTINGS|com.robotemi.page.settings|
+|Map Editor|MAP_EDITOR|com.robotemi.page.map_editor|
+|Contacts|CONTACTS|com.robotemi.page.contacts|
+|Locations|LOCATIONS|com.robotemi.page.locations|
+|App List|ALL_APPS|com.robotemi.page.all_apps|
+|Home Page|HOME|com.robotemi.page.home|
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.constants;
+
+enum Page {
+    SETTINGS,
+    MAP_EDITOR,
+    CONTACTS,
+    LOCATIONS,
+    ALL_APPS,
+    HOME
+}
+```

@@ -1,7 +1,36 @@
+## 版本 0.10.72
+
+- 发布于 **2020年11月5日**。
+- 暂无可用的 Launcher 版本。
+
+### 新增
+
+#### 方法
+
+- [覆盖原有对话层用户交互界面](https://github.com/robotemi/sdk/wiki/Speech_chn#overrideConversationLayer)
+- [重定位](https://github.com/robotemi/sdk/wiki/Locations_chn#repose)
+- [重启 temi](https://github.com/robotemi/sdk/wiki/Utils_chn#restart)
+- [启动系统界面（设置，联系人，位置，地图编辑器，主页，应用列表）](https://github.com/robotemi/sdk/wiki/Utils_chn#startPage)
+- [获取机器人成员（管理员，主人）的空闲状态（temi 移动应用，temi 管理平台）](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#getMembersStatus)
+- [向 temi 管理平台拨打视频通话](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#startTelepresence)
+
+#### 接口
+
+- [对话层状态、文本变监听器](https://github.com/robotemi/sdk/wiki/Speech_chn#onConversationStatusChangedListener)
+- [TTS 音频可视化 **wave form** 数据变化监听器](https://github.com/robotemi/sdk/wiki/Speech_chn#onTtsVisualizerWaveFormDataChangedListener)
+- [TTS 音频可视化 **fft** 数据变化监听器](https://github.com/robotemi/sdk/wiki/Speech_chn#onTtsVisualizerFttDataChangedListener)
+- [重定位状态变化监听器](https://github.com/robotemi/sdk/wiki/Locations_chn#onReposeStatusChangedListener)
+
+### 变更
+
+- [允许在非 Kiosk 模式修改系统音量](https://github.com/robotemi/sdk/wiki/Utils_chn#setVolume)
+
+---
+
 ## 版本 0.10.71
 
 - 发布于 **2020年9月14日**。
-- 要求最小 Launcher 版本为 **13716-chinaTencent**.
+- 要求最小 Launcher 版本为 **13716-chinaTencent**。
 
 ### 新增
 
@@ -58,7 +87,7 @@
 
 - [获取 Launcher 版本](https://github.com/robotemi/sdk/wiki/Utils_chn#getLauncherVersion")
 - [获取 Robox 版本](https://github.com/robotemi/sdk/wiki/Utils_chn#getRoboxVersion)
-- [视频电话事件变化监听器](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#addOnTelepresenceEventChangedListener)
+- [视频电话事件变化监听器](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#onTelepresenceEventChangedListener)
 
 ---
 

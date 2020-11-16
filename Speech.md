@@ -22,6 +22,8 @@ temi's SDK provides developers tools to utilize, customize and listen to any of 
 |[WakeupWordListener](#wakeupWordListener)|Wake-up event listener|
 |[AsrListener](#asrListener)|ASR result listener|
 |[ConversationViewAttachesListener](#conversationViewAttachesListener)|Conversation view attaches listener|
+|[OnTtsVisualizerWaveFormDataChangedListener](#onTtsVisualizerWaveFormDataChangedListener)|Listener for wave form data changes of TTS audio visualizer|
+|[OnTtsVisualizerFftDataChangedListener](#onTtsVisualizerFftDataChangedListener)|Listener for ftt data changes of TTS audio visualizer|
 
 |Model|Description|
 |-|-|
@@ -197,7 +199,7 @@ Use this method to trigger the system's default natural language understanding (
 
   This interface can only be called once every 5 seconds.
 
-## Listeners
+## Interfaces
 
 ### TtsListener
 
@@ -322,7 +324,7 @@ Set your context to implement this listener and add the override method to get w
 
 ### AsrListener
 
-Set your context to implement this listener and add the override method to get the ASR result
+Set your context to implement this listener and add the override method to get the ASR result.
 
 #### Prototype
 
@@ -438,6 +440,202 @@ interface Robot.ConversationViewAttachesListener {}
 
   0.10.36
 
+---
+
+### OnConversationStatusChangedListener
+
+Set your context to implement this interface and override its' abstract method to listen to the status and text changes of the Conversation layer.
+
+**Note:** Only the selected Kiosk App declared in the AndroidManifest.xml file to override the original conversation layer UI can receive the related callback data.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnConversationStatusChangedListener {}
+```
+
+#### Static constants
+
+All constants here are only for the status of Conversation layer.
+
+|Constant|Type|Value|Description|
+|-|-|-|-|
+|IDLE|int|0|Idle, no useriteraction|
+|LISTENING|int|1|Listening user's voice|
+|THINKING|int|2|Doing NLP|
+|SPEAKING|int|3|Playing TTS|
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |status|int|Status of Conversation layer|
+  |text|String|Text of Conversation layer|
+
+- **Prototype**
+
+  ``` java
+  void onConversationStatusChanged(int status, String text);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnConversationStatusChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnConversationStatusChangedListener(OnConversationStatusChangedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnConversationStatusChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnConversationStatusChangedListener(OnConversationStatusChangedListener listener);
+  ```
+
+- **Support from**
+
+  0.10.72
+
+---
+
+### OnTtsVisualizerWaveFormDataChangedListener
+
+Set your context to implements this interface and override its' abstract method to listen to the wave form data changes of the TTS audio visualizer.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnTtsVisualizerWaveFormDataChangedListener {}
+```
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |waveForm|byte[]|Wave form data|
+
+- **Prototype**
+
+  ``` java
+  void onTtsVisualizerWaveFormDataChanged(byte[] waveForm);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnTtsVisualizerWaveFormDataChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnTtsVisualizerWaveFormDataChangedListener(OnTtsVisualizerWaveFormDataChangedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnTtsVisualizerWaveFormDataChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnTtsVisualizerWaveFormDataChangedListener(OnTtsVisualizerWaveFormDataChangedListener listener);
+  ```
+
+- **Support from**
+
+  0.10.72
+
+---
+
+### OnTtsVisualizerFftDataChangedListener
+
+Set your context to implements this interface and override its' abstract method to listen to the fft data changes of the TTS audio visualizer.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnTtsVisualizerFftDataChangedListener {}
+```
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |fft|byte[]|fft data|
+
+- **Prototype**
+
+  ``` java
+  void OnTtsVisualizerFftDataChangedListener(byte[] fft);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnTtsVisualizerFftDataChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnTtsVisualizerFftDataChangedListener(OnTtsVisualizerFftDataChangedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnTtsVisualizerFftDataChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnTtsVisualizerFftDataChangedListener(OnTtsVisualizerFftDataChangedListener listener);
+  ```
+
+- **Support from**
+
+  0.10.72
+
+<br/>
+
 ## Models
 
 ### TtsRequest
@@ -528,7 +726,7 @@ Create a TtsRequest object and pass it to [speak(TtsRequest ttsRequest)](#speak)
 
 - [Listen to the ASR](#asrListener) and access your own NLP service in its callback method.
 
-- Operate in Launcher: *Settings > Kiosk > Select your skill*.
+- Operate in Launcher: *Settings > Kiosk > Select your skill*. Or request to be the selected Kiosk App by method [`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode#requestToBeKioskApp).
 
 #### Required permissions
 
@@ -555,7 +753,7 @@ Selected Kiosk
 
 - [Listen to the wake-up event](#wakeupWordListener) and access your own ASR service in its callback method.
 
-- Operate in Launcher: *Settings > Kiosk > Select your skill*.
+- Operate in Launcher: *Settings > Kiosk > Select your skill*. Or request to be the selected Kiosk App by method [`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode#requestToBeKioskApp).
 
 #### Required permissions
 
@@ -564,3 +762,30 @@ Selected Kiosk
 #### Support from
 
   0.10.70
+
+---
+
+### Override the Conversation layer <a name="overrideConversationLayer" />
+
+#### Steps
+
+- Add the following `<meta-data>`s under the `<application>` element to AndroidManifest.xml file:
+
+  ``` java
+  <!-- Kiosk mode is required -->
+  <meta-data android:name="@string/metadata_kiosk" android:value="true" />
+
+  <meta-data android:name="@string/metadata_override_conversation_layer" android:value="true" />
+  ```
+
+- [Listen to onConversationStatusChangedListener](#onConversationStatusChangedListener) and draw the UI according to the data(status, text) from its callback method.
+
+- Operate in Launcher *Settings > App > Kiosk > Select your skill*. Or request to be the selected Kiosk App by method [`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode#requestToBeKioskApp).
+
+#### Required permissions
+
+Selected Kiosk
+
+#### Support from
+
+  0.10.72

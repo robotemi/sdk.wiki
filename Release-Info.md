@@ -1,3 +1,32 @@
+## Version 0.10.72
+
+- Released on **November 5, 2020**.
+- No released Launcher.
+
+### What's new
+
+#### Methods
+
+- [Conver original UI of conversation layer](https://github.com/robotemi/sdk/wiki/Speech#overrideConversationLayer)
+- [Repositioning](https://github.com/robotemi/sdk/wiki/Locations#repose)
+- [Restart temi](https://github.com/robotemi/sdk/wiki/Utils#restart)
+- [Start system internal page(Setttings, Contacts, Locations, Map Editor, temi's apps)](https://github.com/robotemi/sdk/wiki/Utils#startPage)
+- [Get members'(Administrator, Owners) availability status(temi Center, temi App)](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#getMembersStatus)
+- [Start telepresence to temi Center](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#startTelepresence)
+
+#### Interfaces
+
+- [Status and text changed listener of conversation layer](https://github.com/robotemi/sdk/wiki/Speech#onConversationStatusChangedListener)
+- [**Wave form** data of audio visualization capture changed listener of TTS](https://github.com/robotemi/sdk/wiki/Speech#onTtsVisualizerWaveFormDataChangedListener)
+- [**fft** data of audio visualization capture changed listener of TTS](https://github.com/robotemi/sdk/wiki/Speech#onTtsVisualizerFttDataChangedListener)
+- [Status changed listener of repositioning](https://github.com/robotemi/sdk/wiki/Locations#onReposeStatusChangedListener)
+
+### Changes
+
+- [Allow to modify the system volume in no-Kiosk mode](https://github.com/robotemi/sdk/wiki/Utils#setVolume)
+
+---
+
 ## Version 0.10.71
 
 - Released on **September 14, 2020**.

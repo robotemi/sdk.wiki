@@ -26,7 +26,7 @@
 |[MapData](https://github.com/robotemi/sdk/wiki/Locations_chn#mapDataModel)|[getMapData()](https://github.com/robotemi/sdk/wiki/Locations_chn#getMapData)|
 |[SafetyLevel](https://github.com/robotemi/sdk/wiki/Utils_chn#safetyLevel)|[getNavigationSafety()](https://github.com/robotemi/sdk/wiki/Utils_chn#setNavigationSafety)|
 |boolean|[getPrivacyMode()](https://github.com/robotemi/sdk/wiki/Utils_chn#getPrivacyMode)|
-|List\<RecentCallModel\>|getRecentCalls()|
+|List\<RecentCallModel\>|[getRecentCalls()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#getRecentCalls)|
 |String|[getRoboxVersion()](https://github.com/robotemi/sdk/wiki/Utils_chn#getRoboxVersion)|
 |String|[getSerialNumber()](https://github.com/robotemi/sdk/wiki/Utils_chn#getSerialNumber)|
 |int|[getVolume()](https://github.com/robotemi/sdk/wiki/Utils_chn#getVolume)|
@@ -41,8 +41,10 @@
 |boolean|[isTopBadgeEnabled()](https://github.com/robotemi/sdk/wiki/Utils_chn#isTopBadgeEnabled)|
 |boolean|[isWakeupDisabled()](https://github.com/robotemi/sdk/wiki/Utils_chn#isWakeupDisabled)|
 |void|[playSequence(String sequenceId)](https://github.com/robotemi/sdk/wiki/temi-Center_chn#playSequence)|
+|void|[repose()](https://github.com/robotemi/sdk/wiki/Locations_chn#repose)|
 |void|[requestPermissions(List\<Permission\> permissions, int requestCode)](https://github.com/robotemi/sdk/wiki/permission_chn#requestPermissions)|
 |void|[requestToBeKioskApp()](https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn#requestToBeKioskApp)|
+|void|[restart()](https://github.com/robotemi/sdk/wiki/Utils_chn#restart)|
 |void|[saveLocation(String location)](https://github.com/robotemi/sdk/wiki/Locations_chn#saveLocation)|
 |void|[setAutoReturn(boolean on)](https://github.com/robotemi/sdk/wiki/Utils_chn#setAutoReturnOn)|
 |void|[setDetectionModeOn(boolean on)](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn#setDetectionModeOn)|
@@ -59,7 +61,7 @@
 |void|[speak(TtsRequest ttsRequest)](https://github.com/robotemi/sdk/wiki/Speech_chn#speak)|
 |void|[startDefaultNlu(String text)](https://github.com/robotemi/sdk/wiki/Speech_chn#startDefaultNlu)|
 |void|[startFaceRecognition()](https://github.com/robotemi/sdk/wiki/temi-Center_chn#startFaceRecognition)|
-|void|[startTelepresence(String displayName, String peerId)](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#startTelepresence)|
+|void|[startTelepresence(String displayName, String peerId, Platform platform)](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#startTelepresence)|
 |void|[stopFaceRecognition()](https://github.com/robotemi/sdk/wiki/temi-Center_chn#stopFaceRecognition)|
 |void|[stopMovement()](https://github.com/robotemi/sdk/wiki/Movement_chn#stopMovement)|
 |void|[tiltAngle(int degrees)](https://github.com/robotemi/sdk/wiki/Movement_chn#tiltAngle)|

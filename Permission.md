@@ -180,12 +180,12 @@ The following is the data model used in the above methods and interfaces.
 
 |Permission|Enum Value|Value|Is Kiosk Permission|
 |-|-|-|:-:|
-|Face Recognition|FACE_RECOGNITION|com.robotemi.permission.face_recognition|Yes|
-|Map|MAP|com.robotemi.permission.map|Yes|
-|Settings|SETTINGS|com.robotemi.permission.settings|Yes|
-|Sequence|SEQUENCE|com.robotemi.permission.sequence|Yes|
+|Face Recognition|FACE_RECOGNITION|com.robotemi.permission.face_recognition|No|
+|Map|MAP|com.robotemi.permission.map|No|
+|Settings|SETTINGS|com.robotemi.permission.settings|No|
+|Sequence|SEQUENCE|com.robotemi.permission.sequence|No|
 
-***Note: Only kiosk skills can request kiosk permissions.***
+***~~Note: Only kiosk skills can request kiosk permissions.~~ Since version 0.10.72, all permissions do not need to be requested in Kiosk mode.***
 
 #### Prototype
 

@@ -1,7 +1,6 @@
-## 概要
-temi的语音流由四个主要部分组成：唤醒、自动语音识别（ASR）、自然语言处理（NLP）和文本到语音转换（TTS）。
+# 语音
 
-temi的SDK为开发人员提供了使用、自定义和监听任何组件的工具。
+temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR）、自然语言处理（NLP）和文本到语音的转换（TTS）。
 
 ## API 概览
 
@@ -21,6 +20,9 @@ temi的SDK为开发人员提供了使用、自定义和监听任何组件的工�
 |[WakeupWordListener](#wakeupWordListener)|唤醒监听器|
 |[AsrListener](#asrListener)|语音识别（ASR）监听器|
 |[ConversationViewAttachesListener](#conversationViewAttachesListener)|对话视图监听器|
+|[OnConversationStatusChangedListener](#onConversationStatusChangedListener)|对话层状态、文本内容变化监听器|
+|[OnTtsVisualizerWaveFormDataChangedListener](#onTtsVisualizerWaveFormDataChangedListener)|TTS 音频可视化 wave form 数据变化监听器|
+|[OnTtsVisualizerFftDataChangedListener](#onTtsVisualizerFftDataChangedListener)|TTS 音频可视化 fft 数据变化监听器|
 
 |模型|说明|
 |-|-|
@@ -198,7 +200,9 @@ temi的SDK为开发人员提供了使用、自定义和监听任何组件的工�
 
   这个接口每 5 秒内只能被调用一次。
 
-## 监听器
+<br/>
+
+## 接口
 
 ### TtsListener
 
@@ -439,6 +443,202 @@ interface Robot.ConversationViewAttachesListener {}
 
   0.10.36
 
+---
+
+### OnConversationStatusChangedListener
+
+让你的上下文实现这个监听器接口，并重写相关方法以监听会话层状态已经文本内容变化。
+
+**注意：** 只有是作为选中的 Kiosk（商店模式）应用并且在 AndroidManifest.xml 文件中声明了[覆盖原有会话层用户交互界面](#overrideConversationLayer)才能收到相关回调数据。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnConversationStatusChangedListener {}
+```
+
+#### 静态常量
+
+这里的常量均为对话层状态。
+
+|常量|类型|值|说明|
+|-|-|-|-|
+|IDLE|int|0|空闲，无交互|
+|LISTENING|int|1|收音中|
+|THINKING|int|2|自然语言处理中|
+|SPEAKING|int|3|TTS 播报中|
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |status|int|会话层状态|
+  |text|String|会话层文本内容|
+
+- **原型**
+
+  ``` java
+  void onConversationStatusChanged(int status, String text);
+  ```
+
+#### 添加监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnConversationStatusChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnConversationStatusChangedListener(OnConversationStatusChangedListener listener);
+  ```
+
+#### 移除监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnConversationStatusChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnConversationStatusChangedListener(OnConversationStatusChangedListener listener);
+  ```
+
+- **最小支持版本**
+
+  0.10.72
+
+---
+
+### OnTtsVisualizerWaveFormDataChangedListener
+
+让你的上下文实现这个监听器接口，并重写相关方法以监听 TTS 音频可视化 Wave form 的数据变化。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnTtsVisualizerWaveFormDataChangedListener {}
+```
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |waveForm|byte[]|Wave form 数据|
+
+- **原型**
+
+  ``` java
+  void onTtsVisualizerWaveFormDataChanged(byte[] waveForm);
+  ```
+
+#### 添加监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnTtsVisualizerWaveFormDataChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnTtsVisualizerWaveFormDataChangedListener(OnTtsVisualizerWaveFormDataChangedListener listener);
+  ```
+
+#### 移除监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnTtsVisualizerWaveFormDataChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnTtsVisualizerWaveFormDataChangedListener(OnTtsVisualizerWaveFormDataChangedListener listener);
+  ```
+
+- **最小支持版本**
+
+  0.10.72
+
+---
+
+### OnTtsVisualizerFftDataChangedListener
+
+让你的上下文实现这个监听器接口，并重写相关方法以监听 TTS 音频可视化 ftt 的数据变化。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnTtsVisualizerFftDataChangedListener {}
+```
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |fft|byte[]|fft 数据|
+
+- **原型**
+
+  ``` java
+  void OnTtsVisualizerFftDataChangedListener(byte[] fft);
+  ```
+
+#### 添加监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnTtsVisualizerFftDataChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnTtsVisualizerFftDataChangedListener(OnTtsVisualizerFftDataChangedListener listener);
+  ```
+
+#### 移除监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnTtsVisualizerFftDataChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnTtsVisualizerFftDataChangedListener(OnTtsVisualizerFftDataChangedListener listener);
+  ```
+
+- **最小支持版本**
+
+  0.10.72
+
+<br/>
+
 ## 模型
 
 ### TtsRequest
@@ -529,7 +729,7 @@ class TtsRequest {}
 
 - [监听 ASR](#asrListener) 并在回调方法中接入你自己的 NLP 服务。
 
-- 在 Launcher 的 *设置 > 商店模式 > 选中你的技能*。
+- 在 Launcher 的 *设置 > 应用 > 商店模式 > 选中你的技能*。或者通过方法[`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode_chn#requestToBeKioskApp) 请求成为选中的技能应用。
 
 #### 所需权限
 
@@ -556,7 +756,7 @@ class TtsRequest {}
 
 - [监听唤醒事件](#wakeupWordListener) 并在回调方法中接入你自己的 ASR 服务。
 
-- 在 Launcher 的 *设置 > 商店模式 > 选中你的技能*。
+- 在 Launcher 的 *设置 > 应用 > 商店模式 > 选中你的技能*。或者通过方法[`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode_chn#requestToBeKioskApp) 请求成为选中的技能应用。
 
 #### 所需权限
 
@@ -565,3 +765,30 @@ class TtsRequest {}
 #### 最小支持版本
 
   0.10.70
+
+---
+
+### 覆盖语音对话层用户交互界面 <a name="overrideConversationLayer" />
+
+#### 实现步骤
+
+- 在 AndroidManifest.xml 清单文件中的 `<application>` 元素下添加如下元数据 `<meta-data>`：
+
+  ``` java
+  <!-- 必须是 Kiosk 技能 -->
+  <meta-data android:name="@string/metadata_kiosk" android:value="true" />
+
+  <meta-data android:name="@string/metadata_override_conversation_layer" android:value="true" />
+  ```
+
+- [监听对话层状态、文本变化](#onConversationStatusChangedListener) 并在回调方法中处理相关数据并绘制对应的用户交互界面。
+
+- 在 Launcher 的 *设置 > 应用 > 商店模式 > 选中你的技能*。或者通过方法[`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode_chn#requestToBeKioskApp) 请求成为选中的技能应用。
+
+#### 所需权限
+
+作为选中的Kiosk
+
+#### 最小支持版本
+
+  0.10.72

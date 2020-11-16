@@ -323,13 +323,16 @@ interface OnSequencePlayStatusChangedListener {}
 
 ### ContentType
 
-用于存放内容类型，目前只有人脸识别图片。
+用于存放内容类型，目前只有人脸识别图片以及地图数据。
 
 #### 原型
 
 ``` java
+package com.robotemi.sdk.constants;
+
 enum class {
-    FACE_RECOGNITION_IMAGE
+    FACE_RECOGNITION_IMAGE,
+    MAP_DATA_IMAGE
 }
 ```
 

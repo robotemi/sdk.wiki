@@ -179,12 +179,12 @@ interface OnRequestPermissionResultListener {}
 
 |权限|枚举值|值|是否为商店模式权限|
 |-|-|-|:-:|
-|人脸识别|FACE_RECOGNITION|com.robotemi.permission.face_recognition|是|
-|地图|MAP|com.robotemi.permission.map|是|
-|系统设置|SETTINGS|com.robotemi.permission.settings|是|
-|导览|SEQUENCE|com.robotemi.permission.sequence|是|
+|人脸识别|FACE_RECOGNITION|com.robotemi.permission.face_recognition|否|
+|地图|MAP|com.robotemi.permission.map|否|
+|系统设置|SETTINGS|com.robotemi.permission.settings|否|
+|导览|SEQUENCE|com.robotemi.permission.sequence|否|
 
-***注：只有商店模式技能才可以请求商店模式权限。***
+***~~注：只有商店模式技能才可以请求商店模式权限。~~ 从0.10.72版本以后所有权限无须要在 Kiosk 模式下申请。***
 
 #### 原型
 

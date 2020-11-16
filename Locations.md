@@ -1,4 +1,4 @@
-## Overview
+# Navigation
 There are two main use cases with regards to locations. The first is location management, and the second is location navigation. The SDK provides methods that allows developers to handle both.
 Location management allows you to control temi's locations by saving, deleting, fetching and monitoring their changes, while location navigation allows you to send temi to one of those locations and monitor its navigation status while it's in motion.
 
@@ -12,6 +12,7 @@ Location management allows you to control temi's locations by saving, deleting, 
 |void|[goTo(String location)](#goTo)|Send temi to a specific location|
 |void|[goToPosition(Position position)](#goToPosition)|Send temi to a specific position(coordinate)|
 |[MapDataModel](#mapDataModel)|[getMapData()](#getMapData)|Get the map data|
+|void|[repose()](#repose)|Repositioning temi|
 
 |Interface|Description|
 |-|-|
@@ -19,6 +20,7 @@ Location management allows you to control temi's locations by saving, deleting, 
 |[OnGoToLocationStatusChangedListener](#onGoToLocationStatusChangedListener)|Go to location(position) status changed listener|
 |[OnDistanceToLocationChangedListener](#onDistanceToLocationChangedListener)|Distance to locations changed listener|
 |[OnCurrentPositionChangedListener](#onCurrentPositionChangedListener)|Current position changed listener|
+|[OnReposeStatusChangedListener](#onReposeStatusChangedListener)|Listener for the status changed of repositioning|
 
 |Model|Description|
 |-|-|
@@ -200,7 +202,27 @@ Use this method to send temi to a specific position(coordinate).
 
   0.10.70
 
-## Listeners
+### repose()
+
+Use this method to start repositioning if temi has lost his position(Caused by being lifted, dragged, etc.).
+
+- **Prototype**
+
+  ``` java
+  void repose();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.72
+
+<br/>
+
+## Interfaces
 
 ### OnLocationsUpdatedListener
 
@@ -452,6 +474,81 @@ interface OnCurrentPositionChangedListener {}
 - **Support from**
 
   0.10.70
+
+---
+
+### OnReposeStatusChangedListener
+
+Set your context to implement this listener and add the override method to listen to the status changes of repositioning.
+
+#### Prototype
+
+``` java
+interface OnReposeStatusChangedListener {}
+```
+
+#### Static constant
+
+All constants here are only for the status of repositioning.
+
+|Constant|Type|Value|Description|
+|-|-|-|-|
+|IDLE|int|0|Idle|
+|REPOSE_REQUIRED|int|1|Ready to reposition|
+|REPOSING_START|int|2|Reposition started|
+|REPOSING_GOING|int|3|Repositioning|
+|REPOSING_COMPLETE|int|4|Reposition completed|
+|REPOSING_OBSTACLE_DETECTED|int|5|Obstacle detected during repositioning|
+|REPOSING_ABORT|int|6|Reposition abort|
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |status|int|Status of reposition|
+  |description|int|Description of status|
+
+- **Prototype**
+
+  ``` java
+  void onReposeStatusChanged(int status, String description);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnReposeStatusChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnReposeStatusChangedListener(OnReposeStatusChangedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnReposeStatusChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnReposeStatusChangedListener(OnReposeStatusChangedListener listener);
+  ```
+
+- **Support from**
+
+  0.10.72
+
+<br/>
 
 ## Models
 

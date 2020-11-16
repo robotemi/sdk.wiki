@@ -29,6 +29,8 @@
 |[SafetyLevel](#safetyLevel)|[getNavigationSafety()](#getNavigationSafety)|获取当前导航避障灵敏度等级|
 |void|[setGoToSpeed(SpeedLevel level)](#setGoTOSpeed)|设置 go to 速度等级|
 |[SpeedLevel](#speedLevel)|[getGoToSpeed()](#getGoToSpeed)|获取 go to 速度等级|
+|void|[restart()](#restart)|重启 temi|
+|void|[startPage(Page page)](#startPage)|启动系统界面|
 
 |监听器|说明|
 |-|-|
@@ -41,8 +43,9 @@
 |[BatteryData](#batteryData)|电池数据|
 |[SafetyLevel](#safetyLevel)|导航避障灵敏度等级|
 |[SpeedLevel](#speedLevel)|go to 速度等级|
+|[Page](#page)|系统内置界面|
 
-</br>
+<br/>
 
 ## 方法
 
@@ -532,7 +535,7 @@
 
 - **所需权限**
 
-  作为选中的Kiosk、设置
+  设置
 
 - **最小支持版本**
 
@@ -667,6 +670,52 @@
 - **最小支持版本**
 
   0.10.70
+
+### restart()
+
+用这个方法来重启 temi。
+
+- **原型**
+
+  ``` java
+  void restart();
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk
+
+- **最小支持版本**
+
+  0.10.72
+
+---
+
+### startPage()
+
+用这个方法来启动系统的内置界面。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |page|[Page](#page)|系统界面|
+
+- **原型**
+
+  ``` java
+  void startPage(Page page);
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.72
+
+---
 
 ## 接口
 
@@ -885,8 +934,8 @@ class BatteryData {}
 package com.robotemi.navigation.model;
 
 enum SafetyLevel {
-   HIGH,
-   MEDIUM
+    HIGH,
+    MEDIUM
 }
 ```
 
@@ -902,9 +951,9 @@ Go to 的速度等级，用于接收或设置 go to 速度。
 package com.robotemi.navigation.model;
 
 enum SafetyLevel {
-   HIGH,
-   MEDIUM,
-   SLOW
+    HIGH,
+    MEDIUM,
+    SLOW
 }
 ```
 
@@ -937,3 +986,33 @@ class SdkException {}
 |CODE_PERMISSION_DENIED|int|403|没有权限|
 |CODE_OPERATION_CONFLICT|int|409|操作冲突|
 |CODE_LAUNCHER_ERROR|int|500|Launcher 内部异常|
+
+### Page
+
+系统内置界面。
+
+#### 目前可启动的系统界面
+
+|界面|枚举值|值|
+|-|-|-|
+|设置|SETTINGS|com.robotemi.page.settings|
+|地图编辑器|MAP_EDITOR|com.robotemi.page.map_editor|
+|联系人|CONTACTS|com.robotemi.page.contacts|
+|位置|LOCATIONS|com.robotemi.page.locations|
+|应用列表|ALL_APPS|com.robotemi.page.all_apps|
+|主页|HOME|com.robotemi.page.home|
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.constants;
+
+enum Page {
+    SETTINGS,
+    MAP_EDITOR,
+    CONTACTS,
+    LOCATIONS,
+    ALL_APPS,
+    HOME
+}
+```

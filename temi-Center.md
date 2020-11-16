@@ -323,13 +323,16 @@ Please refer to the [sample code](https://github.com/robotemi/sdk/blob/master/sa
 
 ### ContentType
 
-Used for holding the content type, Face recognition image only for now.
+Used for holding the content type, Face recognition image and map data only for now.
 
 #### Prototype
 
 ``` java
+package com.robotemi.sdk.constants;
+
 enum class {
-    FACE_RECOGNITION_IMAGE
+    FACE_RECOGNITION_IMAGE,
+    MAP_DATA_IMAGE
 }
 ```
 

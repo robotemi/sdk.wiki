@@ -1,4 +1,4 @@
-## 概要
+# 导航
 
 关于位置地点，主要有两个部分。第一个是地点位置管理，第二个是地点位置导航。 SDK提供了允许开发者同时处理两个部分的一些方法接口。地点位置管理部分可以让你通过保存、删除、获取以及监听地点列表变化来管理控制地点；而地点位置导航则可以让temi前往到其中的某一个地点并监听导航过程中的状态信息变化。
 
@@ -12,6 +12,7 @@
 |void|[goTo(String location)](#goTo)|让 temi 前往某个指定地点|
 |void|[goToPosition(Position position)](#goToPosition)|让 temi 前往某个位置（坐标）|
 |[MapDataModel](#mapDataModel)|[getMapData()](#getMapData)|获取地图数据|
+|void|[repose()](#repose)|重定位|
 
 |接口|说明|
 |-|-|
@@ -19,6 +20,7 @@
 |[OnGoToLocationStatusChangedListener](#onGoToLocationStatusChangedListener)|go to 地点（位置坐标）时的状态变化监听器|
 |[OnDistanceToLocationChangedListener](#onDistanceToLocationChangedListener)|当前位置坐标到其他已保存地点的距离变化监听器|
 |[OnCurrentPositionChangedListener](#onCurrentPositionChangedListener)|当前位置坐标变化监听器|
+|[OnReposeStatusChangedListener](#onReposeStatusChangedListener)|重定位状态变化监听器|
 
 |模型|说明|
 |-|-|
@@ -201,6 +203,26 @@
 - **注意**
 
   这个方法是耗时操作，建议在非主线程中使用。可参考[示例代码](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MapActivity.kt)。
+
+### repose()
+
+用这个方法来让 temi 在丢失自己位置（例如由被抬起、拖动等造成）后进行重定位。
+
+- **原型**
+
+  ``` java
+  void repose();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.72
+
+<br/>
 
 ## 接口
 
@@ -454,6 +476,81 @@ interface OnCurrentPositionChangedListener {}
 - **最小支持版本**
 
   0.10.70
+
+---
+
+### OnReposeStatusChangedListener
+
+在你的上下文中实现这个监听器接口，并重写接口中的方法以监听重定位时的状态变化。
+
+#### 原型
+
+``` java
+interface OnReposeStatusChangedListener {}
+```
+
+#### 静态常量
+
+这里的常量均为重定位状态。
+
+|常量|类型|值|说明|
+|-|-|-|-|
+|IDLE|int|0|空闲|
+|REPOSE_REQUIRED|int|1|准备重定位|
+|REPOSING_START|int|2|重定位开始|
+|REPOSING_GOING|int|3|重定位进行中|
+|REPOSING_COMPLETE|int|4|完成重定位|
+|REPOSING_OBSTACLE_DETECTED|int|5|检测到障碍物|
+|REPOSING_ABORT|int|6|重定位中断|
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |status|int|重定位状态|
+  |description|int|状态描述|
+
+- **原型**
+
+  ``` java
+  void onReposeStatusChanged(int status, String description);
+  ```
+
+#### 添加监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnReposeStatusChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnReposeStatusChangedListener(OnReposeStatusChangedListener listener);
+  ```
+
+#### 移除监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnReposeStatusChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnReposeStatusChangedListener(OnReposeStatusChangedListener listener);
+  ```
+
+- **最小支持版本**
+
+  0.10.72
+
+<br/>
 
 ## 模型
 
