@@ -489,6 +489,6 @@ class MemberStatusModel {}
 
 |常量|类型|值|说明|
 |-|-|-|-|
-|STATUS_ONLINE|int|在线并空闲|0|
-|STATUS_OFFLINE|int|离线|1|
-|STATUS_BUSY|int|忙碌|2|
+|STATUS_ONLINE|int|0|在线并空闲|
+|STATUS_OFFLINE|int|1|离线|
+|STATUS_BUSY|int|2|忙碌|

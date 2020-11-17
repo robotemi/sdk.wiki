@@ -1,4 +1,4 @@
-## 概要
+# 安装与卸载
 
 你可以从为你开发用的计算机上下载安装ADB（Android Debug Bridge）开始。请按照这个[教程](https://www.xda-developers.com/install-adb-windows-macos-linux/)了解如何在你的计算机上下载和配置ADB。
 
@@ -15,10 +15,8 @@
     ``` shell
     adb connect IP_ADDRESS:5555
     ```
-  如果连接成功会显示
-    ```
-    connected to IP_ADDRESS:5555
-    ```
+    
+    如果连接成功会显示 `connected to IP_ADDRESS:5555`
 
 ## 安装应用
 
@@ -30,9 +28,11 @@ adb install [option] PATH_OF_APK
 ## 卸载应用
 
 按上述步骤成功连接机器人后，你可以在终端输入以下命令卸载你的应用：
+
 ``` shell
 adb uninstall [option] PACKAGE_NAME
 ```
+
 如果不能确定包名是什么，你可以在你的Android工程中查看。
 
 更多ADB相关内容请参考[Android开发者官网](https://developer.android.com/studio/command-line/adb)。

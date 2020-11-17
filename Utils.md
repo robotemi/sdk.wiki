@@ -32,7 +32,7 @@
 |void|[restart()](#restart)|Restart temi|
 |void|[startPage(Page page)](#startPage)|Start system internal page|
 
-|Listener|Description|
+|Interface|Description|
 |-|-|
 |[OnBatteryStatusChangedListener](#OnBatteryStatusChangedListener)|Battery Data Status Changed listener|
 |[OnPrivacyModeChangedListener](#OnPrivacyModeChangedListener)|Privacy Mode Changed listener|

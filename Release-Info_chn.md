@@ -16,7 +16,7 @@
 
 #### 接口
 
-- [对话层状态、文本变监听器](https://github.com/robotemi/sdk/wiki/Speech_chn#onConversationStatusChangedListener)
+- [对话层状态、文本变化监听器](https://github.com/robotemi/sdk/wiki/Speech_chn#onConversationStatusChangedListener)
 - [TTS 音频可视化 **wave form** 数据变化监听器](https://github.com/robotemi/sdk/wiki/Speech_chn#onTtsVisualizerWaveFormDataChangedListener)
 - [TTS 音频可视化 **fft** 数据变化监听器](https://github.com/robotemi/sdk/wiki/Speech_chn#onTtsVisualizerFttDataChangedListener)
 - [重定位状态变化监听器](https://github.com/robotemi/sdk/wiki/Locations_chn#onReposeStatusChangedListener)

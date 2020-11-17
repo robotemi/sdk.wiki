@@ -490,6 +490,6 @@ class MemberStatusModel {}
 
 |Constant|Type|Value|Description|
 |-|-|-|-|
-|STATUS_ONLINE|int|Online and available|0|
-|STATUS_OFFLINE|int|Off line|1|
-|STATUS_BUSY|int|Busy|2|
+|STATUS_ONLINE|int|0|Online and available|
+|STATUS_OFFLINE|int|1|Offline|
+|STATUS_BUSY|int|2|Busy|

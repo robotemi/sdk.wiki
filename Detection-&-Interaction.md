@@ -1,4 +1,4 @@
-## Overview
+# Detection & Interaction
 
 User detection and interaction are two state machines which allow us to monitor when temi has detected a person and when a user is interacting with temi.
 
@@ -96,7 +96,7 @@ Use this method to turn on(off) the detection mode. If you use this method to tu
 
   0.10.70
 
-## Listeners
+## Interfaces
 
 ### OnDetectionStateChangedListener
 

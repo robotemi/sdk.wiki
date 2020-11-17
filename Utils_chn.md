@@ -32,7 +32,7 @@
 |void|[restart()](#restart)|重启 temi|
 |void|[startPage(Page page)](#startPage)|启动系统界面|
 
-|监听器|说明|
+|接口|说明|
 |-|-|
 |[OnBatteryStatusChangedListener](#OnBatteryStatusChangedListener)|电池状态变化监听器|
 |[OnPrivacyModeChangedListener](#OnPrivacyModeChangedListener)|隐私模式状态变化监听器|

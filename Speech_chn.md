@@ -729,7 +729,7 @@ class TtsRequest {}
 
 - [监听 ASR](#asrListener) 并在回调方法中接入你自己的 NLP 服务。
 
-- 在 Launcher 的 *设置 > 应用 > 商店模式 > 选中你的技能*。或者通过方法[`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode_chn#requestToBeKioskApp) 请求成为选中的技能应用。
+- 在 Launcher 的 *设置 > 应用 > 商店模式 > 选中你的技能*。或者通过方法[`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode_chn#requestToBeKioskApp) 请求成为选中的 Kiosk（商店模式）技能应用。
 
 #### 所需权限
 
@@ -756,7 +756,7 @@ class TtsRequest {}
 
 - [监听唤醒事件](#wakeupWordListener) 并在回调方法中接入你自己的 ASR 服务。
 
-- 在 Launcher 的 *设置 > 应用 > 商店模式 > 选中你的技能*。或者通过方法[`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode_chn#requestToBeKioskApp) 请求成为选中的技能应用。
+- 在 Launcher 的 *设置 > 应用 > 商店模式 > 选中你的技能*。或者通过方法[`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode_chn#requestToBeKioskApp) 请求成为选中的 Kiosk（商店模式）技能应用。
 
 #### 所需权限
 
@@ -783,7 +783,7 @@ class TtsRequest {}
 
 - [监听对话层状态、文本变化](#onConversationStatusChangedListener) 并在回调方法中处理相关数据并绘制对应的用户交互界面。
 
-- 在 Launcher 的 *设置 > 应用 > 商店模式 > 选中你的技能*。或者通过方法[`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode_chn#requestToBeKioskApp) 请求成为选中的技能应用。
+- 在 Launcher 的 *设置 > 应用 > 商店模式 > 选中你的技能*。或者通过方法[`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode_chn#requestToBeKioskApp) 请求成为选中的 Kiosk（商店模式）技能应用。
 
 #### 所需权限
 

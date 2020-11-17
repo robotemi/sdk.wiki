@@ -1,4 +1,4 @@
-## 概览
+# temi 管理平台相关
 
 这里的特性都需要提前在 [temi 管理平台](https://center.robotemi.cn/) 进行配置之后才能使用。
 

@@ -4,8 +4,9 @@
 - [Release Info](https://github.com/robotemi/sdk/wiki/Release-Info)
 - [Install/Uninstall On Temi](https://github.com/robotemi/sdk/wiki/Installing-and-Uninstalling-temi-Applications)
 - [Robot API](https://github.com/robotemi/sdk/wiki/Robot-API)
-- [Developer FAQs] TBD
-- [JavaDoc] TBD
+
+[//]: <> (- [Developer FAQs] TBD)
+[//]: <> (- [JavaDoc] TBD)
 
 #### Features
 
@@ -19,10 +20,11 @@
 ##### Advanced Features
 
 - [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode)
-- [Activity Stream] TBD
 - [Detection & Interaction](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction)
 - [Permission](https://github.com/robotemi/sdk/wiki/permission)
 - [Face Recognition & Seqeunce](https://github.com/robotemi/sdk/wiki/temi-Center)
+
+[//]: <> (- [Activity Stream] TBD)
 
 ### 中文版
 
@@ -32,8 +34,9 @@
 - [版本发布信息](https://github.com/robotemi/sdk/wiki/Release-Info_chn)
 - [安装、卸载应用](https://github.com/robotemi/sdk/wiki/Installing-and-Uninstalling-temi-Applications_chn)
 - [接口](https://github.com/robotemi/sdk/wiki/Robot-API_chn)
-- [开发者常见问题解答] 待定
-- [Java文档] 待定
+
+[//]: <> (- [开发者常见问题解答] 待定)
+[//]: <> (- [Java文档] 待定)
 
 #### 功能
 
@@ -47,7 +50,8 @@
 #### 高级功能
 
 - [Kiosk模式](https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn)
-- [活动] 待定
 - [用户检测与用户交互](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn)
 - [权限](https://github.com/robotemi/sdk/wiki/permission_chn)
 - [人脸识别 & 导览](https://github.com/robotemi/sdk/wiki/temi-Center_chn)
+
+[//]: <> (- [活动] 待定)

@@ -1,4 +1,4 @@
-## Overview
+# Speech
 
 temi's speech flow is comprised of four main components - wakeup, ASR (Automatic Speech Recognition), NLP (Natural language processing) and TTS (text to speech).
 

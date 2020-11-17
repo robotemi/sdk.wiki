@@ -1,4 +1,4 @@
-## Overview
+# temi Center
 
 The features here need to be configured in the [temi Center][center] before they can be used.
 
