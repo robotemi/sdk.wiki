@@ -2,6 +2,8 @@
 
 这里的特性都需要提前在 [temi 管理平台](https://center.robotemi.cn/) 进行配置之后才能使用。
 
+<br>
+
 ## API 概览
 
 |返回值|方法|说明|
@@ -22,6 +24,8 @@
 |[ContactModel](#contactModel)|联系人数据|
 |[SequenceModel](#sequenceModel)|导览数据|
 |[ContentType](#contentType)|内容类型|
+
+<br>
 
 ## 方法
 
@@ -153,6 +157,8 @@
 - **注意**
 
   这个方法是耗时操作，建议在非主线程中使用。
+
+<br>
 
 ## 接口
 
@@ -290,6 +296,8 @@ interface OnSequencePlayStatusChangedListener {}
 - **最小支持版本**
 
   0.10.70
+
+<br>
 
 ## 模型
 

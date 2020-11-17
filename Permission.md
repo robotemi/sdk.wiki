@@ -3,6 +3,8 @@
 
 In order to better protect user privacy and temi's data security, a permission mechanism came into being. This is a bit like the dynamic permission application mechanism in Android. When you want to access or modify some sensitive information, you need to apply for these permissions dynamically. The permission mechanism is applicable to **0.10.70** and higher versions.
 
+<br>
+
 ## API Overview
 
 |Return|Method|Description|
@@ -18,7 +20,7 @@ In order to better protect user privacy and temi's data security, a permission m
 |-|-|
 |[Permission](#permission)|The permission|
 
-</br>
+<br>
 
 ## Request Skill Permissions
 
@@ -69,6 +71,8 @@ To invoke [`Robot.getInstance().requestPermissions()`](#requestPermissions) meth
 
 You can listen to [permission request callback](#onRequestPermissionResultListener) like listen to other listeners. It can be combined with the request code passed in [permission request](#requestPermissions), you can continue the action or workflow in your skill after the permission is granted by user.
 
+<br>
+
 ## Methods
 
 ### checkSelfPermission()
@@ -111,6 +115,8 @@ Use this method to request the permissions you want.
   ``` java
   void requestPermissions(List<Permission> permissions);
   ```
+
+<br>
 
 ## Interfaces
 
@@ -169,6 +175,8 @@ interface OnRequestPermissionResultListener {}
   ``` java
   void removeOnRequestPermissionResultListener(OnRequestPermissionResultListener listener);
   ```
+
+<br>
 
 ## Model
 

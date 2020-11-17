@@ -3,6 +3,8 @@
 
 Be With Me 又名跟随模式，是让temi去搜索站在他前面的人，并锁定然后开始跟随人体的移动。通常，用户会轻拍temi的顶部硬件按钮或语音指令让temi跟随自己，当然你也可以通过使用SDK，用编程的方式触发此功能。temi也可以有限制性跟随，在这种情况下temi的跟随只局限于转身（不在充电桩上时）和头部倾斜而没有其他移动。
 
+<br>
+
 ## API 概览
 
 |返回值|方法|说明|
@@ -15,7 +17,7 @@ Be With Me 又名跟随模式，是让temi去搜索站在他前面的人，并�
 |[OnBeWithMeStatusChangedListener](#onBeWithMeStatusChangedListener)|跟随模式状态变化监听器|
 |[OnConstraintBeWithStatusChangedListener](#onConstraintBeWithStatusChangedListener)|限制性跟随模式状态变化监听器|
 
-<br/>
+<br>
 
 ## 方法
 
@@ -57,7 +59,7 @@ Be With Me 又名跟随模式，是让temi去搜索站在他前面的人，并�
 
   0.10.53
 
-<br/>
+<br>
 
 ## 接口
 
@@ -190,4 +192,4 @@ interface OnConstraintBeWithStatusChangedListener {}
 
 - **最小支持版本**
 
-  0.10.53
+  0.10.49

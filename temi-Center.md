@@ -2,6 +2,8 @@
 
 The features here need to be configured in the [temi Center][center] before they can be used.
 
+<br>
+
 ## API Overview
 
 |Return|Method|Description|
@@ -22,6 +24,8 @@ The features here need to be configured in the [temi Center][center] before they
 |[ContactModel](#contactModel)|Contact data|
 |[SequenceModel](#sequenceModel)|Seqeunce data|
 |[ContentType](#contentType)|Content type|
+
+<br>
 
 ## Methods
 
@@ -153,6 +157,8 @@ Use this method to obtain the input stream of the file by `mediaKey`, currently 
 - **Note**
 
   This method is a time-consuming operation and is recommended to be used in a non-main thread.
+
+<br>
 
 ## Interfaces
 
@@ -290,6 +296,8 @@ interface OnSequencePlayStatusChangedListener {}
 - **Support from**
 
   0.10.70
+
+<br>
 
 ## Models
 

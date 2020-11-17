@@ -2,6 +2,8 @@
 
 在本页中，我们将概述所有与temi用户和视频电话相关的SDK方法。temi用户是拥有temi帐户的人，这意味着他们已经下载了移动应用程序，并且已经完成注册，这时你可以从temi给他们打视频电话。
 
+<br>
+
 ## API 概览
 
 |返回值|方法|说明|
@@ -27,7 +29,7 @@
 |[Platform](#platform)|用户平台|
 |[MemberStatusModel](#memberStatusModel)|成员（管理员，主人）空闲状态|
 
-<br/>
+<br>
 
 ## 方法
 
@@ -167,7 +169,7 @@
 
   0.10.72
 
----
+<br>
 
 ## 抽象类
 
@@ -293,7 +295,7 @@ void onTelepresenceStatusChanged(CallState callState);
   void removeOnTelepresenceStatusChangedListener(OnTelepresenceStatusChangedListener listener);
   ```
 
----
+<br>
 
 ## 接口
 
@@ -351,7 +353,7 @@ interface OnTelepresenceEventChangedListener {}
   void removeOnTelepresenceEventChangedListener(OnTelepresenceEventChangedListener listener);
   ```
 
----
+<br>
 
 ## 模型
 

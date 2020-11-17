@@ -45,7 +45,7 @@
 |[SpeedLevel](#speedLevel)|go to 速度等级|
 |[Page](#page)|系统内置界面|
 
-<br/>
+<br>
 
 ## 方法
 
@@ -715,7 +715,7 @@
 
   0.10.72
 
----
+<br>
 
 ## 接口
 
@@ -898,6 +898,8 @@ interface OnSdkExceptionListener {}
 #### 最小支持版本
 
   0.10.70
+
+<br>
 
 ## 模型
 

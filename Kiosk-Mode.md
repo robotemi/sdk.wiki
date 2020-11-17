@@ -2,12 +2,16 @@
 
 Kiosk mode is a configuration for your temi skill that allows you to take control of the screen saver window and instead of the default screen saver being displayed the temi skill will be displayed. This in a sense configures the skill to be home or launcher skill, which will also be displayed on launch.
 
-## Overview
+<br>
+
+## API Overview
 
 |Return|Method|Description|
 |-|-|-|
 |void|[requestToBeKioskApp()](#requestToBeKioskApp)|Request to be the currently selected Kiosk skill|
 |boolean|[isSelectedKioskApp()](#isSelectedKioskApp)|Check whether the skill is the currently selected Kiosk skill|
+
+<br>
 
 ## Integration
 
@@ -30,6 +34,8 @@ To configure the skill as a kiosk skill you must take the following steps:
 5. Click on the kiosk mode option and open the Kiosk Mode page. Turn on the kiosk mode from the top right corner.
 
 6. Select your skill from the list of skills available for kiosk mode configuration. In the case where there is only one of those, it will automatically be selected for you when the mode is turned on.
+
+<br>
 
 ## Methods
 

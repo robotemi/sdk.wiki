@@ -14,6 +14,8 @@ For more information on the detection and interaction state machines see below t
 
 **Note: There's a [Welcoming Mode app](https://github.com/ROBOTEAM-HOME/temi-welcomingmode-b2b) already developed that would satisfy most B2B needs, and can provide a good reference for anyone who like to develop an app using the welcoming abilities.**
 
+<br>
+
 ## API Overview
 
 |Return|Method|Description|
@@ -31,6 +33,8 @@ For more information on the detection and interaction state machines see below t
 |-|-|
 |[DetectionData](#detectionData)|Detection data in detection mode|
 
+<br>
+
 ## Integration
 
 To configure the skill can use Welcoming mode you must take the following steps:
@@ -42,6 +46,8 @@ To configure the skill can use Welcoming mode you must take the following steps:
 3. Return to home page.
 
 4. Compile and run your skill.
+
+<br>
 
 ## Methods
 
@@ -95,6 +101,8 @@ Use this method to turn on(off) the detection mode. If you use this method to tu
 - **Support from**
 
   0.10.70
+
+<br>
 
 ## Interfaces
 
@@ -287,6 +295,8 @@ interface OnDetectionDataChangedListener {}
 #### Support from
 
 0.10.70
+
+<br>
 
 ## Models
 

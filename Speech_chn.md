@@ -2,6 +2,8 @@
 
 temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR）、自然语言处理（NLP）和文本到语音的转换（TTS）。
 
+<br>
+
 ## API 概览
 
 |返回值|方法|说明|
@@ -27,6 +29,8 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 |模型|说明|
 |-|-|
 |[TtsRequest](#ttsRequest)|TTS 请求对象|
+
+<br>
 
 ## 方法
 
@@ -200,7 +204,7 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 
   这个接口每 5 秒内只能被调用一次。
 
-<br/>
+<br>
 
 ## 接口
 
@@ -637,7 +641,7 @@ interface OnTtsVisualizerFftDataChangedListener {}
 
   0.10.72
 
-<br/>
+<br>
 
 ## 模型
 
@@ -711,6 +715,8 @@ class TtsRequest {}
   ``` java
   static TtsRequest create(String speech, boolean isShowOnConversationLayer);
   ```
+
+<br>
 
 ## 覆盖原有语音流 <a name="overrideVoiceFlow" />
 

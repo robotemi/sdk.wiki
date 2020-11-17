@@ -2,6 +2,8 @@
 
 In this page we will outline all the SDK methods that are related to temi users and telepresence. temi users are people who have a temi account, this means they have downloaded the mobile app, registered and that now you can call them from temi.
 
+<br>
+
 ## API Overview
 
 |Return|Method|Description|
@@ -30,7 +32,7 @@ In this page we will outline all the SDK methods that are related to temi users 
 |[Platform](#platform)|User platform|
 |[MemberStatusModel](#memberStatusModel)|Availability of temi members(Administrator, Owners)|
 
-<br/>
+<br>
 
 ## Methods
 
@@ -170,7 +172,7 @@ Using this method to get the availability of temi members(Administrator, Owners)
 
   0.10.72
 
----
+<br>
 
 ## Abstract Classes
 
@@ -296,7 +298,7 @@ void onTelepresenceStatusChanged(CallState callState);
   void removeOnTelepresenceStatusChangedListener(OnTelepresenceStatusChangedListener listener);
   ```
 
----
+<br>
 
 ## Interfaces
 
@@ -354,7 +356,7 @@ interface OnTelepresenceEventChangedListener {}
   void removeOnTelepresenceEventChangedListener(OnTelepresenceEventChangedListener listener);
   ```
 
----
+<br>
 
 ## Models
 

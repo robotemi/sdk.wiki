@@ -2,6 +2,8 @@
 
 Movement control or in the case of the SDK manual movement control, is essentially a set of methods used in temi's telepresence that allow the user to manually control temi's movement. These movements are explained in further details below.
 
+<br>
+
 ## API Overview
 
 |Return|Method|Description|
@@ -15,6 +17,8 @@ Movement control or in the case of the SDK manual movement control, is essential
 |Interface|Description|
 |-|-|
 |[OnRobotLiftedListener](#onRobotLiftedListener)|Robot lifted listener|
+
+<br>
 
 ## Methods
 
@@ -160,6 +164,8 @@ Use this method to manually stop temi from moving.
 
   - Use this method to abort any of the actions taken by the methods above.
   - Use this method to stop navigation commands as well.
+
+<br>
 
 ## Interfaces
 

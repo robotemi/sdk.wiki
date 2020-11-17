@@ -44,7 +44,7 @@
 |[SpeedLevel](#speedLevel)|Go to speed level|
 |[Page](#page)|System internal page|
 
-<br/>  
+<br>  
 
 ## Methods
 
@@ -722,7 +722,7 @@ Using this method to start system internal page.
 
   0.10.72
 
----
+<br>
 
 ## Interfaces
 
@@ -905,6 +905,8 @@ interface OnSdkExceptionListener {}
 #### Support from
 
   0.10.70
+
+<br>
 
 ## Models
 

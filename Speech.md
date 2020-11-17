@@ -4,6 +4,8 @@ temi's speech flow is comprised of four main components - wakeup, ASR (Automatic
 
 temi's SDK provides developers tools to utilize, customize and listen to any of the components.
 
+<br>
+
 ## API Overview
 
 |Return|Method|Description|
@@ -28,6 +30,8 @@ temi's SDK provides developers tools to utilize, customize and listen to any of 
 |Model|Description|
 |-|-|
 |[TtsRequest](#ttsRequest)|TTS request instance|
+
+<br>
 
 ## Methods
 
@@ -198,6 +202,8 @@ Use this method to trigger the system's default natural language understanding (
 - **Note**
 
   This interface can only be called once every 5 seconds.
+
+<br>
 
 ## Interfaces
 
@@ -634,7 +640,7 @@ interface OnTtsVisualizerFftDataChangedListener {}
 
   0.10.72
 
-<br/>
+<br>
 
 ## Models
 
@@ -708,6 +714,8 @@ Create a TtsRequest object and pass it to [speak(TtsRequest ttsRequest)](#speak)
   ``` java
   static TtsRequest create(String speech, boolean isShowOnConversationLayer);
   ```
+
+<br>
 
 ## Override original voice flow <a name="overrideVoiceFlow" />
 

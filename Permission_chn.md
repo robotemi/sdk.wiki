@@ -2,6 +2,8 @@
 
 为了更好地保护用户隐私以及 temi 的数据安全，权限机制应运而生。这有点像Android中的动态权限申请机制，当你要访问或修改一些敏感信息时，需要动态地申请这些权限。权限机制适用于 **0.10.70** 及更高的版本。
 
+<br>
+
 ## API 概览
 
 |返回值|方法|说明|
@@ -17,7 +19,7 @@
 |-|-|
 |[Permission](#permission)|权限|
 
----
+<br>
 
 ## 请求权限
 
@@ -68,6 +70,8 @@
 
 和监听其他监听器一样来监听[权限请求回调](#onRequestPermissionResultListener)，可结合[权限请求](#requestPermissions)时传入的请求代码，待权限被用户授予后，可以在你的技能中继续你的操作或工作流。
 
+<br>
+
 ## 方法
 
 ### checkSelfPermission()
@@ -110,6 +114,8 @@
   ``` java
   void requestPermissions(List<Permission> permissions);
   ```
+
+<br>
 
 ## 接口
 
@@ -168,6 +174,8 @@ interface OnRequestPermissionResultListener {}
   ``` java
   void removeOnRequestPermissionResultListener(OnRequestPermissionResultListener listener);
   ```
+  
+<br>
 
 ## 模型
 

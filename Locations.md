@@ -3,6 +3,8 @@
 There are two main use cases with regards to locations. The first is location management, and the second is location navigation. The SDK provides methods that allows developers to handle both.
 Location management allows you to control temi's locations by saving, deleting, fetching and monitoring their changes, while location navigation allows you to send temi to one of those locations and monitor its navigation status while it's in motion.
 
+<br>
+
 ## API Overview
 
 |Return|Method|Description|
@@ -28,6 +30,8 @@ Location management allows you to control temi's locations by saving, deleting, 
 |[Position](#position)|Position(coordinate) in the map|
 |[MapDataModel](#mapDataModel)|The map data|
 |[MapImage](#mapImage)|The map image data|
+
+<br>
 
 ## Methods
 
@@ -221,7 +225,7 @@ Use this method to start repositioning if temi has lost his position(Caused by b
 
   0.10.72
 
-<br/>
+<br>
 
 ## Interfaces
 
@@ -549,7 +553,7 @@ All constants here are only for the status of repositioning.
 
   0.10.72
 
-<br/>
+<br>
 
 ## Models
 
