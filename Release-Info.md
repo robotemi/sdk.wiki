@@ -41,7 +41,7 @@
 - [Current position changed listener](https://github.com/robotemi/sdk/wiki/Locations#onCurrentPositionChangedListener)
 - [Sequence playing status changed listener](https://github.com/robotemi/sdk/wiki/temi-Center#onSequencePlayStatusChangedListener)
 - [Robot lifted listener](https://github.com/robotemi/sdk/wiki/Movement#onRobotLiftedListener)
-- [Detection mode data(Distance, angle..) changed listener](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#onDetectionModeDataChangedListener)
+- [Detection mode data(Distance, angle..) changed listener](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#onDetectionDataChangedListener)
 - [Face recognized listener](https://github.com/robotemi/sdk/wiki/temi-Center#onFaceRecognizedListener)
 - [temi SDK error callback](https://github.com/robotemi/sdk/wiki/Utils#onSdkExceptionListener)
 
