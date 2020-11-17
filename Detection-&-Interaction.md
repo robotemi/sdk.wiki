@@ -25,7 +25,7 @@ For more information on the detection and interaction state machines see below t
 |-|-|
 |[OnDetectionStateChangedListener](#onDetectionStateChangedListener)|Detection mode state changed listener|
 |[OnUserInteractionChangedListener](#onUserInteractionChangedListener)|User interaction state changed listener|
-|[OnDetectionModeDataChangedListener](#onDetectionModeDataChangedListener)|Detection mode data changed listener|
+|[OnDetectionDataChangedListener](#onDetectionDataChangedListener)|Detection mode data changed listener|
 
 |Model|Description|
 |-|-|
