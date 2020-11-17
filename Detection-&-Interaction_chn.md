@@ -25,7 +25,7 @@ temi要开启欢迎模式才能使用这些状态机，请参考如下的集成�
 |-|-|
 |[OnDetectionStateChangedListener](#onDetectionStateChangedListener)|用户检测状态变化监听器|
 |[OnUserInteractionChangedListener](#onUserInteractionChangedListener)|用户交互状态变化监听器|
-|[OnDetectionModeDataChangedListener](#onDetectionModeDataChangedListener)|用户检测数据变化监听器|
+|[OnDetectionDataChangedListener](#onDetectionDataChangedListener)|用户检测数据变化监听器|
 
 |模型|说明|
 |-|-|
