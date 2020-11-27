@@ -1,4 +1,4 @@
-## 版本 0.10.72
+## 版本 0.10.73
 
 - 发布于 **2020年11月5日**。
 - 暂无可用的 Launcher 版本。
@@ -13,6 +13,7 @@
 - [启动系统界面（设置，联系人，位置，地图编辑器，主页，应用列表）](https://github.com/robotemi/sdk/wiki/Utils_chn#startPage)
 - [获取机器人成员（管理员，主人）的空闲状态（temi 移动应用，temi 管理平台）](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#getMembersStatus)
 - [向 temi 管理平台拨打视频通话](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#startTelepresence)
+-[播放指定导览并设置是否显示导览播放器界面](https://github.com/robotemi/sdk/wiki/temi-Center_chn#playSequenceWithPlayer)
 
 #### 接口
 

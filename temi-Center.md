@@ -12,6 +12,7 @@ The features here need to be configured in the [temi Center][center] before they
 |void|[stopFaceRecognition()](#stopFaceRecognition)|Stop face recognition|
 |List\<[SequenceModel](#sequenceModel)\>|[getAllSequences()](#getAllSequences)|Get all sequences|
 |void|[playSequence(String sequenceId)](#playSequence)|Play specific sequence by `sequenceId`|
+|void|[playSequence(String sequenceId, boolean withPlayer)](#playSequenceWithPlayer)|Play specific sequence by `sequenceId` and set wheather show the player panel when sequence is playing|
 |InputStream|[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getInputStreamByMediaKey)|Obtain the input stream of the file by `contentType` and `mediaKey` (currently only used to obtain the contact photo for face recognition)|
 
 |Interface|Description|
@@ -122,6 +123,35 @@ Use this method to play a specific sequence.
 - **Support from**
 
   0.10.70
+
+---
+
+### playSequence() <a name="playSequenceWithPlayer" />
+
+Use this method to play a specified sequence, and you can choose whether to display the sequence player control interface. The player control interface can pause, play, previous and next operations on the sequence.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |sequenceId|String|ID of the sequence|
+  |withPlayer|boolean|Show player or no|
+
+- **Prototype**
+
+  ``` java
+  void playSequence(String sequenceId, boolean withPlayer);
+  ```
+
+- **Required permissions**
+
+  Sequence
+
+- **Support from**
+
+  0.10.73
+
+---
 
 ### getInputStreamByMediaKey()
 

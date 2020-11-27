@@ -12,6 +12,7 @@
 |void|[stopFaceRecognition()](#stopFaceRecognition)|停止人脸识别|
 |List\<[SequenceModel](#sequenceModel)\>|[getAllSequences()](#getAllSequences)|获取所有导览数据|
 |void|[playSequence(String sequenceId)](#playSequence)|播放指定导览|
+|void|[playSequence(String sequenceId, boolean withPlayer)](#playSequenceWithPlayer)|播放指定导览并设置是否同时显示播放器界面|
 |InputStream|[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getInputStreamByMediaKey)|根据 `contentType` 和 `mediaKey` 获取文件的输入流（目前仅用于获取人脸识别的联系人照片）|
 
 |接口|说明|
@@ -122,6 +123,35 @@
 - **最小支持版本**
 
   0.10.70
+
+---
+
+### playSequence() <a name="playSequenceWithPlayer" />
+
+用这个方法来获播放一个指定的导览，并可选择是否显示导览播放器控制界面，播放器控制界面可对导览进行暂停、播放、上一步、下一步操作。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |sequenceId|String|导览ID|
+  |withPlayer|boolean|是否显示播放器操作界面|
+
+- **原型**
+
+  ``` java
+  void playSequence(String sequenceId, boolean withPlayer);
+  ```
+
+- **所需权限**
+
+  导览
+
+- **最小支持版本**
+
+  0.10.73
+
+---
 
 ### getInputStreamByMediaKey()
 
