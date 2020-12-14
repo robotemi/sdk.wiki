@@ -13,7 +13,7 @@
 - [Start system internal page(Setttings, Contacts, Locations, Map Editor, temi's apps)](https://github.com/robotemi/sdk/wiki/Utils#startPage)
 - [Get members'(Administrator, Owners) availability status(temi Center, temi App)](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#getMembersStatus)
 - [Start telepresence to temi Center](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#startTelepresence)
--[Play specific sequence and set wheather show the player panel when sequence is playing](https://github.com/robotemi/sdk/wiki/temi-Center_chn#playSequenceWithPlayer)
+- [Play specific sequence and set wheather show the player panel when sequence is playing](https://github.com/robotemi/sdk/wiki/temi-Center_chn#playSequenceWithPlayer)
 
 #### Interfaces
 
