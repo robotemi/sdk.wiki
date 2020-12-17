@@ -1,7 +1,7 @@
 ## 版本 0.10.73
 
 - 发布于 **2020年11月23日**。
-- 要求最小 Launcher 版本为 14028-chinaTencent。
+- 要求最小 Launcher 版本为 14048-chinaTencent。
 
 ### 新增
 
