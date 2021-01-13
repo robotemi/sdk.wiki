@@ -193,7 +193,7 @@ Use this method to trigger the system's default natural language understanding (
 
 - **Required permissions**
 
-  None.
+  Selected Kiosk
 
 - **Support from**
 
