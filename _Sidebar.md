@@ -11,11 +11,11 @@
 #### Features
 
 - [Follow](https://github.com/robotemi/sdk/wiki/Follow)
-- [Locations](https://github.com/robotemi/sdk/wiki/Locations)
+- [Locations & Map](https://github.com/robotemi/sdk/wiki/Locations)
 - [Movement](https://github.com/robotemi/sdk/wiki/Movement)
 - [Speech](https://github.com/robotemi/sdk/wiki/Speech)
 - [Users & Telepresence](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence)
-- [Utils](https://github.com/robotemi/sdk/wiki/Utils)
+- [System](https://github.com/robotemi/sdk/wiki/Utils)
 
 ##### Advanced Features
 
@@ -41,15 +41,15 @@
 #### 功能
 
 - [跟随](https://github.com/robotemi/sdk/wiki/Follow_chn)
-- [地点](https://github.com/robotemi/sdk/wiki/Locations_chn)
+- [导航与地图](https://github.com/robotemi/sdk/wiki/Locations_chn)
 - [移动](https://github.com/robotemi/sdk/wiki/Movement_chn)
 - [语音](https://github.com/robotemi/sdk/wiki/Speech_chn)
 - [用户与视频通话](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn)
-- [工具](https://github.com/robotemi/sdk/wiki/Utils_chn)
+- [系统](https://github.com/robotemi/sdk/wiki/Utils_chn)
 
 #### 高级功能
 
-- [Kiosk模式](https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn)
+- [商店（Kiosk）模式](https://github.com/robotemi/sdk/wiki/Kiosk-Mode_chn)
 - [用户检测与用户交互](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn)
 - [权限](https://github.com/robotemi/sdk/wiki/permission_chn)
 - [人脸识别 & 导览](https://github.com/robotemi/sdk/wiki/temi-Center_chn)

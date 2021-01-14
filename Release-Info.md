@@ -1,7 +1,29 @@
+## Version 0.10.74
+
+- Released on **TBD**.
+- Required minimum version of Launcher is **TBD**.
+
+### What's new
+
+#### Methods
+
+- [Get map list](https://github.com/robotemi/sdk/wiki/Locations#getMapList)
+- [Load map by map ID](https://github.com/robotemi/sdk/wiki/Locations#loadMap)
+- [Protection by password](https://github.com/robotemi/sdk/wiki/Utils#setLocked)
+
+#### Interfaces
+
+- [Status changed listener of loading map](https://github.com/robotemi/sdk/wiki/Locations#onLoadMapStatusChangedListener)
+- [Disabled features list updated listener](https://github.com/robotemi/sdk/wiki/Utils#onDisabledFeatureListUpdatedListener)
+
+#### Changes
+
+- [Add virtual walls, navigation paths and locations to map data](https://github.com/robotemi/sdk/wiki/Locations#getMapData)
+
 ## Version 0.10.73
 
 - Released on **November 23, 2020**.
-- Required minimum version of Launcher is 14048.
+- Required minimum version of Launcher is **14048**.
 
 ### What's new
 

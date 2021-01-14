@@ -31,11 +31,14 @@
 |[SpeedLevel](#speedLevel)|[getGoToSpeed()](#getGoToSpeed)|Get speed level of go-to|
 |void|[restart()](#restart)|Restart temi|
 |void|[startPage(Page page)](#startPage)|Start system internal page|
+|void|[setLocked(boolean locked)](#setLocked)|Enable(disable) protection by password|
+|boolean|[isLocked()](#isLocked)|Check is protection enabled|
 
 |Interface|Description|
 |-|-|
 |[OnBatteryStatusChangedListener](#OnBatteryStatusChangedListener)|Battery Data Status Changed listener|
 |[OnPrivacyModeChangedListener](#OnPrivacyModeChangedListener)|Privacy Mode Changed listener|
+|[OnDisabledFeatureListUpdatedListener](#onDisabledFeatureListUpdatedListener)|Disabled features list updated listener|
 
 |Model|Description|
 |-|-|
@@ -604,7 +607,7 @@ Set the sensitivity level of obstacle avoidance during navigation. How to set in
 
 ### getNavigationSafety()
 
-Get current
+Get current navigation safety level.
 
 - **Return**
 
@@ -721,6 +724,58 @@ Using this method to start system internal page.
 - **Support from**
 
   0.10.72
+
+---
+
+### setLocked()
+
+Using this method to enable(disable) protection by password.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |locked|boolean|Set true(false) to enable(disable) protection|
+
+- **Prototype**
+
+  ``` java
+  void setLocked(boolean);
+  ```
+
+- **Required permissions**
+
+  Settings
+
+- **Support from**
+
+  0.10.74
+
+---
+
+### isLocked()
+
+Check whether the protection by password is on.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|-|
+  |boolean|ture(false) means protection by password is enabled(disabled)|
+
+- **Prototype**
+
+  ``` java
+  boolean isLocked();
+  ```
+
+- **Required permissions**
+
+  Settings
+
+- **Support from**
+
+  0.10.74
 
 <br>
 
@@ -905,6 +960,68 @@ interface OnSdkExceptionListener {}
 #### Support from
 
   0.10.70
+
+---
+
+---
+
+### OnDisabledFeatureListUpdatedListener
+
+Set your context to implement this listener and add the override method to get the updates of the list of disabled features(Navigation, follow, video call...)
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnDisabledFeatureListUpdatedListener {}
+```
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |disabledFeatureList|List\<String\>|List of disabled features|
+
+- **Prototype**
+
+  ``` java
+  void onDisabledFeatureListUpdated(List<String> disabledFeatureList);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnDisabledFeatureListUpdatedListener|The object of the class implements this listener interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnDisabledFeatureListUpdatedListener(OnDisabledFeatureListUpdatedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnDisabledFeatureListUpdatedListener|The object of the class implements this listener interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnDisabledFeatureListUpdatedListener(OnDisabledFeatureListUpdatedListener listener);
+  ```
+
+#### Support from
+
+  0.10.74
 
 <br>
 
