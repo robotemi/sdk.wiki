@@ -1,4 +1,4 @@
-# Navigation
+# Navigation & Map
 
 There are two main use cases with regards to locations. The first is location management, and the second is location navigation. The SDK provides methods that allows developers to handle both.
 Location management allows you to control temi's locations by saving, deleting, fetching and monitoring their changes, while location navigation allows you to send temi to one of those locations and monitor its navigation status while it's in motion.
@@ -16,6 +16,8 @@ Location management allows you to control temi's locations by saving, deleting, 
 |void|[goToPosition(Position position)](#goToPosition)|Send temi to a specific position(coordinate)|
 |[MapDataModel](#mapDataModel)|[getMapData()](#getMapData)|Get the map data|
 |void|[repose()](#repose)|Repositioning temi|
+|List<[MapModel](#mapModel)>|[getMapList()](#getMapList)|Get the list of backed up map|
+|void|[loadMap(String mapId)](#loadMap)|Load map by map ID|
 
 |Interface|Description|
 |-|-|
@@ -24,6 +26,7 @@ Location management allows you to control temi's locations by saving, deleting, 
 |[OnDistanceToLocationChangedListener](#onDistanceToLocationChangedListener)|Distance to locations changed listener|
 |[OnCurrentPositionChangedListener](#onCurrentPositionChangedListener)|Current position changed listener|
 |[OnReposeStatusChangedListener](#onReposeStatusChangedListener)|Listener for the status changed of repositioning|
+|[OnLoadMapStatusChangedListener](#onLoadMapStatusChangedListener)|Listener for the status changed of loading map|
 
 |Model|Description|
 |-|-|
@@ -153,9 +156,11 @@ Use this method to send temi to one of your saved locations.
 
 ### getMapData()
 
-Use this method to get the map data. 
+Use this method to get the map data.
 
 ~~**This method currently(0.10.70) only supports relatively small map, we will support large map in the next version**.~~ <br/>(**Fixed in version 0.10.71**)
+
+Newly added virtual walls, navigation paths and locations data in **0.10.74**.
 
 - **Return**
 
@@ -207,6 +212,8 @@ Use this method to send temi to a specific position(coordinate).
 
   0.10.70
 
+---
+
 ### repose()
 
 Use this method to start repositioning if temi has lost his position(Caused by being lifted, dragged, etc.).
@@ -224,6 +231,58 @@ Use this method to start repositioning if temi has lost his position(Caused by b
 - **Support from**
 
   0.10.72
+
+---
+
+### getMapList()
+
+Use this method to get the list of the backed up maps.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |List<[MapModel](#mapModel)>|List of maps|
+
+- **Prototype**
+
+  ``` java
+  List<MapModel> getMapList();
+  ```
+
+- **Required permissions**
+
+  Map
+
+- **Support from**
+
+  0.10.74
+
+---
+
+### loadMap()
+
+Use this method to load the map by map ID.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |mapId|String|ID of the map|
+
+- **Prototype**
+
+  ``` java
+  void loadMap(String mapId);
+  ```
+
+- **Required permissions**
+
+  Map
+
+- **Support from**
+
+  0.10.74
 
 <br>
 
@@ -489,6 +548,8 @@ Set your context to implement this listener and add the override method to liste
 #### Prototype
 
 ``` java
+package com.robotemi.sdk.navigation.listener;
+
 interface OnReposeStatusChangedListener {}
 ```
 
@@ -553,13 +614,89 @@ All constants here are only for the status of repositioning.
 
   0.10.72
 
+---
+
+### OnLoadMapStatusChangedListener
+
+Set your context to implement this listener and add the override method to listen to the status changes of loading map.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.map;
+
+interface OnLoadMapStatusChangedListener {}
+```
+
+#### Static constant
+
+All constants here are only for the status of loading map.
+
+|Constant|Type|Value|Description|
+|-|-|-|-|
+|COMPLETE|int|0|Complete|
+|START|int|1|Start|
+|ERROR_UNKNOWN|int|1000|Unknown error|
+|ERROR_ABORT_FROM_ROBOX|int|2000|Abort by Robox|
+|ERROR_ABORT_ON_NOT_CHARGING|int|2001|Loading without charging|
+|ERROR_ABORT_BUSY|int|2002|temi is on another blocking task|
+|ERROR_ABORT_ON_TIMEOUT|int|3000|Timeout|
+|ERROR_PB_STREAM_FILE_INVALID|int|4000|Invalid PB file|
+|ERROR_GET_MAP_DATA|int|5000|Get error while getting map data from remote|
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |status|int|Status of loading map|
+
+- **Prototype**
+
+  ``` java
+  void onLoadMapStatusChanged(int status);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnLoadMapStatusChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnLoadMapStatusChangedListener(OnLoadMapStatusChangedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnLoadMapStatusChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnLoadMapStatusChangedListener(OnLoadMapStatusChangedListener listener);
+  ```
+
+- **Support from**
+
+  0.10.74
+
 <br>
 
 ## Models
 
 ### Position
 
-Used for holding the position information.
+Used to hold the position information.
 
 #### Prototype
 
@@ -582,7 +719,7 @@ class Position {}
 
 ### MapDataModel
 
-Used for holding the map data.
+Used to hold the map data.
 
 #### Prototype
 
@@ -597,10 +734,15 @@ class MapDataModel {}
 |Attribute|Type|Description|
 |-|-|-|
 |mapImage|[MapImage](#mapImage)|The map image data|
+|mapId|String|Map ID|
+|mapInfo|[MapInfo](#mapInfo)|Map information|
+|virtualWalls|List<[Layer](#layer)>|Layer collection of virtual walls|
+|greenPaths|List<[Layer](#layer)>|Layer collection of navigation paths|
+|locations|List<[Layer](#layer)>|Layer collection of locations|
 
 ### MapImage
 
-Used for holding the map image data.
+Used to hold the map image data.
 
 #### Prototype
 
@@ -619,3 +761,116 @@ class MapImage {}
 |cols|int|The size of the columns of the map data matrix|
 |dt|String|-|
 |data|List\<Integer\>|The one-dimensional array converted from map data matrix|
+
+### MapInfo
+
+Used to hold the map information.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.map;
+
+class MapInfo {}
+```
+
+#### Attributes
+
+|Attribute|Type|Description|
+|-|-|-|
+|height|int|height|
+|width|int|width|
+|originX|float|Origin coordinate x|
+|originY|float|Origin coordinate y|
+|resolution|float|Resolution|
+
+### Layer
+
+Used to hold the map layer data.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.map;
+
+class Layer {}
+```
+
+#### Attributes
+
+|Attribute|Type|Description|
+|-|-|-|
+|layerCreationUTC|int|Timestamp of creating the layer|
+|layerCategory|int|[Layer category](#layerCategory)|
+|layerId|String|Layer ID|
+|layerThickness|float|Layer thickness|
+|layerStatus|int|[Layer status](#layerStatus)|
+|layerPoses|List<[LayerPose](#layerPose)>|Coordinate collection of the layer|
+
+### LayerPose
+
+Used to hold the coordinate data that make up the map layer.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.map;
+
+class LayerPose {}
+```
+
+#### Attributes
+
+|Attribute|Type|Description|
+|-|-|-|
+|x|float|Coordinate x|
+|y|float|Coordinate y|
+|theta|float|-|
+
+### MapDataModelKt
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.map;
+
+class MapDataModelKt {}
+```
+
+#### Static constant
+
+##### Layer category <a name="layerCategory" />
+
+|Constant|Type|Value|Description|
+|-|-|-|-|
+|GREEN_PATH|int|0|Navigation path|
+|VIRTUAL_WALL|int|3|Virtual wall|
+|LOCATION|int|4|Location|
+
+##### Layer status <a name="layerStatus" />
+
+|Constant|Type|Value|Description|
+|-|-|-|-|
+|STATUS_CURRENT|int|0||
+|STATUS_UPDATE|int|1||
+|STATUS_ADD_POSE|int|2||
+|STATUS_DELETE|int|3||
+
+### MapModel
+
+Used to hold the map information of the backed up map list.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.map;
+
+class MapModel {}
+```
+
+#### Attributes
+
+|Attribute|Type|Description|
+|-|-|-|
+|id|String|ID of the map|
+|name|String|Name of the map|

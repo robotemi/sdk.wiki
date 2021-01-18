@@ -1,7 +1,29 @@
+## 版本 0.10.74
+
+- 发布于 **2021年1月15日**。
+- 要求最小 Launcher 版本为 **待定**。
+
+### 新增
+
+#### 方法
+
+- [获取地图列表](https://github.com/robotemi/sdk/wiki/Locations_chn#getMapList)
+- [加载地图](https://github.com/robotemi/sdk/wiki/Locations_chn#loadMap)
+- [密码保护（开启，关闭，状态获取）](https://github.com/robotemi/sdk/wiki/Utils_chn#setLocked)
+
+#### 接口
+
+- [加载地图状态变化监听器](https://github.com/robotemi/sdk/wiki/Locations_chn#onLoadMapStatusChangedListener)
+- [系统功能不可用列表更新监听器](https://github.com/robotemi/sdk/wiki/Utils_chn#onDisabledFeatureListUpdatedListener)
+
+#### 变更
+
+- [地图数据新增虚拟墙、导航路径、地点坐标数据](https://github.com/robotemi/sdk/wiki/Locations_chn#getMapData)
+
 ## 版本 0.10.73
 
 - 发布于 **2020年11月23日**。
-- 要求最小 Launcher 版本为 14048-chinaTencent。
+- 要求最小 Launcher 版本为 **14048-chinaTencent**。
 
 ### 新增
 

@@ -31,12 +31,15 @@
 |[SpeedLevel](#speedLevel)|[getGoToSpeed()](#getGoToSpeed)|获取 go to 速度等级|
 |void|[restart()](#restart)|重启 temi|
 |void|[startPage(Page page)](#startPage)|启动系统界面|
+|void|[setLocked(boolean locked)](#setLocked)|开启（关闭）密码保护|
+|boolean|[isLocked()](#isLocked)|密码保护是否已开启|
 
 |接口|说明|
 |-|-|
 |[OnBatteryStatusChangedListener](#OnBatteryStatusChangedListener)|电池状态变化监听器|
 |[OnPrivacyModeChangedListener](#OnPrivacyModeChangedListener)|隐私模式状态变化监听器|
 |[OnSdkExceptionListener](#onSdkExceptionListener)|temi SDK 错误信息回调|
+|[OnDisabledFeatureListUpdatedListener](#onDisabledFeatureListUpdatedListener)|不可用系统功能列表更新监听器|
 
 |模型|说明|
 |-|-|
@@ -715,6 +718,58 @@
 
   0.10.72
 
+---
+
+### setLocked()
+
+用这个方法来开启（关闭）密码保护。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |locked|boolean|传入 true (false) 来开启（关闭）密码保护|
+
+- **原型**
+
+  ``` java
+  void setLocked(boolean);
+  ```
+
+- **所需权限**
+
+  设置
+
+- **最小支持版本**
+
+  0.10.74
+
+---
+
+### isLocked()
+
+用这个方法来获取当前是否已开启密码保护。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|-|
+  |boolean|true (false) 表示密码保护已开启（关闭）|
+
+- **原型**
+
+  ``` java
+  boolean isLocked();
+  ```
+
+- **所需权限**
+
+  设置
+
+- **最小支持版本**
+
+  0.10.74
+
 <br>
 
 ## 接口
@@ -898,6 +953,82 @@ interface OnSdkExceptionListener {}
 #### 最小支持版本
 
   0.10.70
+
+---
+
+### OnDisabledFeatureListUpdatedListener
+
+在你的上下文中实现这个监听器接口，并重写接口中的方法以获取不可用系统功能列表的更新（导航、跟随、视频通话等）
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnDisabledFeatureListUpdatedListener {}
+```
+
+#### 静态常量
+
+这里的常量均为可能的不可用系统功能 ID。
+
+|常量|类型|值|说明|
+|-|-|-|-|
+|BE_WITH_ID|String|com.roboteam.teamy.robox.data.api.info.ready::BE_WITH|跟随|
+|GO_TO_ID|String|com.roboteam.teamy.robox.data.api.info.ready::GO_TO|导航|
+|HARD_BUTTON_ID|String|com.roboteam.teamy.robox.data.api.info.ready::HARD_BUTTON|硬件按钮|
+|MIC_ID|String|com.roboteam.teamy.robox.data.api.info.ready::MIC|麦克风|
+|MQTT_ID|String|com.roboteam.teamy.robox.data.api.info.ready::MQTT|MQTT|
+|SPEAKER_ID|String|com.roboteam.teamy.robox.data.api.info.ready::SPEAKER|扬声器|
+|ST_CLEAN_ID|String|com.roboteam.teamy.robox.data.api.info.ready::ST_CLEAN|-|
+|ST_VALID_ID|String|com.roboteam.teamy.robox.data.api.info.ready::ST_VALID|-|
+|WAKEUP_ID|String|com.roboteam.teamy.robox.data.api.info.ready::WAKEUP|唤醒|
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |disabledFeatureList|List\<String\>|不可用系统功能列表|
+
+- **原型**
+
+  ``` java
+  void onDisabledFeatureListUpdated(List<String> disabledFeatureList);
+  ```
+
+#### 添加监听的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnDisabledFeatureListUpdatedListener|实现了此接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnDisabledFeatureListUpdatedListener(OnDisabledFeatureListUpdatedListener listener);
+  ```
+
+#### 移除监听的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnDisabledFeatureListUpdatedListener|实现了此接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnDisabledFeatureListUpdatedListener(OnDisabledFeatureListUpdatedListener listener);
+  ```
+
+#### 最小支持版本
+
+  0.10.74
 
 <br>
 
