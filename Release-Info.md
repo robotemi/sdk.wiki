@@ -18,7 +18,7 @@
 
 #### Changes
 
-- [Add virtual walls, navigation paths and locations to map data](https://github.com/robotemi/sdk/wiki/Locations#getMapData)
+- [Get virtual walls, navigation paths and locations from map data](https://github.com/robotemi/sdk/wiki/Locations#getMapData)
 
 ## Version 0.10.73
 
