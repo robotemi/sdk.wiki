@@ -1,7 +1,7 @@
 ## Version 0.10.74
 
 - Released on **January 15, 2021**.
-- Required minimum version of Launcher is **TBD**.
+- Required minimum version of Launcher is **14293**.
 
 ### What's new
 
