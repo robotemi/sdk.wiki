@@ -1,3 +1,25 @@
+## Version 0.10.76
+
+- Released on **February 8, 2021**.
+- Required minimum version of Launcher is **14315**.
+
+### What's new
+
+#### Methods
+
+- [Load the map by map ID and the specific position of the target map](https://github.com/robotemi/sdk/wiki/Locations#loadMapWithPosition)
+
+## Version 0.10.75
+
+- Released on **January 26, 2021**.
+- Required minimum version of Launcher is **14293**.
+
+### What's new
+
+#### Methods
+
+- [Mute Alexa](https://github.com/robotemi/sdk/wiki/Utils#muteAlexa)
+
 ## Version 0.10.74
 
 - Released on **January 15, 2021**.

@@ -17,6 +17,7 @@
 |void|[repose()](#repose)|重定位|
 |List<[MapModel](#mapModel)>|[getMapList()](#getMapList)|获取已备份的地图列表|
 |void|[loadMap(String mapId)](#loadMap)|通过地图 ID 加载地图|
+|void|[loadMap(String packageName, String mapId, boolean reposeRequired, Position position)](#loadMapWithPosition)|在指定的位置坐标上通过地图 ID 来加载地图|
 
 |接口|说明|
 |-|-|
@@ -264,7 +265,7 @@
 用这个方法来加载地图。
 
 - **参数**
- 
+
   |参数|类型|说明|
   |-|-|-|
   |mapId|String|地图 ID|
@@ -282,6 +283,34 @@
 - **最小支持版本**
 
   0.10.74
+
+---
+
+### loadMap() <a name="loadMapWithPosition">
+
+用这个方法来在指定的位置坐标上通过地图 ID 来加载地图。
+
+- **Parameters**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |mapId|String|地图 ID|
+  |reposeRequired|boolean|地图加载完成后是否需要做重定位|
+  |position|[Position](#position)|加载地图时的当前位置坐标，注意这里的位置坐标是将要加载的地图中的位置坐标|
+
+- **原型**
+
+  ``` java
+  void loadMap(String mapId, boolean reposeRequired, Position position);
+  ```
+
+- **所需权限**
+
+  Map
+
+- **最小支持版本**
+
+  0.10.76
 
 <br>
 

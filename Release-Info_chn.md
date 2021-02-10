@@ -1,3 +1,14 @@
+## 版本 0.10.76
+
+- 发布于 **2021年2月8日**。
+- 要求最小 Launcher 版本为 **14315-chinaTencent**。
+
+### 新增
+
+#### 方法
+
+- [在指定的位置坐标上通过地图 ID 来加载地图](https://github.com/robotemi/sdk/wiki/Locations_chn#loadMapWithPosition)
+
 ## 版本 0.10.74
 
 - 发布于 **2021年1月15日**。

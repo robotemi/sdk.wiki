@@ -33,6 +33,7 @@
 |void|[startPage(Page page)](#startPage)|Start system internal page|
 |void|[setLocked(boolean locked)](#setLocked)|Enable(disable) protection by password|
 |boolean|[isLocked()](#isLocked)|Check is protection enabled|
+|void|[muteAlexa()](#muteAlexa)|Mute Alexa's microphone|
 
 |Interface|Description|
 |-|-|
@@ -776,6 +777,22 @@ Check whether the protection by password is on.
 - **Support from**
 
   0.10.74
+
+---
+
+### muteAlexa()
+
+Using this method to mute Alexa's microphone. The microphone resource will be occupied when the assistant Alexa is selected. So using this to release the microphone if you want to use that in your App.
+
+- **Prototype**
+
+  ``` java
+  void muteAlexa();
+  ```
+
+- **Support from**
+
+  0.10.75
 
 <br>
 
