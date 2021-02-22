@@ -11,7 +11,7 @@
 #### Features
 
 - [Follow](https://github.com/robotemi/sdk/wiki/Follow)
-- [Locations & Map](https://github.com/robotemi/sdk/wiki/Locations)
+- [Navigation & Map](https://github.com/robotemi/sdk/wiki/Locations)
 - [Movement](https://github.com/robotemi/sdk/wiki/Movement)
 - [Speech](https://github.com/robotemi/sdk/wiki/Speech)
 - [Users & Telepresence](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence)
