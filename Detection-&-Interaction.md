@@ -41,7 +41,7 @@ To configure the skill can use Welcoming mode you must take the following steps:
 
 1. The skill should be a [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode) skill first. Please learn how to configure skill into a [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode) from [here](https://github.com/robotemi/sdk/wiki/Kiosk-Mode).
 
-2. Return temi and go to *Settings > General Settings > Turn on the Welcoming Mode*.
+2. Return temi and go to *Settings > General Settings > Turn on the Tracking User*.
 
 3. Return to home page.
 
