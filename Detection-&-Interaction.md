@@ -12,7 +12,7 @@ temi will start the Detection mode session if Launcher in a state without user i
 
 For more information on the detection and interaction state machines see below the Listeners section.
 
-**Note: There's a [Welcoming Mode app](https://github.com/ROBOTEAM-HOME/temi-welcomingmode-b2b) already developed that would satisfy most B2B needs, and can provide a good reference for anyone who like to develop an app using the welcoming abilities.**
+**Note: There's a [Welcoming Mode app](https://github.com/ROBOTEAM-HOME/temi-welcomingmode-b2b) already developed that would satisfy most B2B needs, and can provide a good reference for anyone who like to develop an app using the detection mode abilities.**
 
 <br>
 
