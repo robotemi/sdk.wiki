@@ -2,13 +2,13 @@
 
 User detection and interaction are two state machines which allow us to monitor when temi has detected a person and when a user is interacting with temi.
 
-To make use of these state machines temi has to have the Welcoming Mode turned on, see integration instructions below. In welcoming mode temi will:
+To make use of these state machines temi has to have the Detection Mode turned on, see integration instructions below. In Detection mode temi will:
 
 - Constantly look for users
 - Distance 0.8 meter in frame of RGB camera
 - If there is more than 1 user - pick the closest one and the most center one
 
-temi will start the welcoming mode session if Launcher in a state without user interaction and movement, and your skill can listen for the events from that via this feature and according it to do what you want temi to do.
+temi will start the Detection mode session if Launcher in a state without user interaction and movement, and your skill can listen for the events from that via this feature and according it to do what you want temi to do.
 
 For more information on the detection and interaction state machines see below the Listeners section.
 
@@ -37,7 +37,7 @@ For more information on the detection and interaction state machines see below t
 
 ## Integration
 
-To configure the skill can use Welcoming mode you must take the following steps:
+To configure the skill can use Detection mode you must take the following steps:
 
 1. The skill should be a [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode) skill first. Please learn how to configure skill into a [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode) from [here](https://github.com/robotemi/sdk/wiki/Kiosk-Mode).
 
