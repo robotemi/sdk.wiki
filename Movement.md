@@ -150,6 +150,8 @@ Use this method to manually tilt temi's head by a certain degree.
   - 0 degrees means temi is looking straight ahead.
   - It's recommended to use this method to make small tilt adjustments and not big ones, if you want temi to make bigger adjustments use [tiltAngle()](#tiltAngle) instead.
 
+---
+
 ### stopMovement()
 
 Use this method to manually stop temi from moving.
