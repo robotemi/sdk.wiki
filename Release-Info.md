@@ -1,3 +1,31 @@
+## Version 0.10.77
+
+- Released on **TBD**.
+- Required minimum version of Launcher is **TBD**.
+
+### What's new
+
+#### Methods
+
+- [Shutdown](https://github.com/robotemi/sdk/wiki/Utils#shutdown)
+- [Set sound mode](https://github.com/robotemi/sdk/wiki/Utils#setSoundMode)
+- [Set(get) hard buttons mode](https://github.com/robotemi/sdk/wiki/Utils#setHardButtonMode)
+- [Get temi's nick name](https://github.com/robotemi/sdk/wiki/Utils#getNickName)
+
+#### Interfaces
+
+- [Velocity changed of movement]()
+- [Status changed listener of movement]()
+
+#### Changes
+
+- [Add parameter **language** for TTS]()
+- [Add parameter **user ID** for Face recognition result]()
+- [Add parameters **image key** and **description** for Seqeunce]()
+- [Add status **reposing** for Go to location]()
+
+---
+
 ## Version 0.10.76
 
 - Released on **February 8, 2021**.
@@ -9,6 +37,8 @@
 
 - [Load the map by map ID and the specific position of the target map](https://github.com/robotemi/sdk/wiki/Locations#loadMapWithPosition)
 
+---
+
 ## Version 0.10.75
 
 - Released on **January 26, 2021**.
@@ -19,6 +49,8 @@
 #### Methods
 
 - [Mute Alexa](https://github.com/robotemi/sdk/wiki/Utils#muteAlexa)
+
+---
 
 ## Version 0.10.74
 
@@ -41,6 +73,8 @@
 #### Changes
 
 - [Get virtual walls, navigation paths and locations from map data](https://github.com/robotemi/sdk/wiki/Locations#getMapData)
+
+---
 
 ## Version 0.10.73
 

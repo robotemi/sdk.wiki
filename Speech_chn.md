@@ -679,7 +679,7 @@ class TtsRequest {}
         STARTED,
         COMPLETED,
         ERROR,
-        NOT_ALLOWED
+        NOT_ALLOWED;
     }
     ```
 

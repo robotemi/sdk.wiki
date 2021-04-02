@@ -33,6 +33,11 @@
 |void|[startPage(Page page)](#startPage)|启动系统界面|
 |void|[setLocked(boolean locked)](#setLocked)|开启（关闭）密码保护|
 |boolean|[isLocked()](#isLocked)|密码保护是否已开启|
+|void|[shutdown](#shutdown)|关机|
+|void|[setSoundMode(SoundMode soundMode)](#setSoundMode)|设置声音模式|
+|void|[setHardButtonMode(HardButton type, HardButton.Mode mode)](#setHardButtonMode)|设置硬件按钮模式|
+|[HardButton.Mode](#hardButtonMode)|[getHardButtonMode(HardButton type)](#getHardButtonMode)|获取硬件按钮模式|
+|String|[getNickName()](#getNickName)|获取 temi 的名称|
 
 |接口|说明|
 |-|-|
@@ -257,6 +262,67 @@
   ``` java
   void setHardButtonsDisabled(boolean disable);
   ```
+
+- **所需权限**
+
+  作为选中的Kiosk、设置
+
+- **最小支持版本**
+
+  0.10.53
+
+---
+
+### getHardButtonMode()
+
+通过这个方法来获取指定硬件按钮当前的模式。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |[HardButton.Mode](#hardButtonMode)|The mode of the specific hard button|
+
+- **原型**
+
+  ``` java
+  HardButton.Mode getHardButtonMode();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.77
+
+---
+
+### setHardButtonMode()
+
+通过这个方法来设置指定硬件按钮的模式。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |type|[HardButton](#hardButton)|硬件按钮类型|
+  |mode|[HardButton.Mode](#hardButtonMode)|模式（启用、禁用、拦截跟随）|
+
+- **原型**
+
+  ``` java
+  void setHardButtonMode(HardButton type, HardButton.Mode mode);
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk、设置
+
+- **最小支持版本**
+
+  0.10.77
 
 ---
 
@@ -753,7 +819,7 @@
 - **返回值**
 
   |类型|说明|
-  |-|-|-|
+  |-|-|
   |boolean|true (false) 表示密码保护已开启（关闭）|
 
 - **原型**
@@ -764,11 +830,87 @@
 
 - **所需权限**
 
-  设置
+  无。
 
 - **最小支持版本**
 
   0.10.74
+
+---
+
+### shutdown()
+
+用这个方法来关机。
+
+- **原型**
+
+  ``` java
+  void shutdown();
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk
+
+- **最小支持版本**
+
+  0.10.77
+
+---
+
+### setSoundMode()
+
+用这个方法来设置声音模式（常规、视频通话模式），可优化在视频通话场景下的收音、音响的体验。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |soundMode|[SoundMode](#soundMode)|声音模式|
+
+- **原型**
+
+  ``` java
+  void setSoundMode(SoundMode soundMode);
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk、设置
+
+- **最小支持版本**
+
+  0.10.77
+
+- **注意**
+
+  为提高用户体验，如果在开始自己开发的视频通话应用时将声音模式设置为视频通话模式，建议在结束视频通话后，将声音模式切回成常规模式（[NORMAL](#soundMode)）。
+
+---
+
+### getNickName()
+
+用这个方法来获取 temi 的名称。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |String|temi 的用户名|
+
+- **原型**
+
+  ``` java
+  String getNickName();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.77
 
 <br>
 
@@ -1064,11 +1206,11 @@ class BatteryData {}
 #### 原型
 
 ``` java
-package com.robotemi.navigation.model;
+package com.robotemi.sdk.navigation.model;
 
 enum SafetyLevel {
     HIGH,
-    MEDIUM
+    MEDIUM;
 }
 ```
 
@@ -1081,12 +1223,12 @@ Go to 的速度等级，用于接收或设置 go to 速度。
 #### 原型
 
 ``` java
-package com.robotemi.navigation.model;
+package com.robotemi.sdk.navigation.model;
 
 enum SafetyLevel {
     HIGH,
     MEDIUM,
-    SLOW
+    SLOW;
 }
 ```
 
@@ -1146,6 +1288,55 @@ enum Page {
     CONTACTS,
     LOCATIONS,
     ALL_APPS,
-    HOME
+    HOME;
+}
+```
+
+---
+
+### HardButton
+
+硬件按钮。
+
+#### 子类
+
+##### Mode <a name="hardButtonMode" />
+
+###### 原型
+
+  ``` java
+  enum Mode {
+      ENABLED,  // 启用
+      DISABLED,  // 禁用
+      MAIN_BLOCK_FOLLOW;  // 拦截跟随，只对主按钮有效
+  }
+  ```
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.constants;
+
+enum HardButton {
+    MAIN,  // 主按钮
+    POWER,  // 电源键
+    VOLUME;  // 音量键
+}
+```
+
+---
+
+### SoundMode
+
+声音模式。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.constants;
+
+enum SoundMode {
+    NORMAL,  // 默认模式（音视频播放）
+    VIDEO_CALL;  // 视频通话模式
 }
 ```

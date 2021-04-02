@@ -203,7 +203,7 @@ enum Permission {
     FACE_RECOGNITION,  // 人脸识别数据
     MAP,  // 地图数据
     SETTINGS,  // 修改系统设置
-    SEQUENCE  // 导览数据
+    SEQUENCE;  // 导览数据
 }
 ```
 

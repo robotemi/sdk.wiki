@@ -34,6 +34,11 @@
 |void|[setLocked(boolean locked)](#setLocked)|Enable(disable) protection by password|
 |boolean|[isLocked()](#isLocked)|Check is protection enabled|
 |void|[muteAlexa()](#muteAlexa)|Mute Alexa's microphone|
+|void|[shutdown](#shutdown)|Shutdown temi|
+|void|[setSoundMode(SoundMode soundMode)](#setSoundMode)|Set the mode of sound|
+|void|[setHardButtonMode(HardButton type, HardButton.Mode mode)](#setHardButtonMode)|Set mode for the specific hard button|
+|[HardButton.Mode](#hardButtonMode)|[getHardButtonMode(HardButton type)](#getHardButtonMode)|Get the mode of the specific hard button|
+|String|[getNickName()](#getNickName)|Get temi's nick name|
 
 |Interface|Description|
 |-|-|
@@ -265,6 +270,59 @@ Use this method to disable or enable hard buttons.
 - **Support from**
 
   0.10.53
+
+---
+
+### getHardButtonMode()
+
+Use this method to get the mode of the specific hard button.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |[HardButton.Mode](#hardButtonMode)|The mode of the specific hard button|
+
+- **Prototype**
+
+  ``` java
+  HardButton.Mode getHardButtonMode();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.77
+
+---
+
+### setHardButtonMode()
+
+Use this method to set hard button mode for the specific hard button.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |type|[HardButton](#hardButton)|Type of the specific hard button|
+  |mode|[HardButton.Mode](#hardButtonMode)|The mode of the specific hard button(ENABLED, DISABLED, MAIN_BLOCK_FOLLOW)|
+
+- **Prototype**
+
+  ``` java
+  void setHardButtonMode(HardButton type, HardButton.Mode mode);
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Settings
+
+- **Support from**
+
+  0.10.77
 
 ---
 
@@ -772,7 +830,7 @@ Check whether the protection by password is on.
 
 - **Required permissions**
 
-  Settings
+  None.
 
 - **Support from**
 
@@ -793,6 +851,80 @@ Using this method to mute Alexa's microphone. The microphone resource will be oc
 - **Support from**
 
   0.10.75
+
+### shutdown()
+
+Using this method to shutdown temi.
+
+- **Prototype**
+
+  ``` java
+  void shutdown();
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk
+
+- **Support from**
+
+  0.10.77
+
+---
+
+### setSoundMode()
+
+Use this method to set the sound mode(NORMAL, VIDEO_CALL) that is for improving the user experience of sound in the video call scenario.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |soundMode|[SoundMode](#soundMode)|The sound mode to be set|
+
+- **Prototype**
+
+  ``` java
+  void setSoundMode(SoundMode soundMode);
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Settings
+
+- **Support from**
+
+  0.10.77
+
+- **Note**
+
+  To improve user experience, if you set the sound mode to video call mode when you start your own video call application, it is recommended to switch the sound mode back to normal mode after ending the video call ([NORMAL](#soundMode)).
+
+---
+
+### getNickName()
+
+Use this method to get the nick name of temi.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |String|temi's nick name|
+
+- **Prototype**
+
+  ``` java
+  String getNickName();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.77
 
 <br>
 
@@ -1074,11 +1206,11 @@ Sensitivity level of obstacle avoidance during navigation.
 #### Prototype
 
 ``` java
-package com.robotemi.navigation.model;
+package com.robotemi.sdk.navigation.model;
 
 enum SafetyLevel {
    HIGH,
-   MEDIUM
+   MEDIUM;
 }
 ```
 
@@ -1091,12 +1223,12 @@ Speed level of go to.
 #### Prototype
 
 ``` java
-package com.robotemi.navigation.model;
+package com.robotemi.sdk.navigation.model;
 
 enum SafetyLevel {
    HIGH,
    MEDIUM,
-   SLOW
+   SLOW;
 }
 ```
 
@@ -1156,6 +1288,55 @@ enum Page {
     CONTACTS,
     LOCATIONS,
     ALL_APPS,
-    HOME
+    HOME;
+}
+```
+
+---
+
+### HardButton
+
+Hard button.
+
+#### Subclass
+
+##### Mode <a name="hardButtonMode" />
+
+###### Prototype
+
+  ``` java
+  enum Mode {
+      ENABLED,
+      DISABLED,
+      MAIN_BLOCK_FOLLOW;  // Blocking follow(Only works for the main button).
+  }
+  ```
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.constants;
+
+enum HardButton {
+    MAIN,  // Main button
+    POWER,  // Power button
+    VOLUME;  // Volumes buttons
+}
+```
+
+---
+
+### SoundMode
+
+Sound mode.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.constants;
+
+enum SoundMode {
+    NORMAL,  // Default mode(for media playing).
+    VIDEO_CALL;  // For video call scenarios.
 }
 ```

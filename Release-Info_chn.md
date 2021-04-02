@@ -1,3 +1,31 @@
+## 版本 0.10.77
+
+- 发布于 **待定**。
+- 要求最小 Launcher 版本为 **待定**。
+
+### 新增
+
+#### 方法
+
+- [关机](https://github.com/robotemi/sdk/wiki/Utils_chn#shutdown)
+- [设置声音模式](https://github.com/robotemi/sdk/wiki/Utils_chn#setSoundMode)
+- [设置（获取）硬件按钮模式](https://github.com/robotemi/sdk/wiki/Utils_chn#setHardButtonMode)
+- [获取机器人名称](https://github.com/robotemi/sdk/wiki/Utils_chn#getNickName)
+
+#### 接口
+
+- [机器人移动速度变化监听器]()
+- [机器人移动状态变化监听器]()
+
+#### 变更
+
+- [TTS 播报新增 **语言** 参数]()
+- [人脸识别结果新增 **用户ID** 参数]()
+- [导览（Sequence）新增 **图片 imageKey**、**描述** 参数]()
+- [导航新增 **重定位中** 状态]()
+
+---
+
 ## 版本 0.10.76
 
 - 发布于 **2021年2月8日**。
@@ -8,6 +36,8 @@
 #### 方法
 
 - [在指定的位置坐标上通过地图 ID 来加载地图](https://github.com/robotemi/sdk/wiki/Locations_chn#loadMapWithPosition)
+
+---
 
 ## 版本 0.10.74
 
@@ -30,6 +60,8 @@
 #### 变更
 
 - [地图数据新增虚拟墙、导航路径、地点坐标数据](https://github.com/robotemi/sdk/wiki/Locations_chn#getMapData)
+
+---
 
 ## 版本 0.10.73
 
