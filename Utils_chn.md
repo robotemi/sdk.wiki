@@ -38,6 +38,10 @@
 |void|[setHardButtonMode(HardButton type, HardButton.Mode mode)](#setHardButtonMode)|设置硬件按钮模式|
 |[HardButton.Mode](#hardButtonMode)|[getHardButtonMode(HardButton type)](#getHardButtonMode)|获取硬件按钮模式|
 |String|[getNickName()](#getNickName)|获取 temi 的名称|
+|void|[setMode(Mode mode)](#setMode)|设置系统模式|
+|[Mode](#mode)|[getMode()](#getMode)|获取系统模式|
+|Map\<String, Boolean\>|[getSupportedLatinKeyboards()](#getSupportedLatinKeyboards)|获取所有支持的AOSP 拉丁键盘|
+|void|[enabledLatinKeyboards(List\<String\>)](#enabledLatinKeyboards)|启用指定的拉丁键盘|
 
 |接口|说明|
 |-|-|
@@ -52,6 +56,9 @@
 |[SafetyLevel](#safetyLevel)|导航避障灵敏度等级|
 |[SpeedLevel](#speedLevel)|go to 速度等级|
 |[Page](#page)|系统内置界面|
+|[SoundMode](#soundMode)|声音模式|
+|[HardButton.Mode](#hardButtonMode)|硬件按钮模式|
+|[Mode](#mode)|系统模式|
 
 <br>
 
@@ -912,6 +919,110 @@
 
   0.10.77
 
+---
+
+### setMode()
+
+用这个方法来设置 temi 的系统模式（默认、迎宾、隐私模式）。也可在 *设置 > 模式* 手动切换。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |mode|[Mode](#mode)|系统模式|
+
+- **原型**
+
+  ``` java
+  void setMode(Mode mode);
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk、设置
+
+- **最小支持版本**
+
+  0.10.77
+
+---
+
+### getMode()
+
+用这个方法来获取 temi 的系统模式。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |[Mode](#mode)|temi 的系统模式|
+
+- **原型**
+
+  ``` java
+  Mode getMode();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.77
+
+---
+
+### getSupportedLatinKeyboards()
+
+用这个方法来获取所有支持的拉丁键盘，以及其启用状态。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |Map\<String, Boolean\>|具体的语言以及对应的启用状态|
+
+- **原型**
+
+  ``` java
+  Map<String, Boolean> getSupportedLatinKeyboards();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.77
+
+---
+
+### enabledLatinKeyboards()
+
+用这个方法来启用所需要的拉丁键盘。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |keyboards|List\<String\>|要启用的拉丁键盘列表，列表第一个元素将会被设置当前选中的键盘。**通过 [getSupportedLatinKeyboards()](#getSupportedLatinKeyboards) 获取所有支持的键盘**。|
+
+- **原型**
+
+  ``` java
+  void enabledLatinKeyboards(List<String> keyboards);
+  ```
+
+- **所需权限**
+
+  设置
+
+- **最小支持版本**
+
+  0.10.77
+
 <br>
 
 ## 接口
@@ -1338,5 +1449,23 @@ package com.robotemi.sdk.constants;
 enum SoundMode {
     NORMAL,  // 默认模式（音视频播放）
     VIDEO_CALL;  // 视频通话模式
+}
+```
+
+---
+
+### Mode
+
+系统模式，包括默认、迎宾和隐私模式三种。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.constants;
+
+enum Mode {
+   DEFAULT,  // 默认
+   GREET,  // 迎宾
+   PRIVACY;  // 隐私
 }
 ```

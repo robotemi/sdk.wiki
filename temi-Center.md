@@ -14,11 +14,13 @@ The features here need to be configured in the [temi Center][center] before they
 |void|[playSequence(String sequenceId)](#playSequence)|Play specific sequence by `sequenceId`|
 |void|[playSequence(String sequenceId, boolean withPlayer)](#playSequenceWithPlayer)|Play specific sequence by `sequenceId` and set wheather show the player panel when sequence is playing|
 |InputStream|[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getInputStreamByMediaKey)|Obtain the input stream of the file by `contentType` and `mediaKey` (currently only used to obtain the contact photo for face recognition)|
+|List<Pair<String, String>>|[getSignedUrlByMediaKey(List\<String\> mediaKeys, int width, int height)](getSignedUrlByMediaKey())|Get the list of the pair for media key and signed URL by mediaKeys|
 
 |Interface|Description|
 |-|-|
 |[OnSequencePlayStatusChangedListener](#onSequencePlayStatusChangedListener)|Sequence status changed listener|
 |[OnFaceRecognizedListener](#onFaceRecognizedListener)|Face recognition listener|
+|[OnContinuousFaceRecognizedListener](#onContinuousFaceRecognizedListener)|Continuous face recognition listener|
 
 |Models|Description|
 |-|-|
@@ -73,6 +75,12 @@ Use this method to stop the face recognition.
 ### getAllSequences()
 
 Use this method to get all the sequences that configured on [temi Center][center].
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |tags|List\<String\>|Sequence tags(configure at temi Center), optional parameter, return all tours if not passed in|
 
 - **Return**
 
@@ -188,6 +196,44 @@ Use this method to obtain the input stream of the file by `mediaKey`, currently 
 
   This method is a time-consuming operation and is recommended to be used in a non-main thread.
 
+---
+
+### getSignedUrlByMediaKey()
+
+Use thie method to get signed URL by `mediaKeys` , `width` , `height`.
+
+- Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |mediaKeys|List\<String\>|List of media keys|
+  |width|int|The width of the image, will return the original resource if no parameter passed|
+  |height|int|The height of the image, will return the original resource if no parameter passed|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |List<Pair<String, String>>|The list that holds the pair for media key and signed URL|
+
+- **Prototype**
+
+  ``` java
+  List<Pair<String, String>> getSignedUrlByMediaKey(List<String> mediaKeys, int width, int height);
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.70
+
+- **Note**
+
+  This method is a time-consuming operation and is recommended to be used in a non-main thread.
+
 <br>
 
 ## Interfaces
@@ -224,7 +270,7 @@ interface OnFaceRecognizedListener {}
 
   |Parameter|Type|Description|
   |-|-|-|
-  |listener|ConversationViewAttachesListener|An instance of a class that implements this interface|
+  |listener|OnFaceRecognizedListener|An instance of a class that implements this interface|
 
 - **Prototype**
 
@@ -253,6 +299,72 @@ interface OnFaceRecognizedListener {}
 - **Support from**
 
   0.10.70
+
+---
+
+### OnContinuousFaceRecognizedListener
+
+Set your context to implement this listener and add the override method to get the contact information when someone is recognized. When the recognized face has been configured in the [temi Center][center], other information of the corresponding [contact](#contactModel) will be returned; and if it has not been configured in the [temi Center][center], an empty [ContactModel](#contactModel) object will be returned.
+
+**Note:** Face recognition results will be issued frequently, please consider filtering part of the data as needed to achieve the desired frequency.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.face;
+
+interface OnContinuousFaceRecognizedListener {}
+```
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |contactModelList|List\<[ContactModel](#contactModel)\>|Contact set corresponding to the recognized face|
+
+- **Prototype**
+
+  ``` java
+  void onContinuousFaceRecognized(List<ContactModel> contactModelList);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnContinuousFaceRecognizedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnContinuousFaceRecognizedListener(OnContinuousFaceRecognizedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnContinuousFaceRecognizedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnContinuousFaceRecognizedListener(OnContinuousFaceRecognizedListener listener);
+  ```
+
+- **Required permissions**
+
+  Face Recognition
+
+- **Support from**
+
+  0.10.77
 
 ---
 
@@ -352,6 +464,7 @@ Used for holding the contact data.
 |gender|String|Gender|
 |imageKey|String|The media key for the contact photo, Obtain the corresponding file input stream through the [getInputStreamByMediaKey(String mediaKey)](#getInputStreamByMediaKey) method.|
 |description|String|Description information|
+|userId|String|Contact ID|
 
 #### Sample
 
@@ -395,5 +508,7 @@ class SequenceModel {}
 |id|String|ID of sequence|
 |name|String|Name of sequence|
 |description|String|Description of sequence|
+|imageKey|String|The media key for the sequence photo, Obtain the corresponding signed URL through the [getSignedUrlByMediaKey()](#getSignedUrlByMediaKey) method.|
+|tags|List\<String\>|Tags of sequence|
 
 [center]: https://center.robotemi.com

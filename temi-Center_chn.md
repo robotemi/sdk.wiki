@@ -10,15 +10,17 @@
 |-|-|-|
 |void|[startFaceRecognition()](#startFaceRecognition)|开始人脸识别|
 |void|[stopFaceRecognition()](#stopFaceRecognition)|停止人脸识别|
-|List\<[SequenceModel](#sequenceModel)\>|[getAllSequences()](#getAllSequences)|获取所有导览数据|
+|List\<[SequenceModel](#sequenceModel)\>|[getAllSequences(List\<String\>)](#getAllSequences)|获取所有导览数据|
 |void|[playSequence(String sequenceId)](#playSequence)|播放指定导览|
 |void|[playSequence(String sequenceId, boolean withPlayer)](#playSequenceWithPlayer)|播放指定导览并设置是否同时显示播放器界面|
 |InputStream|[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getInputStreamByMediaKey)|根据 `contentType` 和 `mediaKey` 获取文件的输入流（目前仅用于获取人脸识别的联系人照片）|
+|List<Pair<String, String>>|[getSignedUrlByMediaKey(List\<String\> mediaKeys, int width, int height)](getSignedUrlByMediaKey())|根据 mediaKeys、宽、高获取多个媒体资源的签名 URL|
 
 |接口|说明|
 |-|-|
 |[OnSequencePlayStatusChangedListener](#onSequencePlayStatusChangedListener)|导览播放状态变化监听器|
 |[OnFaceRecognizedListener](#onFaceRecognizedListener)|人脸识别监听器|
+|[OnContinuousFaceRecognizedListener](#onContinuousFaceRecognizedListener)|连续人脸识别结果监听器|
 
 |模型|说明|
 |-|-|
@@ -73,6 +75,12 @@
 ### getAllSequences()
 
 用这个方法来获取所有在 [temi 管理平台](https://center.robotemi.cn/) 中配置好的导览。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |tags|List\<String\>|导览标签（在 temi 管理平台中配置），可选参数，不传入则返回所有导览|
 
 - **返回值**
 
@@ -162,7 +170,7 @@
   |参数|类型|说明|
   |-|-|-|
   |contentType|[ContentType](#contentType)|内容类型|
-  |mediaKey|String|文件的媒体秘钥|
+  |mediaKey|String|文件的媒体资源的 key|
 
 - **返回值**
 
@@ -183,6 +191,44 @@
 - **最小支持版本**
 
   0.10.70
+
+- **注意**
+
+  这个方法是耗时操作，建议在非主线程中使用。
+
+---
+
+### getSignedUrlByMediaKey()
+
+用这个方法来根据传入的 `mediaKeys` 、`width`、`height` 来获取对应媒体资源的签名URL。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |mediaKeys|List\<String\>|待获取的媒体资源的 key 列表|
+  |width|int|媒体（图片）的宽，不传则返回原资源|
+  |height|int|媒体（图片）的高，不传则返回原资源|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |List<Pair<String, String>>|mediaKey 以及其对应的签名URL键值对列表|
+
+- **原型**
+
+  ``` java
+  List<Pair<String, String>> getSignedUrlByMediaKey(List<String> mediaKeys, int width, int height);
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.77
 
 - **注意**
 
@@ -224,7 +270,7 @@ interface OnFaceRecognizedListener {}
 
   |参数|类型|说明|
   |-|-|-|
-  |listener|ConversationViewAttachesListener|实现了这个接口的类的实例|
+  |listener|OnFaceRecognizedListener|实现了这个接口的类的实例|
 
 - **原型**
 
@@ -253,6 +299,72 @@ interface OnFaceRecognizedListener {}
 - **最小支持版本**
 
   0.10.70
+
+---
+
+### OnContinuousFaceRecognizedListener
+
+让你的上下文实现这个监听器接口，并重写相关方法以获取识别到的人脸对应的联系人信息。当识别到的人脸已经在 [temi 管理平台](https://center.robotemi.cn/) 中配置过时，会返回所对应的[联系人](#contactModel)的其他信息；而如果未在 [temi 管理平台](https://center.robotemi.cn/) 配置过，则会返回空的 [ContactModel](#contactModel) 对象。
+
+**注意：** 人脸识别结果会频繁下发，请考虑按需过滤部分数据，达到理想的频率。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.face;
+
+interface OnContinuousFaceRecognizedListener {}
+```
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |contactModelList|List\<[ContactModel](#contactModel)\>|识别到的人脸对应的联系人集合|
+
+- **原型**
+
+  ``` java
+  void onContinuousFaceRecognized(List<ContactModel> contactModelList);
+  ```
+
+#### 添加监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnContinuousFaceRecognizedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnContinuousFaceRecognizedListener(OnContinuousFaceRecognizedListener listener);
+  ```
+
+#### 移除监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnContinuousFaceRecognizedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnContinuousFaceRecognizedListener(OnContinuousFaceRecognizedListener listener);
+  ```
+
+- **所需权限**
+
+  人脸识别
+
+- **最小支持版本**
+
+  0.10.77
 
 ---
 
@@ -350,8 +462,9 @@ interface OnSequencePlayStatusChangedListener {}
 |firstName|String|联系人的名|
 |lastName|String|联系人的姓|
 |gender|String|性别|
-|imageKey|String|联系人照片的媒体秘钥，通过[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getInputStreamByMediaKey) 获取对应的文件输入流|
+|imageKey|String|联系人照片的媒体资源的 key，通过[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getInputStreamByMediaKey) 获取对应的文件输入流|
 |description|String|描述信息|
+|userId|String|联系人 ID|
 
 #### 示例
 
@@ -395,3 +508,5 @@ class SequenceModel {}
 |id|String|导览ID|
 |name|String|导览名称|
 |description|String|导览描述|
+|imageKey|String|导览封面图片资源的 key，通过 [getSignedUrlByMediaKey()](#getSignedUrlByMediaKey) 获取图片的签名URL|
+|tags|List\<String\>|导览的标签|

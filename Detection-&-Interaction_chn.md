@@ -20,8 +20,11 @@ temi要开启欢迎模式才能使用这些状态机，请参考如下的集成�
 
 |返回值|方法|说明|
 |-|-|-|
-|void|[setDetectionModeOn(boolean on)](#setDetectionModeOn)|打开用户检测模式|
-|void|[setDetectionModeOn(boolean on, float distance)](#setDetectionModeOnWithDistance)|设置用户检测模式的距离|
+|boolean|[isDetectionModeOn()](#isDetectionModeOn)|检查用户检测模式是否已打开|
+|void|[setDetectionModeOn(boolean on)](#setDetectionModeOn)|打开（关闭）用户检测模式|
+|void|[setDetectionModeOn(boolean on, float distance)](#setDetectionModeOnWithDistance)|打开用户检测模式并设置最大检测距离|
+|boolean|[isTrackUserOn](#isTrackUserOn)|检查原地跟随是否以打开|
+|void|[setTrackUserOn(boolean isOn)](#setTrackUserOn)|打开（关闭）原地跟随|
 
 |接口|说明|
 |-|-|
@@ -49,11 +52,52 @@ temi要开启欢迎模式才能使用这些状态机，请参考如下的集成�
 
 <br>
 
+## 更新
+
+### 0.10.77 更新用户检测模式与原地跟随的关系 <a name="detectionModeAndTrackUser" />
+
+[打开用户检测模式](#setDetectionModeOn)，不会同时打开[原地跟随](#setTrackUserOn)。关闭用户检测模式，原地跟随也将被关闭。开（关）原地跟随的同时也会开（关）用户检测模式。
+
+|操作 \ 结果|用户检测模式|原地跟随|
+|-|-|-|
+|打开用户检测模式|打开|-|
+|关闭用户检测模式|关闭|关闭|
+|打开原地跟随|打开|打开|
+|关闭原地跟随|关闭|关闭|
+
+<br>
+
 ## 方法
+
+### isDetectionModeOn()
+
+查看用户检测模式是否已打开，默认为关闭。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |boolean|true（false）表示用户检测模式已打开（关闭）|
+
+- **原型**
+
+  ``` java
+  boolean isDetectionModeOn();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.70
+
+---
 
 ### setDetectionModeOn()
 
-用这个方法来打开（关闭）用户检测模式，用这个方法来打开用户检测模式的最大检测距离为默认的 **0.8** 米。
+用这个方法来打开（关闭）用户检测模式，用这个方法来打开用户检测模式的最大检测距离为默认的 **0.8** 米。**如果当前出于迎宾模式，这个方法将失效**。
 
 - **参数**
 
@@ -79,7 +123,7 @@ temi要开启欢迎模式才能使用这些状态机，请参考如下的集成�
 
 ### setDetectionModeOn() <a name="setDetectionModeOnWithDistance" />
 
-用这个方法来打开（关闭）用户检测模式，用这个方法来打开用户检测模式可以同时设置其最大的检测距离。
+用这个方法来打开（关闭）用户检测模式，用这个方法来打开用户检测模式可以同时设置其最大的检测距离。**如果当前出于迎宾模式，这个方法将失效**。
 
 - **参数**
 
@@ -92,6 +136,58 @@ temi要开启欢迎模式才能使用这些状态机，请参考如下的集成�
 
   ``` java
   void setDectionModeOn(boolean on, float distance);
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk、设置
+
+- **最小支持版本**
+
+  0.10.70
+
+---
+
+### isTrackUserOn()
+
+查看原地跟随是否已打开，默认为关闭。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |boolean|true（false）表示原地跟随已打开（关闭）|
+
+- **原型**
+
+  ``` java
+  boolean isTrackUserOn();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.70
+
+---
+
+### setTrackUserOn()
+
+用这个方法来打开（关闭）原地跟随。原地跟随指在回到无用户交互状态后，开启用户人体检测，在检测到用户后开启原地跟随，并在顶部显示绿色的欢迎词徽章。也可在 *设置 > 通用设定 > 原地跟随* 进行打开（关闭）。**如果当前出于迎宾模式，这个方法将失效**。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |on|boolean|传入 `true`（`false`）打开（关闭）原地跟随|
+
+- **原型**
+
+  ``` java
+  void setTrackUserOn(boolean on);
   ```
 
 - **所需权限**

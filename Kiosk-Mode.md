@@ -1,6 +1,6 @@
 # Kiosk Mode
 
-Kiosk mode is a configuration for your temi skill that allows you to take control of the screen saver window and instead of the default screen saver being displayed the temi skill will be displayed. This in a sense configures the skill to be home or launcher skill, which will also be displayed on launch.
+Kiosk mode is a configuration for your temi skill that allows you to take control of the screen saver window and instead of the default screen saver being displayed the temi skill will be displayed. This in a sense configures the skill to be home or launcher skill, which will also be displayed on launcher.
 
 <br>
 
@@ -22,6 +22,11 @@ To configure the skill as a kiosk skill you must take the following steps:
 2. In the **application** tag paste the following piece of code:
 
     ``` xml
+    <!-- Ignore this if it has been added -->
+    <meta-data
+        android:name="com.robotemi.sdk.metadata.SKILL"
+        android:value="@string/app_name" />
+
     <meta-data
         android:name="com.robotemi.sdk.metadata.KIOSK"
         android:value="TRUE" />
@@ -82,3 +87,55 @@ Check wheather your skill is the currently selected Kiosk skill.
 - **Support from**
 
   0.10.70
+
+---
+
+### setKioskModeOn()
+
+Use this method to enable or disable kiosk mode. You can also enable or disable kiosk mode in *Settings > Apps > Kiosk*. If the incoming parameter is `true`, it will be the same as the processing logic of [requestToBeKioskApp()](#requestToBeKioskApp) and **dynamically apply** to become the currently selected Kiosk skill.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |on|boolean|true(false) to enable(disable) kiosk mode|
+
+- **Prototype**
+
+  ``` java
+  void setKioskModeOn(boolean on);
+  ```
+
+- **Required permissions**
+
+  Settings
+
+- **Support from**
+
+  0.10.77
+
+---
+
+### isKioskModeOn()
+
+Check if kiosk mode is eanbled.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |boolean|true(false) means kiosk mode is enabled(disabled)|
+
+- **Prototype**
+
+  ``` java
+  boolean isKioskModeOn();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.77

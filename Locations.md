@@ -398,6 +398,7 @@ interface OnGoToLocationStatusChangedListener {}
 |GOING|String|"going"|Calculated the route and is on its' way|
 |COMPLETE|String|"complete"|Arrived at the desired location |
 |ABORT|String|"abort"|Navigation aborted|
+|REPOSING|String|"reposing"|Reposing during the navigation|
 
 #### Abstract methods
 

@@ -2,17 +2,17 @@
 
 User detection and interaction are two state machines which allow us to monitor when temi has detected a person and when a user is interacting with temi.
 
-To make use of these state machines temi has to have the Detection Mode turned on, see integration instructions below. In Detection mode temi will:
+To make use of these state machines temi has to have the Detection Mode turned on, see integration instructions below. In Detection Mode temi will:
 
 - Constantly look for users
 - Distance 0.8 meter in frame of RGB camera
 - If there is more than 1 user - pick the closest one and the most center one
 
-temi will start the Detection mode session if Launcher in a state without user interaction and movement, and your skill can listen for the events from that via this feature and according it to do what you want temi to do.
+temi will start the Detection Mode session if Launcher in a state without user interaction and movement, and your skill can listen for the events from that via this feature and according it to do what you want temi to do.
 
 For more information on the detection and interaction state machines see below the Listeners section.
 
-**Note: There's a [Welcoming Mode app](https://github.com/ROBOTEAM-HOME/temi-welcomingmode-b2b) already developed that would satisfy most B2B needs, and can provide a good reference for anyone who like to develop an app using the detection mode abilities.**
+**Note: There's a [Welcoming Mode app](https://github.com/ROBOTEAM-HOME/temi-welcomingmode-b2b) already developed that would satisfy most B2B needs, and can provide a good reference for anyone who like to develop an app using the Detection Mode abilities.**
 
 <br>
 
@@ -20,24 +20,27 @@ For more information on the detection and interaction state machines see below t
 
 |Return|Method|Description|
 |-|-|-|
-|void|[setDetectionModeOn(boolean on)](#setDetectionModeOn)|Turn on(off) detection mode|
-|void|[setDetectionModeOn(boolean on, float distance)](#setDetectionModeOnWithDistance)|Turn on detection mode with the maximum dection distance|
+|boolean|[isDetectionModeOn()](#isDetectionModeOn)|Check if Detection Mode is on|
+|void|[setDetectionModeOn(boolean on)](#setDetectionModeOn)|Turn on(off) Detection Mode|
+|void|[setDetectionModeOn(boolean on, float distance)](#setDetectionModeOnWithDistance)|Turn on Detection Mode with the maximum dection distance|
+|boolean|[isTrackUserOn](#isTrackUserOn)|Check if Track User is on|
+|void|[setTrackUserOn(boolean isOn)](#setTrackUserOn)|Turn on(off) Track User|
 
 |Interface|Description|
 |-|-|
-|[OnDetectionStateChangedListener](#onDetectionStateChangedListener)|Detection mode state changed listener|
+|[OnDetectionStateChangedListener](#onDetectionStateChangedListener)|Detection Mode state changed listener|
 |[OnUserInteractionChangedListener](#onUserInteractionChangedListener)|User interaction state changed listener|
-|[OnDetectionDataChangedListener](#onDetectionDataChangedListener)|Detection mode data changed listener|
+|[OnDetectionDataChangedListener](#onDetectionDataChangedListener)|Detection Mode data changed listener|
 
 |Model|Description|
 |-|-|
-|[DetectionData](#detectionData)|Detection data in detection mode|
+|[DetectionData](#detectionData)|Detection data in Detection Mode|
 
 <br>
 
 ## Integration
 
-To configure the skill can use Detection mode you must take the following steps:
+To configure the skill can use Detection Mode you must take the following steps:
 
 1. The skill should be a [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode) skill first. Please learn how to configure skill into a [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode) from [here](https://github.com/robotemi/sdk/wiki/Kiosk-Mode).
 
@@ -49,17 +52,58 @@ To configure the skill can use Detection mode you must take the following steps:
 
 <br>
 
+## Update
+
+### 0.10.77 Update the relationship between Detection Mode and Track User <a name="detectionModeAndTrackUser" />
+
+[Turning on Detection Mode](#setDetectionModeOn) will not affect [Track User(welcome mode)](#setTrackUserOn), but turning off Detection Mode will turning off Track User. Turning on(off) Track User will turning on(off) Detection Mode.
+
+|Operation \ Effect|Detection Mode|Track User|
+|-|-|-|
+|Turning on Detection Mode|ON|-|
+|Turning off Detection Mode|OFF|OFF|
+|Turning on Track User|ON|ON|
+|Turning off Track User|OFF|OFF|
+
+<br>
+
 ## Methods
+
+### isDetectionModeOn()
+
+Check if Detection Mode is on. Off is as the default.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |boolean|ture(false) means Detection Mode is on(off)|
+
+- **Prototype**
+
+  ``` java
+  boolean isDetectionModeOn();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.70
+
+---
 
 ### setDetectionModeOn()
 
-Use this method to turn on (off) the detection mode. If use this method to turn on the detection mode, the maximum detection distance would be the default( **0.8** meters).
+Use this method to turn on (off) the Detection Mode. If use this method to turn on the Detection Mode, the maximum detection distance would be the default( **0.8** meters). **This method will not work if in Greet Mode**.
 
 - **Parameters**
 
   |Parameter|Type|Description|
   |-|-|-|
-  |on|boolean|`true`(`false`) to turn on(off) the detection mode|
+  |on|boolean|`true`(`false`) to turn on(off) the Detection Mode|
 
 - **Prototype**
 
@@ -79,19 +123,71 @@ Use this method to turn on (off) the detection mode. If use this method to turn 
 
 ### setDetectionModeOn() <a name="setDetectionModeOnWithDistance" />
 
-Use this method to turn on(off) the detection mode. If you use this method to turn on the detection mode, you can set its maximum detection distance at the same time.
+Use this method to turn on(off) the Detection Mode. If you use this method to turn on the Detection Mode, you can set its maximum detection distance at the same time. **This method will not work if in Greet Mode**.
 
 - **Parameters**
 
   |Parameter|Type|Description|
   |-|-|-|
-  |on|boolean|`true`(`false`) to turn on(off) the detection mode|
-  |distance|float|The maximum distance that the detection mode can detect (only works when `on` is `true`). **0.5 - 2.0** are valid.|
+  |on|boolean|`true`(`false`) to turn on(off) the Detection Mode|
+  |distance|float|The maximum distance that the Detection Mode can detect (only works when `on` is `true`). **0.5 - 2.0** are valid.|
 
 - **Prototype**
 
   ``` java
   void setDectionModeOn(boolean on, float distance);
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Settings
+
+- **Support from**
+
+  0.10.70
+
+---
+
+### isTrackUserOn()
+
+Check if Track User is on. Off is as the default.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |boolean|ture(false) means Track User is on(off)|
+
+- **Prototype**
+
+  ``` java
+  boolean isTrackUserOn();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.70
+
+---
+
+### setTrackUserOn()
+
+Use this method to turn on (off) the Track User. Track User means that after transiting to the state that without user interaction, temi will start constraint following the user that detected by Detection Mode and the green badge shows "Hello" will appear at the top bar. **This method will not work if in Greet Mode**.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |on|boolean|`true`(`false`) to turn on(off) the Track User|
+
+- **Prototype**
+
+  ``` java
+  void setTrackUserOn(boolean on);
   ```
 
 - **Required permissions**
@@ -132,7 +228,7 @@ interface OnDetectionStateChangedListener {}
 
   |Parameter|Type|Description|
   |-|-|-|
-  |state|int|Detection mode state, possible states are [`DETECTED`](#detected), [`LOST`](#lost), [`IDLE`](#idle)|
+  |state|int|Detection Mode state, possible states are [`DETECTED`](#detected), [`LOST`](#lost), [`IDLE`](#idle)|
 
 - **Prototype**
 
@@ -240,7 +336,7 @@ interface OnUserInteractionChangedListener {}
 
 ### OnDetectionDataChangedListener
 
-After the detection mode is turned on, data related to detection mode can be received in its subclass.
+After the Detection Mode is turned on, data related to Detection Mode can be received in its subclass.
 
 #### Prototype
 
@@ -304,7 +400,7 @@ Below are the list of models used in the utils methods.
 
 ### DetectionData
 
-Used for holding the data related detection mode.
+Used for holding the data related Detection Mode.
 
 #### Prototype
 

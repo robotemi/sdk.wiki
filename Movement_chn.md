@@ -17,6 +17,8 @@
 |接口|说明|
 |-|-|
 |[OnRobotLiftedListener](#onRobotLiftedListener)|机器人被抬起监听器|
+|[OnMovementVelocityChangedListener](#onMovementVelocityChangedListener)|机器人移动速度变化监听器|
+|[OnMovementStatusChangedListener](#onMovementStatusChangedListener)|机器人移动状态变化监听器（skidJoy，turnBy）|
 
 <br>
 
@@ -229,3 +231,138 @@ interface OnRobotLiftedListener {}
 - **最小支持版本**
 
   0.10.70
+
+---
+
+### OnMovementVelocityChangedListener
+
+在你的上下文中实现这个监听器接口，并重写接口中的方法以监听机器人移动的速度变化。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnMovementVelocityChangedListener {}
+```
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |velocity|float|移动速度，单位为米/秒|
+
+- **原型**
+
+  ``` java
+  void onMovementVelocityChanged(float velocity);
+  ```
+
+#### 添加监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnMovementVelocityChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnMovementVelocityChangedListener(OnMovementVelocityChangedListener listener);
+  ```
+
+#### 移除监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnMovementVelocityChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnMovementVelocityChangedListener(OnMovementVelocityChangedListener listener);
+  ```
+
+- **最小支持版本**
+
+  0.10.77
+
+---
+
+### OnMovementStatusChangedListener
+
+在你的上下文中实现这个监听器接口，并重写接口中的方法以监听机器人移动的状态变化。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnMovementStatusChangedListener {}
+```
+
+#### 静态常量
+
+|常量|类型|值|说明|
+|-|-|-|-|
+|TYPE_SKID_JOY|String|"skidJoy"|移动类型 - skidJoy|
+|TYPE_TURN_BY|String|"turnBy"|移动类型 - turnBy|
+|STATUS_START|String|"start"|移动开始|
+|STATUS_GOING|String|"going"|移动进行中|
+|STATUS_OBSTACLE_DETECTED|String|"obstacle detected"|检测到障碍物|
+|STATUS_NODE_INACTIVE|String|"node inactive"|节点无效|
+|STATUS_CALCULATING|String|"calculating"|移动规划计算中|
+|STATUS_COMPLETE|String|"complete"|移动结束|
+|STATUS_ABORT|String|"abort"|移动中断|
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |type|String|移动类型，目前有 ”skidJoy“ 和 ”turnBy“|
+  |status|String|移动状态|
+
+- **原型**
+
+  ``` java
+  void onMovementStatusChanged(String type, String status);
+  ```
+
+#### 添加监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnMovementStatusChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnMovementStatusChangedListener(OnMovementStatusChangedListener listener);
+  ```
+
+#### 移除监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnMovementStatusChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnMovementStatusChangedListener(OnMovementStatusChangedListener listener);
+  ```
+
+- **最小支持版本**
+
+  0.10.77

@@ -15,6 +15,8 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 |void|[askQuestion(String question)](#askQuestion)|让 temi 主动说话，并等待用户回答|
 |void|[finishConversation()](#finishConversation)|结束一个对话|
 |void|[startDefaultNlu(String text)](#startDefaultNlu)|触发系统默认的自然语言理解（NLU）|
+|void|[setTtsService(IttsService ttsService)](#setTtsService)|设置 TTS 服务|
+|void|[publishTtsStatus(TtsRequest ttsRequest)](#publishTtsStatus)||
 
 |接口|说明|
 |-|-|
@@ -25,6 +27,7 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 |[OnConversationStatusChangedListener](#onConversationStatusChangedListener)|对话层状态、文本内容变化监听器|
 |[OnTtsVisualizerWaveFormDataChangedListener](#onTtsVisualizerWaveFormDataChangedListener)|TTS 音频可视化 wave form 数据变化监听器|
 |[OnTtsVisualizerFftDataChangedListener](#onTtsVisualizerFftDataChangedListener)|TTS 音频可视化 fft 数据变化监听器|
+|[ITtsService](#ITtsService)|自定义 TTS 服务规范接口|
 
 |模型|说明|
 |-|-|
@@ -203,6 +206,58 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 - **注意**
 
   这个接口每 5 秒内只能被调用一次。
+
+---
+
+### setTtsService()
+
+用这个方法配置你自己的 TTS 服务，正确配置之后，temi 的 TTS 功能需求将依赖于这个 TTS 服务，这里不包括腾讯云小微的自有技能（天气、百科等），除此之外都将使用这个自定义的 TTS服务。如果有需要（比如播报自有 TTS 服务无法播报的语言）使用回 temi 原有 TTS 服务，则可通过调用 [speak()](#speak) 方法来实现。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |ttsService|[ITtsService](#ITtsService)|实现了 [ITtsService](#ITtsService) 的子类实例，如果传入的为 `null`，将解绑 TTS 服务|
+
+- **原型**
+
+  ``` java
+  void setTtsService(ITtsService ttsService);
+  ```
+
+- **所需权限**
+
+  声明覆盖原 TTS
+
+- **最小支持版本**
+
+  0.10.77
+
+---
+
+### publishTtsStatus()
+
+用这个方法来发布自定义 TTS 服务的 TTS 播报状态，将状态通知给 temi。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |ttsReqeust|[TtsRequest](#ttsReqeust)|当前正在处理的 [TtsRequest](#ttsReqeust) 对象（需包含状态）|
+
+- **原型**
+
+  ``` java
+  void setTtsService(TtsRequest ttsReqeust);
+  ```
+
+- **所需权限**
+
+  声明覆盖原 TTS
+
+- **最小支持版本**
+
+  0.10.77
 
 <br>
 
@@ -641,6 +696,72 @@ interface OnTtsVisualizerFftDataChangedListener {}
 
   0.10.72
 
+---
+
+### ITtsService
+
+实现这个接口并重写抽象方法，并将子类的实例通过 [setTtsService()](#setTtsService) 绑定 TTS 服务。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.voice;
+
+interface ITtsService {}
+```
+
+#### 抽象方法
+
+##### speak()
+
+temi 将间接调用这个方法来播报 TTS。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |ttsRequest|[TtsRequest](#ttsRequest)|待处理的 [TtsRequest](#ttsRequest) 对象|
+
+- **原型**
+
+  ``` java
+  void speak(TtsRequest ttsRequest);
+  ```
+
+##### cancel()
+
+temi 将间接调用这个方法来取消（中止）当前 TTS。
+
+- **原型**
+
+  ``` java
+  void cancel();
+  ```
+
+##### pause()
+
+temi 将间接调用这个方法来暂停当前 TTS。
+
+- **原型**
+
+  ``` java
+  void pause();
+  ```
+
+##### resume()
+
+temi 将间接调用这个方法来继续播报当前 TTS。
+
+- **原型**
+
+  ``` java
+  void resume();
+  ```
+
+- **最小支持版本**
+
+  0.10.77
+
 <br>
 
 ## 模型
@@ -683,6 +804,61 @@ class TtsRequest {}
     }
     ```
 
+- **Language** <a name="ttsLanguage" />
+
+  - **目前可用语言** <a name="currentTtsLanguage" />
+  
+    |语言|说明|
+    |-|-|
+    |SYSTEM(0)|跟随系统|
+    |EN_US(1)|英语（美）|
+    |ZH_CN(2)|普通话|
+    |ZH_HK(3)|广东话|
+    |ZH_TW(4)|繁体中文（台湾）|
+    |TH_TH(5)|泰语|
+    |HE_IL(6)|希伯来语|
+    |KO_KR(7)|韩语|
+    |JA_JP(8)|日语|
+    |ID_ID(10)|印度尼西亚语|
+    |DE_DE(11)|德语|
+    |FR_FR(12)|法语（法）|
+    |FR_CA(13)|法语（加拿大）|
+    |PT_BR(14)|葡萄牙语（巴西）|
+    |AR_EG(15)|阿拉伯语|
+    |RU_RU(18)|俄语|
+    |IT_IT(19)|意大利语|
+    |PL_PL(20)|波兰语|
+    |ES_ES(21)|西班牙语|
+
+  - **原型**
+
+    ``` java
+    enum Language {
+        SYSTEM(0),
+        EN_US(1),
+        ZH_CN(2),
+        ZH_HK(3),
+        ZH_TW(4),
+        TH_TH(5),
+        HE_IL(6),
+        KO_KR(7),
+        JA_JP(8),
+        IN_ID(9),
+        ID_ID(10),
+        DE_DE(11),
+        FR_FR(12),
+        FR_CA(13),
+        PT_BR(14),
+        AR_EG(15),
+        AR_AE(16),
+        AR_XA(17),
+        RU_RU(18),
+        IT_IT(19),
+        PL_PL(20),
+        ES_ES(21);
+    }
+    ```
+
 #### 属性
 
 |属性|类型|说明|
@@ -692,6 +868,7 @@ class TtsRequest {}
 |packageName|String|技能的包名，以便temi知道是哪个应用发出的请求|
 |status|[Status](#ttsRequestStatus)|TTS 请求的状态|
 |isShowOnConversationLayer|boolean|temi 播报 TTS 时是否显示对话视图|
+|language|int|语言|
 
 #### 静态方法
 
@@ -703,6 +880,7 @@ class TtsRequest {}
   |-|-|-|
   |speech|String|待播报文本内容|
   |isShowOnConversationLayer|boolean|传入 `true`（`false`）表示在播报 TTS 时显示（不显示）对话视图|
+  |language|[Language](#ttsLanguage)|语言|
 
 - **返回值**
 
@@ -798,3 +976,36 @@ class TtsRequest {}
 #### 最小支持版本
 
   0.10.72
+
+---
+
+### 覆盖文字转语音 <a name="overrideTts" />
+
+#### 实现步骤
+
+- 在 AndroidManifest.xml 清单文件中的 `<application>` 元素下添加如下元数据 `<meta-data>`：
+
+  ``` java
+  <!-- 必须是 Kiosk 技能 -->
+  <meta-data android:name="@string/metadata_kiosk" android:value="true" />
+
+  <meta-data android:name="@string/metadata_override_tts" android:value="true" />
+  ```
+
+- 实现 [ITtsService](#ITtsService) 接口，并重写 `speak()`、`cancel()`、`pause()`、`resume()` 方法。temi 将会调用对应的方法来实现 TTS 播报需求。
+
+- 将上个步骤中实现的 [ITtsService](#ITtsService) 子类通过 [setTtsService()](#setTtsService) 方法进行绑定。
+
+- 【**非常重要**】通过 [publishTtsStatus()](#publishTtsStatus) 方法将 TTS 的状态通知 temi，temi 需要根据这些状态进行响应（UI 展示、导览的步骤推进等）。
+
+- 在 Launcher 的 *设置 > 应用 > 商店模式 > 选中你的技能*。或者通过方法 [`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode_chn#requestToBeKioskApp) 请求成为选中的 Kiosk（商店模式）技能应用。
+
+- 更多细节请参考 [Sample](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.java#L1549-L690)。
+
+#### 所需权限
+
+作为选中的Kiosk
+
+#### 最小支持版本
+
+  0.10.77

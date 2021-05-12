@@ -11,18 +11,25 @@
 - [Set sound mode](https://github.com/robotemi/sdk/wiki/Utils#setSoundMode)
 - [Set(get) hard buttons mode](https://github.com/robotemi/sdk/wiki/Utils#setHardButtonMode)
 - [Get temi's nick name](https://github.com/robotemi/sdk/wiki/Utils#getNickName)
+- [Set(get) system mode(Default, Greet, Privacy)](https://github.com/robotemi/sdk/wiki/Utils#mdoe)
+- [Kiosk mode(enable, disable, get wheather it is enabled)](https://github.com/robotemi/sdk/wiki/kiosk-mode#setKioskModeOn)
+- [AOSP latin keyboard(get supported latin keyboards, enable specific latin keyboards)](https://github.com/robotemi/sdk/wiki/Utils#getSupportedLatinKeyboards)
+- [Cover original temi's voice flow(TTS)](https://github.com/robotemi/sdk/wiki/Speech#overrideTts)
 
 #### Interfaces
 
-- [Velocity changed of movement]()
-- [Status changed listener of movement]()
+- [Velocity changed of movement](https://github.com/robotemi/sdk/wiki/Movement#onMovementVelocityChangedListener)
+- [Status changed listener of movement(skidJoy, turnBy)](https://github.com/robotemi/sdk/wiki/Movement#onMovementStatusChangedListener)
+- [Continuous face recognition listener](https://github.com/robotemi/sdk/wiki/temi-Center#onContinuousFaceRecognizedListener)
 
 #### Changes
 
-- [Add parameter **language** for TTS]()
-- [Add parameter **user ID** for Face recognition result]()
-- [Add parameters **image key** and **description** for Seqeunce]()
-- [Add status **reposing** for Go to location]()
+- [Add parameter **language** for TTS](https://github.com/robotemi/sdk/wiki/Speech#ttsLanguage)
+- [Add parameter **user ID** for Face recognition result](https://github.com/robotemi/sdk/wiki/temi-Center#contactModel)
+- [Add parameters **image key** and **description** for Seqeunce](https://github.com/robotemi/sdk/wiki/temi-Center#sequenceModel)
+- [Add status **reposing** for Go to location](https://github.com/robotemi/sdk/wiki/Locations#OnGoToLocationStatusChangedListener)
+- [Add getting all sequences by tags](https://github.com/robotemi/sdk/wiki/temi-Center#getAllSequences)
+- [Separate **detection mode** from **Track User**](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#detectionModeAndTrackUser)
 
 ---
 

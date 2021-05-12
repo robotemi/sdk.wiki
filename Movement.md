@@ -17,6 +17,8 @@ Movement control or in the case of the SDK manual movement control, is essential
 |Interface|Description|
 |-|-|
 |[OnRobotLiftedListener](#onRobotLiftedListener)|Robot lifted listener|
+|[OnMovementVelocityChangedListener](#onMovementVelocityChangedListener)|Velocity changed of movement listener|
+|[OnMovementStatusChangedListener](#onMovementStatusChangedListener)|Status changed listener of movement(skidJoy, turnBy) listener|
 
 <br>
 
@@ -229,3 +231,138 @@ interface OnRobotLiftedListener {}
 - **Support from**
 
   0.10.70
+
+---
+
+### OnMovementVelocityChangedListener
+
+Set your context to implement this listener and add the override method to listen to the velocity changes of movement.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnMovementVelocityChangedListener {}
+```
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |velocity|float|Velocity of movement, the unit is m/s|
+
+- **Prototype**
+
+  ``` java
+  void onMovementVelocityChanged(float velocity);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnMovementVelocityChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnMovementVelocityChangedListener(OnMovementVelocityChangedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnMovementVelocityChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnMovementVelocityChangedListener(OnMovementVelocityChangedListener listener);
+  ```
+
+- **Support from**
+
+  0.10.77
+
+---
+
+### OnMovementStatusChangedListener
+
+Set your context to implement this listener and add the override method to listen to the status changes of movement.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnMovementStatusChangedListener {}
+```
+
+#### Static constant
+
+|Constant|Type|Value|Description|
+|-|-|-|-|
+|TYPE_SKID_JOY|String|"skidJoy"|Movement type - skidJoy|
+|TYPE_TURN_BY|String|"turnBy"|Movement type - turnBy|
+|STATUS_START|String|"start"|Movement started|
+|STATUS_GOING|String|"going"|Moving|
+|STATUS_OBSTACLE_DETECTED|String|"obstacle detected"|Obstacle detected during the movement|
+|STATUS_NODE_INACTIVE|String|"node inactive"|Node inactive|
+|STATUS_CALCULATING|String|"calculating"|Calculating|
+|STATUS_COMPLETE|String|"complete"|Movement completed|
+|STATUS_ABORT|String|"abort"|Movement abort|
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |type|String|Movement type|
+  |status|String|Movement status|
+
+- **Prototype**
+
+  ``` java
+  void onMovementStatusChanged(String type, String status);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnMovementStatusChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnMovementStatusChangedListener(OnMovementStatusChangedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnMovementStatusChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnMovementStatusChangedListener(OnMovementStatusChangedListener listener);
+  ```
+
+- **Support from**
+
+  0.10.77

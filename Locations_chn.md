@@ -397,6 +397,7 @@ interface OnGoToLocationStatusChangedListener {}
 |GOING|String|"going"|路线规划完成并正在前往目的地点|
 |COMPLETE|String|"complete"|到达目的地点 |
 |ABORT|String|"abort"|导航终止|
+|REPOSING|String|"reposing"|导航过程中的重定位|
 
 #### 抽象方法
 

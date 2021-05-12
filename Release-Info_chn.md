@@ -11,18 +11,25 @@
 - [设置声音模式](https://github.com/robotemi/sdk/wiki/Utils_chn#setSoundMode)
 - [设置（获取）硬件按钮模式](https://github.com/robotemi/sdk/wiki/Utils_chn#setHardButtonMode)
 - [获取机器人名称](https://github.com/robotemi/sdk/wiki/Utils_chn#getNickName)
+- [设置（获取）系统模式（默认、迎宾、隐私模式）](https://github.com/robotemi/sdk/wiki/Utils_chn#setMode)
+- [打开（关闭、获取是否打开）商店模式（Kiosk）](https://github.com/robotemi/sdk/wiki/kiosk-mode_chn#setKioskModeOn)
+- [AOSP 拉丁键盘（获取所支持的语言种类、启用指定语言）](https://github.com/robotemi/sdk/wiki/Utils_chn#getSupportedLatinKeyboards)
+- [覆盖 temi 原有语音流（TTS）](https://github.com/robotemi/sdk/wiki/Speech_chn#overrideTts)
 
 #### 接口
 
-- [机器人移动速度变化监听器]()
-- [机器人移动状态变化监听器]()
+- [机器人移动速度变化监听器](https://github.com/robotemi/sdk/wiki/Movement_chn#onMovementVelocityChangedListener)
+- [机器人移动状态变化监听器（skidJoy，turnBy）](https://github.com/robotemi/sdk/wiki/Movement_chn#onMovementStatusChangedListener)
+- [连续人脸识别监听器](https://github.com/robotemi/sdk/wiki/temi-Center_chn#onContinuousFaceRecognizedListener)
 
 #### 变更
 
-- [TTS 播报新增 **语言** 参数]()
-- [人脸识别结果新增 **用户ID** 参数]()
-- [导览（Sequence）新增 **图片 imageKey**、**描述** 参数]()
-- [导航新增 **重定位中** 状态]()
+- [TTS 播报新增 **语言** 参数](https://github.com/robotemi/sdk/wiki/Speech_chn#ttsLanguage)
+- [人脸识别结果新增 **用户ID** 参数](https://github.com/robotemi/sdk/wiki/temi-Center_chn#contactModel)
+- [导览（Sequence）新增 **图片 imageKey**、**描述** 参数、**标签**](https://github.com/robotemi/sdk/wiki/temi-Center_chn#sequenceModel)
+- [导航新增 **重定位中** 状态](https://github.com/robotemi/sdk/wiki/Locations_chn#OnGoToLocationStatusChangedListener)
+- [新增根据标签获取所有导览集合](https://github.com/robotemi/sdk/wiki/temi-Center_chn#getAllSequences)
+- [将**用户检测模式**与 **原地跟随（原欢迎模式）** 分离](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn#detectionModeAndTrackUser)
 
 ---
 

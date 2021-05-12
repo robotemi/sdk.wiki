@@ -10,6 +10,8 @@ Kiosk mode是给你的temi技能的一种配置，它允许你设置你的屏保
 |-|-|-|
 |void|[requestToBeKioskApp()](#requestToBeKioskApp)|请求成为当前被选中的商店模式技能|
 |boolean|[isSelectedKioskApp()](#isSelectedKioskApp)|检查技能是否为当前被选中的商店模式技能|
+|void|[setKioskModeOn(boolean on)](#setKioskModeOn)|开启（关闭）商店模式|
+|boolean|[isKioskModeOn](#isKioskModeOn)|检查商店模式是否开启|
 
 <br>
 
@@ -22,6 +24,11 @@ Kiosk mode是给你的temi技能的一种配置，它允许你设置你的屏保
 2. 在 **application** 标签下粘贴以下代码：
 
     ``` xml
+    <!-- 如果已添加，请忽略 -->
+    <meta-data
+        android:name="com.robotemi.sdk.metadata.SKILL"
+        android:value="@string/app_name" />
+
     <meta-data
         android:name="com.robotemi.sdk.metadata.KIOSK"
         android:value="true" />
@@ -31,7 +38,7 @@ Kiosk mode是给你的temi技能的一种配置，它允许你设置你的屏保
 
 4. 尽管现在你可看到这个技能跑起来了，但仍不能将它设置为Kisok技能，这时候前往到设置菜单。因为你的temi已经有一个Kiosk技能了，所以这时你应该可以在设置中看到一个名为“商店模式”的新选项。在这个技能被Launcher设置成默认技能之前，“商店模式”会一直保持关闭状态。
 
-5. 单击商店模式选项并打开商店模式界面，然后在界面的右上角打开商店模式。
+5. 在 *设置 > 应用 > 商店模式* 打开商店模式界面，然后在界面的右上角打开商店模式。
 
 6. 从Kiosk mode配置可用的技能列表中选择你的技能。如果列表中只有一个可用技能，那么在商店模式打开时会自动为你选中它。
 
@@ -82,3 +89,55 @@ Kiosk mode是给你的temi技能的一种配置，它允许你设置你的屏保
 - **最小支持版本**
 
   0.10.70
+
+---
+
+### setKioskModeOn()
+
+开启（关闭）商店模式。也可以从 *设置 > 应用 > 商店模式* 中开启或关闭商店模式。如果传入的参数为 `true` ，则会和 [requestToBeKioskApp()](#requestToBeKioskApp) 方法的处理逻辑一样，动态申请成为选中的商店模式技能。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |on|boolean|传入true（false）打开（关闭）商店模式|
+
+- **原型**
+
+  ``` java
+  void setKioskModeOn(boolean on);
+  ```
+
+- **所需权限**
+
+  设置
+
+- **最小支持版本**
+
+  0.10.77
+
+---
+
+### isKioskModeOn()
+
+检查商店模式是否开启。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |boolean|true（false）表示商店模式已开启（关闭）|
+
+- **原型**
+
+  ``` java
+  boolean isKioskModeOn();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.77

@@ -39,6 +39,8 @@
 |void|[setHardButtonMode(HardButton type, HardButton.Mode mode)](#setHardButtonMode)|Set mode for the specific hard button|
 |[HardButton.Mode](#hardButtonMode)|[getHardButtonMode(HardButton type)](#getHardButtonMode)|Get the mode of the specific hard button|
 |String|[getNickName()](#getNickName)|Get temi's nick name|
+|void|[setMode(Mode mode)](#setMode)|Set system mode|
+|[Mode](#mode)|[getMode()](#getMode)|Get system mode|
 
 |Interface|Description|
 |-|-|
@@ -52,8 +54,11 @@
 |[SafetyLevel](#safetyLevel)|Obstacles avoidance sensitivity level|
 |[SpeedLevel](#speedLevel)|Go to speed level|
 |[Page](#page)|System internal page|
+|[SoundMode](#soundMode)|Sound mode|
+|[HardButton.Mode](#hardButtonMode)|Hard button mode|
+|[Mode](#mode)|System mode|
 
-<br>  
+<br>
 
 ## Methods
 
@@ -562,7 +567,7 @@ Enable(disable) auto return. With Auto Return ON, temi will return to one of you
 
 ### isAutoReturnOn()
 
-Check wheather auto return is on. On is as the default.
+Check wheather auto return is on. Off is as the default.
 
 - **Return**
 
@@ -921,6 +926,108 @@ Use this method to get the nick name of temi.
 - **Required permissions**
 
   None.
+
+- **Support from**
+
+  0.10.77
+
+---
+
+### setMode()
+
+Use this method to set temi's system mode(Default, Greet, Privacy). You can also set the mode manually in *Settings > Modes*.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |mode|[Mode](#mode)|System mode|
+
+- **Prototype**
+
+  ``` java
+  void setMode(Mode mode);
+  ```
+
+- **Required permissions**
+
+  Selected kiosk, Settings
+
+- **Support from**
+
+  0.10.77
+
+### getMode()
+
+Use this method to get the current system mode of temi.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |[Mode](#mode)|Current system mode of temi|
+
+- **Prototype**
+
+  ``` java
+  Mode getMode();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.77
+
+---
+
+### getSupportedLatinKeyboards()
+
+Use this method to get all supported Latin keyboards and their enabled status.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |Map\<String, Boolean\>|Specific language and corresponding enabled status|
+
+- **Prototype**
+
+  ``` java
+  Map<String, Boolean> getSupportedLatinKeyboards();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.77
+
+---
+
+### enabledLatinKeyboards()
+
+Use this method to enable the required Latin keyboard.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |keyboards|List\<String\>|The list of required Latin keyboards and its first element will be the current selected keyboard. **Get all supported Latin keyboards by method [getSupportedLatinKeyboards()](#getSupportedLatinKeyboards)**.|
+
+- **Prototype**
+
+  ``` java
+  void enabledLatinKeyboards(List<String> keyboards);
+  ```
+
+- **Required permissions**
+
+  Settings
 
 - **Support from**
 
@@ -1338,5 +1445,23 @@ package com.robotemi.sdk.constants;
 enum SoundMode {
     NORMAL,  // Default mode(for media playing).
     VIDEO_CALL;  // For video call scenarios.
+}
+```
+
+---
+
+### Mode
+
+System mode, including Default, Greet and Privacy mode.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.constants;
+
+enum Mode {
+   DEFAULT,
+   GREET,
+   PRIVACY;
 }
 ```

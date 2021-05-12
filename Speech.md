@@ -204,6 +204,58 @@ Use this method to trigger the system's default natural language understanding (
 
   This interface can only be called once every 5 seconds.
 
+---
+
+### setTtsService()
+
+Use this method to configure your own TTS service. After the correct configuration, temi's TTS function requirements will depend on this TTS service. If you want to use temi's original TTS service, call method [speak()](#speak) to do that.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |ttsService|[ITtsService](#ITtsService)|The instance of class that implemented [ITtsService](#ITtsService). If the passed paramenter is `null`, the TTS service will be unbound.|
+
+- **Prototype**
+
+  ``` java
+  void setTtsService(ITtsService ttsService);
+  ```
+
+- **Required permissions**
+
+  Declared to override original TTS
+
+- **Support from**
+
+  0.10.77
+
+---
+
+### publishTtsStatus()
+
+Use this method to publish the TTS status from your TTS service to temi.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |ttsReqeust|[TtsRequest](#ttsReqeust)|Current instance of [TtsRequest](#ttsReqeust) (need to include status))|
+
+- **Prototype**
+
+  ``` java
+  void setTtsService(TtsRequest ttsReqeust);
+  ```
+
+- **Required permissions**
+
+  Declared to override original TTS
+
+- **Support from**
+
+  0.10.77
+
 <br>
 
 ## Interfaces
@@ -641,6 +693,72 @@ interface OnTtsVisualizerFftDataChangedListener {}
 
   0.10.72
 
+---
+
+### ITtsService
+
+Implement this interface and override the abstract methods, and use method [setTtsService()](#setTtsService) to bind the TTS service.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.voice;
+
+interface ITtsService {}
+```
+
+#### Abstract methods
+
+##### speak() <a name="ITtsService.speak" />
+
+temi will call this method indirectly to play TTS.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |ttsRequest|[TtsRequest](#ttsRequest)|Pending [TtsRequest](#ttsRequest) instance|
+
+- **Prototype**
+
+  ``` java
+  void speak(TtsRequest ttsRequest);
+  ```
+
+##### cancel()  <a name="ITtsService.cancel" />
+
+temi will call this method indirectly to cancel(stop) current TTS.
+
+- **Prototype**
+
+  ``` java
+  void cancel();
+  ```
+
+##### pause()  <a name="ITtsService.pause" />
+
+temi will call this method indirectly to pause current TTS.
+
+- **Prototype**
+
+  ``` java
+  void pause();
+  ```
+
+##### resume()  <a name="ITtsService.resume" />
+
+temi will call this method indirectly to resume current TTS.
+
+- **Prototype**
+
+  ``` java
+  void resume();
+  ```
+
+- **Support from**
+
+  0.10.77
+
 <br>
 
 ## Models
@@ -679,7 +797,62 @@ class TtsRequest {}
         STARTED,
         COMPLETED,
         ERROR,
-        NOT_ALLOWED
+        NOT_ALLOWED;
+    }
+    ```
+
+- **Language** <a name="ttsLanguage" />
+
+  - **Current supported language** <a name="currentTtsLanguage" />
+  
+    |Language|Description|
+    |-|-|
+    |SYSTEM(0)|Follow system|
+    |EN_US(1)|English (United States)|
+    |ZH_CN(2)|Chinese (Mandarin, Simplified)|
+    |ZH_HK(3)|Chinese (Cantonese, Traditional)|
+    |ZH_TW(4)|Chinese (Taiwanese Mandarin)|
+    |TH_TH(5)|Thai (Thailand)|
+    |HE_IL(6)|Hebrew (Israel)|
+    |KO_KR(7)|Korean (Korea)|
+    |JA_JP(8)|Japanese (Japan)|
+    |ID_ID(10)|Indonesian (Indonesia)|
+    |DE_DE(11)|German (Germany)|
+    |FR_FR(12)|French (France)|
+    |FR_CA(13)|French (Canada)|
+    |PT_BR(14)|Portuguese (Brazil)|
+    |AR_EG(15)|Arabic (Egypt)|
+    |RU_RU(18)|Russian (Russia)|
+    |IT_IT(19)|Italian (Italy)|
+    |PL_PL(20)|Polish (Poland)|
+    |ES_ES(21)|Spanish (Spain)|
+
+  - **Prototype**
+
+    ``` java
+    enum Language {
+        SYSTEM(0),
+        EN_US(1),
+        ZH_CN(2),
+        ZH_HK(3),
+        ZH_TW(4),
+        TH_TH(5),
+        HE_IL(6),
+        KO_KR(7),
+        JA_JP(8),
+        IN_ID(9),
+        ID_ID(10),
+        DE_DE(11),
+        FR_FR(12),
+        FR_CA(13),
+        PT_BR(14),
+        AR_EG(15),
+        AR_AE(16),
+        AR_XA(17),
+        RU_RU(18),
+        IT_IT(19),
+        PL_PL(20),
+        ES_ES(21);
     }
     ```
 
@@ -692,6 +865,7 @@ class TtsRequest {}
 |packageName|String|Skill package name so that temi knows who made the request|
 |status|[Status](#ttsRequestStatus)|Status of the request|
 |isShowOnConversationLayer|boolean|Should the conversation line be shown when temi speaks the text.</br> **Note:** Only relevant for 'Hey temi' assistant skills|
+|language|int|Language|
 
 #### Static methods
 
@@ -703,6 +877,7 @@ Create a TtsRequest object and pass it to [speak(TtsRequest ttsRequest)](#speak)
   |-|-|-|
   |speech|String|The text to be spoken|
   |isShowOnConversationLayer|boolean|`true` means the conversation view will appear when TTS is playing, `false` otherwise|
+  |language|[Language](#ttsLanguage)|Language|
 
 - **Return**
 
@@ -798,3 +973,36 @@ Selected Kiosk
 #### Support from
 
   0.10.72
+
+---
+
+### Override the TTS <a name="overrideTts" />
+
+#### Steps
+
+- Add the following `<meta-data>`s under the `<application>` element to AndroidManifest.xml file:
+
+  ``` java
+  <!-- Kiosk mode is required -->
+  <meta-data android:name="@string/metadata_kiosk" android:value="true" />
+
+  <meta-data android:name="@string/metadata_override_tts" android:value="true" />
+  ```
+
+- Implement interface [ITtsService](#ITtsService) and override methods `speak()`, `cancel()`, `pause()`, `resume()` . temi will call the corresponding method to achieve TTS requirements.
+
+- Use method [setTtsService()](#setTtsService) to bind the instance of the class that implemented [ITtsService](#ITtsService) in the previous step.
+
+- **[Very important]** Use method [publishTtsStatus()](#publishTtsStatus) to publish the TTS status to temi, temi needs these status to respond things(UI, Sequence steps).
+
+- Operate in Launcher *Settings > App > Kiosk > Select your skill*. Or request to be the selected Kiosk App by method [`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode#requestToBeKioskApp).
+
+- Refer to [Sample](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.java#L1549-L690) for details.
+
+#### Required permissions
+
+Selected Kiosk
+
+#### Support from
+
+  0.10.77
