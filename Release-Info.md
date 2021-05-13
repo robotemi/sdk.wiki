@@ -11,7 +11,7 @@
 - [Set sound mode](https://github.com/robotemi/sdk/wiki/Utils#setSoundMode)
 - [Set(get) hard buttons mode](https://github.com/robotemi/sdk/wiki/Utils#setHardButtonMode)
 - [Get temi's nick name](https://github.com/robotemi/sdk/wiki/Utils#getNickName)
-- [Set(get) system mode(Default, Greet, Privacy)](https://github.com/robotemi/sdk/wiki/Utils#mdoe)
+- [Set(get) system mode(Default, Greet, Privacy)](https://github.com/robotemi/sdk/wiki/Utils#setMode)
 - [Kiosk mode(enable, disable, get wheather it is enabled)](https://github.com/robotemi/sdk/wiki/kiosk-mode#setKioskModeOn)
 - [AOSP latin keyboard(get supported latin keyboards, enable specific latin keyboards)](https://github.com/robotemi/sdk/wiki/Utils#getSupportedLatinKeyboards)
 - [Cover original temi's voice flow(TTS)](https://github.com/robotemi/sdk/wiki/Speech#overrideTts)
