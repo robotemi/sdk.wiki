@@ -29,7 +29,7 @@
 - [导览（Sequence）新增 **图片 imageKey**、**描述** 参数、**标签**](https://github.com/robotemi/sdk/wiki/temi-Center_chn#sequenceModel)
 - [导航新增 **重定位中** 状态](https://github.com/robotemi/sdk/wiki/Locations_chn#OnGoToLocationStatusChangedListener)
 - [新增根据标签获取所有导览集合](https://github.com/robotemi/sdk/wiki/temi-Center_chn#getAllSequences)
-- [将**用户检测模式**与 **原地跟随（原欢迎模式）** 分离](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn#detectionModeAndTrackUser)
+- [将 **用户检测模式** 与 **原地跟随（原欢迎模式）** 分离](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn#detectionModeAndTrackUser)
 
 ---
 
