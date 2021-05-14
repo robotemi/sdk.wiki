@@ -29,7 +29,7 @@
 - [Add parameters **image key** and **description** for Seqeunce](https://github.com/robotemi/sdk/wiki/temi-Center#sequenceModel)
 - [Add status **reposing** for Go to location](https://github.com/robotemi/sdk/wiki/Locations#OnGoToLocationStatusChangedListener)
 - [Add getting all sequences by tags](https://github.com/robotemi/sdk/wiki/temi-Center#getAllSequences)
-- [Separate **detection mode** from **Track User**](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#detectionModeAndTrackUser)
+- [Separate **Detection Mode** from **Track User**](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#detectionModeAndTrackUser)
 
 ---
 
