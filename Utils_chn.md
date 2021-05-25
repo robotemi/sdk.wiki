@@ -9,7 +9,7 @@
 |void|[showTopBar()](#showTopBar)|显示顶部栏 |
 |void|[hideTopBar()](#hideTopBar)|隐藏顶部栏 |
 |void|[showAppList()](#showAppList)|跳转至 temi 应用列表|
-|boolean|[isHardButtonsDiabled()](#isHardButtonsDiabled)|获取硬件按钮是否被禁用 |
+|boolean|[isHardButtonsDiabled()](#isHardButtonsDisabled)|获取硬件按钮是否被禁用 |
 |void|[setHardButtonsDisabled(boolean disable)](#setHardButtonsDisabled)|禁用（启用）硬件按钮|
 |boolean|[getPrivacyMode()](#getPrivacyMode)|查看隐私模式是否开启|
 |void|[setPrivacyMode(boolean on)](#setPrivacyMode)|开启（关闭）隐私模式|
