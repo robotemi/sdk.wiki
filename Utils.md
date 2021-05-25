@@ -9,7 +9,7 @@
 |void|[showTopBar()](#showTopBar)|Show Top Bar|
 |void|[hideTopBar()](#hideTopBar)|Hide Top Bar|
 |void|[showAppList()](#showAppList)|Show App List|
-|boolean|[isHardButtonsDiabled()](#isHardButtonsDiabled)|Is Hard Buttons disabled |
+|boolean|[isHardButtonsDiabled()](#isHardButtonsDisabled)|Is Hard Buttons disabled |
 |void|[setHardButtonsDisabled(boolean disable)](#setHardButtonsDisabled)|Disable/Enable Hard Buttons|
 |boolean|[getPrivacyMode()](#getPrivacyMode)|Is Privacy Mode on|
 |void|[setPrivacyMode(boolean on)](#setPrivacyMode)|Turn on/off Privacy Mode|
