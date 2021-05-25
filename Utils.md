@@ -824,7 +824,7 @@ Check whether the protection by password is on.
 - **Return**
 
   |Type|Description|
-  |-|-|-|
+  |-|-|
   |boolean|ture(false) means protection by password is enabled(disabled)|
 
 - **Prototype**
