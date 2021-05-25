@@ -248,7 +248,7 @@ Use this method to get whether the hardware button is currently disabled.
 
 - **Support from**
 
-  0.10.53
+  0.10.6
 
 ---
 
@@ -274,7 +274,7 @@ Use this method to disable or enable hard buttons.
 
 - **Support from**
 
-  0.10.53
+  0.10.6
 
 ---
 
