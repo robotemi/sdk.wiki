@@ -30,7 +30,7 @@
 - [导航新增 **重定位中** 状态](https://github.com/robotemi/sdk/wiki/Locations_chn#OnGoToLocationStatusChangedListener)
 - [新增根据标签获取所有导览集合](https://github.com/robotemi/sdk/wiki/temi-Center_chn#getAllSequences)
 - [将 **用户检测模式** 与 **原地跟随（原欢迎模式）** 分离](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction_chn#detectionModeAndTrackUser)
-- [turnBy、tiltBy、tiltAngle新增速度系数参数](https://github.com/robotemi/sdk/wiki/Movement_chn#turnBy)
+- [turnBy、tiltBy、tiltAngle新增 **速度系数** 参数](https://github.com/robotemi/sdk/wiki/Movement_chn#turnBy)
 
 ---
 
