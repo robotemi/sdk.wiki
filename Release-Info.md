@@ -1,7 +1,7 @@
 ## Version 0.10.77
 
 - Released on **May 1, 2021**.
-- Required minimum version of Launcher is **TBD**.
+- Required minimum version of Launcher is **14654**.
 
 ### What's new
 
@@ -30,6 +30,7 @@
 - [Add status **reposing** for Go to location](https://github.com/robotemi/sdk/wiki/Locations#OnGoToLocationStatusChangedListener)
 - [Add getting all sequences by tags](https://github.com/robotemi/sdk/wiki/temi-Center#getAllSequences)
 - [Separate **Detection Mode** from **Track User**](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction#detectionModeAndTrackUser)
+- [Add speed coefficient for turnBy, tiltBy, tiltAngle](https://github.com/robotemi/sdk/wiki/Movement#turnBy)
 
 ---
 

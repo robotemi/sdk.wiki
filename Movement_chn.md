@@ -9,9 +9,9 @@
 |返回值|方法|说明|
 |-|-|-|
 |void|[skidJoy(float x, float y)](#skidJoy)|手动操纵temi移动|
-|void|[turnBy(int degrees)](#turnBy)|让temi按指定的角度转身|
-|void|[tiltAngle(int degrees)](#tiltAngle)|让temi的头部倾斜到指定的角度|
-|void|[tiltBy(int degrees)](#tiltBy)|让temi的头部在现在的基础上再倾斜指定的角度|
+|void|[turnBy(int degrees, float speed)](#turnBy)|让temi按指定的角度转身|
+|void|[tiltAngle(int degrees, float speed)](#tiltAngle)|让temi的头部倾斜到指定的角度|
+|void|[tiltBy(int degrees, float speed)](#tiltBy)|让temi的头部在现在的基础上再倾斜指定的角度|
 |void|[stopMovement()](#stopMovement)|停止移动|
 
 |接口|说明|
@@ -74,11 +74,12 @@
   |参数|类型|说明|
   |-|-|-|
   |degrees|int|你要temi转身的角度。向 左 转用正（+）角度值, 向 右 转用负（-）角度值。|
+  |speed|float|【可选参数】最大转动速度的系数，取值范围为 0 ~ 1。从 0.10.77 开始支持。|
 
 - **原型**
 
   ``` java
-  void turnBy(int degrees);
+  void turnBy(int degrees, float speed);
   ```
 
 - **所需权限**
@@ -100,11 +101,12 @@
   |参数|类型|说明|
   |-|-|-|
   |degrees|int|你要temi的头部倾斜的角度，取值范围为 -25 ~ 55|
+  |speed|float|【可选参数】最大转动速度的系数，取值范围为 0 ~ 1。从 0.10.77 开始支持。|
 
 - **原型**
 
   ``` java
-  void tiltAngle(int degrees);
+  void tiltAngle(int degrees, float speed);
   ```
 
 - **所需权限**
@@ -131,11 +133,12 @@
   |参数|类型|说明|
   |-|-|-|
   |degrees|int|你要temi继续倾斜的角度值|
+  |speed|float|【可选参数】最大转动速度的系数，取值范围为 0 ~ 1。从 0.10.77 开始支持。|
 
 - **原型**
 
   ``` java
-  void tiltBy(int degrees);
+  void tiltBy(int degrees, float speed);
   ```
 
 - **所需权限**

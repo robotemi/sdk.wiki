@@ -9,9 +9,9 @@ Movement control or in the case of the SDK manual movement control, is essential
 |Return|Method|Description|
 |-|-|-|
 |void|[skidJoy(float x, float y)](#skidJoy)|Manually move temi|
-|void|[turnBy(int degrees)](#turnBy)|Turn by by a specific degree|
-|void|[tiltAngle(int degrees)](#tiltAngle)|Tilt temi's head to a specific angle|
-|void|[tiltBy(int degrees)](#tiltBy)|Tilt temi's head to by a specific degree|
+|void|[turnBy(int degrees, float speed)](#turnBy)|Turn by by a specific degree|
+|void|[tiltAngle(int degrees, float speed)](#tiltAngle)|Tilt temi's head to a specific angle|
+|void|[tiltBy(int degrees, float speed)](#tiltBy)|Tilt temi's head to by a specific degree|
 |void|[stopMovement()](#stopMovement)|Stop all movement|
 
 |Interface|Description|
@@ -74,11 +74,12 @@ Use this method to manually turn temi's body by a certain degree.
   |Parameter|Type|Description|
   |-|-|-|
   |degrees|int|The degrees you want to temi's body to turn.|
+  |speed|float|[Optional parameter] The coefficient of the maximum speed, the value range is 0~1. Support from 0.10.77.|
 
 - **Prototype**
 
   ``` java
-  void turnBy(int degrees);
+  void turnBy(int degrees, float speed);
   ```
 
 - **Required permissions**
@@ -100,11 +101,12 @@ Use this method to manually tilt temi's head to a certain degree.
   |Parameter|Type|Description|
   |-|-|-|
   |degrees|int|The degrees you want to temi's head to tilt to.|
+  |speed|float|[Optional parameter] The coefficient of the maximum speed, the value range is 0~1. Support from 0.10.77.|
 
 - **Prototype**
 
   ``` java
-  void tiltAngle(int degrees);
+  void tiltAngle(int degrees, float speed);
   ```
 
 - **Required permissions**
@@ -131,11 +133,12 @@ Use this method to manually tilt temi's head by a certain degree.
   |Parameter|Type|Description|
   |-|-|-|
   |degrees|int|The amount of degrees you want to tilt by|
+  |speed|float|[Optional parameter] The coefficient of the maximum speed, the value range is 0~1. Support from 0.10.77.|
 
 - **Prototype**
 
   ``` java
-  void tiltBy(int degrees);
+  void tiltBy(int degrees, float speed);
   ```
 
 - **Required permissions**
