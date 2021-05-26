@@ -33,7 +33,7 @@
 - [主页](https://github.com/robotemi/sdk/wiki/Home_chn)
 - [版本发布信息](https://github.com/robotemi/sdk/wiki/Release-Info_chn)
 - [安装、卸载应用](https://github.com/robotemi/sdk/wiki/Installing-and-Uninstalling-temi-Applications_chn)
-- [接口](https://github.com/robotemi/sdk/wiki/Robot-API_chn)
+- [接口](https://github.com/robotemi/sdk/blob/master/docs/sdk/com.robotemi.sdk/-robot/index.md)
 
 [//]: <> (- [开发者常见问题解答] 待定)
 [//]: <> (- [Java文档] 待定)
