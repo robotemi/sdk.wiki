@@ -3,7 +3,7 @@
 - [Home](https://github.com/robotemi/sdk/wiki)
 - [Release Info](https://github.com/robotemi/sdk/wiki/Release-Info)
 - [Install/Uninstall On Temi](https://github.com/robotemi/sdk/wiki/Installing-and-Uninstalling-temi-Applications)
-- [Robot API](https://github.com/robotemi/sdk/wiki/Robot-API)
+- [Robot API](https://github.com/robotemi/sdk/blob/master/docs/sdk/com.robotemi.sdk/-robot/index.md)
 
 [//]: <> (- [Developer FAQs] TBD)
 [//]: <> (- [JavaDoc] TBD)
