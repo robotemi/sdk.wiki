@@ -14,7 +14,7 @@
 |void|[playSequence(String sequenceId)](#playSequence)|播放指定导览|
 |void|[playSequence(String sequenceId, boolean withPlayer)](#playSequenceWithPlayer)|播放指定导览并设置是否同时显示播放器界面|
 |InputStream|[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getInputStreamByMediaKey)|根据 `contentType` 和 `mediaKey` 获取文件的输入流（目前仅用于获取人脸识别的联系人照片）|
-|List<Pair<String, String>>|[getSignedUrlByMediaKey(List\<String\> mediaKeys, int width, int height)](getSignedUrlByMediaKey())|根据 mediaKeys、宽、高获取多个媒体资源的签名 URL|
+|List<Pair<String, String>>|[getSignedUrlByMediaKey(List\<String\> mediaKeys, int width, int height)](getSignedUrlByMediaKey)|根据 mediaKeys、宽、高获取多个媒体资源的签名 URL|
 
 |接口|说明|
 |-|-|
