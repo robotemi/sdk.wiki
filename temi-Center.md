@@ -14,7 +14,7 @@ The features here need to be configured in the [temi Center][center] before they
 |void|[playSequence(String sequenceId)](#playSequence)|Play specific sequence by `sequenceId`|
 |void|[playSequence(String sequenceId, boolean withPlayer)](#playSequenceWithPlayer)|Play specific sequence by `sequenceId` and set wheather show the player panel when sequence is playing|
 |InputStream|[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getInputStreamByMediaKey)|Obtain the input stream of the file by `contentType` and `mediaKey` (currently only used to obtain the contact photo for face recognition)|
-|List<Pair<String, String>>|[getSignedUrlByMediaKey(List\<String\> mediaKeys, int width, int height)](getSignedUrlByMediaKey())|Get the list of the pair for media key and signed URL by mediaKeys|
+|List<Pair<String, String>>|[getSignedUrlByMediaKey(List\<String\> mediaKeys, int width, int height)](#getSignedUrlByMediaKey)|Get the list of the pair for media key and signed URL by mediaKeys|
 
 |Interface|Description|
 |-|-|
