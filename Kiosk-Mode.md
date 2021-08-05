@@ -10,6 +10,8 @@ Kiosk mode is a configuration for your temi skill that allows you to take contro
 |-|-|-|
 |void|[requestToBeKioskApp()](#requestToBeKioskApp)|Request to be the currently selected Kiosk skill|
 |boolean|[isSelectedKioskApp()](#isSelectedKioskApp)|Check whether the skill is the currently selected Kiosk skill|
+|void|[setKioskModeOn(boolean on)](#setKioskModeOn)|Turn on(off) Kiosk mdoe|
+|boolean|[isKioskModeOn](#isKioskModeOn)|Check is Kiosk mode on|
 
 <br>
 
