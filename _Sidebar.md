@@ -22,7 +22,7 @@
 - [Kiosk Mode](https://github.com/robotemi/sdk/wiki/Kiosk-Mode)
 - [Detection & Interaction](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction)
 - [Permission](https://github.com/robotemi/sdk/wiki/permission)
-- [Face Recognition & Seqeunce](https://github.com/robotemi/sdk/wiki/temi-Center)
+- [Face Recognition & Sequence](https://github.com/robotemi/sdk/wiki/temi-Center)
 
 [//]: <> (- [Activity Stream] TBD)
 
