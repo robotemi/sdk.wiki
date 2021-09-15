@@ -25,7 +25,7 @@ The features here need to be configured in the [temi Center][center] before they
 |Models|Description|
 |-|-|
 |[ContactModel](#contactModel)|Contact data|
-|[SequenceModel](#sequenceModel)|Seqeunce data|
+|[SequenceModel](#sequenceModel)|Sequence data|
 |[ContentType](#contentType)|Content type|
 
 <br>
@@ -86,7 +86,7 @@ Use this method to get all the sequences that configured on [temi Center][center
 
   |Type|Description|
   |-|-|
-  |List\<[SequenceModel](#sequenceModel)\>|All seqeunces list|
+  |List\<[SequenceModel](#sequenceModel)\>|All sequences list|
 
 - **Prototype**
 
