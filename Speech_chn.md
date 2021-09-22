@@ -640,7 +640,7 @@ interface OnTtsVisualizerWaveFormDataChangedListener {}
 
 ### OnTtsVisualizerFftDataChangedListener
 
-让你的上下文实现这个监听器接口，并重写相关方法以监听 TTS 音频可视化 ftt 的数据变化。
+让你的上下文实现这个监听器接口，并重写相关方法以监听 TTS 音频可视化 fft 的数据变化。
 
 #### 原型
 
