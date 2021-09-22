@@ -26,7 +26,7 @@ temi's SDK provides developers tools to utilize, customize and listen to any of 
 |[ConversationViewAttachesListener](#conversationViewAttachesListener)|Conversation view attaches listener|
 |[OnConversationStatusChangedListener](#onConversationStatusChangedListener)|Listener for status chagned of Conversation view|
 |[OnTtsVisualizerWaveFormDataChangedListener](#onTtsVisualizerWaveFormDataChangedListener)|Listener for wave form data changes of TTS audio visualizer|
-|[OnTtsVisualizerFftDataChangedListener](#onTtsVisualizerFftDataChangedListener)|Listener for ftt data changes of TTS audio visualizer|
+|[OnTtsVisualizerFftDataChangedListener](#onTtsVisualizerFftDataChangedListener)|Listener for fft data changes of TTS audio visualizer|
 
 |Model|Description|
 |-|-|
