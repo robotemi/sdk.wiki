@@ -42,6 +42,17 @@
 |[Mode](#mode)|[getMode()](#getMode)|获取系统模式|
 |Map\<String, Boolean\>|[getSupportedLatinKeyboards()](#getSupportedLatinKeyboards)|获取所有支持的AOSP 拉丁键盘|
 |void|[enabledLatinKeyboards(List\<String\>)](#enabledLatinKeyboards)|启用指定的拉丁键盘|
+|void|[setGroundDepthCliffDetectionEnabled(boolean enabled)](#setGroundDepthCliffDetectionEnabled)|开启（关闭）地面深度传感器|
+|boolean|[isGroundDepthCliffDetectionEnabled()](#isGroundDepthCliffDetectionEnabled)|查看地面深度传感器是否开启|
+|boolean|[hasCliffSensor()](#hasCliffSensor)|是否有悬崖传感器|
+|void|[setCliffSensorMode(CliffSensorMode cliffSensorMode)](#setCliffSensorMode)|设置悬崖传感器模式|
+|[CliffSensorMode](#cliffSensorMode)|[getCliffSensorMode()](#getCliffSensorMode)|获取悬崖传感器模式|
+|void|[setHeadDepthSensitivity(SensitivityLevel sensitivityLevel)](#setHeadDepthSensitivity)|设置头部深度传感器灵敏度级别|
+|[SensitivityLevel](#sensitivityLevel)|[getHeadDepthSensitivity()](#getHeadDepthSensitivity)|获取头部深度传感器灵敏度级别|
+|void|[setFrontTOFEnabled(boolean enabled)](#setFrontTOFEnabled)|开启（关闭）前部 TOF 传感器|
+|boolean|[isFrontTOFEnabled()](#isFrontTOFEnabled)|查看前部 TOF 传感器是否可用|
+|void|[setBackTOFEnabled(boolean enabled)](#setBackTOFEnabled)|开启（关闭）背部 TOF 传感器|
+|boolean|[isBackTOFEnabled()](#isBackTOFEnabled)|查看背部 TOF 传感器是否可用|
 
 |接口|说明|
 |-|-|
@@ -59,6 +70,8 @@
 |[SoundMode](#soundMode)|声音模式|
 |[HardButton.Mode](#hardButtonMode)|硬件按钮模式|
 |[Mode](#mode)|系统模式|
+|[CliffSensorMode](#cliffSensorMode)|悬崖传感器模式|
+|[SensitivityLevel](#sensitivityLevel)|灵敏度级别|
 
 <br>
 
@@ -1023,6 +1036,294 @@
 
   0.10.77
 
+---
+
+### setGroundDepthCliffDetectionEnabled()
+
+用这个方法来开启或关闭地面深度传感器，也可在 *设置 > 导航 > 传感器设置* 中操作。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |enabled|boolean|传入 true（false）开启（关闭）地面深度传感器|
+
+- **原型**
+
+  ``` java
+  void setGroundDepthCliffDetectionEnabled(boolean enabled);
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk、设置
+
+- **最小支持版本**
+
+  0.10.78
+
+---
+
+### isGroundDepthCliffDetectionEnabled()
+
+用这个方法来查看地面深度传感器是否开启，也可在 *设置 > 导航 > 传感器设置* 中查看。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |boolean|true（false）表示深度传感器开启（关闭）|
+
+- **原型**
+
+  ``` java
+  boolean isGroundDepthCliffDetectionEnabled();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.78
+
+---
+
+### hasCliffSensor()
+
+用这个方法来查看当前机器是否有悬崖传感器。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |boolean|true（false）表示机器有（没有）悬崖传感器|
+
+- **原型**
+
+  ``` java
+  boolean hasCliffSensor();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.78
+
+---
+
+### setCliffSensorMode()
+
+用这个方法来设置悬崖传感器的模式，也可在 *设置 > 导航 > 传感器设置* 中操作。
+注意，有效调用这个方法的前提是机器有悬崖传感器，[如何判断机器是否有悬崖传感器](#hasCliffSensor)。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |cliffSensorMode|[CliffSensorMode](#cliffSensorMode)|悬崖传感器模式|
+
+- **原型**
+
+  ``` java
+  void setCliffSensorMode(CliffSensorMode cliffSensorMode);
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk、设置
+
+- **最小支持版本**
+
+  0.10.78
+
+---
+
+### getCliffSensorMode()
+
+用这个方法来获取悬崖传感器的模式，也可在 *设置 > 导航 > 传感器设置* 中查看。
+注意，有效调用这个方法的前提是机器有悬崖传感器，[如何判断机器是否有悬崖传感器](#hasCliffSensor)。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |[CliffSensorMode](#cliffSensorMode)|悬崖传感器模式|
+
+- **原型**
+
+  ``` java
+  CliffSensorMode getCliffSensorMode();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.78
+
+---
+
+### setHeadDepthSensitivity()
+
+用这个方法来设置头部深度传感器的敏感度，也可在 *设置 > 导航 > 传感器设置* 中操作。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |sensitivityLevel|[SensitivityLevel](#sensitivityLevel)|头部深度传感器的敏感度级别|
+
+- **原型**
+
+  ``` java
+  void setHeadDepthSensitivity(SensitivityLevel sensitivityLevel);
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk、设置
+
+- **最小支持版本**
+
+  0.10.78
+
+---
+
+### getHeadDepthSensitivity()
+
+用这个方法来获取头部深度传感器的敏感度级别，也可在 *设置 > 导航 > 传感器设置* 中查看。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |[SensitivityLevel](#sensitivityLevel)|敏感度级别|
+
+- **原型**
+
+  ``` java
+  SensitivityLevel getHeadDepthSensitivity();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.78
+
+---
+
+### setFrontTOFEnabled()
+
+用这个方法来开启或关闭前部 TOF 传感器，也可在 *设置 > 导航 > 传感器设置* 中操作。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |enabled|boolean|传入 true（false）开启（关闭）前部 TOF 传感器|
+
+- **原型**
+
+  ``` java
+  void setFrontTOFEnabled(boolean enabled);
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk、设置
+
+- **最小支持版本**
+
+  0.10.78
+
+---
+
+### isFrontTOFEnabled()
+
+用这个方法来查看前部 TOF 传感器是否开启，也可在 *设置 > 导航 > 传感器设置* 中查看。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |boolean|true（false）表示已开启（关闭）|
+
+- **原型**
+
+  ``` java
+  boolean isFrontTOFEnabled();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.78
+
+---
+
+### setBackTOFEnabled()
+
+用这个方法来开启或关闭背部 TOF 传感器，也可在 *设置 > 导航 > 传感器设置* 中操作。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |enabled|boolean|传入 true（false）开启（关闭）背部 TOF 传感器|
+
+- **原型**
+
+  ``` java
+  void setBackTOFEnabled(boolean enabled);
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk、设置
+
+- **最小支持版本**
+
+  0.10.78
+
+---
+
+### isBackTOFEnabled()
+
+用这个方法来查看背部 TOF 传感器是否开启，也可在 *设置 > 导航 > 传感器设置* 中查看。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |boolean|true（false）表示已开启（关闭）|
+
+- **原型**
+
+  ``` java
+  boolean isBackTOFEnabled();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.78
+
 <br>
 
 ## 接口
@@ -1467,5 +1768,40 @@ enum Mode {
    DEFAULT,  // 默认
    GREET,  // 迎宾
    PRIVACY;  // 隐私
+}
+```
+
+---
+
+### CliffSensorMode
+
+悬崖传感器模式，包括关闭、低敏感度和高敏感度。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.constants;
+
+enum CliffSensorMode {
+    OFF,
+    LOW_SENSITIVITY,
+    HIGH_SENSITIVITY;
+}
+```
+
+---
+
+### SensitivityLevel
+
+灵敏度级别，包括低、高敏感度。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.constants;
+
+enum SensitivityLevel {
+    HIGH,
+    LOW;
 }
 ```

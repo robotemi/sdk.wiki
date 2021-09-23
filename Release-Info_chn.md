@@ -1,3 +1,22 @@
+## 版本 0.10.78
+
+- 发布于 **2021年9月23日**。
+- 要求最小 Launcher 待定。
+
+## 新增
+
+### 方法
+
+- [控制当前正在播放的导览](https://github.com/robotemi/sdk/wiki/temi-Center_chn#controlSequence)
+- [地面深度传感器（开、关、获取其是否可用](https://github.com/robotemi/sdk/wiki/Utils_chn#setGroundDepthCliffDetectionEnabled)
+- [是否有悬崖传感器](https://github.com/robotemi/sdk/wiki/Utils_chn#hasCliffSensor)
+- [设置、获取悬崖传感器模式](https://github.com/robotemi/sdk/wiki/Utils_chn#setCliffSensorMode)
+- [设置、获取头部深度传感器灵敏度级别](https://github.com/robotemi/sdk/wiki/Utils_chn#setHeadDepthSensitivity)
+- [前部 TOF 传感器（开、关、获取其是否可用）](https://github.com/robotemi/sdk/wiki/Utils_chn#setFrontTOFEnabled)
+- [后部 TOF 传感器（开、关、获取其是否可用）](https://github.com/robotemi/sdk/wiki/Utils_chn#setBackTOFEnabled)
+
+---
+
 ## 版本 0.10.77
 
 - 发布于 **2021年5月1日**。

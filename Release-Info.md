@@ -1,3 +1,22 @@
+## Version 0.10.78
+
+- Released on **September 22, 2021**.
+- Required minimum version of Launcher is TBD.
+
+## What's new
+
+### Methods
+
+- [Control the currently playing Sequence](https://github.com/robotemi/sdk/wiki/temi-Center#controlSequence)
+- [Ground depth sensor(Enable/Disable, Get wheather it is enabled)](https://github.com/robotemi/sdk/wiki/Utils#setGroundDepthCliffDetectionEnabled)
+- [Does temi have cliff sensor](https://github.com/robotemi/sdk/wiki/Utils#hasCliffSensor)
+- [Set/get the mode of cliff sensor](https://github.com/robotemi/sdk/wiki/Utils#setCliffSensorMode)
+- [Set/get the level of the head depth sensitivity](https://github.com/robotemi/sdk/wiki/Utils#setHeadDepthSensitivity)
+- [Front TOF sensor(Enable/Disable, Get wheather it is enabled)](https://github.com/robotemi/sdk/wiki/Utils#setFrontTOFEnabled)
+- [Back TOF sensor(Enable/Disable, Get wheather it is enabled)](https://github.com/robotemi/sdk/wiki/Utils#setBackTOFEnabled)
+
+---
+
 ## Version 0.10.77
 
 - Released on **May 1, 2021**.

@@ -41,6 +41,19 @@
 |String|[getNickName()](#getNickName)|Get temi's nick name|
 |void|[setMode(Mode mode)](#setMode)|Set system mode|
 |[Mode](#mode)|[getMode()](#getMode)|Get system mode|
+|Map\<String, Boolean\>|[getSupportedLatinKeyboards()](#getSupportedLatinKeyboards)|Get all supported Latin keyboards and their enabled status.|
+|void|[enabledLatinKeyboards(List\<String\>)](#enabledLatinKeyboards)|Enable the required Latin keyboard|
+|void|[setGroundDepthCliffDetectionEnabled(boolean enabled)](#setGroundDepthCliffDetectionEnabled)|Enable(Disable) ground depth sensor|
+|boolean|[isGroundDepthCliffDetectionEnabled()](#isGroundDepthCliffDetectionEnabled)|Check is ground depth sensor enabled|
+|boolean|[hasCliffSensor()](#hasCliffSensor)|Check if temi has cliff sensor|
+|void|[setCliffSensorMode(CliffSensorMode cliffSensorMode)](#setCliffSensorMode)|Set the mode of cliff sensor|
+|[CliffSensorMode](#cliffSensorMode)|[getCliffSensorMode()](#getCliffSensorMode)|Check the mode of cliff sensor|
+|void|[setHeadDepthSensitivity(SensitivityLevel sensitivityLevel)](#setHeadDepthSensitivity)|Set the level of the head depth sensitivity|
+|[SensitivityLevel](#sensitivityLevel)|[getHeadDepthSensitivity()](#getHeadDepthSensitivity)|Get the level of the head depth sensitivity|
+|void|[setFrontTOFEnabled(boolean enabled)](#setFrontTOFEnabled)|Enable(Disable) front TOF sensor|
+|boolean|[isFrontTOFEnabled()](#isFrontTOFEnabled)|Check is front TOF sensor enabled|
+|void|[setBackTOFEnabled(boolean enabled)](#setBackTOFEnabled)|Enable(Disable) back TOF sensor|
+|boolean|[isBackTOFEnabled()](#isBackTOFEnabled)|Check is back TOF sensor enabled|
 
 |Interface|Description|
 |-|-|
@@ -57,6 +70,8 @@
 |[SoundMode](#soundMode)|Sound mode|
 |[HardButton.Mode](#hardButtonMode)|Hard button mode|
 |[Mode](#mode)|System mode|
+|[CliffSensorMode](#cliffSensorMode)|The mode of cliff sensor|
+|[SensitivityLevel](#sensitivityLevel)|Sensitivity level|
 
 <br>
 
@@ -1033,6 +1048,296 @@ Use this method to enable the required Latin keyboard.
 
   0.10.77
 
+---
+
+### setGroundDepthCliffDetectionEnabled()
+
+Use this method to enable(disable) the ground depth sensor. You can also set it manually in *Settings > Navigation > Sensors Settings*.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |enabled|boolean|Set true(false) to enable(disable) ground depth sensor|
+
+- **Prototype**
+
+  ``` java
+  void setGroundDepthCliffDetectionEnabled(boolean enabled);
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Settings
+
+- **Support from**
+
+  0.10.78
+
+---
+
+### isGroundDepthCliffDetectionEnabled()
+
+Use this method to check wheather the ground depth sensor is enabled, You can also check it manually in *Settings > Navigation > Sensors Settings*.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |boolean|true(false) means ground depth sensor is enabled(disabled)|
+
+- **Prototype**
+
+  ``` java
+  boolean isGroundDepthCliffDetectionEnabled();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.78
+
+---
+
+### hasCliffSensor()
+
+Use this method to check wheather temi has cliff sensor.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |boolean|true(false) means temi has(does not have) cliff sensor|
+
+- **Prototype**
+
+  ``` java
+  boolean hasCliffSensor();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.78
+
+---
+
+### setCliffSensorMode()
+
+Use this method to set the mode of cliff sensor. You can also set it manually in *Settings > Navigation > Sensors Settings*.
+
+Note, the premise of effectively calling this method is that the machine has a cliff sensor, [how to check whether the machine has a cliff sensor](#hasCliffSensor).
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |cliffSensorMode|[CliffSensorMode](#cliffSensorMode)|The mode of cliff sensor|
+
+- **Prototype**
+
+  ``` java
+  void setCliffSensorMode(CliffSensorMode cliffSensorMode);
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Settings
+
+- **Support from**
+
+  0.10.78
+
+---
+
+### getCliffSensorMode()
+
+Use this method to get the mode of cliff sensor. You can also check it manually in *Settings > Navigation > Sensors Settings*.
+
+Note, the premise of effectively calling this method is that the machine has a cliff sensor, [how to check whether the machine has a cliff sensor](#hasCliffSensor).
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |[CliffSensorMode](#cliffSensorMode)|The mode of cliff sensor|
+
+- **Prototype**
+
+  ``` java
+  CliffSensorMode getCliffSensorMode();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.78
+
+---
+
+### setHeadDepthSensitivity()
+
+Use this method to set the sensitivity level of head depth sensor. You can also set it manually in *Settings > Navigation > Sensors Settings*.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |sensitivityLevel|[SensitivityLevel](#sensitivityLevel)|Sensitivity level of head depth sensor|
+
+- **Prototype**
+
+  ``` java
+  void setHeadDepthSensitivity(SensitivityLevel sensitivityLevel);
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Settings
+
+- **Support from**
+
+  0.10.78
+
+---
+
+### getHeadDepthSensitivity()
+
+Use this method to get the sensitivity level of head depth sensor. You can also check it manually in *Settings > Navigation > Sensors Settings*.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |[SensitivityLevel](#sensitivityLevel)|Sensitivity level of head depth sensor|
+
+- **Prototype**
+
+  ``` java
+  SensitivityLevel getHeadDepthSensitivity();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.78
+
+---
+
+### setFrontTOFEnabled()
+
+Use this method to enable(disable) the front TOF sensor. You can also set it manually in *Settings > Navigation > Sensors Settings*.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |enabled|boolean|Set true(false) to enabel(disable) front TOF sensor|
+
+- **Prototype**
+
+  ``` java
+  void setFrontTOFEnabled(boolean enabled);
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Settings
+
+- **Support from**
+
+  0.10.78
+
+---
+
+### isFrontTOFEnabled()
+
+Use this method to check wheather the front TOF sensor is enabeld. You can also check it manually in *Settings > Navigation > Sensors Settings*.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |boolean|true(false) means enabled(disabled)|
+
+- **Prototype**
+
+  ``` java
+  boolean isFrontTOFEnabled();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.78
+
+---
+
+### setBackTOFEnabled()
+
+Use this method to enable(disable) the back TOF sensor. You can also set it manually in *Settings > Navigation > Sensors Settings*.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |enabled|boolean|Set true(false) to enabel(disable) back TOF sensor|
+
+- **Prototype**
+
+  ``` java
+  void setBackTOFEnabled(boolean enabled);
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Settings
+
+- **Support from**
+
+  0.10.78
+
+---
+
+### isBackTOFEnabled()
+
+Use this method to check wheather the back TOF sensor is enabeld. You can also check it manually in *Settings > Navigation > Sensors Settings*.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |boolean|true(false) means enabled(disabled)|
+
+- **Prototype**
+
+  ``` java
+  boolean isBackTOFEnabled();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.78
+
 <br>
 
 ## Interfaces
@@ -1463,5 +1768,40 @@ enum Mode {
    DEFAULT,
    GREET,
    PRIVACY;
+}
+```
+
+---
+
+### CliffSensorMode
+
+The mode of cliff sensor, including Off, low sensitivity and high sensitivity.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.constants;
+
+enum CliffSensorMode {
+    OFF,
+    LOW_SENSITIVITY,
+    HIGH_SENSITIVITY;
+}
+```
+
+---
+
+### SensitivityLevel
+
+Sensitivity level, including low sensitivity and high sensitivity.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.constants;
+
+enum SensitivityLevel {
+    HIGH,
+    LOW;
 }
 ```

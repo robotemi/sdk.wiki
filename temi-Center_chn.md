@@ -15,6 +15,7 @@
 |void|[playSequence(String sequenceId, boolean withPlayer)](#playSequenceWithPlayer)|播放指定导览并设置是否同时显示播放器界面|
 |InputStream|[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getInputStreamByMediaKey)|根据 `contentType` 和 `mediaKey` 获取文件的输入流（目前仅用于获取人脸识别的联系人照片）|
 |List<Pair<String, String>>|[getSignedUrlByMediaKey(List\<String\> mediaKeys, int width, int height)](#getSignedUrlByMediaKey)|根据 mediaKeys、宽、高获取多个媒体资源的签名 URL|
+|void|[controlSequence(SequenceCommand sequenceCommand)](#controlSequence)|控制当前正在播放的导览|
 
 |接口|说明|
 |-|-|
@@ -27,6 +28,7 @@
 |[ContactModel](#contactModel)|联系人数据|
 |[SequenceModel](#sequenceModel)|导览数据|
 |[ContentType](#contentType)|内容类型|
+|[SequenceCommand](#sequenceCommand)|导览控制命令|
 
 <br>
 
@@ -233,6 +235,32 @@
 - **注意**
 
   这个方法是耗时操作，建议在非主线程中使用。
+
+---
+
+### controlSequence()
+
+用这个方法来控制当前正在播放的导览可对导览进行停止、播放、暂停、上一步、下一步操作。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |sequenceCommand|[SequenceCommand](#sequenceCommand)|控制命令|
+
+- **原型**
+
+  ``` java
+  void controlSequence(SequenceCommand sequenceCommand);
+  ```
+
+- **所需权限**
+
+  作为选中的Kiosk，导览
+
+- **最小支持版本**
+
+  0.10.78
 
 <br>
 
@@ -481,7 +509,7 @@ interface OnSequencePlayStatusChangedListener {}
 ``` java
 package com.robotemi.sdk.constants;
 
-enum class {
+enum ContentType {
     FACE_RECOGNITION_IMAGE,
     MAP_DATA_IMAGE
 }
@@ -510,3 +538,21 @@ class SequenceModel {}
 |description|String|导览描述|
 |imageKey|String|导览封面图片资源的 key，通过 [getSignedUrlByMediaKey()](#getSignedUrlByMediaKey) 获取图片的签名URL|
 |tags|List\<String\>|导览的标签|
+
+---
+
+### SequenceCommand
+
+用于存放导览控制的指令，包括停止、播放、暂停、下一步、上一步。
+
+``` java
+package com.robotemi.sdk.constants;
+
+enum SequenceCommand {
+    STOP,
+    PLAY,
+    PAUSE,
+    STEP_FORWARD,
+    STEP_BACKWARD;
+}
+```

@@ -15,6 +15,7 @@ The features here need to be configured in the [temi Center][center] before they
 |void|[playSequence(String sequenceId, boolean withPlayer)](#playSequenceWithPlayer)|Play specific sequence by `sequenceId` and set wheather show the player panel when sequence is playing|
 |InputStream|[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getInputStreamByMediaKey)|Obtain the input stream of the file by `contentType` and `mediaKey` (currently only used to obtain the contact photo for face recognition)|
 |List<Pair<String, String>>|[getSignedUrlByMediaKey(List\<String\> mediaKeys, int width, int height)](#getSignedUrlByMediaKey)|Get the list of the pair for media key and signed URL by mediaKeys|
+|void|[controlSequence(SequenceCommand sequenceCommand)](#controlSequence)|Control the currently playing Sequence|
 
 |Interface|Description|
 |-|-|
@@ -27,6 +28,7 @@ The features here need to be configured in the [temi Center][center] before they
 |[ContactModel](#contactModel)|Contact data|
 |[SequenceModel](#sequenceModel)|Sequence data|
 |[ContentType](#contentType)|Content type|
+|[SequenceCommand](#sequenceCommand)|Sequence control command|
 
 <br>
 
@@ -200,9 +202,9 @@ Use this method to obtain the input stream of the file by `mediaKey`, currently 
 
 ### getSignedUrlByMediaKey()
 
-Use thie method to get signed URL by `mediaKeys` , `width` , `height`.
+Use this method to get signed URL by `mediaKeys` , `width` , `height`.
 
-- Parameters**
+- **Parameters**
 
   |Parameter|Type|Description|
   |-|-|-|
@@ -233,6 +235,32 @@ Use thie method to get signed URL by `mediaKeys` , `width` , `height`.
 - **Note**
 
   This method is a time-consuming operation and is recommended to be used in a non-main thread.
+
+---
+
+### controlSequence()
+
+Use this method to control the currently playing Sequence, including stop, play, pause, previous and next operations.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |sequenceCommand|[SequenceCommand](#sequenceCommand)|Control command|
+
+- **Prototype**
+
+  ``` java
+  void controlSequence(SequenceCommand sequenceCommand);
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk, Settings
+
+- **Support from**
+
+  0.10.78
 
 <br>
 
@@ -481,7 +509,7 @@ Used for holding the content type, Face recognition image and map data only for 
 ``` java
 package com.robotemi.sdk.constants;
 
-enum class {
+enum ContentType {
     FACE_RECOGNITION_IMAGE,
     MAP_DATA_IMAGE
 }
@@ -510,5 +538,23 @@ class SequenceModel {}
 |description|String|Description of sequence|
 |imageKey|String|The media key for the sequence photo, Obtain the corresponding signed URL through the [getSignedUrlByMediaKey()](#getSignedUrlByMediaKey) method.|
 |tags|List\<String\>|Tags of sequence|
+
+---
+
+### SequenceCommand
+
+Used for holding the control command for Sequence, including stop, play, pause, next step, and previous step.
+
+``` java
+package com.robotemi.sdk.constants;
+
+enum SequenceCommand {
+    STOP,
+    PLAY,
+    PAUSE,
+    STEP_FORWARD,
+    STEP_BACKWARD;
+}
+```
 
 [center]: https://center.robotemi.com
