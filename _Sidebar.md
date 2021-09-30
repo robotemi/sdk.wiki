@@ -23,6 +23,7 @@
 - [Detection & Interaction](https://github.com/robotemi/sdk/wiki/Detection-&-Interaction)
 - [Permission](https://github.com/robotemi/sdk/wiki/permission)
 - [Face Recognition & Sequence](https://github.com/robotemi/sdk/wiki/temi-Center)
+- [Activity Stream](https://github.com/robotemi/sdk/wiki/activity_stream)
 
 [//]: <> (- [Activity Stream] TBD)
 
