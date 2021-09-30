@@ -604,7 +604,7 @@ All constants here are only for the status of repositioning.
   |Parameter|Type|Description|
   |-|-|-|
   |status|int|Status of reposition|
-  |description|int|Description of status|
+  |description|String|Description of status|
 
 - **Prototype**
 
@@ -743,7 +743,7 @@ class Position {}
 |x|float|Position coordinate x|
 |y|float|Position coordinate y|
 |yaw|float|-|
-|tiltAngle|Int|Head tilt angle|
+|tiltAngle|int|Head tilt angle|
 
 ---
 

@@ -603,7 +603,7 @@ interface OnReposeStatusChangedListener {}
   |参数|类型|说明|
   |-|-|-|
   |status|int|重定位状态|
-  |description|int|状态描述|
+  |description|String|状态描述|
 
 - **原型**
 
@@ -742,7 +742,7 @@ class Position {}
 |x|float|位置坐标 x|
 |y|float|位置坐标 y|
 |yaw|float|-|
-|tiltAngle|Int|头部倾斜角度|
+|tiltAngle|int|头部倾斜角度|
 
 ---
 
