@@ -6,12 +6,12 @@ Developers can share the image, video to the temi App(installed on mobile phone)
 
 |Return|Method|
 |-|-|
-|void|[shareActivityObject(ActivityObject activityObject)](#shareActivityObject)|
+|void|[shareActivityObject(ActivityStreamObject activityStreamObject)](#shareActivityObject)|
 |void|[setActivityStreamPublishListener(ActivityStreamPublishListener activityStreamPublishListener)](#setActivityStreamPublishListener)|
 
 |Model|Description|
 |-|-|
-|[ActivityObject](#activityStreamPublishListener)|-|
+|[ActivityStreamObject](#activityStreamObject)|-|
 |[ActivityStreamPublishListener](#activityStreamPublishListener)|-|
 
 ## Methods
@@ -24,12 +24,12 @@ Use this method to check share the activity object to mobile App.
 
   |Parameter|Type|Description|
   |-|-|-|
-  |activityObject|[ActivityObject](#activityObject)|The activity to be shared|
+  |activityStreamObject|[ActivityStreamObject](#activityStreamObject)|The activity to be shared|
 
 - **Prototype**
 
   ``` java
-  void shareActivityObject(ActivityObject activityObject);
+  void shareActivityObject(ActivityStreamObjectactivityStreamObject);
   ```
 
 <br>
@@ -82,7 +82,7 @@ Pass `null` to method `setActivityStreamPublishListener()` to remove this listen
 
 The following is the data model used in the above methods and interfaces.
 
-### ActivityObject
+### ActivityStreamObject
 
 #### Prototype
 
