@@ -29,7 +29,7 @@ Use this method to check share the activity object to mobile App.
 - **Prototype**
 
   ``` java
-  void shareActivityObject(ActivityStreamObjectactivityStreamObject);
+  void shareActivityObject(ActivityStreamObject activityStreamObject);
   ```
 
 <br>
