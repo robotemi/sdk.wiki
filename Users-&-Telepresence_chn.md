@@ -317,7 +317,7 @@ interface OnTelepresenceEventChangedListener {}
 
   |参数|类型|说明|
   |-|-|-|
-  |callEventModel|[callEventModel](#callEventModel)|视频电话事件|
+  |callEventModel|[CallEventModel](#callEventModel)|视频电话事件|
 
 - **原型**
 
