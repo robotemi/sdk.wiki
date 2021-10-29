@@ -54,16 +54,20 @@ To configure the skill can use Detection Mode you must take the following steps:
 
 ## Update
 
-### 0.10.77 Update the relationship between Detection Mode and Track User <a name="detectionModeAndTrackUser" />
+- ### Version 126(Launcher version is 15567)
 
-[Turning on Detection Mode](#setDetectionModeOn) will not affect [Track User(welcome mode)](#setTrackUserOn), but turning off Detection Mode will turning off Track User. Turning on(off) Track User will turning on(off) Detection Mode.
+  **[Turning of Detection Mode](#setDetectionModeOn) will be invalid if [Track User(welcome mode)](#setTrackUserOn) is turned on.**
 
-|Operation \ Effect|Detection Mode|Track User|
-|-|-|-|
-|Turning on Detection Mode|ON|-|
-|Turning off Detection Mode|OFF|OFF|
-|Turning on Track User|ON|ON|
-|Turning off Track User|OFF|OFF|
+- ### 0.10.77 Update the relationship between Detection Mode and Track User <a name="detectionModeAndTrackUser" />
+
+  [Turning on Detection Mode](#setDetectionModeOn) will not affect [Track User(welcome mode)](#setTrackUserOn), ~~but turning off Detection Mode will turning off Track User~~. Turning on(off) Track User will turning on(off) Detection Mode.
+
+  |Operation \ Effect|Detection Mode|Track User|
+  |-|-|-|
+  |Turning on Detection Mode|ON|-|
+  |Turning off Detection Mode|OFF|~~OFF~~|
+  |Turning on Track User|ON|ON|
+  |Turning off Track User|OFF|OFF|
 
 <br>
 
