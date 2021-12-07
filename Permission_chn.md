@@ -58,7 +58,7 @@
 
 #### 确定技能是否已获得权限
 
-如需检查用户是否已向你的技能授予特定的权限，请将改权限传入 [`Robot.getInstance().checkSelfPermission()`](#checkSelfPermission) 方法。根据你的技能是否具有相应的权限，此方法会返回 [`GRANTED`](#granted)或 [`DENIED`](#denied)。
+如需检查用户是否已向你的技能授予特定的权限，请将改权限传入 [`Robot.getInstance().checkSelfPermission()`](#checkSelfPermission) 方法。根据你的技能是否具有相应的权限，此方法会返回 [`GRANTED`](#granted) 或 [`DENIED`](#denied)。
 
 #### 请求权限
 
