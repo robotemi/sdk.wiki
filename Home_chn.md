@@ -111,7 +111,7 @@ public void onRobotReady(boolean isReady) {
 
 然后，你还需要在Java代码（例如在 **MainActivity.java** ）中注册 `Robot.NlpListener` 监听事件，并在回调方法 `onNlpCompleted(NlpResult nlpResult)` 中对 `NlpResult` 对象做相应的处理，例如：
 
-``` java    
+``` java
 public class MainActivity extends AppCompatActivity implements OnRobotReadyListener, Robot.NlpListener {
 
     private Robot robot;

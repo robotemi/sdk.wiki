@@ -74,3 +74,109 @@ public void onRobotReady(boolean isReady) {
     }
 }
 ```
+
+<!-- #### NLP Related
+
+If you have the permission to access Dialog flow for temi, you can configure the intents for your App as well. Add the actions (configured on Dialog flow) to **AndroidManifest.xml** as following:
+
+``` xml
+<application >
+    ···
+    <meta-data
+        android:name="@string/metadata_actions"
+        android:value="debug.test" />
+    ···
+</application>
+```
+
+Noted, use "," to split the actions:
+
+``` xml
+<application >
+    ···
+    <meta-data
+        android:name="@string/metadata_actions"
+        android:value="
+            debug.test,
+            shop.guide" />
+    ···
+</application>
+```
+
+After that, listen to the NLP result by `NlpListener` and process the `action` from callback function `onNlpCompleted(NlpResult nlpResult)`. Noted that temi will pass the NLP action to your **MainActivity** by Android intent as well, so you can get the action by `getIntent().getParcelableExtra(EXTRA_NLP_RESULT)` before you listen to the NlpListener.
+
+``` java
+public class MainActivity extends AppCompatActivity implements OnRobotReadyListener, Robot.NlpListener {
+
+    private Robot robot;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        robot = Robot.getInstance();
+        // Get the NLP action before you listen to the NlpListener
+        handleIntent();
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        // Get the NLP action before you listen to the NlpListener
+        handleIntent();
+    }
+
+    /**
+     * Handle the NLP actions by Android intent
+    */
+    private void handleIntent() {
+        NlpResult nlpResult = getIntent().getParcelableExtra(EXTRA_NLP_RESULT);
+        if (nlpResult != null) {
+            onNlpCompleted(nlpResult);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        robot.addOnRobotReadyListener(this);
+        // Listen to the NlpListener for actions
+        robot.addNlpListener(this);
+    }
+
+    @Override
+    public void onRobotReady(boolean isReady) {
+        try {
+            final ActivityInfo activityInfo = getPackageManager().getActivityInfo(getComponentName(), PackageManager.GET_META_DATA);
+            robot.onStart(activityInfo);
+        } catch (PackageManager.NameNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public void onNlpCompleted(NlpResult nlpResult) {
+        switch (nlpResult.action) {
+            case "shop.guide":
+                shopGuide(nlpResult);
+                break;
+            default:
+                // ...
+                break;
+        }
+    }
+ 
+    private void shopGuide(NlpResult nlpResult) {
+        // Parse the NLP result
+        // nlpResult.params.get("slot")
+    }
+
+      @Override
+      protected void onPause() {
+         robot.removeOnRobotReadyListener(this);
+         robot.removeNlpListener(this);
+         super.onPause();
+    }
+ }
+``` -->
