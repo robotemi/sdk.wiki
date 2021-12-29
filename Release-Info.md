@@ -1,3 +1,20 @@
+## Version 0.10.79
+
+- Released on **December 25, 2021**.
+- Required minimum version of Launcher is **15999**.
+
+## What's new
+
+## 方法
+
+- [Bypass obstacles during skidJoy](https://github.com/robotemi/sdk/wiki/Movement#skidJoy)
+
+### Interfaces
+
+- [State changed listener of Greet mode](https://github.com/robotemi/sdk/wiki/temi-Center#onGreetModeStateChangedListener)
+
+---
+
 ## Version 0.10.78
 
 - Released on **September 22, 2021**.

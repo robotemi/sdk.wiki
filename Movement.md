@@ -8,7 +8,7 @@ Movement control or in the case of the SDK manual movement control, is essential
 
 |Return|Method|Description|
 |-|-|-|
-|void|[skidJoy(float x, float y)](#skidJoy)|Manually move temi|
+|void|[skidJoy(float x, float y, boolean smart)](#skidJoy)|Manually move temi|
 |void|[turnBy(int degrees, float speed)](#turnBy)|Turn by by a specific degree|
 |void|[tiltAngle(int degrees, float speed)](#tiltAngle)|Tilt temi's head to a specific angle|
 |void|[tiltBy(int degrees, float speed)](#tiltBy)|Tilt temi's head to by a specific degree|
@@ -34,6 +34,7 @@ Use this method to manually navigate temi on its' axis in a similat fashion to t
   |-|-|-|
   |x|float|float value of distance to cover on temi's x axis. The range of values is from 1-(-)1, where 1 is a complete step forward and -1 is complete step backwards on the axis.|
   |y|float|float value of distance to cover on temi's y axis. The range of values is from 1-(-)1, where 1 is a complete step forward and -1 is complete step backwards on the axis.|
+  |smart|boolean|Bypass obstacles while moving, supported from version **0.10.79**|
 
 - **Prototype**
 

@@ -22,6 +22,7 @@
 |[OnSequencePlayStatusChangedListener](#onSequencePlayStatusChangedListener)|导览播放状态变化监听器|
 |[OnFaceRecognizedListener](#onFaceRecognizedListener)|人脸识别监听器|
 |[OnContinuousFaceRecognizedListener](#onContinuousFaceRecognizedListener)|连续人脸识别结果监听器|
+|[OnGreetModeStateChangedListener](#onGreetModeStateChangedListener)|迎宾模式状态变化监听器|
 
 |模型|说明|
 |-|-|
@@ -466,6 +467,82 @@ interface OnSequencePlayStatusChangedListener {}
 - **最小支持版本**
 
   0.10.70
+
+---
+
+### OnGreetModeStateChangedListener
+
+让你的上下文实现这个监听器接口，并重写相关方法以监听迎宾模式的状态。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnGreetModeStateChangedListener {}
+```
+
+#### 静态常量 <a name="greetModeState" />
+
+|常量|类型|值|说明|
+|-|-|-|-|
+|HOLD|int|0|完成|
+|SEARCHING|int|1|等待中|
+|PREPARING|int|2|资源准备中|
+|GREETING|int|3|迎宾中|
+|INTERACTION|int|4|用户交互中|
+|POST_INTERACTION|int|5|用户离开|
+|ERROR|int|-1|出现错误|
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |status|int|迎宾模式的[状态](#greetModeState)|
+
+- **原型**
+
+  ``` java
+  void onGreetModeStateChanged(int state);
+  ```
+
+#### 添加监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnGreetModeStateChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnGreetModeStateChangedListener(OnGreetModeStateChangedListener listener);
+  ```
+
+#### 移除监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnGreetModeStateChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnGreetModeStateChangedListener(OnGreetModeStateChangedListener listener);
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  0.10.79
 
 <br>
 

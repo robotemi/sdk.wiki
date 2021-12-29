@@ -1,3 +1,20 @@
+## 版本 0.10.79
+
+- 发布于 **2021年12月25日**。
+- 要求最小 Launcher 版本为 **15999-chinaTencent**。
+
+## 新增
+
+## 方法
+
+- [遥控（skidJoy）时绕过障碍物](https://github.com/robotemi/sdk/wiki/Movement_chn#skidJoy)
+
+### 接口
+
+- [迎宾模式状态变化监听器](https://github.com/robotemi/sdk/wiki/temi-Center_chn#onGreetModeStateChangedListener)
+
+---
+
 ## 版本 0.10.78
 
 - 发布于 **2021年9月23日**。

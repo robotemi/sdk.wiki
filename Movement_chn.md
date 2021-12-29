@@ -8,7 +8,7 @@
 
 |返回值|方法|说明|
 |-|-|-|
-|void|[skidJoy(float x, float y)](#skidJoy)|手动操纵temi移动|
+|void|[skidJoy(float x, float y, boolean smart)](#skidJoy)|手动操纵temi移动|
 |void|[turnBy(int degrees, float speed)](#turnBy)|让temi按指定的角度转身|
 |void|[tiltAngle(int degrees, float speed)](#tiltAngle)|让temi的头部倾斜到指定的角度|
 |void|[tiltBy(int degrees, float speed)](#tiltBy)|让temi的头部在现在的基础上再倾斜指定的角度|
@@ -34,11 +34,12 @@
   |-|-|-|
   |x|float|线速度，取值范围为 -1 ~ 1|
   |y|float|角速度，取值范围为 -1 ~ 1|
+  |smart|boolean|移动时是否自动绕过障碍，为 **0.10.79** 版本新增参数|
 
 - **原型**
 
   ``` java
-  void skidJoy(float x, float y);
+  void skidJoy(float x, float y, boolean smart);
   ```
 
 - **所需权限**

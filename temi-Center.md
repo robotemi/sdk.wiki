@@ -22,6 +22,7 @@ The features here need to be configured in the [temi Center][center] before they
 |[OnSequencePlayStatusChangedListener](#onSequencePlayStatusChangedListener)|Sequence status changed listener|
 |[OnFaceRecognizedListener](#onFaceRecognizedListener)|Face recognition listener|
 |[OnContinuousFaceRecognizedListener](#onContinuousFaceRecognizedListener)|Continuous face recognition listener|
+|[OnGreetModeStateChangedListener](#onGreetModeStateChangedListener)|Greet mode state changed listener|
 
 |Models|Description|
 |-|-|
@@ -466,6 +467,82 @@ interface OnSequencePlayStatusChangedListener {}
 - **Support from**
 
   0.10.70
+
+---
+
+### OnGreetModeStateChangedListener
+
+Set your context to implement this listener and add the override method to listen to the status of the Greet mode.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnGreetModeStateChangedListener {}
+```
+
+#### Static constant <a name="greetModeState" />
+
+|Constant|Type|Value|Description|
+|-|-|-|-|
+|HOLD|int|0|Idle|
+|SEARCHING|int|1|Waiting a person|
+|PREPARING|int|2|Preparing for Greet mdoe|
+|GREETING|int|3|Greeting|
+|INTERACTION|int|4|User interaction|
+|POST_INTERACTION|int|5|User left|
+|ERROR|int|-1|Error occurred|
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |status|int|Greet mode's [state](#greetModeState)|
+
+- **Prototype**
+
+  ``` java
+  void onGreetModeStateChanged(int state);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnGreetModeStateChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnGreetModeStateChangedListener(OnGreetModeStateChangedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnGreetModeStateChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnGreetModeStateChangedListener(OnGreetModeStateChangedListener listener);
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.79
 
 <br>
 
