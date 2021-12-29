@@ -5,7 +5,7 @@
 
 ## What's new
 
-## 方法
+## Methods
 
 - [Bypass obstacles during skidJoy](https://github.com/robotemi/sdk/wiki/Movement#skidJoy)
 
