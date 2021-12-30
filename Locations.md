@@ -18,7 +18,7 @@ Location management allows you to control temi's locations by saving, deleting, 
 |void|[repose()](#repose)|Repositioning temi|
 |List<[MapModel](#mapModel)>|[getMapList()](#getMapList)|Get the list of backed up map|
 |void|[loadMap(String mapId)](#loadMap)|Load map by map ID|
-|void|[loadMapWithPosition(String packageName, String mapId, boolean reposeRequired, Position position)](#loadMapWithPosition)|Load the map by map ID and the specific position of the target map|
+|void|[loadMap(String packageName, String mapId, boolean reposeRequired, Position position)](#loadMapWithPosition)|Load the map by map ID and the specific position of the target map|
 
 |Interface|Description|
 |-|-|
