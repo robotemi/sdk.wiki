@@ -1,7 +1,7 @@
 ## Version 0.10.79
 
 - Released on **December 25, 2021**.
-- Required minimum version of Launcher is **15999**.
+- Required minimum version of Launcher is **16013**.
 
 ## What's new
 
