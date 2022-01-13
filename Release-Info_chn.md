@@ -1,7 +1,7 @@
 ## 版本 0.10.79
 
 - 发布于 **2021年12月25日**。
-- 要求最小 Launcher 版本为 **15999-chinaTencent**。
+- 要求最小 Launcher 版本为 **16013-chinaTencent**。
 
 ## 新增
 
