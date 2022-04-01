@@ -11,8 +11,8 @@
 |boolean|[saveLocation(String location)](#saveLocation)|保存地点|
 |boolean|[deleteLocation(String location)](#deleteLocation)|删除地点|
 |List\<String\>|[getLocations()](#getLocations)|获取所有已保存的地点|
-|void|[goTo(String location)](#goTo)|让 temi 前往某个指定地点|
-|void|[goToPosition(Position position)](#goToPosition)|让 temi 前往某个位置（坐标）|
+|void|[goTo(String location, boolean backwards, boolean noBypass, SpeedLevel speedLevel)](#goTo)|让 temi 前往某个指定地点|
+|void|[goToPosition(Position position, boolean backwards, boolean noBypass, SpeedLevel speedLevel)](#goToPosition)|让 temi 前往某个位置（坐标）|
 |[MapDataModel](#mapDataModel)|[getMapData()](#getMapData)|获取地图数据|
 |void|[repose()](#repose)|重定位|
 |List<[MapModel](#mapModel)>|[getMapList()](#getMapList)|获取已备份的地图列表|
@@ -27,6 +27,7 @@
 |[OnCurrentPositionChangedListener](#onCurrentPositionChangedListener)|当前位置坐标变化监听器|
 |[OnReposeStatusChangedListener](#onReposeStatusChangedListener)|重定位状态变化监听器|
 |[OnLoadMapStatusChangedListener](#onLoadMapStatusChangedListener)|加载地图过程中状态变化监听器|
+|[OnDistanceToDestinationChangedListener](#onDistanceToDestinationChangedListener)|到目的地剩余导航距离变化监听器|
 
 |模型|说明|
 |-|-|
@@ -137,11 +138,14 @@
   |参数|类型|说明|
   |-|-|-|
   |location|String|目的地点名称|
+  |backwards|boolean|传入 `true` 让 temi 倒着前往目的地。默认值为 `false` 。最小支持版本为 0.10.80。|
+  |noByPass|boolean|传入 `true` 将不允许在 go-to 过程中绕过障碍物。传入 `null` 将遵循系统中的设置 *设置 -> 导航*。最小支持版本为 0.10.80。|
+  |speedLevel|[SpeedLevel](https://github.com/robotemi/sdk/wiki/Utils_chn#speedLevel)|此次 go-to 的最大运行速度。传入 `null` 将遵循系统中的设置的速度 *设置 -> 导航*。最小支持版本为 0.10.80。|
 
 - **原型**
 
   ``` java
-  void goTo(String location);
+  void goTo(String location, boolean backwards, boolean noBypass, SpeedLevel speedLevel);
   ```
 
 - **所需权限**
@@ -163,11 +167,14 @@
   |参数|类型|说明|
   |-|-|-|
   |position|[Position](#position)|目的位置坐标。在此方法中，忽略其 `tiltAngle` 属性。|
+  |backwards|boolean|传入 `true` 让 temi 倒着前往目的地。默认值为 `false` 。最小支持版本为 0.10.80。|
+  |noByPass|boolean|传入 `true` 将不允许在 go-to 过程中绕过障碍物。传入 `null` 将遵循系统中的设置 *设置 -> 导航*。最小支持版本为 0.10.80。|
+  |speedLevel|[SpeedLevel](https://github.com/robotemi/sdk/wiki/Utils_chn#speedLevel)|此次 go-to 的最大运行速度。传入 `null` 将遵循系统中的设置的速度 *设置 -> 导航*。最小支持版本为 0.10.80。|
 
 - **原型**
 
   ``` java
-  void goToPosition(Position position);
+  void goToPosition(Position position, boolean backwards, boolean noBypass, SpeedLevel speedLevel);
   ```
 
 - **所需权限**
@@ -718,6 +725,67 @@ interface OnLoadMapStatusChangedListener {}
 - **最小支持版本**
 
   0.10.74
+
+---
+
+### OnDistanceToDestinationChangedListener
+
+在你的上下文中实现这个监听器接口，并重写接口中的方法以获取当距离目的地的剩余导航路径。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.navigation.listener;
+
+interface OnDistanceToDestinationChangedListener {}
+```
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |location|String|目的地的地点名称|
+  |distance|float|到目的地的距离|
+
+- **原型**
+
+  ``` java
+  void onDistanceToDestinationChanged(location: String, distance: Float);
+  ```
+
+#### 添加监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnDistanceToDestinationChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnDistanceToDestinationChangedListener(OnDistanceToDestinationChangedListener listener);
+  ```
+
+#### 移除监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnDistanceToDestinationChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnDistanceToDestinationChangedListener(OnDistanceToDestinationChangedListener listener);
+  ```
+
+- **最小支持版本**
+
+  0.10.80
 
 <br>
 

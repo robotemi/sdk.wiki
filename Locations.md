@@ -12,8 +12,8 @@ Location management allows you to control temi's locations by saving, deleting, 
 |boolean|[saveLocation(String location)](#saveLocation)|Save location|
 |boolean|[deleteLocation(String location)](#deleteLocation)|Delete location|
 |List\<String\>|[getLocations()](#getLocations)|Fetch all saved locations|
-|void|[goTo(String location)](#goTo)|Send temi to a specific location|
-|void|[goToPosition(Position position)](#goToPosition)|Send temi to a specific position(coordinate)|
+|void|[goTo(String location, boolean backwards, boolean noBypass, SpeedLevel speedLevel)](#goTo)|Send temi to a specific location|
+|void|[goToPosition(Position position, boolean backwards, boolean noBypass, SpeedLevel speedLevel)](#goToPosition)|Send temi to a specific position(coordinate)|
 |[MapDataModel](#mapDataModel)|[getMapData()](#getMapData)|Get the map data|
 |void|[repose()](#repose)|Repositioning temi|
 |List<[MapModel](#mapModel)>|[getMapList()](#getMapList)|Get the list of backed up map|
@@ -28,6 +28,7 @@ Location management allows you to control temi's locations by saving, deleting, 
 |[OnCurrentPositionChangedListener](#onCurrentPositionChangedListener)|Current position changed listener|
 |[OnReposeStatusChangedListener](#onReposeStatusChangedListener)|Listener for the status changed of repositioning|
 |[OnLoadMapStatusChangedListener](#onLoadMapStatusChangedListener)|Listener for the status changed of loading map|
+|[OnDistanceToDestinationChangedListener](#onDistanceToDestinationChangedListener)|Listener for the distance left to the destination|
 
 |Model|Description|
 |-|-|
@@ -138,11 +139,14 @@ Use this method to send temi to one of your saved locations.
   |Parameter|Type|Description|
   |-|-|-|
   |location|String|Location name you wish the robot to navigate to|
+  |backwards|boolean|If `true` will walk backwards to the destination. `false` by default. Support from 0.10.80|
+  |noByPass|boolean|If `true` will disallow bypass the obstacles during go to. Pass `null` to follow the  *Settings -> Navigation Settings*. Support from 0.10.80|
+  |speedLevel|[SpeedLevel](https://github.com/robotemi/sdk/wiki/Utils#speedLevel)|The speed level of this single go to session. Pass `null` to start with the speed level in *Settings -> Navigation Settings*. Support from 0.10.80|
 
 - **Prototype**
 
   ``` java
-  void goTo(String location);
+  void goTo(String location, boolean backwards, boolean noBypass, SpeedLevel speedLevel);
   ```
 
 - **Required permissions**
@@ -198,11 +202,14 @@ Use this method to send temi to a specific position(coordinate).
   |Parameter|Type|Description|
   |-|-|-|
   |position|[Position](#position)|Destination coordinate. Ignore its' attribute `tiltAngle` in this method.|
+  |backwards|boolean|If `true` will walk backwards to the destination. `false` by default. Support from 0.10.80|
+  |noByPass|boolean|If `true` will disallow bypass the obstacles during go to. Pass `null` to follow the  *Settings -> Navigation Settings*. Support from 0.10.80|
+  |speedLevel|[SpeedLevel](https://github.com/robotemi/sdk/wiki/Utils#speedLevel)|The speed level of this single go to session. Pass `null` to start with the speed level in *Settings -> Navigation Settings*. Support from 0.10.80|
 
 - **Prototype**
 
   ``` java
-  void goToPosition(Position position);
+  void goToPosition(Position position, boolean backwards, boolean noBypass, SpeedLevel speedLevel);
   ```
 
 - **Required permissions**
@@ -719,6 +726,65 @@ All constants here are only for the status of loading map.
 - **Support from**
 
   0.10.74
+
+### OnDistanceToDestinationChangedListener
+
+Set your context to implement this listener and add the override method to get the distance to the destination.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.navigation.listener;
+
+interface OnDistanceToDestinationChangedListener {}
+```
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |location|String|Location name of the destination|
+  |distance|float|Distance to the destination|
+
+- **Prototype**
+
+  ``` java
+  void onDistanceToDestinationChanged(location: String, distance: Float);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnDistanceToDestinationChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnDistanceToDestinationChangedListener(OnDistanceToDestinationChangedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnDistanceToDestinationChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnDistanceToDestinationChangedListener(OnDistanceToDestinationChangedListener listener);
+  ```
+
+- **Support from**
+
+  0.10.80
 
 <br>
 

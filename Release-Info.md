@@ -1,15 +1,32 @@
+## Version 0.10.80
+
+- Released on **March 15, 2022**.
+- Required minimum version of Launcher is **16398**.
+
+### What's new
+
+#### Interfaces
+
+- [Distance left to destination changed listener](https://github.com/robotemi/sdk/wiki/Locations#onDistanceToDestinationChangedListener)
+
+#### Changes
+
+- [More parameters for Go-to location](https://github.com/robotemi/sdk/wiki/Locations#goTo)
+- [More parameters for Go-to position](https://github.com/robotemi/sdk/wiki/Locations#goToPosition)
+
+---
 ## Version 0.10.79
 
 - Released on **December 25, 2021**.
 - Required minimum version of Launcher is **16013**.
 
-## What's new
+### What's new
 
-## Methods
+### Methods
 
 - [Bypass obstacles during skidJoy](https://github.com/robotemi/sdk/wiki/Movement#skidJoy)
 
-### Interfaces
+#### Interfaces
 
 - [State changed listener of Greet mode](https://github.com/robotemi/sdk/wiki/temi-Center#onGreetModeStateChangedListener)
 
@@ -20,9 +37,9 @@
 - Released on **September 22, 2021**.
 - Required minimum version of Launcher is **15567**.
 
-## What's new
+### What's new
 
-### Methods
+#### Methods
 
 - [Control the currently playing Sequence](https://github.com/robotemi/sdk/wiki/temi-Center#controlSequence)
 - [Ground depth sensor(Enable/Disable, Get wheather it is enabled)](https://github.com/robotemi/sdk/wiki/Utils#setGroundDepthCliffDetectionEnabled)

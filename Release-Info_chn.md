@@ -1,15 +1,33 @@
+## 版本 0.10.80
+
+- 发布于 **2022年3月15日**.
+- 要求最小 Launcher 版本为 **16398-chinaTencent**.
+
+### 新增
+
+#### 接口
+
+- [到目的地剩余距离变化监听器](https://github.com/robotemi/sdk/wiki/Locations_chn#onDistanceToDestinationChangedListener)
+
+#### 变更
+
+- [为 go-to 地点新增更多参数](https://github.com/robotemi/sdk/wiki/Locations_chn#goTo)
+- [为 go-to 坐标新增更多参数](https://github.com/robotemi/sdk/wiki/Locations_chn#goToPosition)
+
+---
+
 ## 版本 0.10.79
 
 - 发布于 **2021年12月25日**。
 - 要求最小 Launcher 版本为 **16013-chinaTencent**。
 
-## 新增
+### 新增
 
-## 方法
+#### 方法
 
 - [遥控（skidJoy）时绕过障碍物](https://github.com/robotemi/sdk/wiki/Movement_chn#skidJoy)
 
-### 接口
+#### 接口
 
 - [迎宾模式状态变化监听器](https://github.com/robotemi/sdk/wiki/temi-Center_chn#onGreetModeStateChangedListener)
 
@@ -20,9 +38,9 @@
 - 发布于 **2021年9月23日**。
 - 要求最小 Launcher 版本为 **15567-chinaTencent**。
 
-## 新增
+### 新增
 
-### 方法
+#### 方法
 
 - [控制当前正在播放的导览](https://github.com/robotemi/sdk/wiki/temi-Center_chn#controlSequence)
 - [地面深度传感器（开、关、获取其是否可用）](https://github.com/robotemi/sdk/wiki/Utils_chn#setGroundDepthCliffDetectionEnabled)
