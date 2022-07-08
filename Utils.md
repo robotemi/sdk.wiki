@@ -1637,7 +1637,7 @@ Speed level of go to.
 ``` java
 package com.robotemi.sdk.navigation.model;
 
-enum SafetyLevel {
+enum SpeedLevel {
    HIGH,
    MEDIUM,
    SLOW;

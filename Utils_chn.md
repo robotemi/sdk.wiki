@@ -1637,7 +1637,7 @@ Go to 的速度等级，用于接收或设置 go to 速度。
 ``` java
 package com.robotemi.sdk.navigation.model;
 
-enum SafetyLevel {
+enum SpeedLevel {
     HIGH,
     MEDIUM,
     SLOW;
