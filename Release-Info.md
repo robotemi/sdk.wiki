@@ -1,3 +1,15 @@
+## Version 0.10.81
+
+- Released on **July 11, 2022**.
+- Required minimum version of Launcher is **16398**.
+
+### What's new
+
+#### Changes
+
+- Fix `SafetyLevel.MEDIUM` is returned as `SafetyLevel.HIGH` from [navigationSafety](https://github.com/robotemi/sdk/wiki/Utils#getnavigationsafety) #303
+
+---
 ## Version 0.10.80
 
 - Released on **March 15, 2022**.

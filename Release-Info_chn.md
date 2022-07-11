@@ -1,3 +1,15 @@
+## 版本 0.10.81
+
+- 发布于 **2022年7月11日**.
+- 要求最小 Launcher 版本为 **16398-chinaTencent**.
+
+### 新增
+
+#### 变更
+
+- 修复 [navigationSafety](https://github.com/robotemi/sdk/wiki/Utils_chn#getnavigationsafety) 接口将 `SafetyLevel.MEDIUM` 返回为 `SafetyLevel.HIGH` 的问题 #303
+
+---
 ## 版本 0.10.80
 
 - 发布于 **2022年3月15日**.
