@@ -77,13 +77,13 @@
 
 ### getAllSequences()
 
-用这个方法来获取所有在 [temi 管理平台](https://center.robotemi.cn/) 中配置好的导览。
+用这个方法来获取所有在 [temi 管理平台](https://center.robotemi.cn/) 中配置过的所属组织的导览。
 
 - **参数**
 
   |参数|类型|说明|
   |-|-|-|
-  |tags|List\<String\>|导览标签（在 temi 管理平台中配置），可选参数，不传入则返回所有导览|
+  |tags|List\<String\>|导览标签（在 temi 管理平台中配置），可选参数，不传入则返回所有所属组织下的导览|
 
 - **返回值**
 

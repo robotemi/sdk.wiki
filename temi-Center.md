@@ -77,13 +77,13 @@ Use this method to stop the face recognition.
 
 ### getAllSequences()
 
-Use this method to get all the sequences that configured on [temi Center][center].
+Use this method to get all the sequences under organization that configured on [temi Center][center].
 
 - **Parameters**
 
   |Parameter|Type|Description|
   |-|-|-|
-  |tags|List\<String\>|Sequence tags(configure at temi Center), optional parameter, return all tours if not passed in|
+  |tags|List\<String\>|Sequence tags(configure at temi Center), optional parameter, return all the sequences if not passed in|
 
 - **Return**
 
