@@ -275,7 +275,7 @@
 
   |参数|类型|说明|
   |-|-|-|
-  |mapId|String|地图 ID|
+  |mapId|String|地图 ID, 从[MapModel](#mapmodel)中读取|
 
 - **原型**
 
@@ -301,7 +301,7 @@
 
   |参数|类型|说明|
   |-|-|-|
-  |mapId|String|地图 ID|
+  |mapId|String|地图 ID, 从[MapModel](#mapmodel)中读取|
   |reposeRequired|boolean|地图加载完成后是否需要做重定位|
   |position|[Position](#position)|加载地图时的当前位置坐标，注意这里的位置坐标是将要加载的地图中的位置坐标|
 
@@ -831,7 +831,7 @@ class MapDataModel {}
 |属性|类型|说明|
 |-|-|-|
 |mapImage|[MapImage](#mapImage)|地图图片数据|
-|mapId|String|地图数据唯一标识|
+|mapId|String|地图数据唯一标识，服务于算法引擎，不等同于[MapModel](#mapModel) 的 id, 后者用于标识地图备份|
 |mapInfo|[MapInfo](#mapInfo)|地图信息|
 |virtualWalls|List<[Layer](#layer)>|虚拟墙图层集|
 |greenPaths|List<[Layer](#layer)>|导航路径图层集|
@@ -969,5 +969,5 @@ class MapModel {}
 
 |属性|类型|说明|
 |-|-|-|
-|id|String|地图 ID|
+|id|String|地图存储ID，对应于地图备份，可用于加载地图|
 |name|String|地图名称|

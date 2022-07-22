@@ -276,7 +276,7 @@ Use this method to load the map by map ID.
 
   |Parameter|Type|Description|
   |-|-|-|
-  |mapId|String|ID of the map|
+  |mapId|String|ID of the map backup in [MapModel](#mapmodel)|
 
 - **Prototype**
 
@@ -302,7 +302,7 @@ Use this method to load the map by map ID and the specific position of the targe
 
   |Parameter|Type|Description|
   |-|-|-|
-  |mapId|String|ID of the map|
+  |mapId|String|ID of the map backup in [MapModel](#mapmodel)|
   |reposeRequired|boolean|Need to do repose after loading map or not|
   |position|[Position](#position)|The current position of the target map when loading the map. Note that the position here is the position in the map to be loaded|
 
@@ -830,7 +830,7 @@ class MapDataModel {}
 |Attribute|Type|Description|
 |-|-|-|
 |mapImage|[MapImage](#mapImage)|The map image data|
-|mapId|String|Map ID|
+|mapId|String|Map ID, this is the identifier of map data, which is different from id in [MapModel](#mapModel), which is used to identify map backups|
 |mapInfo|[MapInfo](#mapInfo)|Map information|
 |virtualWalls|List<[Layer](#layer)>|Layer collection of virtual walls|
 |greenPaths|List<[Layer](#layer)>|Layer collection of navigation paths|
@@ -968,5 +968,5 @@ class MapModel {}
 
 |Attribute|Type|Description|
 |-|-|-|
-|id|String|ID of the map|
+|id|String|ID of the the map backup|
 |name|String|Name of the map|
