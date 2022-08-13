@@ -224,7 +224,7 @@ interface OnDetectionStateChangedListener {}
 |-|-|-|-|
 |DETECTED <a name="detected" />|int|2|When a human body is detected|
 |LOST <a name="lost" />|int|1|Target detected lost|
-|IDLE <a name="idle" />|int|0|No active detection occurring and/or 10 seconds have passed since last detection was lost|
+|IDLE <a name="idle" />|int|0|No active detection occurring and 4 seconds have passed since last detection was lost|
 
 #### Abstract methods
 
