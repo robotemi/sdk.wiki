@@ -1,7 +1,42 @@
-# Navigation & Map
+# Navigation & Map & Floor
+
+### Location
 
 There are two main use cases with regards to locations. The first is location management, and the second is location navigation. The SDK provides methods that allows developers to handle both.
+
 Location management allows you to control temi's locations by saving, deleting, fetching and monitoring their changes, while location navigation allows you to send temi to one of those locations and monitor its navigation status while it's in motion.
+
+### Map
+
+Map is a combination of:
+- Processed lidar data from ROBOX, the algorithm core of temi
+- Map elements, including locations, green paths, and virtual walls. 
+- Map image, a visual abstraction of map raw data for UI presentation.
+
+A map can be loaded, switched, backed up, and cached.
+
+#### Map Id
+
+There may be some confusion as map id is referred under its context.
+
+When reference map on algorithm wise, e.g. [MapDataModel](#mapDataModel), it has a map id which is unique across algorithm map, the one from process lidar data. This id should be only used by ROBOX as an identifier, and served no other purpose.
+
+When (SDK) users load a map, they are using the map id idenfying the combination. e.g. [MapModel](#mapmodel). This id is generated from temi cloud service when we back up a map to cloud. Thus it can be fetched from cloud, and reloaded to the robot.
+
+
+#### Map cache
+
+When user backups or imports a map from UI or SDK, the map combination will be cached locally for quicker access next time. So when you switching between different maps, the large map file will not be downloaded every time. Starting from 129 version, there are methods to load map from cloud to cache, also force load map from cache. 
+
+
+### Multi-Floor
+
+From 129 version, we offered the developer access of multifloor function from SDK. This should benefit temi robots serving in complex or dynamic cartographic environments. Once enabled, all the floor APIs can be used, also a new map editor with multifloor functions will be available in temi settings.
+
+Every floor contains a standalone map, which has all map attributes and can be created, recreated, replaced, backed up, plus the features in multifloor of like copying map from other floor. Such operations on one floor will not affect map on other floors.
+
+All the floors and their maps are stored locally on the robot and can be switched offline until they are deleted from the user operations in the map editor.
+
 
 <br>
 
@@ -17,8 +52,13 @@ Location management allows you to control temi's locations by saving, deleting, 
 |[MapDataModel](#mapDataModel)|[getMapData()](#getMapData)|Get the map data|
 |void|[repose()](#repose)|Repositioning temi|
 |List<[MapModel](#mapModel)>|[getMapList()](#getMapList)|Get the list of backed up map|
-|void|[loadMap(String mapId)](#loadMap)|Load map by map ID|
-|void|[loadMap(String packageName, String mapId, boolean reposeRequired, Position position)](#loadMapWithPosition)|Load the map by map ID and the specific position of the target map|
+|String|[loadMap(String mapId)](#loadMap)|Load map by map ID|
+|String|[loadMap(String mapId, boolean reposeRequired, Position position, boolean offline, boolean withoutUI)](#loadmap-a-nameloadmapwithposition)|Load the map by map ID and the specific position of the target map|
+|boolean|[setMultiFloorEnabled(boolean enabled)](#setMultiFloorEnabled)|Enable/Disable Multi-floor function|
+|boolean|[isMultiFloorEnabled()](#isMultiFloorEnabled)|Check Multi-floor function|
+|[Floor](#floor)|[getCurrentFloor()](#getCurrentFloor)|Get current floor data|
+|List<[Floor](#floor)>|[getAllFloors()](#getAllFloors)|Get all floors' data|
+|void|[loadFloor(int floorId, Position position)](#loadFloor)|load target floor|
 
 |Interface|Description|
 |-|-|
@@ -29,12 +69,14 @@ Location management allows you to control temi's locations by saving, deleting, 
 |[OnReposeStatusChangedListener](#onReposeStatusChangedListener)|Listener for the status changed of repositioning|
 |[OnLoadMapStatusChangedListener](#onLoadMapStatusChangedListener)|Listener for the status changed of loading map|
 |[OnDistanceToDestinationChangedListener](#onDistanceToDestinationChangedListener)|Listener for the distance left to the destination|
+|[OnLoadFloorStatusChangedListener](#onLoadFloorStatusChangedListener)|Listener for the status of switching of floor|
 
 |Model|Description|
 |-|-|
 |[Position](#position)|Position(coordinate) in the map|
 |[MapDataModel](#mapDataModel)|The map data|
 |[MapImage](#mapImage)|The map image data|
+|[Floor](#floor)|The floor data|
 
 <br>
 
@@ -278,10 +320,16 @@ Use this method to load the map by map ID.
   |-|-|-|
   |mapId|String|ID of the map backup in [MapModel](#mapmodel)|
 
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |String|Request id. In the format of UUID, e.g. 538b44c9-fdcf-426a-9693-d72e9c0f9550. Used in onLoadMapStatusChanged callback to track load map result. Supported from 129 version, otherwise void is returned|
+
 - **Prototype**
 
   ``` java
-  void loadMap(String mapId);
+  String loadMap(String mapId);
   ```
 
 - **Required permissions**
@@ -298,18 +346,29 @@ Use this method to load the map by map ID.
 
 Use this method to load the map by map ID and the specific position of the target map.
 
+Only map Id is required, other parameters are optional with default values set.
+
 - **Parameters**
 
   |Parameter|Type|Description|
   |-|-|-|
   |mapId|String|ID of the map backup in [MapModel](#mapmodel)|
-  |reposeRequired|boolean|Need to do repose after loading map or not|
-  |position|[Position](#position)|The current position of the target map when loading the map. Note that the position here is the position in the map to be loaded|
+  |reposeRequired|boolean|Need to do repose after loading map or not, default as false|
+  |position|[Position](#position)|The position of robot on the target map to loading the map. If not set, target map will be loaded from home base. Default as null|
+  |offline|boolean|Skip fetching the latest map data of target mapId and use local cache instead, default as false. Supported from 129 version|
+  |withoutUI|boolean|Load the map in the background without showing any blocking UI, default as false. Supported from 129 version|
+
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |String|Request id. In the format of UUID, e.g. 538b44c9-fdcf-426a-9693-d72e9c0f9550. Used in onLoadMapStatusChanged callback to track load map result. Supported from 129 version, otherwise void is returned|
 
 - **Prototype**
 
   ``` java
-  void loadMap(String mapId, boolean reposeRequired, Position position);
+  String loadMap(String mapId, boolean reposeRequired, Position position, boolean offline, boolean withoutUI);
   ```
 
 - **Required permissions**
@@ -319,6 +378,144 @@ Use this method to load the map by map ID and the specific position of the targe
 - **Support from**
 
   0.10.76
+
+---
+
+### setMultiFloorEnabled() <a name="setMultiFloorEnabled">
+
+Enable/Disable Multi-floor function
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |enabled|boolean|true to enable，false to disable|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |boolean|true if set, false if failed|
+
+- **Prototype**
+
+  ``` java
+   boolean setMultiFloorEnabled(boolean enabled);
+  ```
+
+- **Required permissions**
+
+  MAP, SETTINGS
+
+- **Support from**
+
+  1.129.0
+
+---
+
+### isMultiFloorEnabled() <a name="isMultiFloorEnabled">
+
+Check Multi-floor function
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |boolean|true if enabled, false if not, null if Robot in not initiated|
+
+- **Prototype**
+
+  ``` java
+   boolean isMultiFloorEnabled();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  1.129.0
+
+---
+
+### getCurrentFloor() <a name="getCurrentFloor">
+
+Get current floor data
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |[Floor](#floor)|Current floor data, null if service is not initiated, or lack of permission, or no floor data|
+
+- **Prototype**
+
+  ``` java
+    Floor getCurrentFloor();
+  ```
+
+- **Required permissions**
+
+  MAP
+  
+- **Support from**
+
+  1.129.0
+
+---
+
+### getAllFloors() <a name="getAllFloors">
+
+Get all floors' data
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |List<[Floor](#floor)>|All floors' data, empty if service is not initiated, or lack of permission, or no floor data|
+
+- **Prototype**
+
+  ``` java
+    List<Floor> getAllFloors();
+  ```
+
+- **Required permissions**
+
+  MAP
+  
+- **Support from**
+
+  1.129.0
+
+---
+
+### loadFloor() <a name="loadFloor">
+
+load target floor
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |floorId|int|floor id|
+  |position|[Position](#position)|Position in map on the target floor to be loaded from|
+
+- **Prototype**
+
+  ``` java
+    void loadFloor(int floorId, Position position);
+  ```
+
+- **Required permissions**
+
+  MAP
+  
+- **Support from**
+
+  1.129.0
+
 
 <br>
 
@@ -417,6 +614,33 @@ interface OnGoToLocationStatusChangedListener {}
   |status|String|Navigation status|
   |descriptionId|int|Numerical code that reflects the description of the status|
   |description|String|Verbose more informative description of the navigation status (Such as obstacle info)|
+
+
+- DescriptionId 对应内容
+
+  |DescriptionId|Description|
+  |-|-|
+  |500|"Complete"|
+  |0|"Abort General"|
+  |1003|"Abort no movement"|
+  |1004|"Abort timeout"|
+  |1005|"Abort by user"|
+  |1006|"Abort out of map bounds"|
+  |1060|"Path Plan"|
+  |2000|"Obstacle"|
+  |2001|"Ground Obstacle"|
+  |2002|"Hight Obstacle"|
+  |2003|"Lidar Obstacle"|
+  |2004|"Front Obstacle"|
+  |2005|"Back Obstacle"|
+  |2006|"Abyss Obstacle"|
+  |2007|"Virtual Wall Obstacle"|
+  |2008|"Cliff Detected"|
+  |2009|"Stuck Wheel"|
+  |1020- 1050|"Calculating"|
+  |5000- 5021|"Calculating"|
+  |10007|"Going"|
+  |-|"Unknown"|
 
 - **Prototype**
 
@@ -688,11 +912,12 @@ All constants here are only for the status of loading map.
   |Parameter|Type|Description|
   |-|-|-|
   |status|int|Status of loading map|
+  |requestId|String|Request id obtained from [loadMap()](#loadmap-a-nameloadmapwithposition), Supported from 129.|
 
 - **Prototype**
 
   ``` java
-  void onLoadMapStatusChanged(int status);
+  void onLoadMapStatusChanged(int status, String requestId);
   ```
 
 #### Method for adding listener
@@ -785,6 +1010,64 @@ interface OnDistanceToDestinationChangedListener {}
 - **Support from**
 
   0.10.80
+
+### OnLoadFloorStatusChangedListener
+
+Set your context to implement this listener and add the override method to get the status for loading.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.map;
+
+interface OnLoadFloorStatusChangedListener {}
+```
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |status|int|0 complete<br>1 start<br>-1 error|
+
+- **Prototype**
+
+  ``` java
+  void onLoadFloorStatusChanged(int status);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnLoadFloorStatusChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnLoadFloorStatusChangedListener(OnLoadFloorStatusChangedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnLoadFloorStatusChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnLoadFloorStatusChangedListener(OnLoadFloorStatusChangedListener listener);
+  ```
+
+- **Support from**
+
+  1.129.0
 
 <br>
 
@@ -935,7 +1218,7 @@ class MapDataModelKt {}
 
 #### Static constant
 
-##### Layer category <a name="layerCategory" />
+##### Layer category <a name="layerCategory">
 
 |Constant|Type|Value|Description|
 |-|-|-|-|
@@ -943,7 +1226,7 @@ class MapDataModelKt {}
 |VIRTUAL_WALL|int|3|Virtual wall|
 |LOCATION|int|4|Location|
 
-##### Layer status <a name="layerStatus" />
+##### Layer status <a name="layerStatus">
 
 |Constant|Type|Value|Description|
 |-|-|-|-|
@@ -968,5 +1251,26 @@ class MapModel {}
 
 |Attribute|Type|Description|
 |-|-|-|
-|id|String|ID of the the map backup|
+|id|String|ID of the map backup|
 |name|String|Name of the map|
+
+### Floor
+
+Used to hold the information of the floor.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.map;
+
+class Floor {}
+```
+
+#### Attributes
+
+|Attribute|Type|Description|
+|-|-|-|
+|id|String|ID of the floor|
+|name|String|Name of the floor|
+|mapId|String|mapId of the floor, this is the one from [MapDataModel](#mapdatamodel)|
+|locations|List<Location>|locations on the floor|

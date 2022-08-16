@@ -2,6 +2,33 @@
 
 The features here need to be configured in the [temi Center][center] before they can be used.
 
+
+### Sequence 
+
+Sequence, is a powerful tool with easy block building interface to achieve chained functionality.
+
+With a few clicks, drags in the sequence editor on temi Center, user will be able to put a serial of movement, speaking, audio, video, image togeter, and play everything with one trigger event like a single click, scheduled seqeunce, etc.
+
+From SDK, user can fetch, play and control sequences belongs to the organization.
+
+### Greet Mode
+
+Greet mode is a feature that integrates many hardware and software functions on temi robot, providing a detection, recognition, greeting and guiding flow.
+
+The configuration is also easy and powerful. It can be as complex as a concierge will do with patrolling, face recongition, sequence all in one place. Or very minimum to be used in the background to support Kiosk apps and just provide detection callbacks.
+
+From SDK, user can monitor the status change of greet mode, and react accordingly.
+
+### Face recognition
+
+Face recognition is used to do detection and recognizion. It can be used in greet mode, also can be running standalone by starting it from SDK.
+
+
+From 129 version, under greet mode, there will be more information provided for unregistered detection, such as an UUID which supposed to be consistent across multiple sessions of greet mode, as used for first visit and re-visit detection.
+
+The maximum size of unregistered pool is 200, it will be cleared on robot boot, or midnight if greet mode is OFF.
+
+
 <br>
 
 ## API Overview
@@ -47,7 +74,7 @@ Use this method to start temi's face recognition and send the face data back to 
 
 - **Required permissions**
 
-  Selected Kiosk, Face Recognition
+  Selected Kiosk (Before 129 version), Face Recognition
 
 - **Support from**
 
@@ -67,7 +94,7 @@ Use this method to stop the face recognition.
 
 - **Required permissions**
 
-  Selected Kiosk, Face Recognition
+  Selected Kiosk (Before 129 version), Face Recognition
 
 - **Support from**
 
@@ -257,7 +284,7 @@ Use this method to control the currently playing Sequence, including stop, play,
 
 - **Required permissions**
 
-  Selected Kiosk, Settings
+  Selected Kiosk (Before 129 version), Settings
 
 - **Support from**
 
@@ -569,7 +596,10 @@ Used for holding the contact data.
 |gender|String|Gender|
 |imageKey|String|The media key for the contact photo, Obtain the corresponding file input stream through the [getInputStreamByMediaKey(String mediaKey)](#getInputStreamByMediaKey) method.|
 |description|String|Description information|
-|userId|String|Contact ID|
+|userId|String|Contact ID for registered user, or an UUID for visitor  (Supported in 129 version).|
+|age|int|Age (Supported in 129 version)|
+|visitor|boolean|true if not a registered user.  (Supported in 129 version)|
+|similarity|double|Similarity of current detection compared to the registered user or UUID face, range from 0.7 to 1.0  (Supported in 129 version)|
 
 #### Sample
 

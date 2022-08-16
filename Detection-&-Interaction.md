@@ -117,7 +117,7 @@ Use this method to turn on (off) the Detection Mode. If use this method to turn 
 
 - **Required permissions**
 
-  Selected Kiosk, Settings
+  Selected Kiosk (Before 129 version), Settings
 
 - **Support from**
 
@@ -144,7 +144,7 @@ Use this method to turn on(off) the Detection Mode. If you use this method to tu
 
 - **Required permissions**
 
-  Selected Kiosk, Settings
+  Selected Kiosk (Before 129 version), Settings
 
 - **Support from**
 
@@ -196,7 +196,7 @@ Use this method to turn on (off) the Track User. Track User means that after tra
 
 - **Required permissions**
 
-  Selected Kiosk, Settings
+  Selected Kiosk (Before 129 version), Settings
 
 - **Support from**
 

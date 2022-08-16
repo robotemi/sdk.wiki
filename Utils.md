@@ -54,6 +54,9 @@
 |boolean|[isFrontTOFEnabled()](#isFrontTOFEnabled)|Check is front TOF sensor enabled|
 |void|[setBackTOFEnabled(boolean enabled)](#setBackTOFEnabled)|Enable(Disable) back TOF sensor|
 |boolean|[isBackTOFEnabled()](#isBackTOFEnabled)|Check is back TOF sensor enabled|
+|boolean|[isStandByOn()](#isStandByOn)|Get StandBy status|
+|int|[startStandBy()](#startStandBy)|Start StandBy|
+|int|[stopStandBy()](#stopStandBy)|Stop StandBy with optional password|
 
 |Interface|Description|
 |-|-|
@@ -233,7 +236,7 @@ Use this method to set the status programmatically.
 
 - **Required permissions**
 
-  None.
+Selected Kiosk (Before 129 version), SETTINGS.
 
 - **Support from**
 
@@ -285,7 +288,7 @@ Use this method to disable or enable hard buttons.
 
 - **Required permissions**
 
-  Selected Kiosk, Settings
+  Selected Kiosk (Before 129 version), Settings
 
 - **Support from**
 
@@ -338,7 +341,7 @@ Use this method to set hard button mode for the specific hard button.
 
 - **Required permissions**
 
-  Selected Kiosk, Settings
+  Selected Kiosk (Before 129 version), Settings
 
 - **Support from**
 
@@ -416,7 +419,7 @@ In kiosk mode you have the option of toggling the wakeup trigger on and off to y
 
 - **Required permissions**
 
-  Selected Kiosk, Settings
+  Selected Kiosk (Before 129 version), Settings
 
 - **Support from**
 
@@ -468,7 +471,7 @@ In kiosk mode you have the option of toggling the visibility of the navigation b
 
 - **Required permissions**
 
-  Selected Kiosk, Settings
+  Selected Kiosk (Before 129 version),Settings
 
 - **Support from**
 
@@ -520,7 +523,7 @@ Enable(Disable) top green badge. When badge is enabled, the movement status will
 
 - **Required permissions**
 
-  Selected Kiosk, Settings
+  Selected Kiosk (Before 129 version), Settings
 
 - **Support from**
 
@@ -572,7 +575,7 @@ Enable(disable) auto return. With Auto Return ON, temi will return to one of you
 
 - **Required permissions**
 
-  Selected Kiosk, Settings
+  Selected Kiosk (Before 129 version), Settings
 
 - **Support from**
 
@@ -676,7 +679,7 @@ Set the sensitivity level of obstacle avoidance during navigation. How to set in
 
 - **Required permissions**
 
-  Selected Kiosk, Settings
+  Selected Kiosk (Before 129 version), Settings
 
 - **Support from**
 
@@ -728,7 +731,7 @@ Set speed level of go to. How to set in Launcher: *Launcher > Navigation > “Go
 
 - **Required permissions**
 
-  Selected Kiosk, Settings
+  Selected Kiosk (Before 129 version), Settings
 
 - **Support from**
 
@@ -910,7 +913,7 @@ Use this method to set the sound mode(NORMAL, VIDEO_CALL) that is for improving 
 
 - **Required permissions**
 
-  Selected Kiosk, Settings
+  Selected Kiosk (Before 129 version), Settings
 
 - **Support from**
 
@@ -966,7 +969,7 @@ Use this method to set temi's system mode(Default, Greet, Privacy). You can also
 
 - **Required permissions**
 
-  Selected kiosk, Settings
+  Selected kiosk (Before 129 version), Settings
 
 - **Support from**
 
@@ -1068,7 +1071,7 @@ Use this method to enable(disable) the ground depth sensor. You can also set it 
 
 - **Required permissions**
 
-  Selected Kiosk, Settings
+  Selected Kiosk (Before 129 version), Settings
 
 - **Support from**
 
@@ -1148,7 +1151,7 @@ Note, the premise of effectively calling this method is that the machine has a c
 
 - **Required permissions**
 
-  Selected Kiosk, Settings
+  Selected Kiosk (Before 129 version), Settings
 
 - **Support from**
 
@@ -1202,7 +1205,7 @@ Use this method to set the sensitivity level of head depth sensor. You can also 
 
 - **Required permissions**
 
-  Selected Kiosk, Settings
+  Selected Kiosk (Before 129 version), Settings
 
 - **Support from**
 
@@ -1254,7 +1257,7 @@ Use this method to enable(disable) the front TOF sensor. You can also set it man
 
 - **Required permissions**
 
-  Selected Kiosk, Settings
+  Selected Kiosk (Before 129 version), Settings
 
 - **Support from**
 
@@ -1306,7 +1309,7 @@ Use this method to enable(disable) the back TOF sensor. You can also set it manu
 
 - **Required permissions**
 
-  Selected Kiosk, Settings
+  Selected Kiosk (Before 129 version), Settings
 
 - **Support from**
 
@@ -1337,6 +1340,112 @@ Use this method to check wheather the back TOF sensor is enabeld. You can also c
 - **Support from**
 
   0.10.78
+
+---
+
+### isStandByOn()
+
+Get StandBy status
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |boolean|true if under standBy status, false if not, null if check failed|
+
+- **Prototype**
+
+  ``` java
+  boolean isStandByOn();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  1.129.0
+
+---
+
+### startStandBy()
+
+ Start StandBy
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|Check result code below|
+
+  <ul>
+    <li> -1 for failed to request, maybe robot is not ready
+    <li> 0 for standBy is started
+    <li> 1 for standBy was already running
+    <li> 2 for standby if disabled in settings
+    <li> 3 for robot is busy, e.g. OTA, Greet Mode
+    <li> 403 for SETTINGS permission required
+    <li> 429 for too many requests, should be longer than 5 seconds between 2 calls
+  </ul>
+
+
+- **Prototype**
+
+  ``` java
+  int startStandBy();
+  ```
+
+- **Required permissions**
+
+  SETTINGS
+
+- **Support from**
+
+  1.129.0
+
+---
+
+### stopStandBy()
+
+Stop StandBy with optional password.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |password|String|When temi requires password to unlock, this method only works when here a valid password is passed. <br>Default as empty|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|Check result code below|
+
+  <ul>
+      <li> -1 for failed to request, maybe robot is not ready
+      <li> 0 for standBy is stopped
+      <li> 1 for standBy was not running
+      <li> 2 for password required
+      <li> 3 for wrong password
+      <li> 403 for SETTINGS permission required
+      <li> 429 for too many requests, should be longer than 5 seconds between 2 calls
+  </ul>
+
+- **Prototype**
+
+  ``` java
+  void stopStandBy(String password);
+  ```
+
+- **Required permissions**
+
+  Settings
+
+- **Support from**
+
+  1.129.0
+
 
 <br>
 

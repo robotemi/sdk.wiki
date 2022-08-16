@@ -17,6 +17,8 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 |void|[startDefaultNlu(String text)](#startDefaultNlu)|触发系统默认的自然语言理解（NLU）|
 |void|[setTtsService(IttsService ttsService)](#setTtsService)|设置 TTS 服务|
 |void|[publishTtsStatus(TtsRequest ttsRequest)](#publishTtsStatus)||
+|boolean|[setTtsVoice(TtsVoice ttsVoice)](#setTtsVoice)|设置 TTS 声音，语速，语调|
+|[TtsVoice](#ttsVoice)|[getTtsVoice()](#getTtsVoice)|获取 TTS 声音，语速，语调|
 
 |接口|说明|
 |-|-|
@@ -32,6 +34,8 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 |模型|说明|
 |-|-|
 |[TtsRequest](#ttsRequest)|TTS 请求对象|
+|[TtsVoice](#ttsVoice)|TTS 声音参数|
+|[Gender](#gender)|TTS 性别参数|
 
 <br>
 
@@ -227,7 +231,7 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 
 - **所需权限**
 
-  声明覆盖原 TTS
+  AndroidManifest 中声明 `com.robotemi.sdk.metadata.OVERRIDE_TTS`  覆盖原 TTS
 
 - **最小支持版本**
 
@@ -253,11 +257,70 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 
 - **所需权限**
 
-  声明覆盖原 TTS
+  AndroidManifest 中声明 `com.robotemi.sdk.metadata.OVERRIDE_TTS`  覆盖原 TTS
 
 - **最小支持版本**
 
   0.10.77
+
+
+---
+
+### setTtsVoice()
+
+设置 TTS 声音，语速，语调。 中文版软件暂不支持。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |ttsVoice|[TtsVoice](#ttsVoice)|TtsVoice 声音参数|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |boolean|true 表示配置成功，false 表示配置失败|
+
+
+- **原型**
+
+  ``` java
+  boolean setTtsVoice(TtsVoice ttsVoice);
+  ```
+
+- **所需权限**
+
+  SETTINGS
+
+- **最小支持版本**
+
+  1.129.0
+
+---
+
+### getTtsVoice()
+
+获取 TTS 声音，语速，语调。中文版软件暂不支持。
+
+- **返回值**
+
+  |Type|Description|
+  |-|-|
+  |[TtsVoice](#ttsVoice)|当前 TTS 声音参数|
+
+
+- **原型**
+
+  ``` java
+  TtsVoice getTtsVoice();
+  ```
+
+- **最小支持版本**
+
+  1.129.0
+
+
 
 <br>
 
@@ -869,18 +932,22 @@ class TtsRequest {}
 |status|[Status](#ttsRequestStatus)|TTS 请求的状态|
 |isShowOnConversationLayer|boolean|temi 播报 TTS 时是否显示对话视图|
 |language|int|语言|
+|showAnimationOnly|boolean|true 表示想要显示动画表情。<br>需要在设置中已经选择了非默认的互动表情<br>否则会以全屏文字显示<br>这个参数设置为 true 会覆盖 `isShowOnConversationLayer`的 false|
+|cached|boolean|true 表示需要对当前文字创建或使用缓存<br>已缓存过的 TTS 可以离线播放<br>对于较为固定的文字，如 strings.xml 中的内容推荐使用缓存 (129 版本加入)|
 
 #### 静态方法
 
-创建一个 TtsRequest 对象传入 [speak(TtsRequest ttsRequest)](#speak) 方法以播报 TTS。
+创建一个 TtsRequest 对象传入 [speak(TtsRequest ttsRequest)](#speak) 方法以播报 TTS。仅 `speech` 为必传参数，其它参数可选，并有默认值。
 
 - **参数**
 
   |参数|类型|说明|
   |-|-|-|
   |speech|String|待播报文本内容|
-  |isShowOnConversationLayer|boolean|传入 `true`（`false`）表示在播报 TTS 时显示（不显示）对话视图|
-  |language|[Language](#ttsLanguage)|语言|
+  |isShowOnConversationLayer|boolean|默认为 true|
+  |language|[Language](#ttsLanguage)|默认为 `Language.SYSTEM`|
+  |showAnimationOnly|boolean|默认为 false|
+  |cached|boolean|默认为 false|
 
 - **返回值**
 
@@ -893,6 +960,46 @@ class TtsRequest {}
   ``` java
   static TtsRequest create(String speech, boolean isShowOnConversationLayer);
   ```
+
+
+---
+
+### TtsVoice
+
+Tts 声音参数
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.voice.model;
+
+class TtsVoice {}
+```
+
+#### 属性
+
+|属性|类型|说明|
+|-|-|-|
+|gender|[Gender](#gender)|只有 FEMALE 和 MALE 可被传入|
+|speed|float|0.5 - 2.0,   步进为 0.1, 默认为 1.0|
+|pitch|int|-10 - 10,    步进为 1, 默认为 0|
+
+---
+
+### Gender
+
+Tts 性别参数.
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.constants;
+
+enum class Gender {
+  FEMALE, MALE, UNKNOWN
+}
+```
+
 
 <br>
 

@@ -1,7 +1,16 @@
+## 版本 1.129.0
+
+- 发布于 **2022年8月10日**.
+- 要求最小 Launcher 版本为 **16892**.
+
+https://github.com/robotemi/sdk/releases/tag/v1.129.0
+
+---
+
 ## 版本 0.10.81
 
 - 发布于 **2022年7月11日**.
-- 要求最小 Launcher 版本为 **16398-chinaTencent**.
+- 要求最小 Launcher 版本为 **16398**.
 
 ### 新增
 

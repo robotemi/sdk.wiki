@@ -17,6 +17,8 @@ temi's SDK provides developers tools to utilize, customize and listen to any of 
 |void|[askQuestion(String question)](#askQuestion)|temi speak actively and wait for user's reply|
 |void|[finishConversation()](#finishConversation)|Finish a conversation(Stop recording for ASR)|
 |void|[startDefaultNlu(String text)](#startDefaultNlu)|Trigger default NLU service|
+|boolean|[setTtsVoice(TtsVoice ttsVoice)](#setTtsVoice)|Set TTS voice, speed, and pitch|
+|[TtsVoice](#ttsVoice)|[getTtsVoice()](#getTtsVoice)|Trigger default NLU service|
 
 |Interface|Description|
 |-|-|
@@ -31,6 +33,8 @@ temi's SDK provides developers tools to utilize, customize and listen to any of 
 |Model|Description|
 |-|-|
 |[TtsRequest](#ttsRequest)|TTS request instance|
+|[TtsVoice](#ttsVoice)|TTS voice configuration|
+|[Gender](#gender)|TTS voice gender|
 
 <br>
 
@@ -224,7 +228,7 @@ Use this method to configure your own TTS service. After the correct configurati
 
 - **Required permissions**
 
-  Declared to override original TTS
+  `com.robotemi.sdk.metadata.OVERRIDE_TTS` declared in the manifest to override original TTS
 
 - **Support from**
 
@@ -250,11 +254,68 @@ Use this method to publish the TTS status from your TTS service to temi.
 
 - **Required permissions**
 
-  Declared to override original TTS
+  `com.robotemi.sdk.metadata.OVERRIDE_TTS` declared in the manifest to override original TTS
 
 - **Support from**
 
   0.10.77
+
+---
+
+### setTtsVoice()
+
+Set TTS voice, speed and pitch. Only available for temi Global version.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |ttsVoice|[TtsVoice](#ttsVoice)|TtsVoice configuration|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |boolean|true if set is successful|
+
+
+- **Prototype**
+
+  ``` java
+  boolean setTtsVoice(TtsVoice ttsVoice);
+  ```
+
+- **Required permissions**
+
+  SETTINGS
+
+- **Support from**
+
+  1.129.0
+
+---
+
+### getTtsVoice()
+
+Get TTS voice, speed and pitch. Only available for temi Global version.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |[TtsVoice](#ttsVoice)|current TTS voice configuration|
+
+
+- **Prototype**
+
+  ``` java
+  TtsVoice getTtsVoice();
+  ```
+
+- **Support from**
+
+  1.129.0
+
 
 <br>
 
@@ -866,18 +927,22 @@ class TtsRequest {}
 |status|[Status](#ttsRequestStatus)|Status of the request|
 |isShowOnConversationLayer|boolean|Should the conversation line be shown when temi speaks the text.</br> **Note:** Only relevant for 'Hey temi' assistant skills|
 |language|int|Language|
+|showAnimationOnly|boolean|true if you want to show a face animation while the speech is ongoing.<br>This only works if there is an assigned interaction animation in temi Settings,<br>otherwise it will just display the text on screen without a face animation.<br>Set this as true will override `isShowOnConversationLayer` if that value is set to false|
+|cached|boolean|true if you want to have this tts cached. Default as false.<br>If there is cache, it will be spoken offline.<br> This is useful for TTS from some sentences you have in the strings.xml (Supported from 129 version)|
 
 #### Static methods
 
-Create a TtsRequest object and pass it to [speak(TtsRequest ttsRequest)](#speak) method to play TTS.
+Create a TtsRequest object and pass it to [speak(TtsRequest ttsRequest)](#speak) method to play TTS. Only `speech` is mandatory. The other parameters are optional.
 
 - **Parameters**
 
   |Parameter|Type|Description|
   |-|-|-|
   |speech|String|The text to be spoken|
-  |isShowOnConversationLayer|boolean|`true` means the conversation view will appear when TTS is playing, `false` otherwise|
-  |language|[Language](#ttsLanguage)|Language|
+  |isShowOnConversationLayer|boolean|default as false|
+  |language|[Language](#ttsLanguage)|default as `Language.SYSTEM`|
+  |showAnimationOnly|boolean|default as false|
+  |cached|boolean|default as false|
 
 - **Return**
 
@@ -890,6 +955,45 @@ Create a TtsRequest object and pass it to [speak(TtsRequest ttsRequest)](#speak)
   ``` java
   static TtsRequest create(String speech, boolean isShowOnConversationLayer);
   ```
+
+---
+
+### TtsVoice
+
+Tts voice configuration.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.voice.model;
+
+class TtsVoice {}
+```
+
+#### Attributes
+
+|Attribute|Type|Description|
+|-|-|-|
+|gender|[Gender](#gender)|only female and male can be used as parameter|
+|speed|float|0.5 - 2.0,   stepping by 0.1, default 1.0|
+|pitch|int|-10 - 10,    stepping by 1, default 0|
+
+---
+
+### Gender
+
+Tts voice gender.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.constants;
+
+enum class Gender {
+  FEMALE, MALE, UNKNOWN
+}
+```
+
 
 <br>
 

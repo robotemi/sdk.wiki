@@ -1,3 +1,12 @@
+## Version 1.129.0
+
+- Released on August 10, 2022.
+- Compatibile with temi 129 Launcher, minimum version 16892.
+
+https://github.com/robotemi/sdk/releases/tag/v1.129.0
+
+---
+
 ## Version 0.10.81
 
 - Released on **July 11, 2022**.

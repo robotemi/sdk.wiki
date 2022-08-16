@@ -1,6 +1,41 @@
 # 导航与地图
 
+
+### 地点
+
 关于位置地点，主要有两个部分。第一个是地点位置管理，第二个是地点位置导航。 SDK提供了允许开发者同时处理两个部分的一些方法接口。地点位置管理部分可以让你通过保存、删除、获取以及监听地点列表变化来管理控制地点；而地点位置导航则可以让temi前往到其中的某一个地点并监听导航过程中的状态信息变化。
+
+### 地图
+
+地图是以下数据集合：
+- ROBOX 处理后的地图雷达数据
+- 地图元素，包括地点，导航路径，虚拟墙
+- 地图图片，通过地图雷达数据提取出来的用于展示的图片数据
+
+地图可以被加载，切换，备份，以及缓存。
+
+#### 地图 Id
+
+地图的 id 在不同场景下的意义不同。
+
+当指代算法端的地图时，如 [MapDataModel](#mapDataModel)，则 map id 是指算法端根据地图数据算出的唯一值。这一 id 只在算法端有意义，被用于区别不同的扫描出来的地图，没有其它用途。
+
+当指代用户地图时，如用户想要加载地图，则需要使用 [MapModel](#mapmodel) 中的 id。这一种 id 是由 temi 的云端服务创建，在用户备份地图到云端时生成。因此可被用于获取已保存的地图列表，并且可用于加载指定的地图。
+
+#### 地图缓存
+
+当用户在 UI 上或通过 SDK 导入、导出（备份）地图时，整个地图数据的集合都会被缓存在本地，供下次快速加载使用。加载存在备份的地图时，可以省略掉从云端下载地图数据的过程。从 129 版本起，还加入了
+`loadMapToCache` 及强制使用缓存数据，离线加载地图的接口。
+
+
+### 多楼层
+
+从 129 版本起，我们在 SDK 中为开发者提供了开启多楼层（Multifloor）功能的方法。多楼层功能将有助于处于专属场景及复杂地图切换任务下的 temi 工作与使用。当通过 SDK 启动多楼层功能之后即可使用相关接口，同时一个功能更强的多楼层地图编辑器也会在设置中出现，替代原有的单楼层地图编辑器。
+
+每一个楼层 (Floor) 都包含一张独立的地图，拥有一张地图的所有属性，并可以对楼层地图单独操作。如：建地图、重建地图、替换为其它地图，导入导出，以及多楼层专属的复制地图等功能。对一个楼层地图的操作不会影响其它楼层的地图。
+
+所有的楼层及其地图数据集合都是存储于机器人本地，所以可以离线切换。只有删除楼层之后，才会清除掉本地存储的地图数据。
+
 
 <br>
 
@@ -16,8 +51,13 @@
 |[MapDataModel](#mapDataModel)|[getMapData()](#getMapData)|获取地图数据|
 |void|[repose()](#repose)|重定位|
 |List<[MapModel](#mapModel)>|[getMapList()](#getMapList)|获取已备份的地图列表|
-|void|[loadMap(String mapId)](#loadMap)|通过地图 ID 加载地图|
-|void|[loadMap(String packageName, String mapId, boolean reposeRequired, Position position)](#loadMapWithPosition)|在指定的位置坐标上通过地图 ID 来加载地图|
+|String|[loadMap(String mapId)](#loadMap)|通过地图 ID 加载地图|
+|String|[loadMap(String mapId, boolean reposeRequired, Position position, boolean offline, boolean withoutUI)](#loadmap-a-nameloadmapwithposition)|在指定的位置坐标上通过地图 ID 来加载地图|
+|boolean|[setMultiFloorEnabled(boolean enabled)](#setmultifloorenabled-a-namesetmultifloorenabled)|开启/关闭多楼层功能|
+|boolean|[isMultiFloorEnabled()](#ismultifloorenabled-a-nameismultifloorenabled)|检查多楼层功能开关状态|
+|[Floor](#floor)|[getCurrentFloor()](#getcurrentfloor-a-namegetcurrentfloor)|获取当前楼层数据|
+|List<[Floor](#floor)>|[getAllFloors()](#getallfloors-a-namegetallfloors)|获取所有楼层数据|
+|void|[loadFloor(int floorId, Position position)](#loadFloor)|加载指定楼层|
 
 |接口|说明|
 |-|-|
@@ -28,12 +68,14 @@
 |[OnReposeStatusChangedListener](#onReposeStatusChangedListener)|重定位状态变化监听器|
 |[OnLoadMapStatusChangedListener](#onLoadMapStatusChangedListener)|加载地图过程中状态变化监听器|
 |[OnDistanceToDestinationChangedListener](#onDistanceToDestinationChangedListener)|到目的地剩余导航距离变化监听器|
+|[OnLoadFloorStatusChangedListener](#onLoadFloorStatusChangedListener)|楼层切换状态监听器|
 
 |模型|说明|
 |-|-|
 |[Position](#position)|位置坐标|
 |[MapDataModel](#mapDataModel)|地图数据|
 |[MapImage](#mapImage)|地图图片数据|
+|[Floor](#floor)|楼层数据|
 
 <br>
 
@@ -259,7 +301,7 @@
 
 - **所需权限**
 
-  地图
+   MAP
 
 - **最小支持版本**
 
@@ -277,15 +319,21 @@
   |-|-|-|
   |mapId|String|地图 ID, 从[MapModel](#mapmodel)中读取|
 
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |String|请求 id， UUID格式, 如 538b44c9-fdcf-426a-9693-d72e9c0f9550. 可用于 onLoadMapStatusChanged 回调。添加于 129 版本，此前无返回值|
+
 - **原型**
 
   ``` java
-  void loadMap(String mapId);
+  String loadMap(String mapId);
   ```
 
 - **所需权限**
 
-  地图
+  MAP
 
 - **最小支持版本**
 
@@ -297,27 +345,175 @@
 
 用这个方法来在指定的位置坐标上通过地图 ID 来加载地图。
 
+仅 mapId 为必传参数，其它参数可选，并且有默认值。
+
 - **参数**
 
   |参数|类型|说明|
   |-|-|-|
   |mapId|String|地图 ID, 从[MapModel](#mapmodel)中读取|
-  |reposeRequired|boolean|地图加载完成后是否需要做重定位|
-  |position|[Position](#position)|加载地图时的当前位置坐标，注意这里的位置坐标是将要加载的地图中的位置坐标|
+  |reposeRequired|boolean|地图加载完成后是否需要做重定位, 默认为 false|
+  |position|[Position](#position)|指定从哪个位置（目标地图上的坐标）加载目标地图，默认为null，则从目标地图的充电桩位置加载地图|
+  |offline|boolean|强制使用本地缓存加载目标地图，默认为 false. 添加于 129 版本。|
+  |withoutUI|boolean|Load the map in the background without showing any blocking UI, default as false. Supported from 129 version|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |String|请求 id， UUID格式, 如 538b44c9-fdcf-426a-9693-d72e9c0f9550. 可用于 onLoadMapStatusChanged 回调。添加于 129 版本，此前无返回值|
 
 - **原型**
 
   ``` java
-  void loadMap(String mapId, boolean reposeRequired, Position position);
+  String loadMap(String mapId, boolean reposeRequired, Position position);
   ```
 
 - **所需权限**
 
-  Map
+  MAP
 
 - **最小支持版本**
 
   0.10.76
+
+---
+
+### setMultiFloorEnabled() <a name="setMultiFloorEnabled">
+
+开启/关闭多楼层功能
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |enabled|boolean|true 开启，false 关闭|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |boolean|true 操作成功，false 操作失败|
+
+- **原型**
+
+  ``` java
+   boolean setMultiFloorEnabled(boolean enabled);
+  ```
+
+- **所需权限**
+
+  MAP, SETTINGS
+
+- **最小支持版本**
+
+  1.129.0
+
+---
+
+### isMultiFloorEnabled() <a name="isMultiFloorEnabled">
+
+检查多楼层功能开关状态
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |boolean|true 已开启，false 未开启，null Robot 服务尚未初始化|
+
+- **原型**
+
+  ``` java
+   boolean isMultiFloorEnabled();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  1.129.0
+
+---
+
+### getCurrentFloor() <a name="getCurrentFloor">
+
+获取当前楼层数据
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |[Floor](#floor)|当前楼层数据, 如果为 null，表示服务未初始化，缺少权限，或没有楼层数据|
+
+- **原型**
+
+  ``` java
+    Floor getCurrentFloor();
+  ```
+
+- **所需权限**
+
+  MAP
+  
+- **最小支持版本**
+
+  1.129.0
+
+---
+
+### getAllFloors() <a name="getAllFloors">
+
+获取所有楼层数据
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |List<[Floor](#floor)>|所有楼层数据, 如果为空列表，表示服务未初始化，缺少权限，或没有楼层数据|
+
+- **原型**
+
+  ``` java
+    List<Floor> getAllFloors();
+  ```
+
+- **所需权限**
+
+  MAP
+  
+- **最小支持版本**
+
+  1.129.0
+
+---
+
+### loadFloor() <a name="loadFloor">
+
+加载指定楼层
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |floorId|int|楼层 id|
+  |position|[Position](#position)|目标楼层地图的地图加载位置|
+
+- **原型**
+
+  ``` java
+    void loadFloor(int floorId, Position position);
+  ```
+
+- **所需权限**
+
+  MAP
+  
+- **最小支持版本**
+
+  1.129.0
+
 
 <br>
 
@@ -416,6 +612,34 @@ interface OnGoToLocationStatusChangedListener {}
   |status|String|导航状态|
   |descriptionId|int|状态描述的数字代码|
   |description|String|状态描述，一般用于描述障碍物信息|
+
+
+
+- DescriptionId 对应内容
+
+  |DescriptionId|Description|
+  |-|-|
+  |500|"Complete"|
+  |0|"Abort General"|
+  |1003|"Abort no movement"|
+  |1004|"Abort timeout"|
+  |1005|"Abort by user"|
+  |1006|"Abort out of map bounds"|
+  |1060|"Path Plan"|
+  |2000|"Obstacle"|
+  |2001|"Ground Obstacle"|
+  |2002|"Hight Obstacle"|
+  |2003|"Lidar Obstacle"|
+  |2004|"Front Obstacle"|
+  |2005|"Back Obstacle"|
+  |2006|"Abyss Obstacle"|
+  |2007|"Virtual Wall Obstacle"|
+  |2008|"Cliff Detected"|
+  |2009|"Stuck Wheel"|
+  |1020- 1050|"Calculating"|
+  |5000- 5021|"Calculating"|
+  |10007|"Going"|
+  |-|"Unknown"|
 
 - **原型**
 
@@ -787,6 +1011,68 @@ interface OnDistanceToDestinationChangedListener {}
 
   0.10.80
 
+---
+
+### OnLoadFloorStatusChangedListener
+
+在你的上下文中实现这个监听器接口，并重写接口中的方法以获取加载楼层的状态。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.map;
+
+interface OnLoadFloorStatusChangedListener {}
+```
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |status|int|0 完成<br>1 开始<br>-1 失败|
+
+- **原型**
+
+  ``` java
+  void onLoadFloorStatusChanged(int status);
+  ```
+
+#### 添加监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnLoadFloorStatusChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnLoadFloorStatusChangedListener(OnLoadFloorStatusChangedListener listener);
+  ```
+
+#### 移除监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnLoadFloorStatusChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnLoadFloorStatusChangedListener(OnLoadFloorStatusChangedListener listener);
+  ```
+
+- **最小支持版本**
+
+  1.129.0
+
+
+
 <br>
 
 ## 模型
@@ -971,3 +1257,24 @@ class MapModel {}
 |-|-|-|
 |id|String|地图存储ID，对应于地图备份，可用于加载地图|
 |name|String|地图名称|
+
+### Floor
+
+用于存放楼层信息。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.map;
+
+class  Floor {}
+```
+
+#### 属性
+
+|属性|类型|说明|
+|-|-|-|
+|id|String|楼层 id|
+|name|String|楼层名称|
+|mapId|String|楼层对应的地图 id, 对应为 [MapDataModel](#mapdatamodel) 中的 id|
+|locations|List<Location>|楼层的地点列表|
