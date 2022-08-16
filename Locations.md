@@ -53,7 +53,7 @@ All the floors and their maps are stored locally on the robot and can be switche
 |void|[repose()](#repose)|Repositioning temi|
 |List<[MapModel](#mapModel)>|[getMapList()](#getMapList)|Get the list of backed up map|
 |String|[loadMap(String mapId)](#loadMap)|Load map by map ID|
-|String|[loadMap(String mapId, boolean reposeRequired, Position position, boolean offline, boolean withoutUI)](#loadmap-a-nameloadmapwithposition)|Load the map by map ID and the specific position of the target map|
+|String|[loadMap(String mapId, boolean reposeRequired, Position position, boolean offline, boolean withoutUI)](#loadMapWithPosition)|Load the map by map ID and the specific position of the target map|
 |boolean|[setMultiFloorEnabled(boolean enabled)](#setMultiFloorEnabled)|Enable/Disable Multi-floor function|
 |boolean|[isMultiFloorEnabled()](#isMultiFloorEnabled)|Check Multi-floor function|
 |[Floor](#floor)|[getCurrentFloor()](#getCurrentFloor)|Get current floor data|
@@ -912,7 +912,7 @@ All constants here are only for the status of loading map.
   |Parameter|Type|Description|
   |-|-|-|
   |status|int|Status of loading map|
-  |requestId|String|Request id obtained from [loadMap()](#loadmap-a-nameloadmapwithposition), Supported from 129.|
+  |requestId|String|Request id obtained from [loadMap()](#loadMapWithPosition), Supported from 129.|
 
 - **Prototype**
 
