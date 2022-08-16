@@ -3,6 +3,16 @@
 - Released on August 10, 2022.
 - Compatibile with temi 129 Launcher, minimum version 16892.
 
+### What's new
+
+- Kiosk permission update.
+- TtsVoice, StandBy control.
+- Multi-floor
+- TTS cache
+
+
+Check full release note:
+
 https://github.com/robotemi/sdk/releases/tag/v1.129.0
 
 ---

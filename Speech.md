@@ -939,7 +939,7 @@ Create a TtsRequest object and pass it to [speak(TtsRequest ttsRequest)](#speak)
   |Parameter|Type|Description|
   |-|-|-|
   |speech|String|The text to be spoken|
-  |isShowOnConversationLayer|boolean|default as false|
+  |isShowOnConversationLayer|boolean|default as true|
   |language|[Language](#ttsLanguage)|default as `Language.SYSTEM`|
   |showAnimationOnly|boolean|default as false|
   |cached|boolean|default as false|

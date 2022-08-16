@@ -3,6 +3,14 @@
 - 发布于 **2022年8月10日**.
 - 要求最小 Launcher 版本为 **16892**.
 
+### 新增
+- Kiosk 权限更新
+- TtsVoice, StandBy 控制接口.
+- 多楼层
+- TTS 缓存
+
+查看完整更新日志：
+
 https://github.com/robotemi/sdk/releases/tag/v1.129.0
 
 ---
