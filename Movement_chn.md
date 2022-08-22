@@ -13,6 +13,7 @@
 |void|[tiltAngle(int degrees, float speed)](#tiltAngle)|让temi的头部倾斜到指定的角度|
 |void|[tiltBy(int degrees, float speed)](#tiltBy)|让temi的头部在现在的基础上再倾斜指定的角度|
 |void|[stopMovement()](#stopMovement)|停止移动|
+|boolean|[patrol(List\<String> locations, boolean nonsotp, int times, int waiting)](#patrol)|巡逻|
 
 |接口|说明|
 |-|-|
@@ -172,6 +173,41 @@
 
   - 可以通过这个方法终止上述的任何移动动作。
   - 也可以通过这个方法来终止 [goTo()](#goTo) 命令。
+
+---
+
+### patrol()
+
+巡逻
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |locations|List\<String>|至少传入 3 个地点，可以重复，home base 充电桩不可以作为巡逻地点，会被忽略|
+  |nonstop|boolean|【可选参数】如果设置为 true，巡逻过程不会在到达地点后停顿，及旋转、抬头低头至地点对应角度，而是立即前往下一个地点。默认为 false|
+  |times|int|巡逻的次数，0 为一直重复巡逻，1为巡逻一次，依次类推|
+  |waiting|int|【可选参数】如果 [nonstop] 是 false, waiting 可以控制在每个地点停留的时长，范围在 3 - 60 之间，单位为秒。 默认为 3|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |boolean|true 表示巡逻成功执行|
+
+- **原型**
+
+  ``` java
+  boolean patrol(List<String> locations, boolean nonsotp, int times, int waiting);
+  ```
+
+- **所需权限**
+
+  无.
+
+- **最小支持版本**
+
+  1.129.1
 
 <br>
 

@@ -242,6 +242,9 @@ abstract class OnUsersUpdatedListener {}
 
 Listener for telepresence status changes. By adding this listener you will mainly know if the call has started, ended or declined.
 
+
+From 129 version, sessionId is not required, set `sessionId=""` is enough, status all telepresence calls can be monitored from this callback.
+
 #### Prototype
 
 ``` java
@@ -379,7 +382,7 @@ class UserInfo {}
 |userId|String|ID of user|
 |name|String|Name of user|
 |picUrl|String|Avatar picture URL of user|
-|role|int|Role of user, 0 means administrator, 1 means owner, 2 means contact|
+|role|int|Role of user, 0 means administrator, 1 means owner, 2 means contact. <br>From 1.129.1 version, 0 means administrators of robot, 1 means collaborators, 2 means guest, 3 means contacts assigned to this robot, who are temi registered user, and can be called. 10 means contacts assigned to this robot, but only used for face recognition, cannot be called with [UserInfo.userId]|
 
 ---
 
@@ -416,7 +419,13 @@ package com.robotemi.sdk.telepresence.CallState;
 enum State {
     ENDED,  // A call has ended
     DECLINED,  // A call attempt was declined by the other callee
-    STARTED  // Call was accepted by the callee and has started
+    STARTED,  // Call was accepted by the callee and has started
+    // The following states are added in 1.129.1 version
+    INITIALIZED, // Call is made but not answered yet.
+    NOT_ANSWERED, // The other side doesn't answer the call.
+    BUSY, // The other side is busy.
+    POOR_CONNECTION, // Cannot establish the call due to connection issue.
+    CANT_JOIN, // Cannot join the call.
 }
 ```
 

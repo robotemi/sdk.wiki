@@ -13,6 +13,7 @@ Movement control or in the case of the SDK manual movement control, is essential
 |void|[tiltAngle(int degrees, float speed)](#tiltAngle)|Tilt temi's head to a specific angle|
 |void|[tiltBy(int degrees, float speed)](#tiltBy)|Tilt temi's head to by a specific degree|
 |void|[stopMovement()](#stopMovement)|Stop all movement|
+|boolean|[patrol(List\<String> locations, boolean nonsotp, int times, int waiting)](#patrol)|Patrol|
 
 |Interface|Description|
 |-|-|
@@ -172,6 +173,41 @@ Use this method to manually stop temi from moving.
 
   - Use this method to abort any of the actions taken by the methods above.
   - Use this method to stop navigation commands as well.
+
+---
+
+### patrol()
+
+Use this method to patrol between locations.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |locations|List\<String>|at least 3 valid locations, can be duplicated. Home base will be ignored and should not be included.|
+  |nonstop|boolean|[Optional parameter] if set as true, it will just arrive at the position of location, without tilt and turn, and then immediately head to next location. default as false|
+  |times|int|[how many times should it go on the route. 0: infinite, 1: once, and so on.|
+  |waiting|int|[Optional parameter] If [nonstop] is false, the time in seconds it should wait on each location. Range from 3 - 60, default is 3|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |boolean|true if patrol is executed.|
+
+- **Prototype**
+
+  ``` java
+  boolean patrol(List<String> locations, boolean nonsotp, int times, int waiting);
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  1.129.1
 
 <br>
 

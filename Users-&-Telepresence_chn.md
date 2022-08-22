@@ -239,6 +239,8 @@ abstract class OnUsersUpdatedListener {}
 
 可监听视频电话的状态变化的监听器。通过这个监听器你主要可以知道视频通话是否开始、结束或者被拒绝。
 
+129 版本后传入 `sessionId=""` 即可，可监听所有通话的状态回调。 
+
 #### 原型
 
 ``` java
@@ -376,7 +378,7 @@ class UserInfo {}
 |userId|String|用户 ID|
 |name|String|用户名字|
 |picUrl|String|用户头像图片链接地址|
-|role|int|用户角色，0 为管理员，1 为主人，2 为一般联系人|
+|role|int|用户角色，0 为管理员，1 为主人，2 为一般联系人<br>1.129.1 版本后，0 表示管理员，1 表示分级管理员，2 表示访客，3 表示分配给这台机器的联系人，可用于通话。10 表示分配给这台机器的联系人，仅用于人脸识别，不能用于通话|
 
 ---
 
@@ -414,6 +416,12 @@ enum State {
     ENDED,  // 通话结束
     DECLINED,  // 呼叫被被叫方拒绝
     STARTED  // 被叫方已接受呼叫并开始通话
+    // 以下状态与 1.129.1 版本加入。
+    INITIALIZED, // 通话初始化
+    NOT_ANSWERED, // 对方未接听
+    BUSY, // 对方正忙
+    POOR_CONNECTION, // 连接遇到问题
+    CANT_JOIN, // 无法加入通话
 }
 ```
 

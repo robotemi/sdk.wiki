@@ -1,3 +1,17 @@
+## 版本 1.129.1
+
+- Released on August 22, 2022.
+- Compatibile with temi 129 Launcher, minimum version 16933.
+
+### What's new
+
+- Add patrol
+- onTelepresenceStatusChanged initialization and CallState update
+- getAllContact will provide more roles according to organization member and assigned contacts.
+- Face recognition callback will provide userType for different recognition results.
+
+---
+
 ## Version 1.129.0
 
 - Released on August 10, 2022.

@@ -601,9 +601,9 @@ interface OnGreetModeStateChangedListener {}
 |gender|String|性别|
 |imageKey|String|联系人照片的媒体资源的 key，通过[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getInputStreamByMediaKey) 获取对应的文件输入流|
 |description|String|描述信息|
-|userId|String|联系人 ID, 或访客 UUID (129 版本加入)|
+|userId|String|联系人 ID,  temi 注册用户对应，MD5 格式， 如 `d7cbcc25cc3fa002d28687ea1136324e`。或仅人脸识别用户对应 24 位十六进制字符，如`507fffffbcf86cd799430000`。 或迎宾模式下访客 12 位十六进制 UUID ， 如 `3965f7ac0d8b`  (129 版本加入)|
 |age|int|年龄 (129 版本加入)|
-|visitor|boolean|true 表示是未注册用户.  (129 版本加入)|
+|userType|int|0：已注册的 temi 用户。1：temi 联系人，非 temi 注册用户，仅用于人脸识别。2：迎宾模式中的访客，提供 UUID。-1：检测到人脸但无法识别 (129 版本加入)|
 |similarity|double|识别结果相似度，当且识别结果对比与识别到的注册用户的或访客用户的相似度，范围在 0.7 到 1.0  (129 版本加入)|
 
 #### 示例
