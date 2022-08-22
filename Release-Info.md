@@ -1,4 +1,4 @@
-## 版本 1.129.1
+## Version 1.129.1
 
 - Released on August 22, 2022.
 - Compatibile with temi 129 Launcher, minimum version 16933.
