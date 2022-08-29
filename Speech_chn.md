@@ -928,7 +928,7 @@ class TtsRequest {}
 |-|-|-|
 |id|[UUID](https://developer.android.com/reference/java/util/UUID)|标识每一个TTS请求的唯一编号|
 |speech|String|播报的文本内容|
-|packageName|String|技能的包名，以便temi知道是哪个应用发出的请求|
+|packageName|String|技能的包名，以便 temi 知道是哪个应用发出的请求|
 |status|[Status](#ttsRequestStatus)|TTS 请求的状态|
 |isShowOnConversationLayer|boolean|temi 播报 TTS 时是否显示对话视图|
 |language|int|语言|
