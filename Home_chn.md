@@ -1,4 +1,4 @@
-Temi SDK是你通过机器人独特能力开发temi技能的途径！通过创建Android应用并接入temi的SDK，你可以在Android上为temi完成所有的开发工作。Temi平板的操作系统版本为Android 6.0.1（Android SDK级别为23）。请始终将我们提供的示例应用作为开发过程中的参考。
+Temi SDK是你通过机器人独特能力开发temi技能的途径！通过创建Android应用并接入temi的SDK，你可以在Android上为temi完成所有的开发工作。temi V2 平板的操作系统版本为Android 6.0.1（Android SDK 级别为 23）V3 平板的操作系统版本为 Android 11 (Android SDK 级别为 30)。请始终将我们提供的示例应用作为开发过程中的参考。
 
 ### 接入 temi SDK
 
