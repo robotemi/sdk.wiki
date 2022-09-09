@@ -27,6 +27,10 @@
 
 [//]: <> (- [Activity Stream] TBD)
 
+##### temi GO
+
+- [Serial Communication](https://github.com/robotemi/sdk/wiki/Serial-Communication)
+
 ### 中文版
 
 #### 概要
@@ -56,3 +60,7 @@
 - [人脸识别 & 导览](https://github.com/robotemi/sdk/wiki/temi-Center_chn)
 
 [//]: <> (- [活动] 待定)
+
+#### temi GO 送餐送货机器人
+
+- [串口通讯](https://github.com/robotemi/sdk/wiki/Serial-Communication_chn)
