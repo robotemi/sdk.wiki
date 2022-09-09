@@ -596,9 +596,9 @@ Used for holding the contact data.
 |gender|String|Gender|
 |imageKey|String|The media key for the contact photo, Obtain the corresponding file input stream through the [getInputStreamByMediaKey(String mediaKey)](#getInputStreamByMediaKey) method.|
 |description|String|Description information|
-|userId|String|Contact ID for registered user, for temi registered users, it is MD5 format e.g. `d7cbcc25cc3fa002d28687ea1136324e`, or 24 hex characters for contacts with only face images, e.g. `507fffffbcf86cd799430000` or an 12 hex UUID for visitor, e.g. `3965f7ac0d8b`  (Supported in 129 version).|
+|userId|String|Contact ID for registered user, for temi registered users (userType = 0), it is MD5 format e.g. `d7cbcc25cc3fa002d28687ea1136324e`,<br> 24 hex characters for contacts with only face images (userType = 1), e.g. `507fffffbcf86cd799430000`<br> an 12 hex UUID for visitor (userType = 2), e.g. `3965f7ac0d8b`  (Supported in 129 version).<br> From 129 release, launcher version 17009. If not recognized, this will be a face id that remains the same for each face when it stays in the camera frame. Face id will start from 1 in each recognition session. (userType = -1)|
 |age|int|Age (Supported in 129 version)|
-|userType|int|0: registered temi user。1: temi contacts, unregistered temi user but with face images registered. 2: Visitor under Greet Mode, UUID shall be available. -1: detected but not recognized. (Supported in 129 version)|
+|userType|int|0: registered temi user。<br>1: temi contacts, unregistered temi user but with face images registered. <br> 2: Visitor under Greet Mode, UUID shall be available.<br> -1: detected but not recognized. (Supported in 129 version)|
 |similarity|double|Similarity of current detection compared to the registered user or UUID face, range from 0.7 to 1.0  (Supported in 129 version)|
 
 #### Sample

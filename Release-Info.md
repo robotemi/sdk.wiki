@@ -1,3 +1,15 @@
+## Version 1.129.2
+
+- Released on September 8, 2022.
+- Compatibile with temi 129 Launcher, minimum version 17009.
+
+### What's new
+
+- Add serial communication implementation for temi GO. Check it out at https://www.robotemi.com/robots/
+- Starting from temi launcher 17009, face recognition will return age and gender for all use cases. (previously only for greet mode visitors)
+
+---
+
 ## Version 1.129.1
 
 - Released on August 22, 2022.
