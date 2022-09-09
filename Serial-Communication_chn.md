@@ -119,8 +119,10 @@ interface OnSerialRawDataListener {}
 To use command, send it like this.
 
 ``` kotlin
-// Calibrate temi Tray
 
+// Examples of send
+
+// Calibrate temi Tray
 Robot.getInstance().sendSerialCommand(Serial.CMD_TRAY_CALIBRATE, byteArrayOf())
 
 // Open door 1.
@@ -167,10 +169,98 @@ Robot.getInstance().sendSerialCommand(
 
 The serial response raw data is sent back from `OnSerialRawDataListener` in the format of byte array.
 
+``` kotlin
+
+// Examples of read
+
+override fun onSerialRawData(data: ByteArray) {
+    // Command id of response
+    val cmd = data.cmd
+
+    // Data frame of response
+    val dataFrame = data.dataFrame
+
+    // To see the hex array of raw data
+    Log.d("Serial", "cmd $cmd raw data ${data.dataHex}")
+
+    when (cmd) {
+        Serial.RESP_TRAY_SENSOR -> {
+
+            // The first place in data frame stands for tray number, starts from 0
+            val trayIndex = dataFrame[0].toInt()
+            val trayNum = trayIndex + 1
+
+            // The second place in data frame stands for tray occupied(1) or empty(0). 
+            val loaded = dataFrame[1].toInt() == 1
+
+            val speech = if (loaded) {
+                "Tray $trayNum is loaded"
+            } else {
+                "Tray $trayNum is empty"
+            }
+
+            // Speak it out load
+            Robot.getInstance().speak(
+                TtsRequest.create(
+                    speech,
+                    isShowOnConversationLayer = false,
+                    cached = true
+                )
+            )
+
+            if (loaded) {
+
+                // Set tray light to red when it is occupied
+                Robot.getInstance().sendSerialCommand(
+                    Serial.CMD_TRAY_LIGHT,
+                    byteArrayOf(trayIndex, 0xFF.toByte(), 0x00, 0x00)
+                )
+            } else {
+
+                // Set tray light to green when it is empty
+                Robot.getInstance().sendSerialCommand(
+                    Serial.CMD_TRAY_LIGHT,
+                    byteArrayOf(trayIndex, 0x20, 0xD1.toByte(), 0x99.toByte())
+                )
+            }
+        }
+        Serial.RESP_TRAY_BACK_BUTTON -> {
+
+            // Just in case it doesn't exist
+            val event = dataFrame.firstOrNull() ?: return
+
+            Log.d("Serial", "Button data frame $event")
+
+            val speech = when (event.toInt()) {
+                0 -> "touch"
+                1 -> "press"
+                2 -> "" // release after press
+                else -> ""
+            }
+
+            Robot.getInstance().speak(
+                TtsRequest.create(
+                    speech,
+                    isShowOnConversationLayer = false,
+                    cached = true
+                )
+            )
+        }
+        Serial.RESP_SYSTEM_VERSION -> {
+            val decode = dataFrame.decodeToString()
+            Log.d("Serial", "decode $decode")
+            btnVersion.text = "Version:${dataFrame.decodeToString()}"
+        }
+    }
+}
+
+```
+
+
 |Command id|Id in hex|Description|
 |-|-|-|
 |`RESP_TRAY_SENSOR`|0x100B|A tray is loaded or emptied|
-|`RESP_TRAY_BACK_BUTTON`|0x06|The touch button on the back of tray robot is touched or pressed|
+|`RESP_TRAY_BACK_BUTTON`|0x06|The touch button on the back of tray robot is touched (data 0) or pressed (data 1)|
 |`RESP_SYSTEM_VERSION`|0x1003|System version in hex string|
 
 
