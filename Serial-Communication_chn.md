@@ -1,73 +1,73 @@
-[temi GO](https://www.robotemi.com/robots/) series as a new member in the temi robot family, is temi's next exploration and innovation in the robotics industry.
+[temi GO](https://www.robotemi.com/robots/) 系列机器人是 temi 机器人家族的最新成员，它的诞生代表了 temi 在机器人领域的又一个探索与创新。
 
-It inherts temi's featured design language and derives from the same technologies and algorithms that powered all the temi robots.
+它继承了 temi 机器人标志性的设计语言，也沿袭了 temi 机器人上久经实际场景考验的硬件、系统、算法的结合。
 
-temi GO robot as a new species, has evolved with more hardware level controllable and configurable components, like the rotation compartment door for delivery, tray with sensors and LEDs. We also aimed to provide customizable hardware to fit various of needs in practice.
+temi GO 作为一个新诞生的机器人系列，它进化出了更多的可控、可配置的元件，如送货形态是的旋转舱门，及送餐形态下的托盘传感器、LED 指示灯等等。在软件可控的基础上，甚至还提供了硬件配置的自定义组合，以实现更多具体场景的可适应性。
 
-Like temi robot, with the same sets of SDK interfaces, developers can migrate their apps from temi robot to temi GO with zero efforts to achieve the same capabilities of mapping, navigation, and automation. To deal with the new dynamical and controllable hardware in temi GO, in temi SDK, the solution is to use unified interface to send commands and read status and responses.
+基于相同的 SDK 接口，开发者可以零成本地把适用于原 temi 机器人的应用迁移到 temi GO 系列机器人上。实现同样效果的建图、导航、及自动化控制能力。此外，为了适应 temi GO 系列的硬件形态多样化的潜力，在 temi SDK 中，我们提供一套统一的用于发送指令及接收消息的接口。
 
-> In temi SDK sample -> Resources -> Serial, you can try this unified serial communication interface.
+> 你可以打开 SDK sample -> Resources -> Serial 页面，去试用基于这套统一的串口通讯接口下的功能。
 
 
 <br>
 
-## API Overview
+## API 概览
 
-|Return|Method|Description|
+|返回值|方法|说明|
 |-|-|-|
-|int|[sendSerialCommand(int command, byte[] data)](#sendSerialCommand)|Send command to serial interface|
+|int|[sendSerialCommand(int command, byte[] data)](#sendSerialCommand)|发送串口指令|
 
-|Interface|Description|
+|接口|描述|
 |-|-|
-|[OnSerialRawDataListener](#OnSerialRawDataListener)|Serial raw data listener|
+|[OnSerialRawDataListener](#OnSerialRawDataListener)|串口数据监听|
 
 <br>
 
-## Methods
+## 方法
 
 ### sendSerialCommand()
 
-All the control and query commands are sent from this interface.
+所有的串口指令都是通过这个接口发出
 
-The latest serial commands can be found at this class [com.robotemi.sdk.Serial](https://github.com/robotemi/sdk/blob/master/sdk/src/main/java/com/robotemi/sdk/serial/Serial.kt)
+最新的指令可以在这个类中查看 [com.robotemi.sdk.Serial](https://github.com/robotemi/sdk/blob/master/sdk/src/main/java/com/robotemi/sdk/serial/Serial.kt)
 
 
-- **Parameters**
+- **参数**
 
-  |Parameter|Type|Description|
+  |参数|类型|描述|
   |-|-|-|
-  |command|int|Command id, will be represeted in hex format|
-  |data|byte[]|Data content of command|
+  |command|int|Command id 指令 id，以 16 进制展示|
+  |data|byte[]|指令数据|
 
-- **Return**
+- **返回值**
 
-  |Type|Description|
+  |类型|描述|
   |-|-|
-  |int|`0` success<br>`-1` fail|
+  |int|`0` 成功<br>`-1` 失败|
 
-- **Prototype**
+- **原型**
 
   ``` java
   int sendSerialCommand(int command, byte[] data);
   ```
 
-- **Required permissions**
+- **所需权限**
 
-  None.
+  无
 
-- **Support from**
+- **最小支持版本**
 
-  1.129.2
+  1.129.2 (17009 temi Launcher)
 
 ---
 
-## Interfaces
+## 接口
 
 ### OnSerialRawDataListener
 
-All the serial responses and status will be returned from this listener in raw data format.
+所有的串口数据返回都通过这个监听接口以原始数据的形式返回
 
-#### Prototype
+#### 原型
 
 ``` java
 package com.robotemi.sdk.listeners;
@@ -75,37 +75,37 @@ package com.robotemi.sdk.listeners;
 interface OnSerialRawDataListener {}
 ```
 
-#### Abstract methods
+#### 抽象方法
 
-- **Parameters**
+- **参数**
 
-  |Parameter|Type|Description|
+  |参数|类型|描述|
   |-|-|-|
-  |data|byte[]|Serial raw data|
+  |data|byte[]|串口原始数据|
 
-- **Prototype**
+- **原型**
 
   ``` java
   void onSerialRawData(byte[] data)
   ```
 
-#### Method for adding listener
+#### 添加监听器的方法
 
-- **Prototype**
+- **原型**
 
   ``` java
   void addOnSerialRawDataListener(OnSerialRawDataListener listener);
   ```
 
-#### Method for removing listener
+#### 移除监听器的方法
 
-- **Prototype**
+- **原型**
 
   ``` java
   void removeOnSerialRawDataListener(OnSerialRawDataListener listener);
   ```
 
-- **Support from**
+- **最小支持版本**
 
   1.129.2
 
@@ -114,27 +114,27 @@ interface OnSerialRawDataListener {}
 
 <br>
 
-### Commands list
+### 指令列表
 
-To use command, send it like this.
+以下为发送指令实例，以及指令列表
 
 ``` kotlin
 
-// Examples of send
+// 发送指令示例
 
-// Calibrate temi Tray
+// 校准托盘 Calibrate temi Tray
 Robot.getInstance().sendSerialCommand(Serial.CMD_TRAY_CALIBRATE, byteArrayOf())
 
-// Open door 1.
+// 开启一号门 Open door 1.
 Robot.getInstance().sendSerialCommand(Serial.CMD_DOOR_OPEN, byteArrayOf(1))
 
-// Set tray 1 LED to red
+// 设置一号托盘 LED 为红色 Set tray 1 LED to red
 Robot.getInstance().sendSerialCommand(Serial.CMD_TRAY_LIGHT, byteArrayOf(0x00, 0xff.toByte(), 0x00, 0x00))
 
-// Set LCD text
+// 设置 LCD 屏内容 Set LCD text
 Robot.getInstance().sendSerialCommand(Serial.CMD_LCD_TEXT, Serial.getLcdBytes("Hello"))
 
-// Set Strip light to breathing red/green
+// 设置灯带为红、绿交替呼吸灯 Set Strip light to breathing red/green
 Robot.getInstance().sendSerialCommand(
   Serial.CMD_STRIP_LIGHT,
   Serial.getStripBytes(
@@ -146,60 +146,60 @@ Robot.getInstance().sendSerialCommand(
 )
 ```
 
-|Command id|Id in hex|Data|Description|
+|指令 ID|以 16 进制展示|指令数据|描述|
 |-|-|-|-|
-|`CMD_DOOR_CALIBRATE`|0x01|-|Calibrate temi Go delivery compartment door|
-|`CMD_DOOR_OPEN`|0x02|1/2/3|Open target door, data is target door number|
-|`CMD_DOOR_CLOSE`|0x03|1/2/3|Close target door, data is target door number|
-|`CMD_DOOR_MOTOR`|0x08|0/1|Turn ON/OFF door motor|
-|`CMD_STRIP_LIGHT`|0x04|See Serial.getStripBytes()|Control light strip pattern and color|
-|`CMD_TRAY_CALIBRATE`|0x1007|-|Calibrate tray sensor to reset it as empty|
-|`CMD_TRAY_SENSOR`|0x1008|0/1/2|Query if tray 1/2/3 is occupied|
-|`CMD_TRAY_LIGHT`|0x1009|[0/1/2, R, G, B]|Set tray 1/2/3 LED RGB color|
-|`CMD_LCD_TEXT`|0x100B|See Serial.getLcdBytes()|Change text of the LCD on the back of tray robot|
-|`CMD_SYSTEM_GET_VERSION`|0x11|-|Get MCU version|
-|`CMD_SYSTEM_START_OTA`|0x1005|-|Hidden API to start OTA, cannot used by SDK|
+|`CMD_DOOR_CALIBRATE`|0x01|-|校准 temi GO 送货机器人舱门|
+|`CMD_DOOR_OPEN`|0x02|1/2/3|开启舱门，需传入 1/2/3 为数据|
+|`CMD_DOOR_CLOSE`|0x03|1/2/3|关闭舱门，需传入 1/2/3 为数据|
+|`CMD_DOOR_MOTOR`|0x08|0/1|开启/关闭舱门电机|
+|`CMD_STRIP_LIGHT`|0x04|查看 `Serial.getStripBytes()`|控制 LED 灯带颜色和模式|
+|`CMD_TRAY_CALIBRATE`|0x1007|-|校准 temi GO 送餐机器人托盘，重置为空盘状态|
+|`CMD_TRAY_SENSOR`|0x1008|0/1/2|查看 1/2/3 号托盘是否有物品|
+|`CMD_TRAY_LIGHT`|0x1009|[0/1/2, R, G, B]|控制 1/2/3 号托盘 LED 颜色|
+|`CMD_LCD_TEXT`|0x100B|查看 `Serial.getLcdBytes()`|控制 temi GO 送餐机器人背后 LCD 屏文字|
+|`CMD_SYSTEM_GET_VERSION`|0x11|-|查询主控固件版本|
+|`CMD_SYSTEM_START_OTA`|0x1005|-|私有 API，无法通过 SDK 调用。开启 OTA 模式|
 
 
 ---
 
 <br>
 
-### Responses list
+### 返回值列表
 
-The serial response raw data is sent back from `OnSerialRawDataListener` in the format of byte array.
+串口数据会以 Byte 数组的形式从 `OnSerialRawDataListener` 中返回。
 
 ``` kotlin
 
-// Examples of read
+// 读取返回值示例
 
 override fun onSerialRawData(data: ByteArray) {
-    // Command id of response
+    // 获取指令 ID
     val cmd = data.cmd
 
-    // Data frame of response
+    // 获取指令数据帧
     val dataFrame = data.dataFrame
 
-    // To see the hex array of raw data
+    // 以 HEX 数组的形式展示数据内容
     Log.d("Serial", "cmd $cmd raw data ${data.dataHex}")
 
     when (cmd) {
         Serial.RESP_TRAY_SENSOR -> {
 
-            // The first place in data frame stands for tray number, starts from 0
+            // 数据帧第一位为托盘标号，从 0 起
             val trayIndex = dataFrame[0].toInt()
             val trayNum = trayIndex + 1
 
-            // The second place in data frame stands for tray occupied(1) or empty(0). 
+            // 数据帧第二位为该托盘是否有盛物，是(1)，否(0). 
             val loaded = dataFrame[1].toInt() == 1
 
             val speech = if (loaded) {
-                "Tray $trayNum is loaded"
+                "托盘$trayNum已占用"
             } else {
-                "Tray $trayNum is empty"
+                "托盘$trayNum已清空"
             }
 
-            // Speak it out load
+            // 语音播报
             Robot.getInstance().speak(
                 TtsRequest.create(
                     speech,
@@ -209,15 +209,13 @@ override fun onSerialRawData(data: ByteArray) {
             )
 
             if (loaded) {
-
-                // Set tray light to red when it is occupied
+                // 将对应盛物托盘的 LED 灯设置为红色
                 Robot.getInstance().sendSerialCommand(
                     Serial.CMD_TRAY_LIGHT,
                     byteArrayOf(trayIndex, 0xFF.toByte(), 0x00, 0x00)
                 )
             } else {
-
-                // Set tray light to green when it is empty
+                // 将对应清空托盘的 LED 灯设置为绿色
                 Robot.getInstance().sendSerialCommand(
                     Serial.CMD_TRAY_LIGHT,
                     byteArrayOf(trayIndex, 0x20, 0xD1.toByte(), 0x99.toByte())
@@ -226,15 +224,15 @@ override fun onSerialRawData(data: ByteArray) {
         }
         Serial.RESP_TRAY_BACK_BUTTON -> {
 
-            // Just in case it doesn't exist
+            // 对数据帧首位判空
             val event = dataFrame.firstOrNull() ?: return
 
             Log.d("Serial", "Button data frame $event")
 
             val speech = when (event.toInt()) {
-                0 -> "touch"
-                1 -> "press"
-                2 -> "" // release after press
+                0 -> "点击"
+                1 -> "长按"
+                2 -> "" // 长按后释放事件
                 else -> ""
             }
 
@@ -257,38 +255,38 @@ override fun onSerialRawData(data: ByteArray) {
 ```
 
 
-|Command id|Id in hex|Description|
+|指令 ID|以 16 进制展示|描述|
 |-|-|-|
-|`RESP_TRAY_SENSOR`|0x100B|A tray is loaded or emptied|
-|`RESP_TRAY_BACK_BUTTON`|0x06|The touch button on the back of tray robot is touched (data 0) or pressed (data 1)|
-|`RESP_SYSTEM_VERSION`|0x1003|System version in hex string|
+|`RESP_TRAY_SENSOR`|0x100B|托盘是否盛物|
+|`RESP_TRAY_BACK_BUTTON`|0x06| temi GO 背后触摸键点击事件：点击(0)，长按 (1)|
+|`RESP_SYSTEM_VERSION`|0x1003|系统版本|
 
 
 ---
 <br>
 
-### Notes
+### 备注
 
-Every command and response is composed with such format.
+所有发送出去的指令及读取到的数据都为以下格式
 
 ```
 | 0x5A, 0x01, CMD%256, CMD/256, LEN%256, LEN/256, DATA1, DATA2, ... , DATAn, CHECKSUM |
 ```
 
-`0x5A` and `0x01` is a placeholder
+`0x5A`， `0x01` 为占位帧头
 
-`CMD` is the command or response id. It
+`CMD` 为指令 ID
 
-`LEN` is the length of data frame coming next to it.
+`LEN` 表示其后 DATA 数据帧的长度
 
-`CHECKSUM` is used for validation.
+`CHECKSUM` 为校验位
 
 <br>
 
-SDK user doesn't construct the raw data directly when sending commands and only needs to care about `CMD` and `DATA` section when reading responses.
+SDK 用户不需要自己去手动装配原始指令，而在读取数据时只需要关心 `CMD` 和 `DATA` 片段。
 
-As shown above, sending command is wrapped into `sendSerialCommand(cmd, data)`. There are util methods `Serial.getLcdBytes` and `Serial.getStripBytes` when change LCD screen text and changing light strip color.
+参考上方示例，发送指令应直接调用 `sendSerialCommand(cmd, data)` 方法。其中 `Serial.getLcdBytes` 及 `Serial.getStripBytes` 是用来生成控制 LCD 屏文字及控制灯带模式/颜色指令的数据帧内容的 util 方法。
 
-To read responses, there are Kotlin extension methods `Serial.cmd` to extract `CMD` from 3rd and 4th place of raw data. Also `Serial.dataFrame` to extract data frame, and finally `Serial.dataHex` if you want to see how the raw data looks.
+读取数据时，可以参照上方格式计算，也可以使用扩展方法 `Serial.cmd` 从 3、4 位来提取 `CMD` 指令 ID，使用 `Serial.dataFrame` 提取数据帧内容，以及 `Serial.dataHex` 来获得可以用于打印的 16 进制转换文本
 
-Please check the SDK source and SDK example for how to send and read in practice.
+更多收发串口消息的示例可以参考 SDK 源码及 sample 源码获取

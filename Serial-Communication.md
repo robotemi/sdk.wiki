@@ -57,7 +57,7 @@ The latest serial commands can be found at this class [com.robotemi.sdk.Serial](
 
 - **Support from**
 
-  1.129.2
+  1.129.2 (17009 temi Launcher)
 
 ---
 
@@ -277,9 +277,9 @@ Every command and response is composed with such format.
 
 `0x5A` and `0x01` is a placeholder
 
-`CMD` is the command or response id. It
+`CMD` is the command or response id.
 
-`LEN` is the length of data frame coming next to it.
+`LEN` is the length of `DATA` frame coming next to it.
 
 `CHECKSUM` is used for validation.
 
