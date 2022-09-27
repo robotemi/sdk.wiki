@@ -1,3 +1,12 @@
+## Version 1.129.4
+
+- Released on September 27, 2022.
+- Compatibile with temi 129 Launcher, minimum version 17009.
+
+### What's new
+
+- Fix `OnLoadMapStatusChangedListener` not working on V2 robot.
+
 ## Version 1.129.2
 
 - Released on September 8, 2022.
