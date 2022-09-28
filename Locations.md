@@ -243,7 +243,7 @@ Use this method to send temi to a specific position(coordinate).
 
   |Parameter|Type|Description|
   |-|-|-|
-  |position|[Position](#position)|Destination coordinate. Ignore its' attribute `tiltAngle` in this method.|
+  |position|[Position](#position)|Destination coordinate. Ignore its' attribute `tiltAngle` in this method. Set `yaw` in `position` to 999, will cancel the rotation upon arrival.|
   |backwards|boolean|If `true` will walk backwards to the destination. `false` by default. Support from 0.10.80|
   |noByPass|boolean|If `true` will disallow bypass the obstacles during go to. Pass `null` to follow the  *Settings -> Navigation Settings*. Support from 0.10.80|
   |speedLevel|[SpeedLevel](https://github.com/robotemi/sdk/wiki/Utils#speedLevel)|The speed level of this single go to session. Pass `null` to start with the speed level in *Settings -> Navigation Settings*. Support from 0.10.80|
@@ -1091,7 +1091,7 @@ class Position {}
 |-|-|-|
 |x|float|Position coordinate x|
 |y|float|Position coordinate y|
-|yaw|float|-|
+|yaw|float|Will be round to [-π, π], 0 degree is the direction of robot when map is reset on home base|
 |tiltAngle|int|Head tilt angle|
 
 ---

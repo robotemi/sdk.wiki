@@ -208,7 +208,7 @@
 
   |参数|类型|说明|
   |-|-|-|
-  |position|[Position](#position)|目的位置坐标。在此方法中，忽略其 `tiltAngle` 属性。|
+  |position|[Position](#position)|目的位置坐标。在此方法中，忽略其 `tiltAngle` 属性。Position 的 yaw 值传入 999 可以取消到达后的旋转|
   |backwards|boolean|传入 `true` 让 temi 倒着前往目的地。默认值为 `false` 。最小支持版本为 0.10.80。|
   |noByPass|boolean|传入 `true` 将不允许在 go-to 过程中绕过障碍物。传入 `null` 将遵循系统中的设置 *设置 -> 导航*。最小支持版本为 0.10.80。|
   |speedLevel|[SpeedLevel](https://github.com/robotemi/sdk/wiki/Utils_chn#speedLevel)|此次 go-to 的最大运行速度。传入 `null` 将遵循系统中的设置的速度 *设置 -> 导航*。最小支持版本为 0.10.80。|
@@ -1095,7 +1095,7 @@ class Position {}
 |-|-|-|
 |x|float|位置坐标 x|
 |y|float|位置坐标 y|
-|yaw|float|-|
+|yaw|float|弧度，取值为 [-π, π]，传参超出范围会 ± 2π 重新取值。0 表示在充电桩上重置地图时，temi 的朝向|
 |tiltAngle|int|头部倾斜角度|
 
 ---
