@@ -179,7 +179,7 @@
 
   |参数|类型|说明|
   |-|-|-|
-  |location|String|目的地点名称|
+  |location|String|目的地点名称，返回充电时，要使用`home base`作为 location 的值，`充电桩`是`home base`用于 UI 展示时的名称|
   |backwards|boolean|传入 `true` 让 temi 倒着前往目的地。默认值为 `false` 。最小支持版本为 0.10.80。|
   |noByPass|boolean|传入 `true` 将不允许在 go-to 过程中绕过障碍物。传入 `null` 将遵循系统中的设置 *设置 -> 导航*。最小支持版本为 0.10.80。|
   |speedLevel|[SpeedLevel](https://github.com/robotemi/sdk/wiki/Utils_chn#speedLevel)|此次 go-to 的最大运行速度。传入 `null` 将遵循系统中的设置的速度 *设置 -> 导航*。最小支持版本为 0.10.80。|
