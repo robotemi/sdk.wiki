@@ -180,7 +180,7 @@ Use this method to send temi to one of your saved locations.
 
   |Parameter|Type|Description|
   |-|-|-|
-  |location|String|Location name you wish the robot to navigate to|
+  |location|String|Location name you wish the robot to navigate to. Use `home base` as location name when go back to charge.|
   |backwards|boolean|If `true` will walk backwards to the destination. `false` by default. Support from 0.10.80|
   |noByPass|boolean|If `true` will disallow bypass the obstacles during go to. Pass `null` to follow the  *Settings -> Navigation Settings*. Support from 0.10.80|
   |speedLevel|[SpeedLevel](https://github.com/robotemi/sdk/wiki/Utils#speedLevel)|The speed level of this single go to session. Pass `null` to start with the speed level in *Settings -> Navigation Settings*. Support from 0.10.80|
