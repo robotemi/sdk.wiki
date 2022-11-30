@@ -1,6 +1,9 @@
 # Kiosk Mode
 
-Kiosk mode is a configuration for your temi skill that allows you to take control of the screen saver window and instead of the default screen saver being displayed the temi skill will be displayed. This in a sense configures the skill to be home or launcher skill, which will also be displayed on launcher.
+Kiosk mode is a configuration of your temi skill that allows it to take over the home screen application and instead of the default temi home screen.
+
+In the temi Settings -> Home Screen -> Application, you can set any app as home screen application.
+But only the app who declares to be kiosk app in the manifest and actually selected as home screen app can be granted with special permissions, including overriding voice flow, restart the system, etc.
 
 <br>
 
