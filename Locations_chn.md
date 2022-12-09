@@ -52,7 +52,7 @@
 |void|[repose()](#repose)|重定位|
 |List<[MapModel](#mapModel)>|[getMapList()](#getMapList)|获取已备份的地图列表|
 |String|[loadMap(String mapId)](#loadMap)|通过地图 ID 加载地图|
-|String|[loadMap(String mapId, boolean reposeRequired, Position position, boolean offline, boolean withoutUI)](#lloadMapWithPosition)|在指定的位置坐标上通过地图 ID 来加载地图|
+|String|[loadMap(String mapId, boolean reposeRequired, Position position, boolean offline, boolean withoutUI)](#loadmap-)|在指定的位置坐标上通过地图 ID 来加载地图|
 |boolean|[setMultiFloorEnabled(boolean enabled)](#setMultiFloorEnabled)|开启/关闭多楼层功能|
 |boolean|[isMultiFloorEnabled()](#isMultiFloorEnabled)|检查多楼层功能开关状态|
 |[Floor](#floor)|[getCurrentFloor()](#getCurrentFloor)|获取当前楼层数据|
