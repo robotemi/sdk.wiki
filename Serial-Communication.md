@@ -134,6 +134,17 @@ Robot.getInstance().sendSerialCommand(Serial.CMD_TRAY_LIGHT, byteArrayOf(0x00, 0
 // Set LCD text
 Robot.getInstance().sendSerialCommand(Serial.CMD_LCD_TEXT, Serial.getLcdBytes("Hello"))
 
+// Set LCD text or background color
+Robot.getInstance().sendSerialCommand(
+  Serial.CMD_LCD_TEXT,
+  getLcdColorBytes(byteArrayOf(0x00, 0xff.toByte(), 0x00, 0x00), target = Serial.LCD.TEXT_0_COLOR)
+)
+
+Robot.getInstance().sendSerialCommand(
+  Serial.CMD_LCD_TEXT,
+  getLcdColorBytes(byteArrayOf(0x00, 0xff.toByte(), 0x00, 0x00), target = Serial.LCD.TEXT_0_BACKGROUND)
+)
+
 // Set Strip light to breathing red/green
 Robot.getInstance().sendSerialCommand(
   Serial.CMD_STRIP_LIGHT,
@@ -193,36 +204,42 @@ override fun onSerialRawData(data: ByteArray) {
             // The second place in data frame stands for tray occupied(1) or empty(0). 
             val loaded = dataFrame[1].toInt() == 1
 
+            // Weight on the tray， supported since MCU 1.8 firmware
+            val weight = dataFrame.weight
+
             val speech = if (loaded) {
                 "Tray $trayNum is loaded"
             } else {
                 "Tray $trayNum is empty"
             }
 
-            // Speak it out load
-            Robot.getInstance().speak(
-                TtsRequest.create(
-                    speech,
-                    isShowOnConversationLayer = false,
-                    cached = true
-                )
-            )
+            if (trayStatus[trayNum] != loaded) { // Broadcast when the loaded status is changed.
+              // Speak it out load
+              Robot.getInstance().speak(
+                  TtsRequest.create(
+                      speech,
+                      isShowOnConversationLayer = false,
+                      cached = true
+                  )
+              )
 
-            if (loaded) {
+              if (loaded) {
 
-                // Set tray light to red when it is occupied
-                Robot.getInstance().sendSerialCommand(
-                    Serial.CMD_TRAY_LIGHT,
-                    byteArrayOf(trayIndex, 0xFF.toByte(), 0x00, 0x00)
-                )
-            } else {
+                  // Set tray light to red when it is occupied
+                  Robot.getInstance().sendSerialCommand(
+                      Serial.CMD_TRAY_LIGHT,
+                      byteArrayOf(trayIndex, 0xFF.toByte(), 0x00, 0x00)
+                  )
+              } else {
 
-                // Set tray light to green when it is empty
-                Robot.getInstance().sendSerialCommand(
-                    Serial.CMD_TRAY_LIGHT,
-                    byteArrayOf(trayIndex, 0x20, 0xD1.toByte(), 0x99.toByte())
-                )
+                  // Set tray light to green when it is empty
+                  Robot.getInstance().sendSerialCommand(
+                      Serial.CMD_TRAY_LIGHT,
+                      byteArrayOf(trayIndex, 0x20, 0xD1.toByte(), 0x99.toByte())
+                  )
+              }
             }
+            trayStatus[trayNum] = loaded
         }
         Serial.RESP_TRAY_BACK_BUTTON -> {
 

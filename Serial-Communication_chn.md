@@ -134,6 +134,17 @@ Robot.getInstance().sendSerialCommand(Serial.CMD_TRAY_LIGHT, byteArrayOf(0x00, 0
 // 设置 LCD 屏内容 Set LCD text
 Robot.getInstance().sendSerialCommand(Serial.CMD_LCD_TEXT, Serial.getLcdBytes("Hello"))
 
+// 设置 LCD 屏幕文字或背景颜色
+Robot.getInstance().sendSerialCommand(
+  Serial.CMD_LCD_TEXT,
+  getLcdColorBytes(byteArrayOf(0x00, 0xff.toByte(), 0x00, 0x00), target = Serial.LCD.TEXT_0_COLOR)
+)
+
+Robot.getInstance().sendSerialCommand(
+  Serial.CMD_LCD_TEXT,
+  getLcdColorBytes(byteArrayOf(0x00, 0xff.toByte(), 0x00, 0x00), target = Serial.LCD.TEXT_0_BACKGROUND)
+)
+
 // 设置灯带为红、绿交替呼吸灯 Set Strip light to breathing red/green
 Robot.getInstance().sendSerialCommand(
   Serial.CMD_STRIP_LIGHT,
@@ -193,34 +204,40 @@ override fun onSerialRawData(data: ByteArray) {
             // 数据帧第二位为该托盘是否有盛物，是(1)，否(0). 
             val loaded = dataFrame[1].toInt() == 1
 
+            // 托盘上的置物重量, 1.8 固件后支持。
+            val weight = dataFrame.weight
+
             val speech = if (loaded) {
                 "托盘$trayNum已占用"
             } else {
                 "托盘$trayNum已清空"
             }
 
-            // 语音播报
-            Robot.getInstance().speak(
-                TtsRequest.create(
-                    speech,
-                    isShowOnConversationLayer = false,
-                    cached = true
-                )
-            )
+            if (trayStatus[trayNum] != loaded) { // 用来保存托盘占用情况，避免过多播报和控制
+              // 语音播报
+              Robot.getInstance().speak(
+                  TtsRequest.create(
+                      speech,
+                      isShowOnConversationLayer = false,
+                      cached = true
+                  )
+              )
 
-            if (loaded) {
-                // 将对应盛物托盘的 LED 灯设置为红色
-                Robot.getInstance().sendSerialCommand(
-                    Serial.CMD_TRAY_LIGHT,
-                    byteArrayOf(trayIndex, 0xFF.toByte(), 0x00, 0x00)
-                )
-            } else {
-                // 将对应清空托盘的 LED 灯设置为绿色
-                Robot.getInstance().sendSerialCommand(
-                    Serial.CMD_TRAY_LIGHT,
-                    byteArrayOf(trayIndex, 0x20, 0xD1.toByte(), 0x99.toByte())
-                )
+              if (loaded) {
+                  // 将对应盛物托盘的 LED 灯设置为红色
+                  Robot.getInstance().sendSerialCommand(
+                      Serial.CMD_TRAY_LIGHT,
+                      byteArrayOf(trayIndex, 0xFF.toByte(), 0x00, 0x00)
+                  )
+              } else {
+                  // 将对应清空托盘的 LED 灯设置为绿色
+                  Robot.getInstance().sendSerialCommand(
+                      Serial.CMD_TRAY_LIGHT,
+                      byteArrayOf(trayIndex, 0x20, 0xD1.toByte(), 0x99.toByte())
+                  )
+              }
             }
+            trayStatus[trayNum] = loaded
         }
         Serial.RESP_TRAY_BACK_BUTTON -> {
 

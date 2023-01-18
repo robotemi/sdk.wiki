@@ -1,3 +1,51 @@
+## Version 1.130.2
+
+- 发布于 2023年1月18日.
+- 要求最小 Launcher 版本为 130 版本，版本号 17266.
+
+### 新增
+
+1. 通过 SDK 为当前 temi 创建通话链接 `createLinkBasedMeeting`.
+
+    该方法与 temi 手机应用及 temi 管理平台功能一致，可创建一个网络视频会议通话连接，从而在任何一个浏览器都可以与当前 temi 进行通话，而无需注册为 temi 用户
+
+2. 添加 `MEETINGS` 权限用于创建通话连接，及结束当前通话.
+
+3. `setInteractionState` 使迎宾模式保持在交互状态.
+
+    此前，在迎宾模式的第三阶段，交互阶段。如果没有触摸屏幕、有效的人体检测、机器人移动、语音对话、导览、通话等行为，temi 将在指定时间后自动结束结束交互状态，进入第四阶段并结束本轮迎宾。
+
+    从 130 版本开始，temi 会接受从 SDK 发过来的交互状态。第三方应用可以 setInteractionState 为 true，使迎宾模式保持在有交互状态。此时应用可以去播放音乐、视频，而无需担心进度被 temi 内置逻辑给打断。当应用判断自身交互结束后，可 setInteractionState 为 false。则 temi 会再次检查自身的无交互逻辑来控制结束本轮迎宾。
+
+4. 开机完成广播. `com.robotemi.intent.action.BOOT_COMPLETED`
+
+    temi 会向这一 action 发送广播，并带有 `SN` 作为 String extra 值。.
+
+    请注意：即使收到这一广播，仍不代表可以调用 Robot.getInstance() 之后的方法。建议收到广播后仍去监听 `OnRobotReadyListener` 回调。因为即使 temi 启动完成，三方应用与 temi 通过 SDK 建立连接仍是一个独立的、短暂的耗时过程。只有连接建立完成后方能调用 Robot 方法。
+
+5. 加入 `Serial.getLcdColorBytes`  util 方法用于控制 temi GO 背后的 LCD 屏幕颜色和文字颜色。
+
+6. 加入 `Serial.weight` util 方法用于读取 temi GO 托盘的置物重量。 需要 1.8 版本的 MCU 固件支持。
+
+7. 加入拖拽监听，产生 `onRobotDragStateChanged` 回调，表示 temi 在非主动移动的情况下被拖动。
+
+8. 加入 `stopTelepresence()` 接口，需要 Meetings 权限，用于结束当前通话。
+
+9. 加入 `ca_ES` 加泰罗尼亚语 TTS 语言选项
+
+10. 在 `MapDataModel` 中返回当前地图的名称 `mapName`
+
+11. 在 `CallState` 回调中加入 `lowLightMode` 表示夜景增强模式的开关.
+
+      当夜景增强模式启动后，temi 视频通话的摄像头画面将会被算法优化，提高画面亮度。
+
+12. 在示例应用中加入更多控制 temi GO LED 灯带的参考用例。
+
+13. 在示例应用中加入启动 temi 浏览器展示指定网页的参考用例。
+
+14. 声明文件中加入 `<queries>` 用于修复 temi Platform 上使用 Android 11 及以上的平板设备，使用 SDK 时发生的应用崩溃。
+
+---
 ## 版本 1.129.4
 
 - 发布于 **2022年9月27日**.
