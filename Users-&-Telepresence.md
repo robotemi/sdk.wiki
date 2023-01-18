@@ -463,6 +463,7 @@ class CallState {}
 |-|-|-|
 |sessionId|String|~~Unique id for the telepresence call~~|
 |state|[State](#state)|Call state|
+|lowLightMode|Boolean|Low light mode ON/OFF (supported from 130 version)|
 
 ---
 

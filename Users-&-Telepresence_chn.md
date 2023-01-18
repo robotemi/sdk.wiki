@@ -458,6 +458,7 @@ class CallState {}
 |-|-|-|
 |sessionId|String|~~视频电话的唯一 ID~~|
 |state|[State](#state)|视频电话状态|
+|lowLightMode|Boolean|夜景增强开关 (130 版本加入)|
 
 ---
 

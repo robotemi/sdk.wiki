@@ -192,6 +192,7 @@ The following is the data model used in the above methods and interfaces.
 |Map|MAP|com.robotemi.permission.map|No|
 |Settings|SETTINGS|com.robotemi.permission.settings|No|
 |Sequence|SEQUENCE|com.robotemi.permission.sequence|No|
+|Meetings|MEETINGS|com.robotemi.permission.meetings|No|
 
 ***~~Note: Only kiosk skills can request kiosk permissions.~~ Since version 0.10.72, all permissions do not need to be requested in Kiosk mode.***
 

@@ -892,6 +892,7 @@ class TtsRequest {}
     |IT_IT(19)|意大利语|
     |PL_PL(20)|波兰语|
     |ES_ES(21)|西班牙语|
+    |CA_ES(22)|加泰罗尼亚语 (130 版本加入)|
 
   - **原型**
 
@@ -918,7 +919,8 @@ class TtsRequest {}
         RU_RU(18),
         IT_IT(19),
         PL_PL(20),
-        ES_ES(21);
+        ES_ES(21),
+        CA_ES(22);
     }
     ```
 

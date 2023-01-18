@@ -191,6 +191,7 @@ interface OnRequestPermissionResultListener {}
 |地图|MAP|com.robotemi.permission.map|否|
 |系统设置|SETTINGS|com.robotemi.permission.settings|否|
 |导览|SEQUENCE|com.robotemi.permission.sequence|否|
+|会议|MEETINGS|com.robotemi.permission.meetings|否|
 
 ***~~注：只有商店模式技能才可以请求商店模式权限。~~ 从0.10.72版本以后所有权限无须要在 Kiosk 模式下申请。***
 
