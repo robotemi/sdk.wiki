@@ -11,8 +11,10 @@
 |List<[UserInfo](#userInfo)>|[getAllContact()](#getAllContact)|获取所有的 temi 联系人|
 |[UserInfo](#userInfo)|[getAdminInfo()](getAdminInfo)|获取 temi 管理员信息|
 |String|[startTelepresence(String displayName, String peerId, Platform platform)](#startTelepresence)|开启一个视频电话|
+|int|[stopTelepresence()](#stopTelepresence)|结束当前通话|
 |List<[RecentCallModel](#recentCallModel)>|[getRecentCalls()](#getRecentCalls)|获取最近通话记录|
 |List<[MemberStatusModel](#memberStatusModel)>|[getMembersStatus()](#getMembersStatus)|获取成员（管理员，主人）空闲状态|
+|Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createLinkBasedMeeting)|创建一个会议链接|
 
 |接口|描述|
 |-|-|
@@ -28,6 +30,7 @@
 |[CallEventModel](#callEventModel)|视频通话事件|
 |[Platform](#platform)|用户平台|
 |[MemberStatusModel](#memberStatusModel)|成员（管理员，主人）空闲状态|
+|[LinkBasedMeeting](#linkBasedMeeting)|创建会议链接请求实体|
 
 <br>
 
@@ -116,7 +119,35 @@
 - **最小支持版本**
 
   0.10.36
+---
 
+### stopTelepresence()
+
+结束当前进行的通话
+
+- **参数**
+
+  无.
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int|200 成功<br>400 包名验证错误<br>403 需要 Meetings 权限<br>404 没有进行中的通话<br>500 SDK 内部错误|
+
+- **原型**
+
+  ``` java
+  int stopTelepresence();
+  ```
+
+- **所需权限**
+
+  Meetings
+
+- **最小支持版本**
+
+  1.130.1
 ---
 
 ### getRecentCalls()
@@ -168,6 +199,33 @@
 - **最小支持版本**
 
   0.10.72
+
+
+---
+
+### createLinkBasedMeeting()
+
+以 SDK 的身份为当前 temi 创建一个会议链接，与 temi 手机应用与 temi 管理平台的功能一致。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |Pair<int, String>|返回值状态码及会议链接或错误描述<br> 200 成功, 伴有会议链接如 `https://center.robotemi.cn/meetings/{linkId}`<br> 403, 需要 Meetings 权限<br>429, 请求过于频繁，需间隔 5 秒以上|
+
+- **原型**
+
+  ``` java
+  Pair<int, String> createLinkBasedMeeting(LinkBasedMeeting linkbasedMeeting);
+  ```
+
+- **所需权限**
+
+  Meetings.
+
+- **最小支持版本**
+
+  1.130.0
 
 <br>
 
@@ -502,3 +560,27 @@ class MemberStatusModel {}
 |STATUS_ONLINE|int|0|在线并空闲|
 |STATUS_OFFLINE|int|1|离线|
 |STATUS_BUSY|int|2|忙碌|
+
+---
+
+### LinkBasedMeeting
+
+创建会议链接请求实体
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.telepresence;
+
+class LinkBasedMeeting {}
+```
+
+#### 属性
+
+|属性|类型|说明|
+|-|-|-|
+|topic|String|会议主题|
+|availability|Availability|链接的可用时间，指定起始时间或设置为永久有效|
+|limit|Limit|通话时长及使用次数限制|
+|permission|Permission|配置会议中链接使用者的权限，控制机器人，创建会议记录等|
+|security|Security|配置会议链接的密码|

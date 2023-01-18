@@ -209,7 +209,7 @@ Using this method to get the availability of temi members(Administrator, Owners)
 
 ### createLinkBasedMeeting()
 
-Using this method to create a link based meeting, with the same functionalities as on temi mobile and temi center.
+Using this method to create a link based meeting for current robot on behalf of SDK, with the same functionalities as on temi mobile and temi center.
 
 - **Return**
 
@@ -220,7 +220,7 @@ Using this method to create a link based meeting, with the same functionalities 
 - **Prototype**
 
   ``` java
- Pair<int, String> createLinkBasedMeeting(LinkBasedMeeting linkbasedMeeting);
+  Pair<int, String> createLinkBasedMeeting(LinkBasedMeeting linkbasedMeeting);
   ```
 
 - **Required permissions**
