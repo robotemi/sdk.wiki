@@ -69,6 +69,7 @@
 |[OnLoadMapStatusChangedListener](#onLoadMapStatusChangedListener)|加载地图过程中状态变化监听器|
 |[OnDistanceToDestinationChangedListener](#onDistanceToDestinationChangedListener)|到目的地剩余导航距离变化监听器|
 |[OnLoadFloorStatusChangedListener](#onLoadFloorStatusChangedListener)|楼层切换状态监听器|
+|[OnRobotDragStateChangedListener](#onRobotDragStateChangedListener)|机器人非移动状态下被拖拽的监听器|
 
 |模型|说明|
 |-|-|
@@ -1071,6 +1072,64 @@ interface OnLoadFloorStatusChangedListener {}
 
   1.129.0
 
+
+### OnRobotDragStateChangedListener
+
+机器人不在移动状态时被拖拽产生的回调
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnRobotDragStateChangedListener {}
+```
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |isDragged|Boolean|true 正在被拖拽|
+
+- **原型**
+
+  ``` java
+  void onRobotDragStateChanged(Boolean isDragged);
+  ```
+
+#### 添加监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnRobotDragStateChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnRobotDragStateChangedListener(OnRobotDragStateChangedListener listener);
+  ```
+
+#### 移除监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnRobotDragStateChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnRobotDragStateChangedListener(OnRobotDragStateChangedListener listener);
+  ```
+
+- **最小支持版本**
+
+  1.130.1
 
 
 <br>

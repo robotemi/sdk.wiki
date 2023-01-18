@@ -70,6 +70,7 @@ All the floors and their maps are stored locally on the robot and can be switche
 |[OnLoadMapStatusChangedListener](#onLoadMapStatusChangedListener)|Listener for the status changed of loading map|
 |[OnDistanceToDestinationChangedListener](#onDistanceToDestinationChangedListener)|Listener for the distance left to the destination|
 |[OnLoadFloorStatusChangedListener](#onLoadFloorStatusChangedListener)|Listener for the status of switching of floor|
+|[OnRobotDragStateChangedListener](#onRobotDragStateChangedListener)|Listener for robot being dragged|
 
 |Model|Description|
 |-|-|
@@ -1068,6 +1069,64 @@ interface OnLoadFloorStatusChangedListener {}
 - **Support from**
 
   1.129.0
+
+### OnRobotDragStateChangedListener
+
+A callback to notify robot is being dragged when itself is not in a movement state.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnRobotDragStateChangedListener {}
+```
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |isDragged|Boolean|true being dragged|
+
+- **Prototype**
+
+  ``` java
+  void onRobotDragStateChanged(Boolean isDragged);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnRobotDragStateChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnRobotDragStateChangedListener(OnRobotDragStateChangedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnRobotDragStateChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnRobotDragStateChangedListener(OnRobotDragStateChangedListener listener);
+  ```
+
+- **Support from**
+
+  1.130.1
 
 <br>
 
