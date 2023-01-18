@@ -11,8 +11,10 @@ In this page we will outline all the SDK methods that are related to temi users 
 |List<[UserInfo](#userInfo)>|[getAllContact()](#getAllContact)|Get all contacts of temi|
 |[UserInfo](#userInfo)|[getAdminInfo()](getAdminInfo)|Get administrator information of temi|
 |String|[startTelepresence(String displayName, String peerId, Platform platform)](#startTelepresence)|Start a telepresence|
+|int|[stopTelepresence()](#stopTelepresence)|Stop ongoing telepresence|
 |List<[RecentCallModel](#recentCallModel)>|[getRecentCalls()](#getRecentCalls)|Get recent call records|
 |List<[MemberStatusModel](#memberStatusModel)>|[getMembersStatus()](#getMembersStatus)|Get the availability of temi members(Administrator, Owners)|
+|Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createLinkBasedMeeting)|Create a link based meeting|
 
 |Abstract Class|Description|
 |-|-|
@@ -31,6 +33,7 @@ In this page we will outline all the SDK methods that are related to temi users 
 |[CallEventModel](#callEventModel)|Call video|
 |[Platform](#platform)|User platform|
 |[MemberStatusModel](#memberStatusModel)|Availability of temi members(Administrator, Owners)|
+|[LinkBasedMeeting](#linkBasedMeeting)|Link based meeting entity|
 
 <br>
 
@@ -122,6 +125,36 @@ Use this method to initiate a telepresence session using the temi telepresence s
 
 ---
 
+### stopTelepresence()
+
+Use this method to stop ongoing telepresence session.
+
+- **Parameters**
+
+  None.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|200 OK<br>400 failed to verify package name<br>403 meeting permission required<br>404 No onging telepresence<br>500 SDK internal error|
+
+- **Prototype**
+
+  ``` java
+  int stopTelepresence();
+  ```
+
+- **Required permissions**
+
+  Meetings
+
+- **Support from**
+
+  1.130.1
+
+---
+
 ### getRecentCalls()
 
 Using this method to get the recent call records.
@@ -171,6 +204,32 @@ Using this method to get the availability of temi members(Administrator, Owners)
 - **Support from**
 
   0.10.72
+
+---
+
+### createLinkBasedMeeting()
+
+Using this method to create a link based meeting, with the same functionalities as on temi mobile and temi center.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |Pair<int, String>|response code and meeting link or error reason.<br> 200 OK, with meeting link like `https://center.robotemi.com/meetings/{linkId}`<br> 403, Meetings permission required.<br>429, request too frequently, shall be 5 seconds interval|
+
+- **Prototype**
+
+  ``` java
+ Pair<int, String> createLinkBasedMeeting(LinkBasedMeeting linkbasedMeeting);
+  ```
+
+- **Required permissions**
+
+  Meetings.
+
+- **Support from**
+
+  1.130.0
 
 <br>
 
@@ -504,3 +563,27 @@ class MemberStatusModel {}
 |STATUS_ONLINE|int|0|Online and available|
 |STATUS_OFFLINE|int|1|Offline|
 |STATUS_BUSY|int|2|Busy|
+
+---
+
+### LinkBasedMeeting
+
+Link based meeting entity
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.telepresence;
+
+class LinkBasedMeeting {}
+```
+
+#### Attributes
+
+|Attribute|Type|Description|
+|-|-|-|
+|topic|String|Topic for the meeting|
+|availability|Availability|Link availablity time range. Define start/end time of the link, or always available|
+|limit|Limit|Call duration limitation, and usage time limitation|
+|permission|Permission|Define the link users' permission to control the robot, or create notes.|
+|security|Security|Set passcode for the meeting|
