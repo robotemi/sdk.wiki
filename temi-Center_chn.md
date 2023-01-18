@@ -48,6 +48,8 @@
 |InputStream|[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getInputStreamByMediaKey)|根据 `contentType` 和 `mediaKey` 获取文件的输入流（目前仅用于获取人脸识别的联系人照片）|
 |List<Pair<String, String>>|[getSignedUrlByMediaKey(List\<String\> mediaKeys, int width, int height)](#getSignedUrlByMediaKey)|根据 mediaKeys、宽、高获取多个媒体资源的签名 URL|
 |void|[controlSequence(SequenceCommand sequenceCommand)](#controlSequence)|控制当前正在播放的导览|
+|int|[setInteractionState(Boolean on)](#setInteractionState)|使迎宾模式保持在第三阶段互动状态|
+
 
 |接口|说明|
 |-|-|
@@ -294,6 +296,43 @@
 - **最小支持版本**
 
   0.10.78
+
+---
+
+### setInteractionState()
+
+使迎宾模式保持在第三阶段互动状态。
+
+130 版本之前，迎宾模式的互动状态全部由内部逻辑控制，如机器人是否在移动，语音互动等等。
+
+130 版本后，通过这个方法，SDK 可以控制迎宾模式保持在互动状态。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |on|Boolean|true 使迎宾模式保持为互动状态|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int|-1 请求失败，可能 SDK 未初始化完成<br>0 成功<br>403 当前应用不是所选主页应用|
+
+- **原型**
+
+  ``` java
+  int setInteractionState(Boolean on);
+  ```
+
+- **所需权限**
+
+  作为选中的主页应用.
+
+- **最小支持版本**
+
+  1.130.0
+
 
 <br>
 

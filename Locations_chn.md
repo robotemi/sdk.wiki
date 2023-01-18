@@ -1122,6 +1122,7 @@ class MapDataModel {}
 |virtualWalls|List<[Layer](#layer)>|虚拟墙图层集|
 |greenPaths|List<[Layer](#layer)>|导航路径图层集|
 |locations|List<[Layer](#layer)>|地点图层集|
+|mapName|String|当前地图名称（130 版本加入）|
 
 ### MapImage
 

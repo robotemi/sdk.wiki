@@ -1118,6 +1118,7 @@ class MapDataModel {}
 |virtualWalls|List<[Layer](#layer)>|Layer collection of virtual walls|
 |greenPaths|List<[Layer](#layer)>|Layer collection of navigation paths|
 |locations|List<[Layer](#layer)>|Layer collection of locations|
+|mapName|String|Current map name (added in 130 version)|
 
 ### MapImage
 

@@ -43,6 +43,7 @@ The maximum size of unregistered pool is 200, it will be cleared on robot boot, 
 |InputStream|[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getInputStreamByMediaKey)|Obtain the input stream of the file by `contentType` and `mediaKey` (currently only used to obtain the contact photo for face recognition)|
 |List<Pair<String, String>>|[getSignedUrlByMediaKey(List\<String\> mediaKeys, int width, int height)](#getSignedUrlByMediaKey)|Get the list of the pair for media key and signed URL by mediaKeys|
 |void|[controlSequence(SequenceCommand sequenceCommand)](#controlSequence)|Control the currently playing Sequence|
+|int|[setInteractionState(Boolean on)](#setInteractionState)|Set interaction state as ON, to keep greet mode under interaction state.|
 
 |Interface|Description|
 |-|-|
@@ -289,6 +290,42 @@ Use this method to control the currently playing Sequence, including stop, play,
 - **Support from**
 
   0.10.78
+
+---
+
+### setInteractionState()
+
+Use this method to set interaction state as ON, to keep greet mode under interaction state.
+
+Before 130 version, greet mode interaction is decided internally by robot movement, voice conversation, etc.
+
+Since 130 version, home screen app can keep robot at interaction phase in greet mode.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |on|Boolean|true to hold it as interaction state|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|-1 for failed to request, maybe robot is not ready<br>0 for request succeed<br>403 for current app is not selected Home screen app|
+
+- **Prototype**
+
+  ``` java
+  int setInteractionState(Boolean on);
+  ```
+
+- **Required permissions**
+
+  Selected Kiosk.
+
+- **Support from**
+
+  1.130.0
 
 <br>
 
