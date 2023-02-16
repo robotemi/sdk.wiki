@@ -1,3 +1,13 @@
+## Version 1.130.4
+
+- Released on February 2, 2023.
+- Compatibile with temi 130 Launcher, minimum version 17276.
+
+### What's new
+
+1. Add Hindi as TTS language.
+2. Serial.weight will return 0 when it is not supported by firmware.
+
 ## Version 1.130.2
 
 - Released on January 18, 2023.
