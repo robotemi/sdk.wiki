@@ -1479,7 +1479,7 @@ Enable or disable StandBy Mode, Disable may need password.
 - **Prototype**
 
   ``` java
-  void enablePassword(Boolean enabled, String password);
+  int enableStandBy(Boolean enabled, String password);
   ```
 
 - **Required permissions**

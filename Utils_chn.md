@@ -1465,7 +1465,7 @@
 - **原型**
 
   ``` java
-  void enableStandBy(Boolean enabled, String password);
+  int enableStandBy(Boolean enabled, String password);
   ```
 
 - **所需权限**
