@@ -56,6 +56,7 @@
 |boolean|[isStandByOn()](#isStandByOn)|查询待机状态|
 |int|[startStandBy()](#startStandBy)|进入待机状态|
 |int|[stopStandBy()](#stopStandBy)|退出待机状态|
+|int|[enableStandBy(Boolean enabled, String password)](#enableStandBy)|开关待机模式|
 
 |接口|说明|
 |-|-|
@@ -1432,8 +1433,48 @@
 - **最小支持版本**
 
   1.129.0
+---
 
+### enableStandBy()
 
+开关待机模式，关闭可能需要提供密码
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |enabled|Boolean|开启或关闭|
+  |password|String|如果处于密码保护状态，需要提供密码以解锁. <br>默认为空|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int|下方列出返回结果|
+
+  <ul>
+      <li> -1 执行失败，可能是 Robot 实例尚未初始化完成
+      <li> 0 启动/退出失败
+      <li> 1 启动/退出成功
+      <li> 2 需要提供密码
+      <li> 3 密码错误
+      <li> 403 需要 SETTINGS 权限
+      <li> 429 请求次数过多, 需要间隔 5 秒
+  </ul>
+
+- **原型**
+
+  ``` java
+  void enableStandBy(Boolean enabled, String password);
+  ```
+
+- **所需权限**
+
+  SETTINGS
+
+- **最小支持版本**
+
+  1.131.0
 
 <br>
 

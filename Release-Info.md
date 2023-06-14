@@ -1,3 +1,16 @@
+## Version 1.131.0
+
+- Released on June 13, 2023.
+- Compatibile with temi 131 Launcher, minimum version 17487.
+
+### What's new
+
+1. Start a multiparty meeting with `startMeeting()`, require `MEETINGS` permission
+
+2. Turn ON/OFF StandBy Mode with `enableStandBy()`, require `SETTINGS` permission
+
+3. Add Estonian `et-EE` as TTS language.
+
 ## Version 1.130.4
 
 - Released on February 2, 2023.
@@ -5,8 +18,9 @@
 
 ### What's new
 
-1. Add Hindi as TTS language.
-2. Serial.weight will return 0 when it is not supported by firmware.
+1. Add Hindi `hi-IN` as TTS language。
+
+2. `Serial.weight` will return 0 when it is not supported by firmware.
 
 ## Version 1.130.2
 

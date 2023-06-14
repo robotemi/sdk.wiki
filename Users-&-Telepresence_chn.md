@@ -15,6 +15,7 @@
 |List<[RecentCallModel](#recentCallModel)>|[getRecentCalls()](#getRecentCalls)|获取最近通话记录|
 |List<[MemberStatusModel](#memberStatusModel)>|[getMembersStatus()](#getMembersStatus)|获取成员（管理员，主人）空闲状态|
 |Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createLinkBasedMeeting)|创建一个会议链接|
+|String|[startMeeting(List<Participant> participants)](#startMeeting)|开启多方通话|
 
 |接口|描述|
 |-|-|
@@ -31,6 +32,7 @@
 |[Platform](#platform)|用户平台|
 |[MemberStatusModel](#memberStatusModel)|成员（管理员，主人）空闲状态|
 |[LinkBasedMeeting](#linkBasedMeeting)|创建会议链接请求实体|
+|[Participant](#participant)|会议参与者实体|
 
 <br>
 
@@ -226,6 +228,32 @@
 - **最小支持版本**
 
   1.130.0
+
+---
+
+### startMeeting()
+
+开启多方通话，以机器人的私人会议链接开启会议，会向 participants 发出邀请并自动允许入会。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |String|返回值状态码<br> 200 成功<br> 403, 需要 Meetings 权限|
+
+- **原型**
+
+  ``` java
+  String startMeeting(List<Participant> participants);
+  ```
+
+- **所需权限**
+
+  Meetings.
+
+- **最小支持版本**
+
+  1.131.0
 
 <br>
 
@@ -585,3 +613,24 @@ class LinkBasedMeeting {}
 |limit|Limit|通话时长及使用次数限制|
 |permission|Permission|配置会议中链接使用者的权限，控制机器人，创建会议记录等|
 |security|Security|配置会议链接的密码|
+
+---
+
+### Participant
+
+会议参与者实体
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.telepresence;
+
+class Participant {}
+```
+
+#### 属性
+
+|属性|类型|说明|
+|-|-|-|
+|peerId|String|参会人 ID|
+|platform|Platform|Platform.MOBILE 手机端， Platform.TEMI_CENTER 网页端|

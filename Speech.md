@@ -888,6 +888,8 @@ class TtsRequest {}
     |PL_PL(20)|Polish (Poland)|
     |ES_ES(21)|Spanish (Spain)|
     |CA_ES(22)|Catalan (Spain) (supported from 130 version)|
+    |HI_IN(23)|Hindi (supported from 130 version)|
+    |ET_EE(24)|Estonian (supported from 131 version)|
 
   - **Prototype**
 
@@ -915,7 +917,9 @@ class TtsRequest {}
         IT_IT(19),
         PL_PL(20),
         ES_ES(21),
-        CA_ES(22);
+        CA_ES(22),
+        HI_IN(23),
+        ET_EE(24);
     }
     ```
 

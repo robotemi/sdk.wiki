@@ -57,6 +57,7 @@
 |boolean|[isStandByOn()](#isStandByOn)|Get StandBy status|
 |int|[startStandBy()](#startStandBy)|Start StandBy|
 |int|[stopStandBy()](#stopStandBy)|Stop StandBy with optional password|
+|int|[enableStandBy(Boolean enabled, String password)](#enableStandBy)|Turn ON/OFF StandBy Mode|
 
 |Interface|Description|
 |-|-|
@@ -1446,6 +1447,48 @@ Stop StandBy with optional password.
 
   1.129.0
 
+---
+
+### enableStandBy()
+
+Enable or disable StandBy Mode, Disable may need password.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |enabled|Boolean|true or false to turn ON/OFF StandBy Mode|
+  |password|String|When temi requires password to unlock, this method only works when here a valid password is passed. <br>Default as empty|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|Check result code below|
+
+  <ul>
+      <li> -1 for failed to request, maybe robot is not ready
+      <li> 0 for operation failed
+      <li> 1 for operation succeed.
+      <li> 2 for password required
+      <li> 3 for wrong password
+      <li> 403 for SETTINGS permission required
+      <li> 429 for too many requests, should be longer than 5 seconds between 2 calls
+  </ul>
+
+- **Prototype**
+
+  ``` java
+  void enablePassword(Boolean enabled, String password);
+  ```
+
+- **Required permissions**
+
+  Settings
+
+- **Support from**
+
+  1.131.0
 
 <br>
 

@@ -15,6 +15,7 @@ In this page we will outline all the SDK methods that are related to temi users 
 |List<[RecentCallModel](#recentCallModel)>|[getRecentCalls()](#getRecentCalls)|Get recent call records|
 |List<[MemberStatusModel](#memberStatusModel)>|[getMembersStatus()](#getMembersStatus)|Get the availability of temi members(Administrator, Owners)|
 |Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createLinkBasedMeeting)|Create a link based meeting|
+|String|[startMeeting(List<Participant> participants)](#startMeeting)|Start a multiparty meeting|
 
 |Abstract Class|Description|
 |-|-|
@@ -34,6 +35,7 @@ In this page we will outline all the SDK methods that are related to temi users 
 |[Platform](#platform)|User platform|
 |[MemberStatusModel](#memberStatusModel)|Availability of temi members(Administrator, Owners)|
 |[LinkBasedMeeting](#linkBasedMeeting)|Link based meeting entity|
+|[Participant](#participant)|Meeting participant entity|
 
 <br>
 
@@ -230,6 +232,32 @@ Using this method to create a link based meeting for current robot on behalf of 
 - **Support from**
 
   1.130.0
+
+---
+
+### startMeeting()
+
+Start a multiparty meeting with robot's private meeting link, particiants in the parameter will be invited and admitted automatically.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |String|response code<br> 200 OK<br> 403, Meetings permission required|
+
+- **Prototype**
+
+  ``` java
+  String startMeeting(List<Participant> participants);
+  ```
+
+- **Required permissions**
+
+  Meetings.
+
+- **Support from**
+
+  1.131.0
 
 <br>
 
@@ -588,3 +616,24 @@ class LinkBasedMeeting {}
 |limit|Limit|Call duration limitation, and usage time limitation|
 |permission|Permission|Define the link users' permission to control the robot, or create notes.|
 |security|Security|Set passcode for the meeting|
+
+---
+
+### Participant
+
+Meeting participant entity
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.telepresence;
+
+class Participant {}
+```
+
+#### Attributes
+
+|Attribute|Type|Description|
+|-|-|-|
+|peerId|String|Participant ID, same as peerId in `startTelepresence`|
+|platform|Platform|Platform.MOBILE， Platform.TEMI_CENTER|
