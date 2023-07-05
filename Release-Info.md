@@ -1,3 +1,12 @@
+## Version 1.131.1
+
+- Released on June 5, 2023.
+- Compatibile with temi 131 Launcher, minimum version 17533.
+
+### What's new
+
+1. Start a multiparty meeting with `startMeeting()`, with a parameter `firstParticipantJoinedAsHost` to assign first joined participant as meeting host
+
 ## Version 1.131.0
 
 - Released on June 13, 2023.

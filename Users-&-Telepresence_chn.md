@@ -15,7 +15,7 @@
 |List<[RecentCallModel](#recentCallModel)>|[getRecentCalls()](#getRecentCalls)|获取最近通话记录|
 |List<[MemberStatusModel](#memberStatusModel)>|[getMembersStatus()](#getMembersStatus)|获取成员（管理员，主人）空闲状态|
 |Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createLinkBasedMeeting)|创建一个会议链接|
-|String|[startMeeting(List<Participant> participants)](#startMeeting)|开启多方通话|
+|String|[startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost)](#startMeeting)|开启多方通话|
 
 |接口|描述|
 |-|-|
@@ -98,9 +98,9 @@
 
   |参数|类型|说明|
   |-|-|-|
-  |String|displayName|~~你要拨打视频电话的人名字的字符串值~~|
-  |String|peerId|你要拨打视频电话的联系人ID|
-  |[Platform](#platform)|platform|要拨打视频通话的目标平台，可以向任何联系人的 temi App端拨打视频通话，但只可以向管理员或拥有者的 temi 管理平台拨打视频通话|
+  |displayName|String|~~你要拨打视频电话的人名字的字符串值~~|
+  |peerId|String|你要拨打视频电话的联系人ID|
+  |platform|[Platform](#platform)|要拨打视频通话的目标平台，可以向任何联系人的 temi App端拨打视频通话，但只可以向管理员或拥有者的 temi 管理平台拨打视频通话|
 
 - **返回值**
 
@@ -234,6 +234,14 @@
 ### startMeeting()
 
 开启多方通话，以机器人的私人会议链接开启会议，会向 participants 发出邀请并自动允许入会。
+支持传参并将会议转为第一个参会人的私人会议。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |participants|List<Participant>|参会人列表|
+  |firstParticipantJoinedAsHost|Boolean|是否指派第一个入会的参会人为主持人，否则 Launcher 将作为主持人|
 
 - **返回值**
 
@@ -244,7 +252,7 @@
 - **原型**
 
   ``` java
-  String startMeeting(List<Participant> participants);
+  String startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost);
   ```
 
 - **所需权限**
@@ -253,7 +261,7 @@
 
 - **最小支持版本**
 
-  1.131.0
+  1.131.1
 
 <br>
 

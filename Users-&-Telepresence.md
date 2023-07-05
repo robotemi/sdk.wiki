@@ -15,7 +15,7 @@ In this page we will outline all the SDK methods that are related to temi users 
 |List<[RecentCallModel](#recentCallModel)>|[getRecentCalls()](#getRecentCalls)|Get recent call records|
 |List<[MemberStatusModel](#memberStatusModel)>|[getMembersStatus()](#getMembersStatus)|Get the availability of temi members(Administrator, Owners)|
 |Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createLinkBasedMeeting)|Create a link based meeting|
-|String|[startMeeting(List<Participant> participants)](#startMeeting)|Start a multiparty meeting|
+|String|[startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost)](#startMeeting)|Start a multiparty meeting|
 
 |Abstract Class|Description|
 |-|-|
@@ -101,9 +101,9 @@ Use this method to initiate a telepresence session using the temi telepresence s
 
   |Parameter|Type|Description|
   |-|-|-|
-  |String|displayName|~~String value of the name of the person you want to call~~|
-  |String|peerId|String value of the id of the person you want to call|
-  |[Platform](#platform)|platform|The target platform you want to make a video call. You can make a video call to the temi App of any contact, but you can only make a video call to the administrator or the owner’s temi center|
+  |displayName|String|~~String value of the name of the person you want to call~~|
+  |peerId|String|String value of the id of the person you want to call|
+  |platform|[Platform](#platform)|The target platform you want to make a video call. You can make a video call to the temi App of any contact, but you can only make a video call to the administrator or the owner’s temi center|
 
 - **Return**
 
@@ -239,6 +239,14 @@ Using this method to create a link based meeting for current robot on behalf of 
 
 Start a multiparty meeting with robot's private meeting link, particiants in the parameter will be invited and admitted automatically.
 
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |participants|List<Participant>|Participants to be invited|
+  |firstParticipantJoinedAsHost|Boolean|Set to true, then first participant joined will be assigned as host. Otherwise launcher will be the host|
+
+
 - **Return**
 
   |Type|Description|
@@ -248,7 +256,7 @@ Start a multiparty meeting with robot's private meeting link, particiants in the
 - **Prototype**
 
   ``` java
-  String startMeeting(List<Participant> participants);
+  String startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost);
   ```
 
 - **Required permissions**
