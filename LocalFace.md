@@ -2,7 +2,7 @@
 
 Local face registration is supported in 131 version, with SDK 1.131.2
 
-This feature allows your app to register faces for recogniton offline, without the need to create contacts and add faces on temi center.
+This feature allows your app to register faces for recogniton offline, without the need to create contacts or add faces on temi center.
 
 The faces registered by your app belongs to your app exclusively, they cannot be used by other apps and not even in Dynamic (Greet) Mode. It can only be used when you app calls the method [startFaceRecognition](https://github.com/robotemi/sdk/wiki/temi-Center#startfacerecognition).
 
@@ -48,8 +48,7 @@ val contentValues = ContentValues()
 contentValues.put("uid", "0")   // Optional. Any string is OK, can be an UUID from your user system. Max length is 100.
 contentValues.put("username", "Jane Doe") // Optional. Any string is OK. Max length is 200.
 
-
-
+// To register just one image
 contentValues.put("uri", fileUri.toString())
 contentResolver.insert(Uri.parse("content://com.robotemi.sdk.TemiSdkDocumentContentProvider/face"), contentValues)
 

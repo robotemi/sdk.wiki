@@ -47,6 +47,8 @@
 
 本地人脸注册和管理的过程全部通过 content provider 实现。可以参考 [FaceActivity](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/FaceActivity.kt) 中的例子。这一页面也可以在 SDK sample 中的 RESOURCES -> Test Face Recognition 的路径启动。
 
+更多信息，请查看页面 [本地人脸注册](https://github.com/robotemi/sdk/wiki/LocalFace_chn)
+
 <br>
 
 ## API 概览

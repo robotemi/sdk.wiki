@@ -41,6 +41,7 @@ When doing face recogntion from SDK with local face registration, if local regis
 The registration and managment of local faces is made through content provider. There are examples in [FaceActivity](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/FaceActivity.kt) on how to register, query and delete faces. 
 This page can be launched in the sample app from Resources -> Test Face Recognition.
 
+For more infos, please check this page [Local Face Registration](https://github.com/robotemi/sdk/wiki/LocalFace)
 
 <br>
 
