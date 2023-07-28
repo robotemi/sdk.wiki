@@ -29,6 +29,13 @@ When (SDK) users load a map, they are using the map id idenfying the combination
 When user backups or imports a map from UI or SDK, the map combination will be cached locally for quicker access next time. So when you switching between different maps, the large map file will not be downloaded every time. Starting from 129 version, there are methods to load map from cloud to cache, also force load map from cache. 
 
 
+#### Local map backup.
+
+From 131 version, with SDK 1.131.3, you can backup current map to you app, and load map backup from your app to temi. The whole process can be made offline, without using temi cloud services.
+
+Navigate to [Local Map Backup](https://github.com/robotemi/sdk/wiki/LocalMap) section for details.
+
+
 ### Multi-Floor
 
 From 129 version, we offered the developer access of multifloor function from SDK. This should benefit temi robots serving in complex or dynamic cartographic environments. Once enabled, all the floor APIs can be used, also a new map editor with multifloor functions will be available in temi settings.
