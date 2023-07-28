@@ -12,7 +12,7 @@
 
 - [Follow](https://github.com/robotemi/sdk/wiki/Follow)
 - [Navigation & Map](https://github.com/robotemi/sdk/wiki/Locations)
-  - [Local map backup](https://github.com/robotemi/sdk/wiki/LocalMap)
+  - [Local Map Backup](https://github.com/robotemi/sdk/wiki/LocalMap)
 - [Movement](https://github.com/robotemi/sdk/wiki/Movement)
 - [Speech](https://github.com/robotemi/sdk/wiki/Speech)
 - [Users & Telepresence](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence)
