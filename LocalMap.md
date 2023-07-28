@@ -8,7 +8,7 @@ It enables apps to dump robot's current map into an archive file, then apps can 
 
 This document will explain how to create a map backup, what are contained in the backup archive, and how to load a backup file.
 
-All of the contents will have examples in [MapActivity](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MapActivity.kt) of the SDK sample app.
+All of the contents will have examples in [MapActivity](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MapActivity.kt) of the SDK sample app, which can be launched in the sample app from RESOURCES -> Get Map Data.
 
 ---
 ## Create a map backup
@@ -166,6 +166,8 @@ Here is an example to list files stored in application internal storage and exte
         // The backup files are taken from either application's internal storage or external storage.
         // These files are securely store this way and transferred by content provider that only temi launcher can read.
 
+        // First declare FileProvider in AndroidManifest.
+        
         // The folder needs to be declared in res/xml/provider_paths.xml
         // <files-path name="map_internal_file" path="maps/" />
         val internalMapDirectory = File(filesDir, "maps")
@@ -192,7 +194,7 @@ Here is an example to list files stored in application internal storage and exte
                         FileProvider.getUriForFile(this@MapActivity, AUTHORITY, fileSelected)
                     loadMap(uri)
                     // It is safe to delete the file here if needed.
-                    
+
                 }.setTitle("Select one map file to load")
                     .setNegativeButton("Cancel") { dialog, _ ->
                         dialog.dismiss()

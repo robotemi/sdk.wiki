@@ -8,7 +8,7 @@
 
 本文档将分别介绍如何创建地图备份，备份文件内部构成，如何加载地图备份
 
-所有内容都在 sample 应用 [MapActivity](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MapActivity.kt) 中提供了调用示例。
+所有内容都在 sample 应用 [MapActivity](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MapActivity.kt) 中提供了调用示例。这个页面也可以在示例应用中的 RESOURCES -> Get Map Data 选项中启动。
 
 ---
 ## 创建地图备份
@@ -163,7 +163,9 @@ Map
 
     buttonLoadMapFromPrivateFile.setOnClickListener {
 
-        // 注意要在 res/xml/provider_paths.xml 加上声明
+        // 使用 FileProvider 首先要在 AndroidManifest.xml 中声明 provider
+
+        // 然后注意要在 res/xml/provider_paths.xml 加上声明
         // <files-path name="map_internal_file" path="maps/" />
         val internalMapDirectory = File(filesDir, "maps")
 

@@ -48,29 +48,29 @@ This page can be launched in the sample app from Resources -> Test Face Recognit
 
 |Return|Method|Description|
 |-|-|-|
-|void|[startFaceRecognition()](#startFaceRecognition)|Start face recognition|
-|void|[stopFaceRecognition()](#stopFaceRecognition)|Stop face recognition|
+|void|[startFaceRecognition()](#startfacerecognition)|Start face recognition|
+|void|[stopFaceRecognition()](#stopfacerecognition)|Stop face recognition|
 |List\<[SequenceModel](#sequenceModel)\>|[getAllSequences()](#getAllSequences)|Get all sequences|
-|void|[playSequence(String sequenceId)](#playSequence)|Play specific sequence by `sequenceId`|
+|void|[playSequence(String sequenceId)](#playsequence)|Play specific sequence by `sequenceId`|
 |void|[playSequence(String sequenceId, boolean withPlayer)](#playSequenceWithPlayer)|Play specific sequence by `sequenceId` and set wheather show the player panel when sequence is playing|
-|InputStream|[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getInputStreamByMediaKey)|Obtain the input stream of the file by `contentType` and `mediaKey` (currently only used to obtain the contact photo for face recognition)|
-|List<Pair<String, String>>|[getSignedUrlByMediaKey(List\<String\> mediaKeys, int width, int height)](#getSignedUrlByMediaKey)|Get the list of the pair for media key and signed URL by mediaKeys|
-|void|[controlSequence(SequenceCommand sequenceCommand)](#controlSequence)|Control the currently playing Sequence|
-|int|[setInteractionState(Boolean on)](#setInteractionState)|Set interaction state as ON, to keep greet mode under interaction state.|
+|InputStream|[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getinputstreambymediaKey)|Obtain the input stream of the file by `contentType` and `mediaKey` (currently only used to obtain the contact photo for face recognition)|
+|List<Pair<String, String>>|[getSignedUrlByMediaKey(List\<String\> mediaKeys, int width, int height)](#getsignedurlbymediakey)|Get the list of the pair for media key and signed URL by mediaKeys|
+|void|[controlSequence(SequenceCommand sequenceCommand)](#controlsequence)|Control the currently playing Sequence|
+|int|[setInteractionState(Boolean on)](#setinteractionstate)|Set interaction state as ON, to keep greet mode under interaction state.|
 
 |Interface|Description|
 |-|-|
-|[OnSequencePlayStatusChangedListener](#onSequencePlayStatusChangedListener)|Sequence status changed listener|
-|[OnFaceRecognizedListener](#onFaceRecognizedListener)|Face recognition listener|
-|[OnContinuousFaceRecognizedListener](#onContinuousFaceRecognizedListener)|Continuous face recognition listener|
-|[OnGreetModeStateChangedListener](#onGreetModeStateChangedListener)|Greet mode state changed listener|
+|[OnSequencePlayStatusChangedListener](#onsequenceplaystatuschangedlistener)|Sequence status changed listener|
+|[OnFaceRecognizedListener](#onfacerecognizedlistener)|Face recognition listener|
+|[OnContinuousFaceRecognizedListener](#oncontinuousfacerecognizedlistener)|Continuous face recognition listener|
+|[OnGreetModeStateChangedListener](#ongreetmodestatechangedlistener)|Greet mode state changed listener|
 
 |Models|Description|
 |-|-|
-|[ContactModel](#contactModel)|Contact data|
-|[SequenceModel](#sequenceModel)|Sequence data|
-|[ContentType](#contentType)|Content type|
-|[SequenceCommand](#sequenceCommand)|Sequence control command|
+|[ContactModel](#contactmodel)|Contact data|
+|[SequenceModel](#sequencemodel)|Sequence data|
+|[ContentType](#contenttype)|Content type|
+|[SequenceCommand](#sequencecommand)|Sequence control command|
 
 <br>
 
