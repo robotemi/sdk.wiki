@@ -12,6 +12,7 @@
 
 - [Follow](https://github.com/robotemi/sdk/wiki/Follow)
 - [Navigation & Map](https://github.com/robotemi/sdk/wiki/Locations)
+  - [Local map backup](https://github.com/robotemi/sdk/wiki/LocalMap)
 - [Movement](https://github.com/robotemi/sdk/wiki/Movement)
 - [Speech](https://github.com/robotemi/sdk/wiki/Speech)
 - [Users & Telepresence](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence)
@@ -47,6 +48,7 @@
 
 - [跟随](https://github.com/robotemi/sdk/wiki/Follow_chn)
 - [导航与地图](https://github.com/robotemi/sdk/wiki/Locations_chn)
+  - [本地地图备份](https://github.com/robotemi/sdk/wiki/LocalMap_chn)
 - [移动](https://github.com/robotemi/sdk/wiki/Movement_chn)
 - [语音](https://github.com/robotemi/sdk/wiki/Speech_chn)
 - [用户与视频通话](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn)
