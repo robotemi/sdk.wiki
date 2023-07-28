@@ -53,7 +53,7 @@
 |List\<String\>|[getLocations()](#getLocations)|获取所有已保存的地点|
 |void|[goTo(String location, boolean backwards, boolean noBypass, SpeedLevel speedLevel)](#goTo)|让 temi 前往某个指定地点|
 |void|[goToPosition(Position position, boolean backwards, boolean noBypass, SpeedLevel speedLevel)](#goToPosition)|让 temi 前往某个位置（坐标）|
-|[MapDataModel](#mapDataModel)|[getMapData()](#getMapData)|获取地图数据|
+|[MapDataModel](#mapDataModel)|[getMapData()](#getmapdata)|获取地图数据|
 |void|[repose()](#repose)|重定位|
 |List<[MapModel](#mapModel)>|[getMapList()](#getMapList)|获取已备份的地图列表|
 |String|[loadMap(String mapId)](#loadMap)|通过地图 ID 加载地图|
@@ -361,7 +361,7 @@
   |reposeRequired|boolean|地图加载完成后是否需要做重定位, 默认为 false|
   |position|[Position](#position)|指定从哪个位置（目标地图上的坐标）加载目标地图，默认为null，则从目标地图的充电桩位置加载地图|
   |offline|boolean|强制使用本地缓存加载目标地图，默认为 false. 添加于 129 版本。|
-  |withoutUI|boolean|Load the map in the background without showing any blocking UI, default as false. Supported from 129 version|
+  |withoutUI|boolean|不显示全屏阻塞加载地图 UI，默认为 false. 添加于 129 版本。|
 
 - **返回值**
 

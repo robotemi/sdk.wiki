@@ -32,7 +32,7 @@ Map
 
   |Parameter|Type|Description|
   |-|-|-|
-  |withoutUI|Boolean|Set to true to show a block screen while doing backup.<br>Set to false, then it will only show a success notification when it completes|
+  |withoutUI|Boolean|Set to true, then it will only show a success notification when it completes<br>Set to false to show a block screen while doing backup.|
 
 
 The following code snippet will start a coroutine on IO thread and write the file from pipe to a local file, e.g. `/sdcard/Android/data/com.robotemi.sdk.sample/files/maps/map-1690517863775.tar.gz`
@@ -146,7 +146,7 @@ Map
   |-|-|-|
   |uri|Uri|`file://` and `content://` schemes of URI are supported|
   |reposeRequired|boolean|Need to do repose after loading map or not, default as false|
-  |position|[Position](#position)|The position of robot on the target map to loading the map. If not set, target map will be loaded from home base. Default as null|
+  |position|[Position](https://github.com/robotemi/sdk/wiki/Locations#position)|The position of robot on the target map to loading the map. If not set, target map will be loaded from home base. Default as null|
   |withoutUI|boolean|Load the map in the background without showing any blocking UI, default as false|
 
 
@@ -155,7 +155,7 @@ In this method, URI supports `file://` and `content://` schemes. So apps can pro
 
 `content://` is more secured and perferred. https://developer.android.com/reference/androidx/core/content/FileProvider
 
-`file://` is taking file from public storage is still supported for testing or simplified integration.
+`file://` , taking file from public storage, is still supported for testing or simplified integration.
 
 Here is an example to list files stored in application internal storage and external storage, and pick one for map file to be loaded.
 
@@ -191,8 +191,8 @@ Here is an example to list files stored in application internal storage and exte
                     val uri =
                         FileProvider.getUriForFile(this@MapActivity, AUTHORITY, fileSelected)
                     loadMap(uri)
-
-
+                    // It is safe to delete the file here if needed.
+                    
                 }.setTitle("Select one map file to load")
                     .setNegativeButton("Cancel") { dialog, _ ->
                         dialog.dismiss()
