@@ -56,7 +56,7 @@ All the floors and their maps are stored locally on the robot and can be switche
 |List\<String\>|[getLocations()](#getLocations)|Fetch all saved locations|
 |void|[goTo(String location, boolean backwards, boolean noBypass, SpeedLevel speedLevel)](#goTo)|Send temi to a specific location|
 |void|[goToPosition(Position position, boolean backwards, boolean noBypass, SpeedLevel speedLevel)](#goToPosition)|Send temi to a specific position(coordinate)|
-|[MapDataModel](#mapDataModel)|[getMapData()](#getMapData)|Get the map data|
+|[MapDataModel](#mapDataModel)|[getMapData()](#getmapdata)|Get the map data|
 |void|[repose()](#repose)|Repositioning temi|
 |List<[MapModel](#mapModel)>|[getMapList()](#getMapList)|Get the list of backed up map|
 |String|[loadMap(String mapId)](#loadMap)|Load map by map ID|
