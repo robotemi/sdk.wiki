@@ -655,9 +655,9 @@ interface OnGreetModeStateChangedListener {}
 |gender|String|性别|
 |imageKey|String|联系人照片的媒体资源的 key，通过[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getInputStreamByMediaKey) 获取对应的文件输入流|
 |description|String|描述信息|
-|userId|String|联系人 ID,  temi 注册用户 (userType = 0) 对应 MD5 格式， 如 `d7cbcc25cc3fa002d28687ea1136324e`。<br>仅人脸识别用户 (userType = 1) 对应 24 位十六进制字符，如`507fffffbcf86cd799430000`。 <br>迎宾模式下访客 (userType = 2) 对应 12 位十六进制 UUID ， 如 `3965f7ac0d8b`  (129 版本加入). <br> 从 129 版本，对应 Launcher 版本 17009 起，其他情况下，仅检测未识别 (userType = -1) 会返回人脸 id, 同一轮识别下，当人脸未离开摄像头范围则 id 保持恒定，从 1 开始计数|
+|userId|String|联系人 ID,  temi 注册用户 (userType = 0) 对应 MD5 格式， 如 `d7cbcc25cc3fa002d28687ea1136324e`。<br>仅人脸识别用户 (userType = 1) 对应 24 位十六进制字符，如`507fffffbcf86cd799430000`。 <br>迎宾模式下访客 (userType = 2) 对应 12 位十六进制 UUID ， 如 `3965f7ac0d8b`  (129 版本加入). <br> 从 129 版本，对应 Launcher 版本 17009 起，其他情况下，仅检测未识别 (userType = -1) 会返回人脸 id, 同一轮识别下，当人脸未离开摄像头范围则 id 保持恒定，从 1 开始计数<br> (userType = 3) 会返回应用自定义的 uid|
 |age|int|年龄 (129 版本加入)|
-|userType|int|0：已注册的 temi 用户。1：temi 联系人，非 temi 注册用户，仅用于人脸识别。2：迎宾模式中的访客，提供 UUID。-1：检测到人脸但无法识别 (129 版本加入)|
+|userType|int|0：已注册的 temi 用户。<br>1：temi 联系人，非 temi 注册用户，仅用于人脸识别。<br>2：迎宾模式中的访客，提供 UUID。<br>3: SDK 本地注册的人脸<br>-1：检测到人脸但无法识别 (129 版本加入)|
 |similarity|double|识别结果相似度，当且识别结果对比与识别到的注册用户的或访客用户的相似度，范围在 0.7 到 1.0  (129 版本加入)|
 
 #### 示例
