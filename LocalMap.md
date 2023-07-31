@@ -50,14 +50,16 @@ buttonBackupMap.setOnClickListener {
         file.createNewFile()
         val inputStream = ParcelFileDescriptor.AutoCloseInputStream(parcelFileDescriptor)
 
-        inputStream.use { input ->
-            FileOutputStream(file).use { output ->
-                input.copyTo(output)
+        if (file.length() > 0) {
+            inputStream.use { input ->
+                FileOutputStream(file).use { output ->
+                    input.copyTo(output)
+                }
             }
-        }
 
-        launch(Dispatchers.Main) {
-            Toast.makeText(applicationContext, "File generated", Toast.LENGTH_SHORT).show()
+            launch(Dispatchers.Main) {
+                Toast.makeText(applicationContext, "File generated", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 }
