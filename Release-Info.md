@@ -1,6 +1,17 @@
+## Version 1.131.3
+
+- Released on July 31, 2023.
+- Compatibile with temi 131 Launcher, minimum version 17579.
+
+### What's new
+
+1. Support face registration from SDK
+2. Support backup and load map from local cache
+3. Add Turkish tr-TR to TTS language
+
 ## Version 1.131.1
 
-- Released on June 5, 2023.
+- Released on July 5, 2023.
 - Compatibile with temi 131 Launcher, minimum version 17533.
 
 ### What's new
