@@ -14,8 +14,8 @@ In this page we will outline all the SDK methods that are related to temi users 
 |int|[stopTelepresence()](#stopTelepresence)|Stop ongoing telepresence|
 |List<[RecentCallModel](#recentCallModel)>|[getRecentCalls()](#getRecentCalls)|Get recent call records|
 |List<[MemberStatusModel](#memberStatusModel)>|[getMembersStatus()](#getMembersStatus)|Get the availability of temi members(Administrator, Owners)|
-|Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createLinkBasedMeeting)|Create a link based meeting|
-|String|[startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost)](#startMeeting)|Start a multiparty meeting|
+|Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createlinkbasedmeeting)|Create a link based meeting|
+|String|[startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost)](#startmeeting)|Start a multiparty meeting|
 
 |Abstract Class|Description|
 |-|-|
@@ -33,8 +33,8 @@ In this page we will outline all the SDK methods that are related to temi users 
 |[CallState](#callState)|Call state|
 |[CallEventModel](#callEventModel)|Call video|
 |[Platform](#platform)|User platform|
-|[MemberStatusModel](#memberStatusModel)|Availability of temi members(Administrator, Owners)|
-|[LinkBasedMeeting](#linkBasedMeeting)|Link based meeting entity|
+|[MemberStatusModel](#memberstatusmodel)|Availability of temi members(Administrator, Owners)|
+|[LinkBasedMeeting](#linkbasedmeeting)|Link based meeting entity|
 |[Participant](#participant)|Meeting participant entity|
 
 <br>

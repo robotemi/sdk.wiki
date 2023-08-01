@@ -14,8 +14,8 @@
 |int|[stopTelepresence()](#stopTelepresence)|结束当前通话|
 |List<[RecentCallModel](#recentCallModel)>|[getRecentCalls()](#getRecentCalls)|获取最近通话记录|
 |List<[MemberStatusModel](#memberStatusModel)>|[getMembersStatus()](#getMembersStatus)|获取成员（管理员，主人）空闲状态|
-|Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createLinkBasedMeeting)|创建一个会议链接|
-|String|[startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost)](#startMeeting)|开启多方通话|
+|Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createlinkbasedmeeting)|创建一个会议链接|
+|String|[startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost)](#startmeeting)|开启多方通话|
 
 |接口|描述|
 |-|-|
@@ -26,12 +26,12 @@
 |模型|描述|
 |-|-|
 |[UserInfo](#userInfo)|用户信息|
-|[RecentCallModel](#recentCallModel)|最近通话记录|
+|[RecentCallModel](#recentcallmodel)|最近通话记录|
 |[CallState](#callState)|视频电话状态|
-|[CallEventModel](#callEventModel)|视频通话事件|
+|[CallEventModel](#calleventmodel)|视频通话事件|
 |[Platform](#platform)|用户平台|
-|[MemberStatusModel](#memberStatusModel)|成员（管理员，主人）空闲状态|
-|[LinkBasedMeeting](#linkBasedMeeting)|创建会议链接请求实体|
+|[MemberStatusModel](#memberstatusmodel)|成员（管理员，主人）空闲状态|
+|[LinkBasedMeeting](#linkbasedmeeting)|创建会议链接请求实体|
 |[Participant](#participant)|会议参与者实体|
 
 <br>
