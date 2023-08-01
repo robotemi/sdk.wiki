@@ -12,7 +12,7 @@ In this page we will outline all the SDK methods that are related to temi users 
 |[UserInfo](#userinfo)|[getAdminInfo()](#getadmininfo)|Get administrator information of temi|
 |String|[startTelepresence(String displayName, String peerId, Platform platform)](#starttelepresence)|Start a telepresence|
 |int|[stopTelepresence()](#stoptelepresence)|Stop ongoing telepresence|
-|List<[RecentCallModel](#recentCallModel)>|[getRecentCalls()](#getrecentcalls)|Get recent call records|
+|List<[RecentCallModel](#recentcallmodel)>|[getRecentCalls()](#getrecentcalls)|Get recent call records|
 |List<[MemberStatusModel](#memberstatusmodel)>|[getMembersStatus()](#getMembersStatus)|Get the availability of temi members(Administrator, Owners)|
 |Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createlinkbasedmeeting)|Create a link based meeting|
 |String|[startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost)](#startmeeting)|Start a multiparty meeting|
@@ -28,8 +28,8 @@ In this page we will outline all the SDK methods that are related to temi users 
 
 |Model|Description|
 |-|-|
-|[UserInfo](#userInfo)|User information|
-|[RecentCallModel](#recentCallModel)|Recent call record|
+|[UserInfo](#userinfo)|User information|
+|[RecentCallModel](#recentcallmodel)|Recent call record|
 |[CallState](#callState)|Call state|
 |[CallEventModel](#callEventModel)|Call video|
 |[Platform](#platform)|User platform|
@@ -49,7 +49,7 @@ Use this method to fetch all the temi contacts that are synced with the launcher
 
   |Type|Description|
   |-|-|
-  |List<[UserInfo](#userInfo)>|List of temi contacts' user information|
+  |List<[UserInfo](#userinfo)>|List of temi contacts' user information|
 
 - **Prototype**
 
@@ -75,7 +75,7 @@ Use this method to fetech temi's admin user information, this information can be
 
   |Type|Description|
   |-|-|
-  |[UserInfo](#userInfo)|User information of administrator|
+  |[UserInfo](#userinfo)|User information of administrator|
 
 - **Prototype**
 
@@ -165,7 +165,7 @@ Using this method to get the recent call records.
 
   |Type|Description|
   |-|-|
-  |List<[RecentCallModel](#recentCallModel)>|List of recent call records|
+  |List<[RecentCallModel](#recentcallmodel)>|List of recent call records|
 
 - **Prototype**
 
@@ -295,7 +295,7 @@ abstract class OnUsersUpdatedListener {}
 
   |Parameter|Type|Description|
   |-|-|-|
-  |user|[UserInfo](#userInfo)|The user information that has been changed|
+  |user|[UserInfo](#userinfo)|The user information that has been changed|
 
 - **Prototype**
 
