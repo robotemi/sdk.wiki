@@ -8,12 +8,12 @@ In this page we will outline all the SDK methods that are related to temi users 
 
 |Return|Method|Description|
 |-|-|-|
-|List<[UserInfo](#userInfo)>|[getAllContact()](#getAllContact)|Get all contacts of temi|
-|[UserInfo](#userInfo)|[getAdminInfo()](getAdminInfo)|Get administrator information of temi|
-|String|[startTelepresence(String displayName, String peerId, Platform platform)](#startTelepresence)|Start a telepresence|
-|int|[stopTelepresence()](#stopTelepresence)|Stop ongoing telepresence|
-|List<[RecentCallModel](#recentCallModel)>|[getRecentCalls()](#getRecentCalls)|Get recent call records|
-|List<[MemberStatusModel](#memberStatusModel)>|[getMembersStatus()](#getMembersStatus)|Get the availability of temi members(Administrator, Owners)|
+|List<[UserInfo](#userinfo)>|[getAllContact()](#getallcontact)|Get all contacts of temi|
+|[UserInfo](#userinfo)|[getAdminInfo()](#getadmininfo)|Get administrator information of temi|
+|String|[startTelepresence(String displayName, String peerId, Platform platform)](#starttelepresence)|Start a telepresence|
+|int|[stopTelepresence()](#stoptelepresence)|Stop ongoing telepresence|
+|List<[RecentCallModel](#recentCallModel)>|[getRecentCalls()](#getrecentcalls)|Get recent call records|
+|List<[MemberStatusModel](#memberstatusmodel)>|[getMembersStatus()](#getMembersStatus)|Get the availability of temi members(Administrator, Owners)|
 |Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createlinkbasedmeeting)|Create a link based meeting|
 |String|[startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost)](#startmeeting)|Start a multiparty meeting|
 
@@ -418,7 +418,7 @@ interface OnTelepresenceEventChangedListener {}
 
   |Parameters|Type|Description|
   |-|-|-|
-  |callEventModel|[callEventModel](#callEventModel)|Call event|
+  |callEventModel|[CallEventModel](#calleventmodel)|Call event|
 
 - **Prototype**
 
