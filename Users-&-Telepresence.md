@@ -19,12 +19,12 @@ In this page we will outline all the SDK methods that are related to temi users 
 
 |Abstract Class|Description|
 |-|-|
-|[OnUsersUpdatedListener](#onUsersUpdatedListener)|Listener of users information updated|
-|[OnTelepresenceStatusChangedListener](#onTelepresenceStatusChangedListener)|Listener of telepresence status changed|
+|[OnUsersUpdatedListener](#onusersupdatedlistener)|Listener of users information updated|
+|[OnTelepresenceStatusChangedListener](#ontelepresencestatuschangedlistener)|Listener of telepresence status changed|
 
 |Interface|Description|
 |-|-|
-|[OnTelepresenceEventChangedListener](#onTelepresenceEventChangedListener)|Listener of telepresence event changed|
+|[OnTelepresenceEventChangedListener](#ontelepresenceeventchangedlistener)|Listener of telepresence event changed|
 
 |Model|Description|
 |-|-|

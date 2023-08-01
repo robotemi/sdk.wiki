@@ -19,9 +19,9 @@
 
 |接口|描述|
 |-|-|
-|[OnUsersUpdatedListener](#onUsersUpdatedListener)|用户信息变化监听器|
-|[OnTelepresenceStatusChangedListener](#onTelepresenceStatusChangedListener)|视频电话状态变化监听器|
-|[OnTelepresenceEventChangedListener](#onTelepresenceEventChangedListener)|视频电话事件变化监听器|
+|[OnUsersUpdatedListener](#onusersupdatedlistener)|用户信息变化监听器|
+|[OnTelepresenceStatusChangedListener](#ontelepresencestatuschangedlistener)|视频电话状态变化监听器|
+|[OnTelepresenceEventChangedListener](#ontelepresenceeventchangedlistener)|视频电话事件变化监听器|
 
 |模型|描述|
 |-|-|
