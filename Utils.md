@@ -662,7 +662,7 @@ Get the current system volume, the range is 0-10.
 
 ---
 
-### setNavigationSafety()
+### setNavigationSafety() <a name="setNavigationSafety" />
 
 Set the sensitivity level of obstacle avoidance during navigation. How to set in Launcher: *Settings > Navigation > Obstacle avoidance sensitivity*.
 
@@ -1763,7 +1763,7 @@ class BatteryData {}
 
 ---
 
-### SafetyLevel
+### SafetyLevel <a name="safetyLevel" />
 
 Sensitivity level of obstacle avoidance during navigation.
 
@@ -1925,7 +1925,7 @@ enum Mode {
 
 ---
 
-### CliffSensorMode
+### CliffSensorMode <a name="cliffSensorMode" />
 
 The mode of cliff sensor, including Off, low sensitivity and high sensitivity.
 
