@@ -29,6 +29,8 @@
 |[SafetyLevel](#safetyLevel)|[getNavigationSafety()](#getNavigationSafety)|获取当前导航避障灵敏度等级|
 |void|[setGoToSpeed(SpeedLevel level)](#setGoTOSpeed)|设置 go to 速度等级|
 |[SpeedLevel](#speedLevel)|[getGoToSpeed()](#getGoToSpeed)|获取 go to 速度等级|
+|int|[setMinimumObstacleDistance()](#setMinimumObstacleDistance)|设置最小障碍距离|
+|int|[minimumObstacleDistance()](#minimumObstacleDistance)|获取最小障碍距离|
 |void|[restart()](#restart)|重启 temi|
 |void|[startPage(Page page)](#startPage)|启动系统界面|
 |void|[setLocked(boolean locked)](#setLocked)|开启（关闭）密码保护|
@@ -763,6 +765,62 @@
 - **最小支持版本**
 
   0.10.70
+
+### setMinimumObstacleDistance() <a name="setMinimumObstacleDistance" />
+
+设置最小障碍距离，当你的机器人因一些配件而宽度增加时，这个参数可以增大其导航时的安全距离。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |value|int|0-100，以 5 递增，单位：米|
+
+- **返回值**
+
+  如果成功，将返回传入的值
+  
+  返回 0 可能代表配置失败
+
+- **原型**
+
+  ``` java
+  int setMinimumObstacleDistance(int value);
+  ```
+
+- **所需权限**
+
+  Settings
+
+- **最小支持版本**
+
+  1.131.4
+
+---
+
+### minimumObstacleDistance() <a name="minimumObstacleDistance" />
+
+获取最小障碍距离
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int|距离的值，单位：米。如果出现错误，则返回 400 或 403，代表参数错误，或缺少权限|
+
+- **原型**
+
+  ``` java
+  int minimumObstacleDistance();
+  ```
+
+- **所需权限**
+
+  无.
+
+- **最小支持版本**
+
+  1.131.4
 
 ### restart()
 

@@ -29,6 +29,8 @@
 |[SafetyLevel](#safetyLevel)|[getNavigationSafety()](#getNavigationSafety)|Get obstacles avoidance sensitivity level of navigation|
 |void|[setGoToSpeed(SpeedLevel level)](#setGoTOSpeed)|Set speed level of go-to|
 |[SpeedLevel](#speedLevel)|[getGoToSpeed()](#getGoToSpeed)|Get speed level of go-to|
+|int|[setMinimumObstacleDistance()](#setMinimumObstacleDistance)|set minimum obstacle distance|
+|int|[minimumObstacleDistance()](#minimumObstacleDistance)|Get minimum obstacle distance|
 |void|[restart()](#restart)|Restart temi|
 |void|[startPage(Page page)](#startPage)|Start system internal page|
 |void|[setLocked(boolean locked)](#setLocked)|Enable(disable) protection by password|
@@ -763,6 +765,62 @@ Get the speed level of go to.
 - **Support from**
 
   0.10.70
+
+### setMinimumObstacleDistance() <a name="setMinimumObstacleDistance" />
+
+Set minimum obstacle distance to add more safe margin in navigation when you robot is wider than normal because of some add-ons.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |value|int|Value of distance in meters, range from 0 to 100, step by 5|
+
+- **Return**
+
+  The value that was set as integer.
+  
+  Return 0 may stand for failure
+
+- **Prototype**
+
+  ``` java
+  int setMinimumObstacleDistance(int value);
+  ```
+
+- **Required permissions**
+
+  Settings
+
+- **Support from**
+
+  1.131.4
+
+---
+
+### minimumObstacleDistance() <a name="minimumObstacleDistance" />
+
+Get value of minimum obstacle distance.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|Distance in meters, or error code 400 or 403, if invalid argument or permission required.|
+
+- **Prototype**
+
+  ``` java
+  int minimumObstacleDistance();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  1.131.4
 
 ### restart()
 

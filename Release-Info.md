@@ -1,3 +1,14 @@
+## Version 1.131.4
+
+- Released on August 7, 2023.
+- Compatibile with temi 131 Launcher, minimum version 17589.
+
+### What's new
+
+1. Support minimum obstacle distance `minimumObstacleDistance`
+
+    Adding an extra safe margin to your temi in navigation, useful when your temi is wider than normal because of some add-ons.
+
 ## Version 1.131.3
 
 - Released on July 31, 2023.
