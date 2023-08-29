@@ -279,6 +279,7 @@ Use this method to get signed URL by `mediaKeys` , `width` , `height`.
 
   This method is a time-consuming operation and is recommended to be used in a non-main thread.
 
+  Exchanged signed URL may expire shortly.
 ---
 
 ### controlSequence()
