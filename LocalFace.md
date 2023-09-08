@@ -22,7 +22,7 @@ After face recognition start, if local registered face has a better match than f
 The registration, query, and delete of faces are made with Content Provider, details will be listed below. Examples can be found in [FaceActivity](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/FaceActivity.kt), which can be launched in the sample app from Resources -> Test Face Recognition.
 
 
-> All the APIs will require **PRO** subscription and **FACE_RECOGNITION** permission.
+> ⚠️ All the APIs will require **PRO** subscription and **FACE_RECOGNITION** permission.
 
 ### Register Faces
 
@@ -33,6 +33,8 @@ The max length for `uid` is 100 and for `username` is 200.
 Face image uri accepts the following schemes. `file://`, `https://`, `http://` and `content://`.
 
 ```Kotlin
+
+// ⚠️ Make sure your app has declared and requested for FACE_RECOGNITION permission
 val fileUri = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "sdk-sample.jpeg").toUri().toString()
 
 val httpsUri = Uri.parse("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQREZ_D6BLC36i4kt8QdNVbXbmW-idmWRD5Xg")
