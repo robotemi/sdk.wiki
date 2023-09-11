@@ -323,15 +323,15 @@ fun getRobotType(): RobotType {
     val isV2 = Build.MODEL.startsWith("rk3288")
 
     return when {
-        (!isV2 && serialNumber.length == 11 && serialNumber.startsWith("0022")) -> TemiStatusAdapter.RobotType.PLATFORM
+        (!isV2 && serialNumber.length == 11 && serialNumber.startsWith("0022")) -> RobotType.PLATFORM
         !isV2 -> {
             if (serialNumber.length == 11 && serialNumber[2] == '3' && !serialNumber.startsWith("00319") ) {
-                TemiStatusAdapter.RobotType.TRAY
+                RobotType.TRAY
             } else {
-                TemiStatusAdapter.RobotType.V3
+                RobotType.V3
             }
         }
-        else -> TemiStatusAdapter.RobotType.V2
+        else -> RobotType.V2
     }
 }
 
