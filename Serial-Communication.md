@@ -309,3 +309,31 @@ As shown above, sending command is wrapped into `sendSerialCommand(cmd, data)`. 
 To read responses, there are Kotlin extension methods `Serial.cmd` to extract `CMD` from 3rd and 4th place of raw data. Also `Serial.dataFrame` to extract data frame, and finally `Serial.dataHex` if you want to see how the raw data looks.
 
 Please check the SDK source and SDK example for how to send and read in practice.
+
+
+
+### How to tell robot version
+
+There hasn't been an interface in SDK to support that. But this can be done with the following code.
+
+
+```kotlin
+fun getRobotType(): RobotType {
+    val serialNumber = robot.getSerialNumber()
+    val isV2 = Build.MODEL.startsWith("rk3288")
+
+    return when {
+        (!isV2 && serialNumber.length == 11 && serialNumber.startsWith("0022")) -> TemiStatusAdapter.RobotType.PLATFORM
+        !isV2 -> {
+            if (serialNumber.length == 11 && serialNumber[2] == '3' && !serialNumber.startsWith("00319") ) {
+                TemiStatusAdapter.RobotType.TRAY
+            } else {
+                TemiStatusAdapter.RobotType.V3
+            }
+        }
+        else -> TemiStatusAdapter.RobotType.V2
+    }
+}
+
+```
+
