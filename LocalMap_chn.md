@@ -38,8 +38,13 @@ Map
 以下代码片段将在 IO 线程启用一个 coroutine，将传入的文件写到本地路径，如： `/sdcard/Android/data/com.robotemi.sdk.sample/files/maps/map-1690517863775.tar.gz`
 
 ```kotlin
+// ⚠️ 请确保 Launcher 版本高于 17579，并且应用已经声明并申请 MAP 权限。
 buttonBackupMap.setOnClickListener {
-    val parcelFileDescriptor = Robot.getInstance().getCurrentMapBackupFile(withoutUI = true) ?: return@setOnClickListener
+    val parcelFileDescriptor = try {
+        Robot.getInstance().getCurrentMapBackupFile(withoutUI = true) ?: return@setOnClickListener
+    } catch (e: FileNotFoundException) {
+        return@setOnClickListener
+    }
     lifecycleScope.launch(Dispatchers.IO) {
         val dir = File(applicationContext.getExternalFilesDir(null), "maps")
          if (!dir.exists()) {
