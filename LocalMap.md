@@ -38,9 +38,13 @@ Map
 The following code snippet will start a coroutine on IO thread and write the file from pipe to a local file, e.g. `/sdcard/Android/data/com.robotemi.sdk.sample/files/maps/map-1690517863775.tar.gz`
 
 ```kotlin
-// ⚠ Make sure your app has declared and requested for MAP permission
+// ⚠️ Make sure your app has declared and requested for MAP permission
 buttonBackupMap.setOnClickListener {
-    val parcelFileDescriptor = Robot.getInstance().getCurrentMapBackupFile(withoutUI = true) ?: return@setOnClickListener
+    val parcelFileDescriptor = try {
+        Robot.getInstance().getCurrentMapBackupFile(withoutUI = true) ?: return@setOnClickListener
+    } catch (e: FileNotFoundException) {
+        return@setOnClickListener
+    }
     lifecycleScope.launch(Dispatchers.IO) {
         val dir = File(applicationContext.getExternalFilesDir(null), "maps")
          if (!dir.exists()) {
@@ -162,7 +166,7 @@ In this method, URI supports `file://` and `content://` schemes. So apps can pro
 Here is an example to list files stored in application internal storage and external storage, and pick one for map file to be loaded.
 
 ```kotlin
-// ⚠ Make sure your app has declared and requested for MAP permission
+// ⚠️ Make sure your app has declared and requested for MAP permission
     buttonLoadMapFromPrivateFile.setOnClickListener {
         // This code block will load a map backup to temi.
         // The backup files are taken from either application's internal storage or external storage.
