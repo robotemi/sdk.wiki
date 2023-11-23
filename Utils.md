@@ -1911,7 +1911,8 @@ enum Page {
     CONTACTS,
     LOCATIONS,
     ALL_APPS,
-    HOME;
+    HOME,
+    TOURS;
 }
 ```
 

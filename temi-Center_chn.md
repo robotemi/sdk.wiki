@@ -736,6 +736,7 @@ interface OnGreetModeStateChangedListener {}
 |age|int|年龄 (129 版本加入)|
 |userType|int|0：已注册的 temi 用户。<br>1：temi 联系人，非 temi 注册用户，仅用于人脸识别。<br>2：迎宾模式中的访客，提供 UUID。<br>3: SDK 本地注册的人脸<br>-1：检测到人脸但无法识别 (129 版本加入)|
 |similarity|double|识别结果相似度，当且识别结果对比与识别到的注册用户的或访客用户的相似度，范围在 0.7 到 1.0  (129 版本加入)|
+|faceRect|[Rect](https://developer.android.com/reference/android/graphics/Rect)|人脸的 Rect 位置尺寸数据 (132 版本加入)|
 
 #### 示例
 
