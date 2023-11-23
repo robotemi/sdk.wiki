@@ -11,6 +11,14 @@ With a few clicks, drags in the sequence editor on temi Center, user will be abl
 
 From SDK, user can fetch, play and control sequences belongs to the organization.
 
+### Tour
+
+Tour groups Sequences and resources and attaches them to locations of the robot.
+
+It works perfectly in show room scenario that temi will play as the tour guide, leading visitors to the route, introducing places of interest, answering questions related to the places.
+
+You create a tour for your robot by first defining the a route composed of locations, then attaching Sequences, Q&As to the route, deciding what to be played on the location and between the locations, finally you can tweak the UI of many places to that this tour will present.
+
 ### Greet Mode
 
 Greet mode is a feature that integrates many hardware and software functions on temi robot, providing a detection, recognition, greeting and guiding flow.
@@ -51,13 +59,15 @@ For more infos, please check this page [Local Face Registration](https://github.
 |-|-|-|
 |void|[startFaceRecognition()](#startfacerecognition)|Start face recognition|
 |void|[stopFaceRecognition()](#stopfacerecognition)|Stop face recognition|
-|List\<[SequenceModel](#sequenceModel)\>|[getAllSequences()](#getAllSequences)|Get all sequences|
+|List\<[SequenceModel](#sequencemodel)\>|[getAllSequences()](#getAllSequences)|Get all sequences|
 |void|[playSequence(String sequenceId)](#playsequence)|Play specific sequence by `sequenceId`|
 |void|[playSequence(String sequenceId, boolean withPlayer)](#playSequenceWithPlayer)|Play specific sequence by `sequenceId` and set wheather show the player panel when sequence is playing|
 |InputStream|[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getinputstreambymediaKey)|Obtain the input stream of the file by `contentType` and `mediaKey` (currently only used to obtain the contact photo for face recognition)|
 |List<Pair<String, String>>|[getSignedUrlByMediaKey(List\<String\> mediaKeys, int width, int height)](#getsignedurlbymediakey)|Get the list of the pair for media key and signed URL by mediaKeys|
 |void|[controlSequence(SequenceCommand sequenceCommand)](#controlsequence)|Control the currently playing Sequence|
 |int|[setInteractionState(Boolean on)](#setinteractionstate)|Set interaction state as ON, to keep greet mode under interaction state.|
+|List\<[TourModel](#tourmodel)\>|[getAllTours()](#getAllTours)|Get the list of tours|
+|int|[playTour(String tourId)](#playTour)|Play a tour by id|
 
 |Interface|Description|
 |-|-|
@@ -72,6 +82,7 @@ For more infos, please check this page [Local Face Registration](https://github.
 |[SequenceModel](#sequencemodel)|Sequence data|
 |[ContentType](#contenttype)|Content type|
 |[SequenceCommand](#sequencecommand)|Sequence control command|
+|[TourModel](#tourmodel)|Tour data|
 
 <br>
 
@@ -341,6 +352,74 @@ Since 130 version, home screen app can keep robot at interaction phase in greet 
 - **Support from**
 
   1.130.0
+
+---
+
+### getAllTours()
+
+Get the list of tours of this robot.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |tags|List\<String\>|Tour tags(configure at temi Center), optional parameter, return all the tours of this robot if not passed in|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |List\<[TourModel](#tourmodel)\>|All tour list|
+
+- **Prototype**
+
+  ``` java
+  List<TourModel> getAllTours();
+  ```
+
+- **Required permissions**
+
+  Sequence
+
+- **Support from**
+
+  1.132.0
+
+- **Note**
+
+  This method is a time-consuming operation and is recommended to be used in a non-main thread.
+
+---
+
+### playTour()
+
+Use this method to play a specific tour.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |tourId|String|ID of the tour|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|0 ok, 403 no permission, 404 no tour matched, -1 unsupport method|
+
+- **Prototype**
+
+  ``` java
+  int playTour(String tourId);
+  ```
+
+- **Required permissions**
+
+  Sequence
+
+- **Support from**
+
+  1.132.0
 
 <br>
 
@@ -715,5 +794,31 @@ enum SequenceCommand {
     STEP_BACKWARD;
 }
 ```
+---
+
+### TourModel
+
+Used for holding the tour data.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.tourguide;
+
+class TourModel {}
+```
+
+#### Attributes
+
+|Attribute|Type|Description|
+|-|-|-|
+|id|String|ID of tour|
+|name|String|Name of tour|
+|description|String|Description of tour|
+|language|String|Language of tour|
+|imageKey|String|The media key for the tour cover image, Obtain the corresponding signed URL through the [getSignedUrlByMediaKey()](#getSignedUrlByMediaKey) method.|
+|tags|List\<String\>|Tags of tour|
+
+---
 
 [center]: https://center.robotemi.com

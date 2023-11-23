@@ -1898,6 +1898,7 @@ System internal page.
 |Locations|LOCATIONS|com.robotemi.page.locations|
 |App List|ALL_APPS|com.robotemi.page.all_apps|
 |Home Page|HOME|com.robotemi.page.home|
+|Tour list (Supported in 132 version)|TOURS|com.robotemi.page.tours|
 
 #### Prototype
 

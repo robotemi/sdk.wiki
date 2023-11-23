@@ -1898,6 +1898,7 @@ class SdkException {}
 |位置|LOCATIONS|com.robotemi.page.locations|
 |应用列表|ALL_APPS|com.robotemi.page.all_apps|
 |主页|HOME|com.robotemi.page.home|
+|讲解列表（132 版本加入）|TOURS|com.robotemi.page.tours|
 
 #### 原型
 

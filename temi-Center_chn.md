@@ -13,6 +13,13 @@
 
 通过 SDK，可以获取、播放属于组织资源的导览数据，并控制其播放进程。
 
+### 讲解
+
+讲解是将导览、问答等资源与地点结合起来后的功能。
+
+它适用于展厅等场景，让 temi 扮演一个讲解员，带领访客、观众沿路线参观展厅。在每个地点、地点之间播放导览、提供问答讲解。
+
+你可以在 temi center 创建讲解。首先创建一条讲解路线，然后附加上导览等资源，最后可以自定义讲解过程中的各个阶段的 UI。
 
 ### 迎宾模式
 
@@ -64,6 +71,8 @@
 |List<Pair<String, String>>|[getSignedUrlByMediaKey(List\<String\> mediaKeys, int width, int height)](#getSignedUrlByMediaKey)|根据 mediaKeys、宽、高获取多个媒体资源的签名 URL|
 |void|[controlSequence(SequenceCommand sequenceCommand)](#controlSequence)|控制当前正在播放的导览|
 |int|[setInteractionState(Boolean on)](#setInteractionState)|使迎宾模式保持在第三阶段互动状态|
+|List\<[TourModel](#tourmodel)\>|[getAllTours()](#getAllTours)|获取所有讲解数据|
+|int|[playTour(String tourId)](#playTour)|播放指定讲解|
 
 
 |接口|说明|
@@ -79,6 +88,7 @@
 |[SequenceModel](#sequenceModel)|导览数据|
 |[ContentType](#contentType)|内容类型|
 |[SequenceCommand](#sequenceCommand)|导览控制命令|
+|[TourModel](#tourmodel)|讲解数据|
 
 <br>
 
@@ -348,6 +358,73 @@
 
   1.130.0
 
+---
+
+### getAllTours()
+
+获取讲解列表
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |tags|List\<String\>|讲解标签（在 temi 管理平台中配置），可选参数，不传入则返回所有机器人的讲解|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |List\<[TourModel](#tourmodel)\>|讲解列表|
+
+- **原型**
+
+  ``` java
+  List<TourModel> getAllTours();
+  ```
+
+- **所需权限**
+
+  Sequence
+
+- **最小支持版本**
+
+  1.132.0
+
+- **注意**
+
+  这个方法是耗时操作，建议在非主线程中使用。
+
+---
+
+### playTour()
+
+启动指定讲解
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |tourId|String|讲解id|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int|0 成功, 403 无权限, 404 找不到对应讲解, -1 方法不支持或其它错误|
+
+- **原型**
+
+  ``` java
+  int playTour(String tourId);
+  ```
+
+- **所需权限**
+
+  Sequence
+
+- **最小支持版本**
+
+  1.132.0
 
 <br>
 
@@ -722,3 +799,30 @@ enum SequenceCommand {
     STEP_BACKWARD;
 }
 ```
+
+---
+
+### TourModel
+
+讲解数据 model
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.tourguide;
+
+class TourModel {}
+```
+
+#### 属性
+
+|属性|类型|说明|
+|-|-|-|
+|id|String|讲解 id|
+|name|String|讲解名称|
+|description|String|讲解描述|
+|language|String|讲解语言|
+|imageKey|String|讲解封面图片资源的 key，通过 [getSignedUrlByMediaKey()](#getSignedUrlByMediaKey) 获取图片的签名URL|
+|tags|List\<String\>|讲解的标签|
+
+---
