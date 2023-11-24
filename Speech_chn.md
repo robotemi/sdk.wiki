@@ -19,6 +19,7 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 |void|[publishTtsStatus(TtsRequest ttsRequest)](#publishTtsStatus)||
 |boolean|[setTtsVoice(TtsVoice ttsVoice)](#setTtsVoice)|设置 TTS 声音，语速，语调|
 |[TtsVoice](#ttsVoice)|[getTtsVoice()](#getTtsVoice)|获取 TTS 声音，语速，语调|
+|int|[setAsrLanguages()](#setasrlanguages)|设置 ASR 语言|
 
 |接口|说明|
 |-|-|
@@ -36,6 +37,7 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 |[TtsRequest](#ttsRequest)|TTS 请求对象|
 |[TtsVoice](#ttsVoice)|TTS 声音参数|
 |[Gender](#gender)|TTS 性别参数|
+|[SttLanguage](#sttlanguage)|ASR / STT 语言|
 
 <br>
 
@@ -89,12 +91,20 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 
 ### wakeup()
 
-用这个方法来以编程方式触发temi的唤醒。
+触发temi的唤醒。132 版本支持传入语言，指定 temi 可以听懂的语言。
+
+此方法指定的语言优先级高于 setAsrLanguages() 方法。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |languages|List<[SttLanguage](#sttlanguage)>|唤醒语言，传空列表表示使用系统语言，1.132.0 版本加入，配合 132 版本使用|
 
 - **原型**
 
   ``` java
-  void wakeup();
+  void wakeup(List<SttLanguage> languages);
   ```
 
 - **所需权限**
@@ -320,7 +330,34 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 
   1.129.0
 
+---
 
+### setAsrLanguages()
+
+改变 ASR 语言，在 KIOSK 应用活跃期间保持生效。
+
+wakeup() 指定的语言会在其触发的对话中临时覆盖掉当前方法指定的语言。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int|0 成功, -1 无效, 403 无权限|
+
+
+- **原型**
+
+  ``` java
+  int setAsrLanguages(List<SttLanguage> languages);
+  ```
+
+- **所需权限**
+
+  KIOSK
+
+- **最小支持版本**
+
+  1.132.0
 
 <br>
 
@@ -451,6 +488,8 @@ interface Robot.TtsListener {}
 
 让你的上下文实现这个监听器接口，并重写相关方法以获取ASR结果。
 
+132 版本后，同时会返回识别到的文字和语言。
+
 #### 原型
 
 ``` java
@@ -466,11 +505,12 @@ interface Robot.AsrListener {}
   |参数|类型|说明|
   |-|-|-|
   |asrResult|String|temi被唤醒后收听到的语音转成文字内容之后的字符串对象。|
+  |sttLanguage|SttLanguage|文字结果对应的语言 (132 版本加入)|
 
 - **原型**
 
   ``` java
-  void onAsrResult(String asrResult);
+  void onAsrResult(String asrResult, SttLanguage sttLanguage);
   ```
 
 #### 添加监听器的方法
@@ -869,7 +909,7 @@ class TtsRequest {}
 
 - **Language** <a name="ttsLanguage" />
 
-  - **目前可用语言** <a name="currentTtsLanguage" />
+  - **目前可用 TTS 语言** <a name="currentTtsLanguage" />
   
     |语言|说明|
     |-|-|
@@ -895,6 +935,7 @@ class TtsRequest {}
     |CA_ES(22)|加泰罗尼亚语 (130 版本加入)|
     |HI_IN(23)|印地语 (130 版本加入)|
     |ET_EE(24)|爱沙尼亚语 (131 版本加入)|
+    |TR_TR(25)|土耳其语 (131 版本加入)|
 
   - **原型**
 
@@ -924,7 +965,8 @@ class TtsRequest {}
         ES_ES(21),
         CA_ES(22),
         HI_IN(23),
-        ET_EE(24);
+        ET_EE(24),
+        TR_TR(25);
     }
     ```
 
@@ -1006,6 +1048,59 @@ enum class Gender {
 }
 ```
 
+### SttLanguage <a name="sttlanguage" />
+
+  - **当前支持的 ASR / STT 语言（与系统语言选项一致） ** <a name="currentSttLanguage" />
+  
+    |语言|说明|
+    |-|-|
+    |SYSTEM(0)|跟随系统|
+    |EN_US(1)|英语|
+    |ZH_CN(2)|简体中文|
+    |JA_JP(3)|日语|
+    |KO_KR(4)|韩语|
+    |ZH_HK(5)|粤语|
+    |ZH_TW(6)|繁体中文|
+    |DE_DE(7)|德语|
+    |TH_TH(8)|泰语|
+    |IN_ID(9)|印尼语|
+    |PT_BR(10)|葡萄牙语（巴西）|
+    |AR_EG(11)|阿拉伯语|
+    |FR_CA(12)|法语（加拿大）|
+    |FR_FR(13)|法语（法国）|
+    |ES_ES(14)|西班牙语|
+    |CA_ES(15)|加泰罗尼亚语|
+    |IW_IL(16)|希伯来语|
+    |IT_IT(17)|意大利语|
+    |ET_EE(18)|爱沙尼亚语|
+    |TR_TR(19)|土耳其语|
+
+  #### 原型**
+
+    ``` java
+    enum SttLanguage {
+      SYSTEM(0),
+      EN_US(1),
+      ZH_CN(2),
+      JA_JP(3),
+      KO_KR(4),
+      ZH_HK(5),
+      ZH_TW(6),
+      DE_DE(7),
+      TH_TH(8),
+      IN_ID(9),
+      PT_BR(10),
+      AR_EG(11),
+      FR_CA(12),
+      FR_FR(13),
+      ES_ES(14),
+      CA_ES(15),
+      IW_IL(16),
+      IT_IT(17),
+      ET_EE(18),
+      TR_TR(19);
+    }
+    ```
 
 <br>
 

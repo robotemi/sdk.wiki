@@ -19,6 +19,7 @@ temi's SDK provides developers tools to utilize, customize and listen to any of 
 |void|[startDefaultNlu(String text)](#startDefaultNlu)|Trigger default NLU service|
 |boolean|[setTtsVoice(TtsVoice ttsVoice)](#setTtsVoice)|Set TTS voice, speed, and pitch|
 |[TtsVoice](#ttsVoice)|[getTtsVoice()](#getTtsVoice)|Trigger default NLU service|
+|int|[setAsrLanguages()](#setasrlanguages)|Set system ASR languages|
 
 |Interface|Description|
 |-|-|
@@ -35,6 +36,7 @@ temi's SDK provides developers tools to utilize, customize and listen to any of 
 |[TtsRequest](#ttsRequest)|TTS request instance|
 |[TtsVoice](#ttsVoice)|TTS voice configuration|
 |[Gender](#gender)|TTS voice gender|
+|[SttLanguage](#sttlanguage)|ASR / STT languages|
 
 <br>
 
@@ -86,12 +88,19 @@ Stops currently processed TTS request and empty the queue.
 
 ### wakeup()
 
-Use this method to trigger temi's wakeup programmatically.
+Use this method to trigger temi's wakeup programmatically. 
 
+In 132 version, this method can take an optional list to make temi listen to specific langauges. The languages set will temporarily override setAsrLanguages() for current wake up session.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |languages|List<[SttLanguage](#sttlanguage)>|Langauges for STT, empty list to use system language. Add in 1.132.0, works with 132 version|
 - **Prototype**
 
   ``` java
-  void wakeup();
+  void wakeup(List<SttLanguege> languages);
   ```
 
 - **Required permissions**
@@ -316,6 +325,34 @@ Get TTS voice, speed and pitch. Only available for temi Global version.
 
   1.129.0
 
+---
+
+### setAsrLanguages()
+
+Change ASR langauges, this settings will persist when this kiosk app is running.
+
+This languages can be temporarily overriden by wakeup()
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|0 OK, -1 invalid, 403 no permission|
+
+
+- **Prototype**
+
+  ``` java
+  int setAsrLanguages(List<SttLanguage> languages);
+  ```
+
+- **Required permissions**
+
+  KIOSK
+
+- **Support from**
+
+  1.132.0
 
 <br>
 
@@ -446,6 +483,8 @@ Set your context to implement this listener and add the override method to get w
 
 Set your context to implement this listener and add the override method to get the ASR result.
 
+From 132 version, both the text and language will be returned.
+
 #### Prototype
 
 ``` java
@@ -461,11 +500,12 @@ interface Robot.AsrListener {}
   |Parameter|Type|Description|
   |-|-|-|
   |asrResult|String|The ASR result|
+  |sttLanguage|SttLanguage|The language of the ASR result (Added in 132)|
 
 - **Prototype**
 
   ``` java
-  void onAsrResult(String asrResult);
+  void onAsrResult(String asrResult, SttLanguage sttLanguage);
   ```
 
 #### Method for adding listener
@@ -864,7 +904,7 @@ class TtsRequest {}
 
 - **Language** <a name="ttsLanguage" />
 
-  - **Current supported language** <a name="currentTtsLanguage" />
+  - **Current supported TTS language** <a name="currentTtsLanguage" />
   
     |Language|Description|
     |-|-|
@@ -890,6 +930,7 @@ class TtsRequest {}
     |CA_ES(22)|Catalan (Spain) (supported from 130 version)|
     |HI_IN(23)|Hindi (supported from 130 version)|
     |ET_EE(24)|Estonian (supported from 131 version)|
+    |TR_TR(25)|Turkish (supported from 131 version)|
 
   - **Prototype**
 
@@ -919,7 +960,8 @@ class TtsRequest {}
         ES_ES(21),
         CA_ES(22),
         HI_IN(23),
-        ET_EE(24);
+        ET_EE(24)，
+        TR_TR(25);
     }
     ```
 
@@ -1000,6 +1042,60 @@ enum class Gender {
 }
 ```
 
+
+### SttLanguage <a name="sttlanguage" />
+
+  - **Current supported ASR language** <a name="currentSttLanguage" />
+  
+    |Language|Description|
+    |-|-|
+    |SYSTEM(0)|Follow system|
+    |EN_US(1)|English (United States)|
+    |ZH_CN(2)|Chinese (Mandarin, Simplified)|
+    |JA_JP(3)|Japanese (Japan)|
+    |KO_KR(4)|Korean (Korea)|
+    |ZH_HK(5)|Chinese (Cantonese, Traditional)|
+    |ZH_TW(6)|Chinese (Taiwanese Mandarin)|
+    |DE_DE(7)|German (Germany)|
+    |TH_TH(8)|Thai (Thailand)|
+    |IN_ID(9)|Indonesian (Indonesia)|
+    |PT_BR(10)|Portuguese (Brazil)|
+    |AR_EG(11)|Arabic (Egypt)|
+    |FR_CA(12)|French (Canada)|
+    |FR_FR(13)|French (France)|
+    |ES_ES(14)|Spanish (Spain)|
+    |CA_ES(15)|Catalan (Spain)|
+    |IW_IL(16)|Hebrew (Israel)|
+    |IT_IT(17)|Italian (Italy)|
+    |ET_EE(18)|Estonian|
+    |TR_TR(19)|Turkish|
+
+  #### Prototype**
+
+    ``` java
+    enum SttLanguage {
+      SYSTEM(0),
+      EN_US(1),
+      ZH_CN(2),
+      JA_JP(3),
+      KO_KR(4),
+      ZH_HK(5),
+      ZH_TW(6),
+      DE_DE(7),
+      TH_TH(8),
+      IN_ID(9),
+      PT_BR(10),
+      AR_EG(11),
+      FR_CA(12),
+      FR_FR(13),
+      ES_ES(14),
+      CA_ES(15),
+      IW_IL(16),
+      IT_IT(17),
+      ET_EE(18),
+      TR_TR(19);
+    }
+    ```
 
 <br>
 
