@@ -15,7 +15,7 @@ In this page we will outline all the SDK methods that are related to temi users 
 |List<[RecentCallModel](#recentcallmodel)>|[getRecentCalls()](#getrecentcalls)|Get recent call records|
 |List<[MemberStatusModel](#memberstatusmodel)>|[getMembersStatus()](#getMembersStatus)|Get the availability of temi members(Administrator, Owners)|
 |Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createlinkbasedmeeting)|Create a link based meeting|
-|String|[startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost)](#startmeeting)|Start a multiparty meeting|
+|String|[startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost, boolean blockRobotInteraction)](#startmeeting)|Start a multiparty meeting|
 
 |Abstract Class|Description|
 |-|-|
@@ -245,6 +245,7 @@ Start a multiparty meeting with robot's private meeting link, particiants in the
   |-|-|-|
   |participants|List<Participant>|Participants to be invited|
   |firstParticipantJoinedAsHost|Boolean|Set to true, then first participant joined will be assigned as host. Otherwise launcher will be the host|
+  |blockRobotInteraction|Boolean|Disable some launcher buttons in the call. Prevent user to interrupt the call, added in 132 version|
 
 
 - **Return**
@@ -256,7 +257,7 @@ Start a multiparty meeting with robot's private meeting link, particiants in the
 - **Prototype**
 
   ``` java
-  String startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost);
+  String startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost, boolean blockRobotInteraction);
   ```
 
 - **Required permissions**

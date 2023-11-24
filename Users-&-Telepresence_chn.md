@@ -15,7 +15,7 @@
 |List<[RecentCallModel](#recentCallModel)>|[getRecentCalls()](#getRecentCalls)|获取最近通话记录|
 |List<[MemberStatusModel](#memberStatusModel)>|[getMembersStatus()](#getMembersStatus)|获取成员（管理员，主人）空闲状态|
 |Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createlinkbasedmeeting)|创建一个会议链接|
-|String|[startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost)](#startmeeting)|开启多方通话|
+|String|[startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost, boolean blockRobotInteraction)](#startmeeting)|开启多方通话|
 
 |接口|描述|
 |-|-|
@@ -242,6 +242,7 @@
   |-|-|-|
   |participants|List<Participant>|参会人列表|
   |firstParticipantJoinedAsHost|Boolean|是否指派第一个入会的参会人为主持人，否则 Launcher 将作为主持人|
+  |blockRobotInteraction|Boolean|是否禁止 temi 端 UI，防止通话被 temi 端的用户误操作|
 
 - **返回值**
 
@@ -252,7 +253,7 @@
 - **原型**
 
   ``` java
-  String startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost);
+  String startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost, boolean blockRobotInteraction);
   ```
 
 - **所需权限**
