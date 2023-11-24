@@ -1,3 +1,32 @@
+## Version 1.132.0
+- Released on November 23, 2023.
+- Compatibile with temi 132 Launcher, minimum version 17683.
+
+### What's new
+
+#### General
+
+SDK will not run [forceStop()](https://github.com/robotemi/sdk/blob/825ecc18a4c9a48a80c4516e2948068636e8b75b/sdk/src/main/java/com/robotemi/sdk/TemiSdkServiceConnection.kt#L80-L85) when temi launcher is not detected.
+
+#### Tour
+- Launch the tour list page with [startPage(Page.TOURS)](https://github.com/robotemi/sdk/wiki/Utils#page)
+- Get all the tours of the robot with [getAllTours()](https://github.com/robotemi/sdk/wiki/temi-Center#getAllTours)
+- Start a tour with [playTour()](https://github.com/robotemi/sdk/wiki/temi-Center#playtour)
+
+#### Face recognition
+- Return [faceRect](https://github.com/robotemi/sdk/wiki/temi-Center#attributes) in the recognition results
+
+#### Multi-language ASR
+- With 132 temi launcher, apps can [wakeup()](https://github.com/robotemi/sdk/wiki/Speech#wakeup) temi with list of [SttLanguage](https://github.com/robotemi/sdk/wiki/Speech#sttlanguage)
+- Kiosk app can [setAsrLanguages()](https://github.com/robotemi/sdk/wiki/Speech#setasrlanguages), the settings will persisit when the kiosk app is running.
+  - Languages set from wakeup() have higher priority than setAsrLanguages
+ - [AsrListener](https://github.com/robotemi/sdk/wiki/Speech#asrlistener) will return both the text and language
+
+#### Meetings
+- startTelepresence() will be supported by the same logic as startMeeting() inside temi launcher. Except it doesn't require Meetings permssion
+- [startMeeting()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence#startmeeting) will take a new parameter `blockRobotInteraction` to disable some UI to protect from misuse on temi side when doing remote call.
+- [LinkBasedMeeting](https://github.com/robotemi/sdk/blob/825ecc18a4c9a48a80c4516e2948068636e8b75b/sdk/src/main/java/com/robotemi/sdk/telepresence/LinkBasedMeeting.kt#L89C23-L89C23) will take parameter `blockRobotInteraction` as well
+
 ## Version 1.131.4
 
 - Released on August 7, 2023.

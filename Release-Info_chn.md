@@ -1,3 +1,32 @@
+## Version 1.132.0
+- 发布于 2023年11月23日.
+- 要求最小 Launcher 版本为 133 版本，版本号 17683.
+
+### 新增
+
+#### 系统
+
+SDK 在未检测到 temi launcher 时不再会执行 [forceStop()](https://github.com/robotemi/sdk/blob/825ecc18a4c9a48a80c4516e2948068636e8b75b/sdk/src/main/java/com/robotemi/sdk/TemiSdkServiceConnection.kt#L80-L85) 
+
+#### 讲解
+- 启动讲解列表页 [startPage(Page.TOURS)](https://github.com/robotemi/sdk/wiki/Utils_chn#page)
+- 获取讲解列表 [getAllTours()](https://github.com/robotemi/sdk/wiki/temi-Center_chn#getAllTours)
+- 启动指定讲解 [playTour()](https://github.com/robotemi/sdk/wiki/temi-Center_chn#playtour)
+
+#### 人脸识别
+- 在识别结果中返回 [faceRect](https://github.com/robotemi/sdk/wiki/temi-Center_chn#attributes)
+
+#### 多语言 ASR
+- 使用 132 temi launcher，应用可以调用 [wakeup()](https://github.com/robotemi/sdk/wiki/Speech#wakeup) 并传入希望 temi 可以听懂的 [SttLanguage](https://github.com/robotemi/sdk/wiki/Speech#sttlanguage) 语言列表
+- 商店应用可以通过调用 [setAsrLanguages()](https://github.com/robotemi/sdk/wiki/Speech#setasrlanguages) 来指定其运行期间系统支持的 ASR 语言。
+  - 通过 wakeup() 启动的对话，如果同时传入了语言列表，将优先于 setAsrLanguages 指定的语言被当前对话所使用。
+ - [AsrListener](https://github.com/robotemi/sdk/wiki/Speech_chn#asrlistener) 在返回文字的同时也会返回语言。
+
+#### 会议
+- startTelepresence() 在 temi launcher 内部将等同于 startMeeting() 方法处理。唯一区别是不需要 Meetings 权限。
+- [startMeeting()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#startmeeting) 支持新的参数 `blockRobotInteraction`。将会禁用部分 temi UI 防止远程通话被干扰。
+- [LinkBasedMeeting](https://github.com/robotemi/sdk/blob/825ecc18a4c9a48a80c4516e2948068636e8b75b/sdk/src/main/java/com/robotemi/sdk/telepresence/LinkBasedMeeting.kt#L89C23-L89C23) 同样支持 `blockRobotInteraction` 参数。
+
 ## Version 1.131.4
 
 - 发布于 2023年8月7日.
