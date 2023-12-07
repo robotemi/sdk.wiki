@@ -90,7 +90,7 @@ Stops currently processed TTS request and empty the queue.
 
 Use this method to trigger temi's wakeup programmatically. 
 
-In 132 version, this method can take an optional list to make temi listen to specific langauges. The languages set will temporarily override setAsrLanguages() for current wake up session.
+In 132 version, this method can take an optional list to make temi listen to specific langauges. The languages set will temporarily override setAsrLanguages() for current wake up session. Max. 3 extra languages can be set.
 
 - **Parameters**
 
@@ -329,7 +329,7 @@ Get TTS voice, speed and pitch. Only available for temi Global version.
 
 ### setAsrLanguages()
 
-Change ASR langauges, this settings will persist when this kiosk app is running.
+Change ASR langauges, this settings will persist when this kiosk app is running. Max. 3 extra languages can be set.
 
 This languages can be temporarily overriden by wakeup()
 
