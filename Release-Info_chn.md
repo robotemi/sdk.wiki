@@ -4,7 +4,7 @@
 
 ### 新增
 
-在 MapDataModel -> Layer 中加入 `layer_direction`，用来表示单向虚拟墙
+在 MapDataModel -> Layer 中加入 `layerDirection`，用来表示单向虚拟墙
 
 ## Version 1.132.0
 - 发布于 2023年11月23日.
