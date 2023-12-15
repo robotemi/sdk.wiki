@@ -1,3 +1,11 @@
+## Version 1.132.1
+- Released on December 23, 2023.
+- Compatibile with temi 132 Launcher, minimum version 17711.
+
+### What's new
+
+Add layer direction in virtual wall layers of MapDataModel to support one-way virtual wall.
+
 ## Version 1.132.0
 - Released on November 23, 2023.
 - Compatibile with temi 132 Launcher, minimum version 17683.
