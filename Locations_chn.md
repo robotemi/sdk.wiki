@@ -1254,6 +1254,7 @@ class Layer {}
 |layerThickness|float|图层厚度|
 |layerStatus|int|[图层状态](#layerStatus)|
 |layerPoses|List<[LayerPose](#layerPose)>|图层坐标集|
+|layerDirection|int|虚拟墙的方向，1.132.1 版本加入。取值 -1，0，1，表示虚拟墙可通过的方向|
 
 ### LayerPose
 
