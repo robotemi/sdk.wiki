@@ -1,3 +1,11 @@
+## Version 1.132.1
+- 发布于 2023年12月15日.
+- 要求最小 Launcher 版本为 133 版本，版本号 17711.
+
+### 新增
+
+在 MapDataModel -> Layer 中加入 `layer_direction`，用来表示单向虚拟墙
+
 ## Version 1.132.0
 - 发布于 2023年11月23日.
 - 要求最小 Launcher 版本为 133 版本，版本号 17683.
