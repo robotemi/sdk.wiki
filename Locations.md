@@ -1252,6 +1252,7 @@ class Layer {}
 |layerThickness|float|Layer thickness|
 |layerStatus|int|[Layer status](#layerStatus)|
 |layerPoses|List<[LayerPose](#layerPose)>|Coordinate collection of the layer|
+|layerDirection|int|Direction of layer, value can be -1, 0, 1. Added in 1.132.1 version.|
 
 ### LayerPose
 
