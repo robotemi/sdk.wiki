@@ -1,5 +1,5 @@
 ## Version 1.132.1
-- Released on December 23, 2023.
+- Released on December 15, 2023.
 - Compatibile with temi 132 Launcher, minimum version 17711.
 
 ### What's new
