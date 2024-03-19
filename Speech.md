@@ -437,7 +437,7 @@ Set your context to implement this listener and add the override method to get w
   |Parameter|Type|Description|
   |-|-|-|
   |wakeupWord|String|The wakeup word used to trigger|
-  |direction|int|<ul><li>0 - temi was triggered from the front</li><li>90 - temi was triggered from the left</li><li>180 - temi was triggered from the back</li><li>270 - temi was triggered from the right</li></ul>|
+  |direction|int|<ul><li>0 - temi was triggered from the front</li><li>90 - temi was triggered from the left</li><li>180 - temi was triggered from the back</li><li>270 - temi was triggered from the right</li><li>555 - cannot detect wakeup direction</li></ul>|
 
 - **Prototype**
 
