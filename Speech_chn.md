@@ -446,7 +446,7 @@ interface Robot.TtsListener {}
   |参数|类型|说明|
   |-|-|-|
   |wakeupWord|String|包含用于触发的唤醒词的字符串对象|
-  |direction|int|<ul><li>0 - temi被正前方唤醒</li><li>90 - temi被左边唤醒</li><li>180 - temi被后方唤醒</li><li>270 - temi被右边唤醒</li></ul>|
+  |direction|int|<ul><li>0 - temi被正前方唤醒</li><li>90 - temi被左边唤醒</li><li>180 - temi被后方唤醒</li><li>270 - temi被右边唤醒</li><li>555 - 无法确定唤醒方位</li></ul>|
 
 - **原型**
 
