@@ -16,6 +16,7 @@
 |List<[MemberStatusModel](#memberStatusModel)>|[getMembersStatus()](#getMembersStatus)|获取成员（管理员，主人）空闲状态|
 |Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createlinkbasedmeeting)|创建一个会议链接|
 |String|[startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost, boolean blockRobotInteraction)](#startmeeting)|开启多方通话|
+|int|[setMicGainLevel(int micGainLevel)](#setMicGainLevel)|设置麦克风增益|
 
 |接口|描述|
 |-|-|
@@ -263,6 +264,38 @@
 - **最小支持版本**
 
   1.131.1
+
+---
+
+### setMicGainLevel()
+
+设置麦克风增益，1倍为无增益，最高为4倍
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |micGainLevel|int|取值1-4|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int|返回值状态码<br> 0 失败<br> 1 成功<br> 403 需要 SETTINGS 权限<br> 429 请求过于频繁，需要间隔2秒|
+
+- **原型**
+
+  ``` java
+  int setMicGainLevel(int micGainLevel);
+  ```
+
+- **所需权限**
+
+  SETTINGS
+
+- **最小支持版本**
+
+  1.133.0
 
 <br>
 

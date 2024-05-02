@@ -66,6 +66,7 @@ All the floors and their maps are stored locally on the robot and can be switche
 |[Floor](#floor)|[getCurrentFloor()](#getCurrentFloor)|Get current floor data|
 |List<[Floor](#floor)>|[getAllFloors()](#getAllFloors)|Get all floors' data|
 |void|[loadFloor(int floorId, Position position)](#loadFloor)|load target floor|
+|Position|[getPosition()](#getPosition)|get current position|
 
 |Interface|Description|
 |-|-|
@@ -524,6 +525,31 @@ load target floor
 
   1.129.0
 
+---
+
+### getPosition() <a name="getPosition">
+
+get current position
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |[Position](#position)|Get current position, will return Position(0, 0, 0, 0) if failed.|
+
+- **Prototype**
+
+  ``` java
+    Position getPosition();
+  ```
+
+- **Required permissions**
+
+  NONE
+  
+- **Support from**
+
+  1.133.0
 
 <br>
 
@@ -1253,6 +1279,7 @@ class Layer {}
 |layerStatus|int|[Layer status](#layerStatus)|
 |layerPoses|List<[LayerPose](#layerPose)>|Coordinate collection of the layer|
 |layerDirection|int|Direction of virtual wall layer, value can be -1, 0, 1. Added in 1.132.1 version.|
+|layerData|String|String data of layer, added in 1.133.0 version to support MapEraser layer.|
 
 ### LayerPose
 
@@ -1293,6 +1320,7 @@ class MapDataModelKt {}
 |GREEN_PATH|int|0|Navigation path|
 |VIRTUAL_WALL|int|3|Virtual wall|
 |LOCATION|int|4|Location|
+|MAP_ERASER|int|6|Map eraser|
 
 ##### Layer status <a name="layerStatus">
 

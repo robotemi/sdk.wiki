@@ -16,6 +16,7 @@ In this page we will outline all the SDK methods that are related to temi users 
 |List<[MemberStatusModel](#memberstatusmodel)>|[getMembersStatus()](#getMembersStatus)|Get the availability of temi members(Administrator, Owners)|
 |Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createlinkbasedmeeting)|Create a link based meeting|
 |String|[startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost, boolean blockRobotInteraction)](#startmeeting)|Start a multiparty meeting|
+|int|[setMicGainLevel(int micGainLevel)](#setMicGainLevel)|Set microphone gain level|
 
 |Abstract Class|Description|
 |-|-|
@@ -267,6 +268,37 @@ Start a multiparty meeting with robot's private meeting link, particiants in the
 - **Support from**
 
   1.131.0
+---
+
+### setMicGainLevel()
+
+Set microphone gain level in temi meetings.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |micGainLevel|int|Value from 1-4|
+
+- **Prototype**
+
+  |Type|Description|
+  |-|-|
+  |int|response code<br> 0 failed<br> 1 succeed<br> 403, SETTINGS permission required<br> 429, too many request, wait for 2 seconds|
+
+- **Prototype**
+
+  ``` java
+  int setMicGainLevel(int micGainLevel);
+  ```
+
+- **Required permissions**
+
+  SETTINGS
+
+- **Support from**
+
+  1.133.0
 
 <br>
 

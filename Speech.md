@@ -931,6 +931,7 @@ class TtsRequest {}
     |HI_IN(23)|Hindi (supported from 130 version)|
     |ET_EE(24)|Estonian (supported from 131 version)|
     |TR_TR(25)|Turkish (supported from 131 version)|
+    |EN_IN(26)|English (India) (supported from 133 version)|
 
   - **Prototype**
 
@@ -961,7 +962,8 @@ class TtsRequest {}
         CA_ES(22),
         HI_IN(23),
         ET_EE(24)，
-        TR_TR(25);
+        TR_TR(25),
+        EN_IN(26);
     }
     ```
 
@@ -1069,11 +1071,13 @@ enum class Gender {
     |IT_IT(17)|Italian (Italy)|
     |ET_EE(18)|Estonian|
     |TR_TR(19)|Turkish|
+    |HI_IN(20)|Hindi, added in 1.133.0 version|
+    |EN_IN(21)|English (India), added in 1.133.0 version|
 
-  #### Prototype**
+  #### **Prototype**
 
-    ``` java
-    enum SttLanguage {
+  ``` java
+enum SttLanguage {
       SYSTEM(0),
       EN_US(1),
       ZH_CN(2),
@@ -1093,9 +1097,11 @@ enum class Gender {
       IW_IL(16),
       IT_IT(17),
       ET_EE(18),
-      TR_TR(19);
-    }
-    ```
+      TR_TR(19),
+      HI_IN(20),
+      EN_IN(21);
+}
+  ```
 
 <br>
 

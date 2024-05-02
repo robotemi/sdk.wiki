@@ -63,6 +63,7 @@
 |[Floor](#floor)|[getCurrentFloor()](#getCurrentFloor)|获取当前楼层数据|
 |List<[Floor](#floor)>|[getAllFloors()](#getAllFloors)|获取所有楼层数据|
 |void|[loadFloor(int floorId, Position position)](#loadFloor)|加载指定楼层|
+|Position|[getPosition()](#getPosition)|获取当前位置|
 
 |接口|说明|
 |-|-|
@@ -519,7 +520,31 @@
 - **最小支持版本**
 
   1.129.0
+---
 
+### getPosition() <a name="getPosition">
+
+获取当前位置
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |[Position](#position)|当前位置信息，获取失败会返回 Position(0, 0, 0, 0)|
+
+- **原型**
+
+  ``` java
+    Position getPosition();
+  ```
+
+- **所需权限**
+
+  无
+  
+- **最小支持版本**
+
+  1.133.0
 
 <br>
 
@@ -1255,6 +1280,7 @@ class Layer {}
 |layerStatus|int|[图层状态](#layerStatus)|
 |layerPoses|List<[LayerPose](#layerPose)>|图层坐标集|
 |layerDirection|int|虚拟墙的方向，1.132.1 版本加入。取值 -1，0，1，表示虚拟墙可通过的方向|
+|layerData|String|图层数据，1.133.0 版本加入，用于存储地图擦图层数据|
 
 ### LayerPose
 
@@ -1295,6 +1321,7 @@ class MapDataModelKt {}
 |GREEN_PATH|int|0|导航路径|
 |VIRTUAL_WALL|int|3|虚拟墙|
 |LOCATION|int|4|地点|
+|MAP_ERASER|int|6|地图擦|
 
 ##### 图层状态 <a name="layerStatus" />
 
