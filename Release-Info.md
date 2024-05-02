@@ -1,3 +1,28 @@
+## Version 1.133.0
+- Released on May 2, 2024.
+- Compatibile with temi 133 Launcher, minimum version 17878.
+
+### What's new
+
+#### Position
+- New API to get current position with `getPosition()`
+- Update `addOnCurrentPositionChangedListener`, it will trigger a current position broadcast when the listener is added.
+
+#### Meetings
+- Change microphone gain level in temi Meetings with `setMicGainLevel()`
+
+#### Map
+- Add map eraser layer support
+
+#### Voice flow
+- Support HI_IN and EN_IN as STT language
+- Support EN_IN as TTS language
+- `wakeup()` can take SttRequest as argument
+- `startDefaultNlu()` can take SttLanguage as argument
+- `askQuestion()` can take TtsRequest and SttRequest as arguments
+- Add continuous conversation support, in `wakeup()` use `timeout` and `multipleConversation` in SttRequest. (an experimental version, to be improved in next versions)
+
+
 ## Version 1.132.1
 - Released on December 15, 2023.
 - Compatibile with temi 132 Launcher, minimum version 17711.

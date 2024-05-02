@@ -1,6 +1,30 @@
+## Version 1.133.0
+- 发布于 2024年5月2日.
+- 要求最小 Launcher 版本为 133 版本，版本号 17878.
+
+### 新增
+
+#### 位置 Position
+- 主动获取当前位置、角度、平板角度数据 `getPosition()`
+- `addOnCurrentPositionChangedListener` 增加监听后将立即收到一次地点数据推送。
+
+#### 会议 Meetings
+- 设置 temi 会议麦克风音量增益 `setMicGainLevel()`
+
+#### 地图 Map
+- 增加对 133 新功能 地图擦 图层的支持
+
+#### 语音 Voice
+- 支持 HI_IN，EN_IN 作为 STT 语言
+- 支持 EN_IN 作为 TTS 语言
+- `wakeup()` 可以接收 SttRequest 参数
+- `startDefaultNlu()` 可以接收 SttLanguage 参数
+- `askQuestion()` 可以接收 TtsRequest 和 SttRequest 作为参数
+- 增加连续对话的支持，在 `wakeup()` 中对 SttRequest 传入 `timeout` 和 `multipleConversation` 做到长超时和多轮对话。（目前仍是实验阶段，将在后续版本改善）
+
 ## Version 1.132.1
 - 发布于 2023年12月15日.
-- 要求最小 Launcher 版本为 133 版本，版本号 17711.
+- 要求最小 Launcher 版本为 132 版本，版本号 17711.
 
 ### 新增
 
@@ -8,7 +32,7 @@
 
 ## Version 1.132.0
 - 发布于 2023年11月23日.
-- 要求最小 Launcher 版本为 133 版本，版本号 17683.
+- 要求最小 Launcher 版本为 132 版本，版本号 17683.
 
 ### 新增
 
