@@ -16,7 +16,7 @@ temi's SDK provides developers tools to utilize, customize and listen to any of 
 |String|[getWakeupWord()](#getWakeupWord)|Get current wake-up word|
 |void|[askQuestion(String question)](#askQuestion)|temi speak actively and wait for user's reply|
 |void|[finishConversation()](#finishConversation)|Finish a conversation(Stop recording for ASR)|
-|void|[startDefaultNlu(String text)](#startDefaultNlu)|Trigger default NLU service|
+|void|[startDefaultNlu(String text, SttLanguage sttLanguage)](#startDefaultNlu)|Trigger default NLU service|
 |boolean|[setTtsVoice(TtsVoice ttsVoice)](#setTtsVoice)|Set TTS voice, speed, and pitch|
 |[TtsVoice](#ttsVoice)|[getTtsVoice()](#getTtsVoice)|Trigger default NLU service|
 |int|[setAsrLanguages()](#setasrlanguages)|Set system ASR languages|
@@ -92,15 +92,24 @@ Use this method to trigger temi's wakeup programmatically.
 
 In 132 version, this method can take an optional list to make temi listen to specific langauges. The languages set will temporarily override setAsrLanguages() for current wake up session. Max. 3 extra languages can be set.
 
+In 133 version there is a new overload method wakeup(SttRequest sttRequest)
+
 - **Parameters**
 
   |Parameter|Type|Description|
   |-|-|-|
   |languages|List<[SttLanguage](#sttlanguage)>|Langauges for STT, empty list to use system language. Add in 1.132.0, works with 132 version|
+
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |sttRequest|SttRequest|Contains languages, and some experimental paramters, added in 133.|
 - **Prototype**
 
   ``` java
   void wakeup(List<SttLanguege> languages);
+
+  void wakeup(SttRequest sttRequest);
   ```
 
 - **Required permissions**
@@ -143,16 +152,26 @@ Use this method to get temi's wake word assistant.
 
 Use this method to let temi actively speak to the user and wait for the user to answer.
 
+In 133 version, there is an overload method to pass TtsRequest, and SttRequest parameter.
+
 - **Parameters**
 
   |Parameter|Type|Description|
   |-|-|-|
   |question|String|The text to be spoken|
 
+  |Parameter|Type|Description|
+  |-|-|-|
+  |question|TtsRequest|The text to be spoken, support all TtsRequest parameters added in 133 version.|
+  |sttRequest|SttRequest|Control the speech in the STT session after the TTS, similiar to `wakeup(SttRequest sttRequest)`, default is null, added in 133 version.|
+
+
 - **Prototype**
 
   ``` java
   void askQuestion(String question);
+
+  void askQuestion(TtsReqeust question, SttRequest sttRequest);
   ```
 
 - **Required permissions**
@@ -193,16 +212,19 @@ Use this method to finish the conversation (Stop recording for ASR).
 
 Use this method to trigger the system's default natural language understanding (NLU). If you want to directly trigger system skills such as weather or music in your skill, you can directly pass in "What's the wheather today" or "Play Music" as a parameter and invoke this method to achieve it.
 
+In 1.133.0 version. It will allow to assign system langauge, to trigger an NLU recognition of target language.
+
 - **Parameters**
 
   |Parameter|Type|Description|
   |-|-|-|
   |text|String|Natural language text to be processed|
+  |sttLanguage|[SttLanguage](#sttlanguage)|Language of NLU, default as SttLangauge.SYSTEM, added in 1.133.0|
 
 - **Prototype**
 
   ``` java
-  void startDefaultNlu(String text);
+  void startDefaultNlu(String text, SttLanguage sttLanguage);
   ```
 
 - **Required permissions**

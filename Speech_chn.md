@@ -14,7 +14,7 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 |String|[getWakeupWord()](#getWakeupWord)|获取当前唤醒词|
 |void|[askQuestion(String question)](#askQuestion)|让 temi 主动说话，并等待用户回答|
 |void|[finishConversation()](#finishConversation)|结束一个对话|
-|void|[startDefaultNlu(String text)](#startDefaultNlu)|触发系统默认的自然语言理解（NLU）|
+|void|[startDefaultNlu(String text, SttLanguage sttLanguage)](#startDefaultNlu)|触发系统默认的自然语言理解（NLU）|
 |void|[setTtsService(IttsService ttsService)](#setTtsService)|设置 TTS 服务|
 |void|[publishTtsStatus(TtsRequest ttsRequest)](#publishTtsStatus)||
 |boolean|[setTtsVoice(TtsVoice ttsVoice)](#setTtsVoice)|设置 TTS 声音，语速，语调|
@@ -97,16 +97,25 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 
 目前此方法仅在英文版中支持，中文版 temi 暂时无法使用。
 
+133 版本增加了一个覆写方法 `wakeup(SttRequest sttRequest)`
+
 - **参数**
 
   |参数|类型|说明|
   |-|-|-|
   |languages|List<[SttLanguage](#sttlanguage)>|唤醒语言，传空列表表示使用系统语言，1.132.0 版本加入，配合 132 版本使用|
 
+
+  |参数|类型|说明|
+  |-|-|-|
+  |sttRequest|SttRequest|唤醒语言及一些实验性参数，133版本加入。|
+
 - **原型**
 
   ``` java
   void wakeup(List<SttLanguage> languages);
+
+  void wakeup(SttRequest sttRequest);
   ```
 
 - **所需权限**
@@ -149,16 +158,27 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 
 用这个方法让 temi 主动向用户说话，并等待用户回答。
 
+133 版本增加了一个覆写方法，支持传入 TtsRequest、SttRequest 作为参数。
+
 - **参数**
 
   |参数|类型|说明|
   |-|-|-|
   |question|String|待播报的内容|
 
+
+  |参数|类型|说明|
+  |-|-|-|
+  |question|TtsRequest|待播报的内容，可以使用 TtsRequest 中的参数控制 TTS，133版本加入|
+  |sttRequest|SttRequest|控制播报之后的 STT 行为，类似于 `wakeup(SttRequest sttRequest)` 的效果，默认为 null, 133版本加入|
+
 - **原型**
 
   ``` java
   void askQuestion(String question);
+
+
+  void askQuestion(TtsRequest question, SttRequest sttRequest);
   ```
 
 - **所需权限**
@@ -204,11 +224,12 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
   |参数|类型|说明|
   |-|-|-|
   |text|String|待处理的自然语言文本|
+  |sttLanguage|[SttLanguage](#sttlanguage)|指定文本语言，133 版本增加，默认为 SttLangauge.SYSTEM。中文版 temi 不支持该参数。|
 
 - **原型**
 
   ``` java
-  void startDefaultNlu(String text);
+  void startDefaultNlu(String text, SttLanguage sttLanguage);
   ```
 
 - **所需权限**
