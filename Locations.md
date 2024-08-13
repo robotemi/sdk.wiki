@@ -67,6 +67,12 @@ All the floors and their maps are stored locally on the robot and can be switche
 |List<[Floor](#floor)>|[getAllFloors()](#getAllFloors)|Get all floors' data|
 |void|[loadFloor(int floorId, Position position)](#loadFloor)|load target floor|
 |Position|[getPosition()](#getPosition)|get current position|
+|int|[resetMap()](#resetMap)|Reset map|
+|int|[finishMapping()](#finishMapping)|Finish mapping, lock the map|
+|int|[updateMapName()](#updateMapName)|Update current map name|
+|int|[continueMapping()](#continueMapping)|Continue mapping, unlock the map|
+|int|[upsertMapLayer()](#upsertMapLayer)|Add or edit map layer|
+|int|[deleteMapLayer()](#deleteMapLayer)|Delete map layer|
 
 |Interface|Description|
 |-|-|
@@ -557,6 +563,194 @@ get current position
 - **Support from**
 
   1.133.0
+
+---
+
+### resetMap() <a name="resetMap">
+
+Reset current map or reset all floors
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |allFloor|boolean|true to reset all floors|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|0 not supported，200 succeed，400 invalid operation，403 permission required，408 timeout|
+
+- **Prototype**
+
+  ``` java
+    int resetMap(boolean allFloor);
+  ```
+
+- **Required permissions**
+
+  MAP
+  
+- **Support from**
+
+  1.134.0
+
+---
+
+### finishMapping() <a name="finishMapping">
+
+Finish mapping, lock the map
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |mapName|String|an optional map name, default as null|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|0 not supported，200 succeed，304 map already locked, 400 invalid operation，403 permission required，408 timeout|
+
+- **Prototype**
+
+  ``` java
+    int finishMapping(String mapName);
+  ```
+
+- **Required permissions**
+
+  MAP
+  
+- **Support from**
+
+  1.134.0
+
+---
+
+### updateMapName() <a name="updateMapName">
+
+Update current map name
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |mapName|String|map name|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|0 not supported，200 succeed，400 invalid operation，403 permission required，429 too many requests, wait 2s|
+
+- **Prototype**
+
+  ``` java
+    int updateMapName(String mapName);
+  ```
+
+- **Required permissions**
+
+  MAP
+  
+- **Support from**
+
+  1.134.0
+
+---
+
+### continueMapping() <a name="continueMapping">
+
+Continue mapping, unlock the map
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|0 not supported，200 succeed，304 map already unlocked，400 invalid operation，403 permission required，408 timeout，429 too many requests, wait 5s|
+
+- **Prototype**
+
+  ``` java
+    int continueMapping();
+  ```
+
+- **Required permissions**
+
+  MAP
+  
+- **Support from**
+
+  1.134.0
+
+---
+
+### upsertMapLayer() <a name="upsertMapLayer">
+
+Add or edit map layer, if layerId exists then update, otherwise create new layer.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |layer|[Layer](#layer)|map layer|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|0 not supported，200 succeed，400 invalid operation，403 permission required，413 contains layer pose out of map |
+
+- **Prototype**
+
+  ``` java
+    int upsertMapLayer(Layer layer);
+  ```
+
+- **Required permissions**
+
+  MAP
+  
+- **Support from**
+
+  1.134.0
+
+---
+
+### deleteMapLayer() <a name="deleteMapLayer">
+
+Delete map layer, only support Green path and Virtual wall.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |layerId|String|map layer id|
+  |layerCategory|int|map layer category|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|0 not supported，200 succeed，400 invalid operation，403 permission required，404 target layer doesn't exist |
+
+- **Prototype**
+
+  ``` java
+    int deleteMapLayer(String layerId, int LayerCategory);
+  ```
+
+- **Required permissions**
+
+  MAP
+  
+- **Support from**
+
+  1.134.0
+
 
 <br>
 

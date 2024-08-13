@@ -64,6 +64,12 @@
 |List<[Floor](#floor)>|[getAllFloors()](#getAllFloors)|获取所有楼层数据|
 |void|[loadFloor(int floorId, Position position)](#loadFloor)|加载指定楼层|
 |Position|[getPosition()](#getPosition)|获取当前位置|
+|int|[resetMap()](#resetMap)|重置地图|
+|int|[finishMapping()](#finishMapping)|完成地图绘制|
+|int|[updateMapName()](#updateMapName)|更新地图名称|
+|int|[continueMapping()](#continueMapping)|继续绘制地图|
+|int|[upsertMapLayer()](#upsertMapLayer)|更新地图元素|
+|int|[deleteMapLayer()](#deleteMapLayer)|删除地图元素|
 
 |接口|说明|
 |-|-|
@@ -553,6 +559,193 @@
 - **最小支持版本**
 
   1.133.0
+
+---
+
+### resetMap() <a name="resetMap">
+
+重置当前地图，或重置所有楼层的地图
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |allFloor|boolean|所有楼层|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int|0 不支持，200 成功，400 无效操作，403 需要权限，408 超时|
+
+- **原型**
+
+  ``` java
+    int resetMap(boolean allFloor);
+  ```
+
+- **所需权限**
+
+  MAP
+  
+- **最小支持版本**
+
+  1.134.0
+
+---
+
+### finishMapping() <a name="finishMapping">
+
+完成地图绘制，锁定地图
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |mapName|String|地图名称，可选，默认为 null|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int|0 不支持，200 成功，304 地图已经处于锁定状态，400 无效操作，403 需要权限，408 超时|
+
+- **原型**
+
+  ``` java
+    int finishMapping(String mapName);
+  ```
+
+- **所需权限**
+
+  MAP
+  
+- **最小支持版本**
+
+  1.134.0
+
+---
+
+### updateMapName() <a name="updateMapName">
+
+更改当前地图名称
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |mapName|String|地图名称|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int|0 不支持，200 成功，400 无效操作，403 需要权限，429 操作过于频繁，等待 2s|
+
+- **原型**
+
+  ``` java
+    int updateMapName(String mapName);
+  ```
+
+- **所需权限**
+
+  MAP
+  
+- **最小支持版本**
+
+  1.134.0
+
+---
+
+### continueMapping() <a name="continueMapping">
+
+继续绘制地图，解锁地图
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int|0 不支持，200 成功，304 地图已经处于解锁状态，400 无效操作，403 需要权限，408 超时，429 操作过于频繁，等待 5s|
+
+- **原型**
+
+  ``` java
+    int continueMapping();
+  ```
+
+- **所需权限**
+
+  MAP
+  
+- **最小支持版本**
+
+  1.134.0
+
+---
+
+### upsertMapLayer() <a name="upsertMapLayer">
+
+更新地图元素，如果 layerId 已存在则更新当前图层，否则会创建新的图层。。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |layer|[Layer](#layer)|地图元素|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int|0 不支持，200 成功，400 无效操作，403 需要权限，413 传入的点超出地图范围 |
+
+- **原型**
+
+  ``` java
+    int upsertMapLayer(Layer layer);
+  ```
+
+- **所需权限**
+
+  MAP
+  
+- **最小支持版本**
+
+  1.134.0
+
+---
+
+### deleteMapLayer() <a name="deleteMapLayer">
+
+删除地图元素，只支持删除 Green path 和 Virtual wall.
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |layerId|String|地图元素id|
+  |layerCategory|int|地图元素类型|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int|0 不支持，200 成功，400 无效操作，403 需要权限，404 传入的图层不存在 |
+
+- **原型**
+
+  ``` java
+    int deleteMapLayer(String layerId, int LayerCategory);
+  ```
+
+- **所需权限**
+
+  MAP
+  
+- **最小支持版本**
+
+  1.134.0
 
 <br>
 
