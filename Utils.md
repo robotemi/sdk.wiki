@@ -40,6 +40,7 @@
 |void|[setSoundMode(SoundMode soundMode)](#setSoundMode)|Set the mode of sound|
 |void|[setHardButtonMode(HardButton type, HardButton.Mode mode)](#setHardButtonMode)|Set mode for the specific hard button|
 |[HardButton.Mode](#hardButtonMode)|[getHardButtonMode(HardButton type)](#getHardButtonMode)|Get the mode of the specific hard button|
+|[HardButton.Status](#hardbuttonstatus)|[getButtonStatus(HardButton type)](#getbuttonstatus)|Get the status of the specific hard button|
 |String|[getNickName()](#getNickName)|Get temi's nick name|
 |void|[setMode(Mode mode)](#setMode)|Set system mode|
 |[Mode](#mode)|[getMode()](#getMode)|Get system mode|
@@ -66,6 +67,7 @@
 |[OnBatteryStatusChangedListener](#OnBatteryStatusChangedListener)|Battery Data Status Changed listener|
 |[OnPrivacyModeChangedListener](#OnPrivacyModeChangedListener)|Privacy Mode Changed listener|
 |[OnDisabledFeatureListUpdatedListener](#onDisabledFeatureListUpdatedListener)|Disabled features list updated listener|
+|[OnButtonStatusChangedListener](#onButtonStatusChangedListener)|Hard button status listener|
 
 |Model|Description|
 |-|-|
@@ -75,6 +77,7 @@
 |[Page](#page)|System internal page|
 |[SoundMode](#soundMode)|Sound mode|
 |[HardButton.Mode](#hardButtonMode)|Hard button mode|
+|[HardButton.Status](#hardbuttonstatus)|Hard button status|
 |[Mode](#mode)|System mode|
 |[CliffSensorMode](#cliffSensorMode)|The mode of cliff sensor|
 |[SensitivityLevel](#sensitivityLevel)|Sensitivity level|
@@ -303,6 +306,12 @@ Use this method to disable or enable hard buttons.
 
 Use this method to get the mode of the specific hard button.
 
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |type|HardButton|Hard button type, [HardButton.MAIN], [HardButton.POWER], [HardButton.VOLUME]|
+
 - **Return**
 
   |Type|Description|
@@ -349,6 +358,38 @@ Use this method to set hard button mode for the specific hard button.
 - **Support from**
 
   0.10.77
+
+---
+
+### getHardButtonStatus()
+
+Use this method to get the status of the specific hard button.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |type|HardButton|Hard button type, [HardButton.EMERGENCY_STOP]|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |[HardButton.Status](#hardbuttonstatus)|The status of the specific hard button|
+
+- **Prototype**
+
+  ``` java
+  HardButton.Status getHardButtonStatus();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  1.134.0
 
 ---
 
@@ -1732,8 +1773,67 @@ interface OnSdkExceptionListener {}
 
   0.10.70
 
+
 ---
 
+### OnButtonStatusChangedListener
+
+Set your context to implement this listener and add the override method to get the updates of hard button status.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnButtonStatusChangedListener {}
+```
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |hardButton|HardButton|Button type, only support Emergency Stop button.|
+  |status|HardButton.Status|Button status|
+
+- **Prototype**
+
+  ``` java
+  void onButtonStatusChanged(HardButton hardButton, HardButton.Status status);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnButtonStatusChangedListener|The object of the class implements this listener interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnButtonStatusChangedListener(OnButtonStatusChangedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnButtonStatusChangedListener|The object of the class implements this listener interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnButtonStatusChangedListener(OnButtonStatusChangedListener listener);
+  ```
+
+#### Support from
+
+  1.134.0
 ---
 
 ### OnDisabledFeatureListUpdatedListener
@@ -1818,6 +1918,7 @@ class BatteryData {}
 |-|-|-|
 |level|int|Battery level in percentage 1-100%|
 |isCharging|boolean|true if temi is charging else false|
+|battery2Level|int|The battery level for the second battery, added in 134 version|
 
 ---
 
@@ -1933,6 +2034,18 @@ Hard button.
       ENABLED,
       DISABLED,
       MAIN_BLOCK_FOLLOW;  // Blocking follow(Only works for the main button).
+  }
+  ```
+
+##### Status <a name="hardbuttonstatus" />
+
+###### Prototype
+
+  ``` java
+  enum Status {
+      UNKNOWN,
+      HOLD,  // emergency button is pressed/hold
+      RELEASED;  // emergency button is released.
   }
   ```
 

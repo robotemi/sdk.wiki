@@ -46,6 +46,8 @@ temi's SDK provides developers tools to utilize, customize and listen to any of 
 
 Use this method to let temi speak something that from the parameter `ttsRequest` of this method.
 
+From 134 verison, if the TtsRequest.id is the same, the requested will be queued when there is an ongoing TTS.
+
 - **Parameters**
 
   |Parameter|Type|Description|
@@ -954,6 +956,9 @@ class TtsRequest {}
     |ET_EE(24)|Estonian (supported from 131 version)|
     |TR_TR(25)|Turkish (supported from 131 version)|
     |EN_IN(26)|English (India) (supported from 133 version)|
+    |MS_MY(27)|Malay (supported from 134 version)|
+    |VI_VN(28)|Vietnamese (supported from 134 version)|
+    |EL_GR(29)|Greek (supported from 134 version)|
 
   - **Prototype**
 
@@ -985,7 +990,10 @@ class TtsRequest {}
         HI_IN(23),
         ET_EE(24)，
         TR_TR(25),
-        EN_IN(26);
+        EN_IN(26),
+        MS_MY(27),
+        VI_VN(28),
+        EL_GR(29);
     }
     ```
 
@@ -1095,6 +1103,10 @@ enum class Gender {
     |TR_TR(19)|Turkish|
     |HI_IN(20)|Hindi, added in 1.133.0 version|
     |EN_IN(21)|English (India), added in 1.133.0 version|
+    |MS_MY(22)|Malay, added in 134 version|
+    |VI_VN(23)|Vietnamese, added in 134 version|
+    |RU_RU(24)|Russian, added in 134 version|
+    |EL_GR(25)|Greek, added in 134 version|
 
   #### **Prototype**
 
@@ -1121,7 +1133,11 @@ enum SttLanguage {
       ET_EE(18),
       TR_TR(19),
       HI_IN(20),
-      EN_IN(21);
+      EN_IN(21),
+      MS_MY(22),
+      VI_VN(23),
+      RU_RU(24),
+      EL_GR(25);
 }
   ```
 

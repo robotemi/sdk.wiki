@@ -844,6 +844,8 @@ interface ITtsService {}
 
 temi 将间接调用这个方法来播报 TTS。
 
+134 版本开始，如果 TtsRequest.id 相同，在当前同一 id TtsRequest 正在说话的情况下，新的 TtsRequest 将被添加至 TtsRequest 队列。
+
 - **参数**
 
   |参数|类型|说明|
@@ -962,6 +964,9 @@ class TtsRequest {}
     |ET_EE(24)|爱沙尼亚语 (131 版本加入)|
     |TR_TR(25)|土耳其语 (131 版本加入)|
     |EN_IN(26)|英语（印度） (133 版本加入)|
+    |MS_MY(27)|马来语 (134 版本加入)|
+    |VI_VN(28)|越南语 (134 版本加入)|
+    |EL_GR(29)|希腊语 (134 版本加入)|
 
   - **原型**
 
@@ -993,7 +998,10 @@ class TtsRequest {}
         HI_IN(23),
         ET_EE(24),
         TR_TR(25),
-        EN_IN(26);
+        EN_IN(26),
+        MS_MY(27),
+        VI_VN(28),
+        EL_GR(29);
     }
     ```
 
@@ -1103,6 +1111,10 @@ enum class Gender {
     |TR_TR(19)|土耳其语|
     |HI_IN(20)|印地语|
     |EN_IN(21)|英语（印度）|
+    |MS_MY(22)|马来语 (134 版本)|
+    |VI_VN(23)|越南语 (134 版本)|
+    |RU_RU(24)|俄语 (134 版本)|
+    |EL_GR(25)|希腊语 (134 版本)|
 
   #### **原型**
 
@@ -1129,7 +1141,11 @@ enum SttLanguage {
       ET_EE(18),
       TR_TR(19),
       HI_IN(20),
-      EN_IN(21);
+      EN_IN(21),
+      MS_MY(22),
+      VI_VN(23),
+      RU_RU(24),
+      EL_GR(25);
 }
   ```
 

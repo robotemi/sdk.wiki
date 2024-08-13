@@ -1,3 +1,32 @@
+## Version 1.134.0
+- Released on August 12, 2024.
+- Compatibile with temi 133 Launcher, minimum version 17878.
+
+### What's new
+
+#### Map
+- resetMap
+- finishMapping
+- updateMapName
+- continueMapping
+- upsertMapLayer
+- deleteMapLayer
+
+#### Voice flow
+- Support MS_MY. VI_VN, EL_GR, RU_RU as STT language
+- Support MS_MY. VI_VN, EL_GR as TTS language
+- Add TtsRequest queue support
+
+#### Navigation
+- Add navigation path listener
+- Repose can assign a position
+- Add 10008，10009 status code for go to.
+
+#### System
+- Add secondary battery level info.
+- Add emergency stop button listener and query.
+- Turn off Kiosk mode can assign a return mode.
+
 ## Version 1.133.0
 - Released on May 2, 2024.
 - Compatibile with temi 133 Launcher, minimum version 17878.

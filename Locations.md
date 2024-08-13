@@ -57,7 +57,7 @@ All the floors and their maps are stored locally on the robot and can be switche
 |void|[goTo(String location, boolean backwards, boolean noBypass, SpeedLevel speedLevel)](#goTo)|Send temi to a specific location|
 |void|[goToPosition(Position position, boolean backwards, boolean noBypass, SpeedLevel speedLevel)](#goToPosition)|Send temi to a specific position(coordinate)|
 |[MapDataModel](#mapDataModel)|[getMapData()](#getmapdata)|Get the map data|
-|void|[repose()](#repose)|Repositioning temi|
+|void|[repose(Position position)](#repose)|Repositioning temi|
 |List<[MapModel](#mapModel)>|[getMapList()](#getMapList)|Get the list of backed up map|
 |String|[loadMap(String mapId)](#loadMap)|Load map by map ID|
 |String|[loadMap(String mapId, boolean reposeRequired, Position position, boolean offline, boolean withoutUI)](#loadmap-)|Load the map by map ID and the specific position of the target map|
@@ -79,6 +79,7 @@ All the floors and their maps are stored locally on the robot and can be switche
 |[OnDistanceToDestinationChangedListener](#onDistanceToDestinationChangedListener)|Listener for the distance left to the destination|
 |[OnLoadFloorStatusChangedListener](#onLoadFloorStatusChangedListener)|Listener for the status of switching of floor|
 |[OnRobotDragStateChangedListener](#onRobotDragStateChangedListener)|Listener for robot being dragged|
+|[OnGoToNavPathChangedListener](#onGoToNavPathChangedListener)|Listener for robot navigation path|
 
 |Model|Description|
 |-|-|
@@ -277,10 +278,16 @@ Use this method to send temi to a specific position(coordinate).
 
 Use this method to start repositioning if temi has lost his position(Caused by being lifted, dragged, etc.).
 
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |position|[Position](#position)|Added in 134 version, optional, default is null. Assign a position to repose upon|
+
 - **Prototype**
 
   ``` java
-  void repose();
+  void repose(Position position);
   ```
 
 - **Required permissions**
@@ -674,6 +681,8 @@ interface OnGoToLocationStatusChangedListener {}
   |1020- 1050|"Calculating"|
   |5000- 5021|"Calculating"|
   |10007|"Going"|
+  |10008|"Path Planing" // Added in 134 version|
+  |10009|"Docking" // Added in 134 version|
   |-|"Unknown"|
 
 - **Prototype**
@@ -1160,6 +1169,65 @@ interface OnRobotDragStateChangedListener {}
 - **Support from**
 
   1.130.1
+
+### OnGoToNavPathChangedListener
+
+A callback to notify robot‘s path plan on navigation.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnGoToNavPathChangedListener {}
+```
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |path|List<LayerPose>|The path from current postion to destination|
+
+- **Prototype**
+
+  ``` java
+  void onGoToNavPathChanged(List<LayerPose> path);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnGoToNavPathChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnGoToNavPathChangedListener(OnGoToNavPathChangedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnGoToNavPathChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnGoToNavPathChangedListener(OnGoToNavPathChangedListener listener);
+  ```
+
+- **Support from**
+
+  1.134.0
+
 
 <br>
 

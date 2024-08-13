@@ -16,7 +16,7 @@
 |-|-|-|
 |void|[requestToBeKioskApp()](#requestToBeKioskApp)|请求成为当前被选中的商店模式技能|
 |boolean|[isSelectedKioskApp()](#isSelectedKioskApp)|检查技能是否为当前被选中的商店模式技能|
-|void|[setKioskModeOn(boolean on)](#setKioskModeOn)|开启（关闭）商店模式|
+|void|[setKioskModeOn(boolean on, HomeScreenMode mode)](#setKioskModeOn)|开启（关闭）商店模式|
 |boolean|[isKioskModeOn](#isKioskModeOn)|检查商店模式是否开启|
 
 <br>
@@ -107,16 +107,17 @@
   |参数|类型|说明|
   |-|-|-|
   |on|boolean|传入true（false）打开（关闭）商店模式|
+  |mode|HomeScreenMode|134 版本加入，当关闭 kiosk mode 时，可以指定返回的模式，默认为 HomeScreenMode.DEFAULT|
 
 - **原型**
 
   ``` java
-  void setKioskModeOn(boolean on);
+  void setKioskModeOn(boolean on, HomeScreenMode mode);
   ```
 
 - **所需权限**
 
-  设置
+  设置, Kiosk
 
 - **最小支持版本**
 

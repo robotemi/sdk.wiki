@@ -39,6 +39,7 @@
 |void|[setSoundMode(SoundMode soundMode)](#setSoundMode)|设置声音模式|
 |void|[setHardButtonMode(HardButton type, HardButton.Mode mode)](#setHardButtonMode)|设置硬件按钮模式|
 |[HardButton.Mode](#hardButtonMode)|[getHardButtonMode(HardButton type)](#getHardButtonMode)|获取硬件按钮模式|
+|[HardButton.Status](#hardButtonStatus)|[getButtonStatus(HardButton type)](#getbuttonstatus)|获取硬件按钮状态|
 |String|[getNickName()](#getNickName)|获取 temi 的名称|
 |void|[setMode(Mode mode)](#setMode)|设置系统模式|
 |[Mode](#mode)|[getMode()](#getMode)|获取系统模式|
@@ -66,6 +67,7 @@
 |[OnPrivacyModeChangedListener](#OnPrivacyModeChangedListener)|隐私模式状态变化监听器|
 |[OnSdkExceptionListener](#onSdkExceptionListener)|temi SDK 错误信息回调|
 |[OnDisabledFeatureListUpdatedListener](#onDisabledFeatureListUpdatedListener)|不可用系统功能列表更新监听器|
+|[OnButtonStatusChangedListener](#onButtonStatusChangedListener)|硬件按钮状态监听器|
 
 |模型|说明|
 |-|-|
@@ -75,6 +77,7 @@
 |[Page](#page)|系统内置界面|
 |[SoundMode](#soundMode)|声音模式|
 |[HardButton.Mode](#hardButtonMode)|硬件按钮模式|
+|[HardButton.Status](#hardButtonStatus)|硬件按钮状态|
 |[Mode](#mode)|系统模式|
 |[CliffSensorMode](#cliffSensorMode)|悬崖传感器模式|
 |[SensitivityLevel](#sensitivityLevel)|灵敏度级别|
@@ -303,11 +306,17 @@
 
 通过这个方法来获取指定硬件按钮当前的模式。
 
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |type|HardButton|硬件按钮类型，参数范围 [HardButton.MAIN], [HardButton.POWER], [HardButton.VOLUME]|
+
 - **返回值**
 
   |类型|说明|
   |-|-|
-  |[HardButton.Mode](#hardButtonMode)|The mode of the specific hard button|
+  |[HardButton.Mode](#hardButtonMode)|指定硬件按钮的模式|
 
 - **原型**
 
@@ -349,6 +358,38 @@
 - **最小支持版本**
 
   0.10.77
+
+---
+
+### getHardButtonStatus()
+
+通过这个方法来获取指定硬件按钮当前的状态。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |type|HardButton|硬件按钮类型，参数范围 [HardButton.EMERGENCY_STOP]|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |[HardButton.Status](#hardButtonStatus)|指定硬件按钮的状态|
+
+- **原型**
+
+  ``` java
+  HardButton.Status getHardButtonStatus();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  1.134.0
 
 ---
 
@@ -1794,6 +1835,69 @@ interface OnDisabledFeatureListUpdatedListener {}
 
   0.10.74
 
+
+
+---
+
+### OnButtonStatusChangedListener
+
+在你的上下文中实现这个监听器接口，并重写接口中的方法以获取按键状态的变化
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnButtonStatusChangedListener {}
+```
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |hardButton|HardButton|按键类型, 目前仅支持急停按钮|
+  |status|HardButton.Status|按键状态|
+
+- **原型**
+
+  ``` java
+  void onButtonStatusChanged(HardButton hardButton, HardButton.Status status);
+  ```
+
+#### 添加监听的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnButtonStatusChangedListener|实现了此接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnButtonStatusChangedListener(OnButtonStatusChangedListener listener);
+  ```
+
+#### 移除监听的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnButtonStatusChangedListener|实现了此接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnButtonStatusChangedListener(OnButtonStatusChangedListener listener);
+  ```
+
+#### 最小支持版本
+
+  1.134.0
+
 <br>
 
 ## 模型
@@ -1818,6 +1922,7 @@ class BatteryData {}
 |-|-|-|
 |level|int|电池电量的百分比 1~100 %|
 |isCharging|boolean|是否在充电中，true 表示正在充电，false 反之|
+|battery2Level|int|第二块电池电量，134 版本加入|
 
 ---
 
@@ -1933,6 +2038,18 @@ enum Page {
       ENABLED,  // 启用
       DISABLED,  // 禁用
       MAIN_BLOCK_FOLLOW;  // 拦截跟随，只对主按钮有效
+  }
+  ```
+
+##### Status <a name="hardButtonStatus" />
+
+###### 原型
+
+  ``` java
+  enum Status {
+      UNKNOWN,  // 未知
+      HOLD,  // 按下
+      RELEASED;  // 释放
   }
   ```
 

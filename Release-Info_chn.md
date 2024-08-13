@@ -1,3 +1,32 @@
+## Version 1.134.0
+- 发布于 2024年8月12日.
+- 要求最小 Launcher 版本为 134 版本，版本号 18024.
+
+### 新增
+
+#### 地图 Map
+- resetMap
+- finishMapping
+- updateMapName
+- continueMapping
+- upsertMapLayer
+- deleteMapLayer
+
+#### 语音 Voice
+- 支持 MS_MY. VI_VN, EL_GR, RU_RU 作为 STT 语言
+- 支持 MS_MY. VI_VN, EL_GR 作为 TTS 语言
+- TtsRequest 支持队列
+
+#### 导航 Navigation
+- 增加实时导航规划路径监听
+- 重定位支持指定位置
+- 新增 10008，10009 导航状态码
+
+#### 系统 System
+- 增加第二块电池电量显示
+- 增加急停按钮状态监听和查询
+- 关闭 Kiosk mode 可指定返回主页的模式。
+
 ## Version 1.133.0
 - 发布于 2024年5月2日.
 - 要求最小 Launcher 版本为 133 版本，版本号 17878.

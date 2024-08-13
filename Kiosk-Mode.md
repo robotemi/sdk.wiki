@@ -13,7 +13,7 @@ But only the app who declares to be kiosk app in the manifest and actually selec
 |-|-|-|
 |void|[requestToBeKioskApp()](#requestToBeKioskApp)|Request to be the currently selected Kiosk skill|
 |boolean|[isSelectedKioskApp()](#isSelectedKioskApp)|Check whether the skill is the currently selected Kiosk skill|
-|void|[setKioskModeOn(boolean on)](#setKioskModeOn)|Turn on(off) Kiosk mdoe|
+|void|[setKioskModeOn(boolean on, HomeScreenMode mode)](#setKioskModeOn)|Turn on(off) Kiosk mdoe|
 |boolean|[isKioskModeOn](#isKioskModeOn)|Check is Kiosk mode on|
 
 <br>
@@ -104,16 +104,17 @@ Use this method to enable or disable kiosk mode. You can also enable or disable 
   |Parameter|Type|Description|
   |-|-|-|
   |on|boolean|true(false) to enable(disable) kiosk mode|
+  |mode|HomeScreenMode|Add in 134 version, when turn off kiosk mode, can assisgn a mode to return to|
 
 - **Prototype**
 
   ``` java
-  void setKioskModeOn(boolean on);
+  void setKioskModeOn(boolean on, HomeScreenMode mode);
   ```
 
 - **Required permissions**
 
-  Settings
+  Settings, Kiosk
 
 - **Support from**
 

@@ -54,7 +54,7 @@
 |void|[goTo(String location, boolean backwards, boolean noBypass, SpeedLevel speedLevel)](#goTo)|让 temi 前往某个指定地点|
 |void|[goToPosition(Position position, boolean backwards, boolean noBypass, SpeedLevel speedLevel)](#goToPosition)|让 temi 前往某个位置（坐标）|
 |[MapDataModel](#mapDataModel)|[getMapData()](#getmapdata)|获取地图数据|
-|void|[repose()](#repose)|重定位|
+|void|[repose(Position position)](#repose)|重定位|
 |List<[MapModel](#mapModel)>|[getMapList()](#getMapList)|获取已备份的地图列表|
 |String|[loadMap(String mapId)](#loadMap)|通过地图 ID 加载地图|
 |String|[loadMap(String mapId, boolean reposeRequired, Position position, boolean offline, boolean withoutUI)](#loadmap-)|在指定的位置坐标上通过地图 ID 来加载地图|
@@ -76,6 +76,7 @@
 |[OnDistanceToDestinationChangedListener](#onDistanceToDestinationChangedListener)|到目的地剩余导航距离变化监听器|
 |[OnLoadFloorStatusChangedListener](#onLoadFloorStatusChangedListener)|楼层切换状态监听器|
 |[OnRobotDragStateChangedListener](#onRobotDragStateChangedListener)|机器人非移动状态下被拖拽的监听器|
+|[OnGoToNavPathChangedListener](#onGoToNavPathChangedListener)|机器人导航规划路径监听器|
 
 |模型|说明|
 |-|-|
@@ -274,10 +275,17 @@
 
 用这个方法来让 temi 在丢失自己位置（例如由被抬起、拖动等造成）后进行重定位。
 
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |position|[Position](#position)|134 版本加入，可选, 默认为 null。手动指定重定位的位置|
+
 - **原型**
 
   ``` java
-  void repose();
+  void repose(Position position);
   ```
 
 - **所需权限**
@@ -670,6 +678,8 @@ interface OnGoToLocationStatusChangedListener {}
   |1020- 1050|"Calculating"|
   |5000- 5021|"Calculating"|
   |10007|"Going"|
+  |10008|"Path Planing" // 134 版本新增|
+  |10009|"Docking" // 134 版本新增|
   |-|"Unknown"|
 
 - **原型**
@@ -1161,6 +1171,65 @@ interface OnRobotDragStateChangedListener {}
 
   1.130.1
 
+
+
+### OnGoToNavPathChangedListener
+
+机器人导航时实时规划的路径的回调
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnGoToNavPathChangedListener {}
+```
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |path|List<LayerPose>|从机器人当前位置到目的地的导航规划路径|
+
+- **原型**
+
+  ``` java
+  void onGoToNavPathChanged(List<LayerPose> path);
+  ```
+
+#### 添加监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnGoToNavPathChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnGoToNavPathChangedListener(OnGoToNavPathChangedListener listener);
+  ```
+
+#### 移除监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnGoToNavPathChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnGoToNavPathChangedListener(OnGoToNavPathChangedListener listener);
+  ```
+
+- **最小支持版本**
+
+  1.134.0
 
 <br>
 
