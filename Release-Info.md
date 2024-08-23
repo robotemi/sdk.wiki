@@ -1,6 +1,6 @@
 ## Version 1.134.1
 - Released on August 12, 2024.
-- Compatibile with temi 133 Launcher, minimum version 17878.
+- Compatibile with temi 134 Launcher, minimum version 18024.
 
 ### What's new
 
