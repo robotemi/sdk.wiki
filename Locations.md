@@ -54,8 +54,8 @@ All the floors and their maps are stored locally on the robot and can be switche
 |boolean|[saveLocation(String location)](#saveLocation)|Save location|
 |boolean|[deleteLocation(String location)](#deleteLocation)|Delete location|
 |List\<String\>|[getLocations()](#getLocations)|Fetch all saved locations|
-|void|[goTo(String location, boolean backwards, boolean noBypass, SpeedLevel speedLevel)](#goTo)|Send temi to a specific location|
-|void|[goToPosition(Position position, boolean backwards, boolean noBypass, SpeedLevel speedLevel)](#goToPosition)|Send temi to a specific position(coordinate)|
+|void|[goTo()](#goTo)|Send temi to a specific location|
+|void|[goToPosition()](#goToPosition)|Send temi to a specific position(coordinate)|
 |[MapDataModel](#mapDataModel)|[getMapData()](#getmapdata)|Get the map data|
 |void|[repose(Position position)](#repose)|Repositioning temi|
 |List<[MapModel](#mapModel)>|[getMapList()](#getMapList)|Get the list of backed up map|
@@ -200,11 +200,13 @@ Use this method to send temi to one of your saved locations.
   |backwards|boolean|If `true` will walk backwards to the destination. `false` by default. Support from 0.10.80|
   |noByPass|boolean|If `true` will disallow bypass the obstacles during go to. Pass `null` to follow the  *Settings -> Navigation Settings*. Support from 0.10.80|
   |speedLevel|[SpeedLevel](https://github.com/robotemi/sdk/wiki/Utils#speedLevel)|The speed level of this single go to session. Pass `null` to start with the speed level in *Settings -> Navigation Settings*. Support from 0.10.80|
+  |highAccuracyArrival|boolean|If `true` , temi will try to make this go to session precisly on the pose of location, Support from 1.135.1, with 135 launcher|
+  |noRotationAtEnd|boolean|If `true` , temi will no rorate to the saved angle of location upon arrival, Support from 1.135.1, with 135 launcher|
 
 - **Prototype**
 
   ``` java
-  void goTo(String location, boolean backwards, boolean noBypass, SpeedLevel speedLevel);
+  void goTo(String location, boolean backwards, boolean noBypass, SpeedLevel speedLevel, boolean highAccuracyArrival, boolean noRotationAtEnd);
   ```
 
 - **Required permissions**
@@ -214,6 +216,36 @@ Use this method to send temi to one of your saved locations.
 - **Support from**
 
   0.10.36
+
+---
+
+### goToPosition()
+
+Use this method to send temi to a specific position(coordinate).
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |position|[Position](#position)|Destination coordinate. Ignore its' attribute `tiltAngle` in this method. Set `yaw` in `position` to 999, will cancel the rotation upon arrival.|
+  |backwards|boolean|If `true` will walk backwards to the destination. `false` by default. Support from 0.10.80|
+  |noByPass|boolean|If `true` will disallow bypass the obstacles during go to. Pass `null` to follow the  *Settings -> Navigation Settings*. Support from 0.10.80|
+  |speedLevel|[SpeedLevel](https://github.com/robotemi/sdk/wiki/Utils#speedLevel)|The speed level of this single go to session. Pass `null` to start with the speed level in *Settings -> Navigation Settings*. Support from 0.10.80|
+  |highAccuracyArrival|boolean|If `true` , temi will try to make this go to session precisly on the pose of location, Support from 1.135.1, with 135 launcher|
+
+- **Prototype**
+
+  ``` java
+  void goToPosition(Position position, boolean backwards, boolean noBypass, SpeedLevel speedLevel, boolean highAccuracyArrival);
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  0.10.70
 
 ---
 
@@ -248,35 +280,6 @@ Newly added virtual walls, navigation paths and locations data in **0.10.74**.
 - **Note**
 
   This method is a time-consuming operation and is recommended to be used in a non-main thread. For more details please refer to the [Sampe code](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MapActivity.kt).
-
----
-
-### goToPosition()
-
-Use this method to send temi to a specific position(coordinate).
-
-- **Parameters**
-
-  |Parameter|Type|Description|
-  |-|-|-|
-  |position|[Position](#position)|Destination coordinate. Ignore its' attribute `tiltAngle` in this method. Set `yaw` in `position` to 999, will cancel the rotation upon arrival.|
-  |backwards|boolean|If `true` will walk backwards to the destination. `false` by default. Support from 0.10.80|
-  |noByPass|boolean|If `true` will disallow bypass the obstacles during go to. Pass `null` to follow the  *Settings -> Navigation Settings*. Support from 0.10.80|
-  |speedLevel|[SpeedLevel](https://github.com/robotemi/sdk/wiki/Utils#speedLevel)|The speed level of this single go to session. Pass `null` to start with the speed level in *Settings -> Navigation Settings*. Support from 0.10.80|
-
-- **Prototype**
-
-  ``` java
-  void goToPosition(Position position, boolean backwards, boolean noBypass, SpeedLevel speedLevel);
-  ```
-
-- **Required permissions**
-
-  None.
-
-- **Support from**
-
-  0.10.70
 
 ---
 

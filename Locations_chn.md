@@ -51,8 +51,8 @@
 |boolean|[saveLocation(String location)](#saveLocation)|保存地点|
 |boolean|[deleteLocation(String location)](#deleteLocation)|删除地点|
 |List\<String\>|[getLocations()](#getLocations)|获取所有已保存的地点|
-|void|[goTo(String location, boolean backwards, boolean noBypass, SpeedLevel speedLevel)](#goTo)|让 temi 前往某个指定地点|
-|void|[goToPosition(Position position, boolean backwards, boolean noBypass, SpeedLevel speedLevel)](#goToPosition)|让 temi 前往某个位置（坐标）|
+|void|[goTo()](#goTo)|让 temi 前往某个指定地点|
+|void|[goToPosition()](#goToPosition)|让 temi 前往某个位置（坐标）|
 |[MapDataModel](#mapDataModel)|[getMapData()](#getmapdata)|获取地图数据|
 |void|[repose(Position position)](#repose)|重定位|
 |List<[MapModel](#mapModel)>|[getMapList()](#getMapList)|获取已备份的地图列表|
@@ -197,11 +197,13 @@
   |backwards|boolean|传入 `true` 让 temi 倒着前往目的地。默认值为 `false` 。最小支持版本为 0.10.80。|
   |noByPass|boolean|传入 `true` 将不允许在 go-to 过程中绕过障碍物。传入 `null` 将遵循系统中的设置 *设置 -> 导航*。最小支持版本为 0.10.80。|
   |speedLevel|[SpeedLevel](https://github.com/robotemi/sdk/wiki/Utils_chn#speedLevel)|此次 go-to 的最大运行速度。传入 `null` 将遵循系统中的设置的速度 *设置 -> 导航*。最小支持版本为 0.10.80。|
+  |highAccuracyArrival|boolean|传入 `true` 将严格控制本次移动的坐标和水平角度到更精准的位置。最小支持版本为 1.135.1。配合 135 版本 Launcher|
+  |noRotationAtEnd|boolean|传入 `true` 将取消到达地点后的水平角度旋转。最小支持版本为 1.135.1。配合 135 版本 Launcher|
 
 - **原型**
 
   ``` java
-  void goTo(String location, boolean backwards, boolean noBypass, SpeedLevel speedLevel);
+  void goTo(String location, boolean backwards, boolean noBypass, SpeedLevel speedLevel, boolean highAccuracyArrival, boolean noRotationAtEnd);
   ```
 
 - **所需权限**
@@ -226,11 +228,12 @@
   |backwards|boolean|传入 `true` 让 temi 倒着前往目的地。默认值为 `false` 。最小支持版本为 0.10.80。|
   |noByPass|boolean|传入 `true` 将不允许在 go-to 过程中绕过障碍物。传入 `null` 将遵循系统中的设置 *设置 -> 导航*。最小支持版本为 0.10.80。|
   |speedLevel|[SpeedLevel](https://github.com/robotemi/sdk/wiki/Utils_chn#speedLevel)|此次 go-to 的最大运行速度。传入 `null` 将遵循系统中的设置的速度 *设置 -> 导航*。最小支持版本为 0.10.80。|
+  |highAccuracyArrival|boolean|传入 `true` 将严格控制本次移动的坐标和水平角度到更精准的位置。最小支持版本为 1.135.1。配合 135 版本 Launcher|
 
 - **原型**
 
   ``` java
-  void goToPosition(Position position, boolean backwards, boolean noBypass, SpeedLevel speedLevel);
+  void goToPosition(Position position, boolean backwards, boolean noBypass, SpeedLevel speedLevel, boolean highAccuracyArrival);
   ```
 
 - **所需权限**
