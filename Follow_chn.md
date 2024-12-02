@@ -25,10 +25,16 @@ Be With Me 又名跟随模式，是让temi去搜索站在他前面的人，并�
 
 用这个方法可以手动调用跟随模式。跟随模式是一种状态，在这种状态下temi会搜索站在其前方的人，一旦搜索到便锁定并开始跟随，直到temi收到终止跟随的指令。
 
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |speedLevel|SpeedLevel|控制跟随速度，`null` 则使用系统默认配置，1.135.1 版本加入，配合 135 Launcher 使用|
+
 - **原型**
 
   ``` java
-  void beWithMe();
+  void beWithMe(SpeedLevel speedLevel);
   ```
 
 - **所需权限**

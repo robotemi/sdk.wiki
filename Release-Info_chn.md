@@ -1,3 +1,28 @@
+## Version 1.135.1
+- 发布于 2024年11月25日
+- 要求最小 Launcher 版本为 135 版本，版本号 18158.
+
+### 新增
+
+#### 语音 Voice
+- 唤醒 `wakeup()` 方法，新增 `WakeupRequest` 参数
+- `WakeupRequest` 支持 `withResponse` 控制，来自 SDK 的唤醒可以激活唤醒应答
+- 唤醒 `onWakeupWord()` 回调，新增 `WakeupOrigin` 参数
+
+#### 导航 Navigation
+- 跟随 `beWithMe()` 方法，新增 `SpeedLevel` 参数
+- 配置、读取跟随速度
+- 地点移动 `goTo()` 方法，新增 `highAccuracyArrival`，`noRotationAtEnd` 参数
+- 坐标移动 `goToPosition()` 方法，新增 `highAccuracyArrival` 参数
+
+#### 系统 System
+- 新增 `Gender.GIRL`，`Gender.BOY` TTS 音色，需配合 135 中文 temi 使用
+- 新增 `getHomeScreenMode()` 方法，获取当前主屏幕模式
+
+#### 地图 Map
+- 改进本地地图导入导出时对文件类型 tar.gz，tgz，tar 的支持.
+
+
 ## Version 1.134.1
 - 发布于 2024年8月12日.
 - 要求最小 Launcher 版本为 134 版本，版本号 18024.

@@ -27,8 +27,10 @@
 |int|[getVolume()](#getVolume)|获取当前系统音量|
 |void|[setNavigationSafety(SafetyLevel level)](#setNavigationSafety)|设置导航避障灵敏度等级|
 |[SafetyLevel](#safetyLevel)|[getNavigationSafety()](#getNavigationSafety)|获取当前导航避障灵敏度等级|
-|void|[setGoToSpeed(SpeedLevel level)](#setGoTOSpeed)|设置 go to 速度等级|
-|[SpeedLevel](#speedLevel)|[getGoToSpeed()](#getGoToSpeed)|获取 go to 速度等级|
+|void|[setGoToSpeed(SpeedLevel level)](#setgotospeed)|设置 go to 速度等级|
+|[SpeedLevel](#speedLevel)|[getGoToSpeed()](#getgotospeed)|获取 go to 速度等级|
+|int|[setFollowSpeed(SpeedLevel level)](#setfollowspeed)|设置跟随速度等级|
+|[SpeedLevel](#speedLevel)|[getFollowSpeed()](#getfollowspeed)|获取跟随速度等级|
 |int|[setMinimumObstacleDistance()](#setMinimumObstacleDistance)|设置最小障碍距离|
 |int|[minimumObstacleDistance()](#minimumObstacleDistance)|获取最小障碍距离|
 |void|[restart()](#restart)|重启 temi|
@@ -60,6 +62,7 @@
 |int|[startStandBy()](#startStandBy)|进入待机状态|
 |int|[stopStandBy()](#stopStandBy)|退出待机状态|
 |int|[enableStandBy(Boolean enabled, String password)](#enableStandBy)|开关待机模式|
+|[HomeScreenMode]($homescreenmode)|[getHomeScreenMode()](#gethomescreenmode)|获得当前主屏幕模式|
 
 |接口|说明|
 |-|-|
@@ -81,6 +84,7 @@
 |[Mode](#mode)|系统模式|
 |[CliffSensorMode](#cliffSensorMode)|悬崖传感器模式|
 |[SensitivityLevel](#sensitivityLevel)|灵敏度级别|
+|[HomeScreenMode](#homescreenmode)|主屏幕模式|
 
 <br>
 
@@ -806,6 +810,64 @@
 - **最小支持版本**
 
   0.10.70
+
+---
+
+### setFollowSpeed()
+
+设置跟随时的速度等级。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int|0 当前 Launcher 不支持该操作 <br>200 成功 <br>400 无效参数 <br>403 需要 SETTINGS 权限|
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |level|[SpeedLevel](#speedLevel)|跟随速度等级|
+
+- **原型**
+
+  ``` java
+  void setGoToSpeed(SpeedLevel level);
+  ```
+
+- **所需权限**
+
+  设置
+
+- **最小支持版本**
+
+  1.135.1
+
+---
+
+### getFollowSpeed()
+
+获取当前跟随的速度等级。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |[SpeedLevel](#speedLevel)|当前跟随速度等级|
+
+- **原型**
+
+  ``` java
+  SpeedLevel getFollowSpeed();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  1.135.1
 
 ### setMinimumObstacleDistance() <a name="setMinimumObstacleDistance" />
 
@@ -1575,6 +1637,32 @@
 
   1.131.0
 
+---
+
+### getHomeScreenMode()
+
+获得当前主屏幕模式
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |HomeScreenMode|当前主屏幕模式|
+
+- **原型**
+
+  ``` java
+  HomeScreenMode getHomeScreenMode();
+  ```
+
+- **所需权限**
+
+  无
+
+- **最小支持版本**
+
+  1.135.1
+
 <br>
 
 ## 接口
@@ -2132,5 +2220,24 @@ package com.robotemi.sdk.constants;
 enum SensitivityLevel {
     HIGH,
     LOW;
+}
+```
+
+---
+
+### HomeScreenMode
+
+主屏幕模式
+
+#### 原型
+
+``` kotlin
+
+enum class HomeScreenMode {
+    DEFAULT,
+    CLEAR,
+    CUSTOM_SCREEN,
+    URL,
+    APPLICATION,
 }
 ```

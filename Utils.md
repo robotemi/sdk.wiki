@@ -27,8 +27,11 @@
 |int|[getVolume()](#getVolume)|Get system volume|
 |void|[setNavigationSafety(SafetyLevel level)](#setNavigationSafety)|Set obstacles avoidance sensitivity level of navigation|
 |[SafetyLevel](#safetyLevel)|[getNavigationSafety()](#getNavigationSafety)|Get obstacles avoidance sensitivity level of navigation|
-|void|[setGoToSpeed(SpeedLevel level)](#setGoTOSpeed)|Set speed level of go-to|
-|[SpeedLevel](#speedLevel)|[getGoToSpeed()](#getGoToSpeed)|Get speed level of go-to|
+|void|[setGoToSpeed(SpeedLevel level)](#setgotoSpeed)|Set speed level of go-to|
+|[SpeedLevel](#speedLevel)|[getGoToSpeed()](#getgotospeed)|Get speed level of go-to|
+|[SafetyLevel](#safetyLevel)|[getNavigationSafety()](#getNavigationSafety)|Get obstacles avoidance sensitivity level of navigation|
+|int|[setFollowSpeed(SpeedLevel level)](#setfollowspeed)|Set speed level of follow|
+|[SpeedLevel](#speedLevel)|[getFollowSpeed()](#getfollowspeed)|Get speed level of follow|
 |int|[setMinimumObstacleDistance()](#setMinimumObstacleDistance)|set minimum obstacle distance|
 |int|[minimumObstacleDistance()](#minimumObstacleDistance)|Get minimum obstacle distance|
 |void|[restart()](#restart)|Restart temi|
@@ -61,6 +64,7 @@
 |int|[startStandBy()](#startStandBy)|Start StandBy|
 |int|[stopStandBy()](#stopStandBy)|Stop StandBy with optional password|
 |int|[enableStandBy(Boolean enabled, String password)](#enableStandBy)|Turn ON/OFF StandBy Mode|
+|[HomeScreenMode]($homescreenmode)|[getHomeScreenMode()](#gethomescreenmode)|Get current home screen mode|
 
 |Interface|Description|
 |-|-|
@@ -81,6 +85,7 @@
 |[Mode](#mode)|System mode|
 |[CliffSensorMode](#cliffSensorMode)|The mode of cliff sensor|
 |[SensitivityLevel](#sensitivityLevel)|Sensitivity level|
+|[HomeScreenMode](#homescreenmode)|Home Screen Mode|
 
 <br>
 
@@ -806,6 +811,64 @@ Get the speed level of go to.
 - **Support from**
 
   0.10.70
+
+---
+
+### setFollowSpeed()
+
+Set speed level of follow.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |level|[SpeedLevel](#speedLevel)|Speed level|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|0 not support by current launcher <br>200 success <br>400 invalid parameter <br>403 SETTINGS Permission required|
+
+- **Prototype**
+
+  ``` java
+  int setFollowSpeed(SpeedLevel level);
+  ```
+
+- **Required permissions**
+
+  Settings
+
+- **Support from**
+
+  1.135.1
+
+---
+
+### getFollowSpeed()
+
+Get the speed level of follow.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |[SpeedLevel](#speedLevel)|Current speed level of follow|
+
+- **Prototype**
+
+  ``` java
+  SpeedLevel getFollowSpeed();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  1.135.1
 
 ### setMinimumObstacleDistance() <a name="setMinimumObstacleDistance" />
 
@@ -1589,6 +1652,32 @@ Enable or disable StandBy Mode, Disable may need password.
 
   1.131.0
 
+---
+
+### getHomeScreenMode()
+
+Get current home screen mode,
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |HomeScreenMode|Current home screen mode|
+
+- **Prototype**
+
+  ``` java
+  HomeScreenMode getHomeScreenMode();
+  ```
+
+- **Required permissions**
+
+  None
+
+- **Support from**
+
+  1.135.1
+
 <br>
 
 ## Interfaces
@@ -2128,5 +2217,24 @@ package com.robotemi.sdk.constants;
 enum SensitivityLevel {
     HIGH,
     LOW;
+}
+```
+
+---
+
+### HomeScreenMode
+
+The mode of home screen
+
+#### Prototype
+
+``` kotlin
+
+enum class HomeScreenMode {
+    DEFAULT,
+    CLEAR,
+    CUSTOM_SCREEN,
+    URL,
+    APPLICATION,
 }
 ```

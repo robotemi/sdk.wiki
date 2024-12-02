@@ -25,10 +25,18 @@ Be With Me AKA Follow Mode tells temi to search for a person that is standing ne
 
 Use this method to manually invoke the follow mode. Follow mode is the state where temi searches for a person standing in front of it and once found it locks on and follows their movement until told otherwise.
 
+From 1.135.1, this method can take SpeedLevel as parameter to control follow speed
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |speedLevel|SpeedLevel|control the follow speed, set `null` to use system settings, added in 1.135.1 SDK, supported by 135 Launcher|
+
 - **Prototype**
 
   ``` java
-  void beWithMe();
+  void beWithMe(SpeedLevel speedLevel);
   ```
 
 - **Required permissions**
