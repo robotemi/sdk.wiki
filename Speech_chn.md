@@ -38,6 +38,8 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 |[TtsVoice](#ttsVoice)|TTS 声音参数|
 |[Gender](#gender)|TTS 性别参数|
 |[SttLanguage](#sttlanguage)|ASR / STT 语言|
+|[WakeupRequest](#wakeuprequest)|Wakeup 行为|
+|[WakeupOrigin](#wakeuporigin)|Wakeup 来源|
 
 <br>
 
@@ -99,23 +101,27 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 
 133 版本增加了一个覆写方法 `wakeup(SttRequest sttRequest)`
 
+135 版本增加了一个参数 `WakeupRequest`
+
 - **参数**
 
   |参数|类型|说明|
   |-|-|-|
   |languages|List<[SttLanguage](#sttlanguage)>|唤醒语言，传空列表表示使用系统语言，1.132.0 版本加入，配合 132 版本使用|
+  |wakeupRequest|WakeupRequest|唤醒请求，1.135.1 版本加入，配合 135 版本使用|
 
 
   |参数|类型|说明|
   |-|-|-|
   |sttRequest|SttRequest|唤醒语言及一些实验性参数，133版本加入。|
+  |wakeupRequest|WakeupRequest|唤醒请求，1.135.1 版本加入，配合 135 版本使用|
 
 - **原型**
 
   ``` java
-  void wakeup(List<SttLanguage> languages);
+  void wakeup(List<SttLanguage> languages, WakeupRequest wakeupRequest);
 
-  void wakeup(SttRequest sttRequest);
+  void wakeup(SttRequest sttRequest, WakeupRequest wakeupRequest);
   ```
 
 - **所需权限**
@@ -468,11 +474,12 @@ interface Robot.TtsListener {}
   |-|-|-|
   |wakeupWord|String|包含用于触发的唤醒词的字符串对象|
   |direction|int|<ul><li>0 - temi被正前方唤醒</li><li>90 - temi被左边唤醒</li><li>180 - temi被后方唤醒</li><li>270 - temi被右边唤醒</li><li>555 - 无法确定唤醒方位</li></ul>|
+  |origin|WakeupOrigin|唤醒来源|
 
 - **原型**
 
   ``` java
-  void onWakeupWord(String wakeupWord, int direction);
+  void onWakeupWord(String wakeupWord, int direction, WakeupOrigin origin);
   ```
 
 #### 添加监听器的方法
@@ -1079,7 +1086,7 @@ Tts 性别参数.
 package com.robotemi.sdk.constants;
 
 enum class Gender {
-  FEMALE, MALE, UNKNOWN
+  FEMALE, MALE, GIRL, BOY, UNKNOWN
 }
 ```
 
@@ -1148,6 +1155,56 @@ enum SttLanguage {
       EL_GR(25);
 }
   ```
+---
+
+### WakeupRequest
+
+唤醒请求.
+
+#### 原型
+
+``` kotlin
+
+data class WakeupRequest(
+  val wakeupResponse: Boolean = false
+)
+```
+
+#### 属性
+
+|属性|类型|说明|
+|-|-|-|
+|wakeupResponse|Boolean|是否触发唤醒应答|
+---
+
+### WakeupOrigin
+
+唤醒来源
+
+#### 原型
+
+``` kotlin
+
+enum class WakeupOrigin {
+  ROBOX,
+  ANDROID,
+  TOP_BAR,
+  SDK,
+  ANALOG,
+  UNKNOWN,
+}
+```
+#### 属性
+
+|属性|说明|
+|-|-|
+|ROBOX|由 Robox 端监听触发的唤醒，V3 的场景|
+|ANDROID|由 Android 端监听触发的唤醒，temi GO, temi Platform 的场景|
+|TOP_BAR|由手动点击顶栏触发的唤醒|
+|SDK|由 SDK 应用调用 wakeup() 触发的唤醒|
+|ANALOG|由 temi 内部逻辑，如连续对话，迎宾模式自动聆听等流程触发的 ASR 流程对应的唤醒|
+|UNKNOWN|当前版本未知来源的唤醒|
+
 
 <br>
 

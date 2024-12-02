@@ -37,6 +37,8 @@ temi's SDK provides developers tools to utilize, customize and listen to any of 
 |[TtsVoice](#ttsVoice)|TTS voice configuration|
 |[Gender](#gender)|TTS voice gender|
 |[SttLanguage](#sttlanguage)|ASR / STT languages|
+|[WakeupRequest](#wakeuprequest)|Wakeup behavior|
+|[WakeupOrigin](#wakeuporigin)|Wakeup Origin|
 
 <br>
 
@@ -95,23 +97,26 @@ Use this method to trigger temi's wakeup programmatically.
 In 132 version, this method can take an optional list to make temi listen to specific langauges. The languages set will temporarily override setAsrLanguages() for current wake up session. Max. 3 extra languages can be set.
 
 In 133 version there is a new overload method wakeup(SttRequest sttRequest)
+In 135 version there is a new parameter WakeupRequest
 
 - **Parameters**
 
   |Parameter|Type|Description|
   |-|-|-|
   |languages|List<[SttLanguage](#sttlanguage)>|Langauges for STT, empty list to use system language. Add in 1.132.0, works with 132 version|
+  |wakeupRequest|WakeupRequest|Control behavior of wake up. Add in 1.135.1, works with 135 version|
 
 
   |Parameter|Type|Description|
   |-|-|-|
   |sttRequest|SttRequest|Contains languages, and some experimental paramters, added in 133.|
+  |wakeupRequest|WakeupRequest|Control behavior of wake up. Add in 1.135.1, works with 135 version|
 - **Prototype**
 
   ``` java
-  void wakeup(List<SttLanguege> languages);
+  void wakeup(List<SttLanguege> languages, WakeupRequest wakeupRequest);
 
-  void wakeup(SttRequest sttRequest);
+  void wakeup(SttRequest sttRequest, WakeupRequest wakeupRequest);
   ```
 
 - **Required permissions**
@@ -462,11 +467,12 @@ Set your context to implement this listener and add the override method to get w
   |-|-|-|
   |wakeupWord|String|The wakeup word used to trigger|
   |direction|int|<ul><li>0 - temi was triggered from the front</li><li>90 - temi was triggered from the left</li><li>180 - temi was triggered from the back</li><li>270 - temi was triggered from the right</li><li>555 - cannot detect wakeup direction</li></ul>|
+  |origin|WakeupOrigin|The origin of this wakeup event|
 
 - **Prototype**
 
   ``` java
-  void onWakeupWord(String wakeupWord, int direction);
+  void onWakeupWord(String wakeupWord, int direction, WakeupOrigin origin);
   ```
 
 #### Method for adding listener
@@ -1070,7 +1076,7 @@ Tts voice gender.
 package com.robotemi.sdk.constants;
 
 enum class Gender {
-  FEMALE, MALE, UNKNOWN
+  FEMALE, MALE, GIRL, BOY, UNKNOWN
 }
 ```
 
@@ -1140,6 +1146,56 @@ enum SttLanguage {
       EL_GR(25);
 }
   ```
+---
+
+### WakeupRequest
+
+Wakeup request
+
+#### Prototype
+
+``` kotlin
+
+data class WakeupRequest(
+  val wakeupResponse: Boolean = false
+)
+```
+
+#### Attributes
+
+|Attribute|Type|Description|
+|-|-|-|
+|wakeupResponse|Boolean|whether wakeup response will be triggered|
+---
+
+### WakeupOrigin
+
+Wakeup origin
+
+#### Prototype
+
+``` kotlin
+
+enum class WakeupOrigin {
+  ROBOX,
+  ANDROID,
+  TOP_BAR,
+  SDK,
+  ANALOG,
+  UNKNOWN,
+}
+```
+#### Attributes
+
+|Attribute|Description|
+|-|-|
+|ROBOX|listening from Robox, apply for V3|
+|ANDROID|listening from Android, apply for temi GO and temi Platform|
+|TOP_BAR|trigger by touch on top bar wake up button|
+|SDK|trigger by SDK wakeup() method from an app|
+|ANALOG|trigger by temi internal flow, like dynamic mode auto-listening, continuous conversation etc.|
+|UNKNOWN|unknown origin under current SDK version|
+
 
 <br>
 
