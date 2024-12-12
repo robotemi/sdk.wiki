@@ -63,7 +63,7 @@ Use this method to manually navigate temi on its' axis in a similat fashion to t
 - **Examples**
 
   - Forward - robot.skidJoy(1,0) for how long as you want it to move forward.
-  - Left - robot.skidJoy(0,1) until the robot is facing the direction you want it to move to and then send the
+  - Left - robot.skidJoy(0,1) until the robot is facing the direction you want it to move to
 
 ---
 
