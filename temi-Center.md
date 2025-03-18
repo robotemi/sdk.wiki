@@ -735,7 +735,7 @@ Used for holding the contact data.
 
 #### Sample
 
-Please refer to the [sample code](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.java#L1044-L1056) for more details.
+Please refer to the [sample code](https://github.com/robotemi/sdk/blob/5f0dc8d1a999ab0f4c874823e0d1fd1bbc30ec27/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.kt#L1937-L2024) for more details.
 
 ---
 
