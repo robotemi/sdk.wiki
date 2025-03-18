@@ -740,7 +740,7 @@ interface OnGreetModeStateChangedListener {}
 
 #### 示例
 
-使用方法可参考[示例代码](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.java#L1044-L1056)。
+使用方法可参考[示例代码](https://github.com/robotemi/sdk/blob/5f0dc8d1a999ab0f4c874823e0d1fd1bbc30ec27/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.kt#L1937-L2024)。
 
 ---
 
