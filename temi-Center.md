@@ -731,7 +731,7 @@ Used for holding the contact data.
 |age|int|Age (Supported in 129 version)|
 |userType|int|0: registered temi user。<br>1: temi contacts, unregistered temi user but with face images registered. <br> 2: Visitor under Greet Mode, UUID shall be available.<br> 3: SDK registered faces<br> -1: detected but not recognized. (Supported in 129 version)|
 |similarity|double|Similarity of current detection compared to the registered user or UUID face, range from 0.7 to 1.0  (Supported in 129 version)|
-|faceRect|[Rect](https://developer.android.com/reference/android/graphics/Rect)|The rectangle of face (Supported in 132 version)|
+|faceRect|[Rect](https://developer.android.com/reference/android/graphics/Rect)|The rectangle of face (Supported in 132 version)，In the range of 800 x 600 on temi V3 [Doc](https://github.com/robotemi/sdk/blob/5f0dc8d1a999ab0f4c874823e0d1fd1bbc30ec27/sdk/src/main/java/com/robotemi/sdk/face/ContactModel.kt#L15-L17)|
 
 #### Sample
 
