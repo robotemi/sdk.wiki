@@ -643,7 +643,7 @@ interface Robot.ConversationViewAttachesListener {}
 
 让你的上下文实现这个监听器接口，并重写相关方法以监听会话层状态已经文本内容变化。
 
-**注意：** 只有是作为选中的 Kiosk（商店模式）应用并且在 AndroidManifest.xml 文件中声明了[覆盖原有会话层用户交互界面](#overrideConversationLayer)才能收到相关回调数据。
+**注意：** 只有是作为选中的主屏幕应用并且在 AndroidManifest.xml 文件中声明了 Kiosk, [覆盖原有会话层用户交互界面](#overrideConversationLayer)才能收到相关回调数据。
 
 #### 原型
 
@@ -1225,7 +1225,7 @@ enum class WakeupOrigin {
 
 - [监听 ASR](#asrListener) 并在回调方法中接入你自己的 NLP 服务。
 
-- 在 Launcher 的 *设置 > 应用 > 商店模式 > 选中你的技能*。或者通过方法 [`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode_chn#requestToBeKioskApp) 请求成为选中的 Kiosk（商店模式）技能应用。
+- 在 Launcher 的 *设置 > 主屏幕 > 应用 > 选中你的技能*。或者通过方法 [`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode_chn#requestToBeKioskApp) 请求成为选中的 Kiosk（商店模式）技能应用。
 
 #### 所需权限
 
