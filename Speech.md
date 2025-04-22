@@ -1216,7 +1216,7 @@ enum class WakeupOrigin {
 
 - [Listen to the ASR](#asrListener) and access your own NLP service in its callback method.
 
-- Operate in Launcher: *Settings > Kiosk > Select your skill*. Or request to be the selected Kiosk App by method [`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode#requestToBeKioskApp).
+- Operate in Launcher: *Settings > Home Screen > Application > Select your skill*. Or request to be the selected Kiosk App by method [`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode#requestToBeKioskApp).
 
 #### Required permissions
 
