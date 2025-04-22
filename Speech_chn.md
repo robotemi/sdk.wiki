@@ -1217,6 +1217,7 @@ enum class WakeupOrigin {
 - 在 AndroidManifest.xml 清单文件中的 `<application>` 元素下添加如下元数据 `<meta-data>`：
 
   ``` java
+  <!-- ⚠️ 需要声明在 application 标签内部⚠️-->
   <!-- 必须是 Kiosk 技能 -->
   <meta-data android:name="@string/metadata_kiosk" android:value="true" />
 
