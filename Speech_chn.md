@@ -49,6 +49,8 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 
 用这个方法来语音播报一段文本。
 
+134 版本开始，如果 TtsRequest.id 相同，在当前同一 id TtsRequest 正在说话的情况下，新的 TtsRequest 将被添加至 TtsRequest 队列。[示例](https://github.com/robotemi/sdk/blob/5f0dc8d1a999ab0f4c874823e0d1fd1bbc30ec27/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.kt#L1013-L1042)
+
 - **参数**
 
   |参数|类型|说明|
@@ -850,8 +852,6 @@ interface ITtsService {}
 ##### speak()
 
 temi 将间接调用这个方法来播报 TTS。
-
-134 版本开始，如果 TtsRequest.id 相同，在当前同一 id TtsRequest 正在说话的情况下，新的 TtsRequest 将被添加至 TtsRequest 队列。
 
 - **参数**
 
