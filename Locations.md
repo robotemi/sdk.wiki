@@ -854,7 +854,7 @@ interface OnGoToLocationStatusChangedListener {}
   |description|String|Verbose more informative description of the navigation status (Such as obstacle info)|
 
 
-- DescriptionId 对应内容
+- DescriptionId
 
   |DescriptionId|Description|
   |-|-|
