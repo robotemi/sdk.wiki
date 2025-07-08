@@ -2044,6 +2044,13 @@ enum SpeedLevel {
 }
 ```
 
+`SpeedLevel.customSpeed()` method is used to set goto custom speed，not for follow speed, supported from 1.136.0
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |floatValue|float|speed, 0.1-1.5 m/s|
 ---
 
 ### SdkException

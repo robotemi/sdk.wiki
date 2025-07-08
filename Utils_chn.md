@@ -2047,6 +2047,14 @@ enum SpeedLevel {
 }
 ```
 
+`SpeedLevel.customSpeed()` 方法用于设置 Goto 自定义速度，不适用于 follow 跟随。最小支持版本为 1.136.0
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |floatValue|float|速度，单位为 m/s, 0.1-1.5|
+
 ---
 
 ### SdkException
