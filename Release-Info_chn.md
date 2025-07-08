@@ -1,3 +1,37 @@
+## Version 1.136.0
+- 发布于 2025年7月2日.
+- 要求最小 Launcher 版本为 136 版本，版本号 18610.
+
+### 新增
+
+#### 导航 Navigation
+- `SpeedLevel` 作为 `goTo` 和 `goToPosition` 的参数，可以自定义从 0.1-1.5 m/s
+
+#### 系统 System
+- 改进 `isReady` 检查，如果机器人启动未完成，将返回 false
+- 改进 `OnButtonStatusChangedListener` ，将上报按键点击的状态 `Status.CLICKED`
+- 添加 `OnButtonModeChangedListener` 监听，用于广播按钮的 `Mode` ，通知按键禁用或启用
+- `hideTopBar` 新增 `completely` 参数，这将完全隐藏顶部栏，包括顶部小白条
+
+#### 地图 Map
+- 地图状态查询，`isMapLocked`, `isMapLost`
+- 地图状态监听 `OnMapStatusChangedListener`
+- 地图名称监听 `OnMapNameChangedListener`
+- `getMapData` 可被两个新增方法 `getMapElements` 和 `getMapImage` 的组合替代，同时 优化 `getMapData` 效率。
+- `getReposeStatus` 可主动获取重定位状态
+- `Position` 新增 `isInMapArea` 字段，用于判断当前位置是否在地图范围内
+
+#### 导览 Sequence
+- `playSequence` 新增 `startFromStep` 参数，从指定步骤开始播放导览
+- `OnSequencePlayStatusChangedListener` 新增 `sequenceId` 字段，用于标识当前播放的导览
+
+#### 修复
+- 修复 136 版本 Content Provider 潜在的连锁崩溃问题
+- 修复 `getMapData` 当地图元素包含非法数据时潜在的崩溃问题，
+- 修复 `getPosition` 超时失败时返回会返回 Position(0, 0, 0) 的问题，修改为返回最后一次缓存的位置
+- **[非兼容性变更]** 修复 `startFaceRecognition` 始终启用 SDK 注册的人脸的问题，使用 136 版本时，请使用 `startFaceRecognition(withSdkFaces = true)` 以主动启用 SDK 注册的人脸用于识别
+- 修复导航状态 `10007` 可能会被 debouncing 而无法立即收到的问题
+
 ## Version 1.135.1
 - 发布于 2024年11月25日
 - 要求最小 Launcher 版本为 135 版本，版本号 18158.
