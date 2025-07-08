@@ -72,6 +72,7 @@
 |[OnPrivacyModeChangedListener](#OnPrivacyModeChangedListener)|Privacy Mode Changed listener|
 |[OnDisabledFeatureListUpdatedListener](#onDisabledFeatureListUpdatedListener)|Disabled features list updated listener|
 |[OnButtonStatusChangedListener](#onButtonStatusChangedListener)|Hard button status listener|
+|[OnButtonModeChangedListener](#onButtonModeChangedListener)|Hard button mode listener|
 
 |Model|Description|
 |-|-|
@@ -1923,6 +1924,68 @@ interface OnButtonStatusChangedListener {}
 #### Support from
 
   1.134.0
+
+---
+
+### OnButtonModeChangedListener
+
+Set your context to implement this listener and add the override method to get the updates of hard button mode.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnButtonModeChangedListener {}
+```
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |buttonType|HardButton|Button type|
+  |buttonMode|HardButton.Mode|Button mode|
+
+- **Prototype**
+
+  ``` java
+  void onButtonModeChanged(HardButton buttonType, HardButton.Mode buttonMode);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnButtonModeChangedListener|The object of the class implements this listener interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnButtonModeChangedListener(OnButtonModeChangedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnButtonModeChangedListener|The object of the class implements this listener interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnButtonModeChangedListener(OnButtonModeChangedListener listener);
+  ```
+
+#### Support from
+
+  1.136.0
+
 ---
 
 ### OnDisabledFeatureListUpdatedListener
@@ -2044,7 +2107,7 @@ enum SpeedLevel {
 }
 ```
 
-`SpeedLevel.customSpeed()` method is used to set goto custom speed，not for follow speed, supported from 1.136.0
+`SpeedLevel.customSpeed()` method is used to set goto custom speed, not for follow speed, supported from 1.136.0
 
 - **Parameters**
 
@@ -2142,6 +2205,7 @@ Hard button.
       UNKNOWN,
       HOLD,  // emergency button is pressed/hold
       RELEASED;  // emergency button is released.
+      CLICKED;  // Clicked, added in 1.136.0
   }
   ```
 

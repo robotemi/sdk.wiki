@@ -71,6 +71,7 @@
 |[OnSdkExceptionListener](#onSdkExceptionListener)|temi SDK 错误信息回调|
 |[OnDisabledFeatureListUpdatedListener](#onDisabledFeatureListUpdatedListener)|不可用系统功能列表更新监听器|
 |[OnButtonStatusChangedListener](#onButtonStatusChangedListener)|硬件按钮状态监听器|
+|[OnButtonModeChangedListener](#onButtonModeChangedListener)|硬件按钮模式监听器|
 
 |模型|说明|
 |-|-|
@@ -1986,6 +1987,70 @@ interface OnButtonStatusChangedListener {}
 
   1.134.0
 
+---
+
+### OnButtonModeChangedListener
+
+在你的上下文中实现这个监听器接口，并重写接口中的方法以获取按键禁用或启用状态的变化
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnButtonModeChangedListener {}
+```
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |buttonType|HardButton|按键类型|
+  |buttonMode|HardButton.Mode|按键模式|
+
+- **原型**
+
+  ``` java
+  void onButtonModeChanged(HardButton buttonType, HardButton.Mode buttonMode);
+  ```
+
+#### 添加监听的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnButtonModeChangedListener|实现了此接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnButtonModeChangedListener(OnButtonModeChangedListener listener);
+  ```
+
+#### 移除监听的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnButtonModeChangedListener|实现了此接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnButtonModeChangedListener(OnButtonModeChangedListener listener);
+  ```
+
+#### 最小支持版本
+
+  1.136.0
+
+
+
+
 <br>
 
 ## 模型
@@ -2146,6 +2211,7 @@ enum Page {
       UNKNOWN,  // 未知
       HOLD,  // 按下
       RELEASED;  // 释放
+      CLICKED;  // 点击， 1.136.0 版本加入
   }
   ```
 
