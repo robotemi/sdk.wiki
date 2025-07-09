@@ -54,6 +54,8 @@
 |void|[goTo()](#goTo)|让 temi 前往某个指定地点|
 |void|[goToPosition()](#goToPosition)|让 temi 前往某个位置（坐标）|
 |[MapDataModel](#mapDataModel)|[getMapData()](#getmapdata)|获取地图数据|
+|List<[Layer](#layer)>|[getMapElements()](#getMapElements)|获取地图元素数据|
+|[MapImage](#mapImage)|[getMapImage()](#getMapImage)|获取地图图片数据|
 |void|[repose(Position position)](#repose)|重定位|
 |List<[MapModel](#mapModel)>|[getMapList()](#getMapList)|获取已备份的地图列表|
 |String|[loadMap(String mapId)](#loadMap)|通过地图 ID 加载地图|
@@ -70,6 +72,9 @@
 |int|[continueMapping()](#continueMapping)|继续绘制地图|
 |int|[upsertMapLayer()](#upsertMapLayer)|更新地图元素|
 |int|[deleteMapLayer()](#deleteMapLayer)|删除地图元素|
+|boolean|[isMapLocked()](#isMapLocked)|检查地图是否处于锁定状态|
+|boolean|[isMapLost()](#isMapLost)|检查地图是否处于丢失状态|
+|[ReposeStatus](#reposeStatus)|[getReposeStatus()](#getReposeStatus)|获取重定位状态|
 
 |接口|说明|
 |-|-|
@@ -83,6 +88,8 @@
 |[OnLoadFloorStatusChangedListener](#onLoadFloorStatusChangedListener)|楼层切换状态监听器|
 |[OnRobotDragStateChangedListener](#onRobotDragStateChangedListener)|机器人非移动状态下被拖拽的监听器|
 |[OnGoToNavPathChangedListener](#onGoToNavPathChangedListener)|机器人导航规划路径监听器|
+|[OnMapStatusChangedListener](#onMapStatusChangedListener)|地图状态变化监听器|
+|[OnMapNameChangedListener](#onMapNameChangedListener)|地图名称变化监听器|
 
 |模型|说明|
 |-|-|
@@ -90,6 +97,7 @@
 |[MapDataModel](#mapDataModel)|地图数据|
 |[MapImage](#mapImage)|地图图片数据|
 |[Floor](#floor)|楼层数据|
+|[ReposeStatus](#reposeStatus)|重定位状态|
 
 <br>
 
@@ -277,6 +285,58 @@
 - **注意**
 
   这个方法是耗时操作，建议在非主线程中使用。可参考[示例代码](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MapActivity.kt)。
+
+---
+
+### getMapElements()
+
+用这个方法来获取地图元素数据。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |List<[Layer](#layer)>|地图元素数据|
+
+- **原型**
+
+  ``` java
+  List<Layer> getMapElements();
+  ```
+
+- **所需权限**
+
+  地图
+
+- **最小支持版本**
+
+  1.136.0
+
+---
+
+### getMapImage()
+
+用这个方法来获取地图图片数据。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |[MapImage](#mapImage)|地图图片数据|
+
+- **原型**
+
+  ``` java
+  MapImage getMapImage();
+  ```
+
+- **所需权限**
+
+  地图
+
+- **最小支持版本**
+
+  1.136.0
 
 ---
 
@@ -749,6 +809,89 @@
 - **最小支持版本**
 
   1.134.0
+
+---
+
+### isMapLocked() <a name="isMapLocked">
+
+检查地图是否处于锁定状态
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |boolean|true 已锁定，false 未锁定，null 当前版本 launcher 不支持此功能|
+
+- **原型**
+
+  ``` java
+    boolean isMapLocked();
+  ```
+
+
+- **所需权限**
+
+  无
+
+- **最小支持版本**
+
+  1.136.0
+
+---
+
+### isMapLost() <a name="isMapLost">
+
+检查地图是否处于丢失状态
+
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |boolean|true 已丢失，false 未丢失，null 当前版本 launcher 不支持此功能|
+
+- **原型**
+
+  ``` java
+    boolean isMapLost();
+  ```
+
+- **所需权限**
+
+  无
+
+- **最小支持版本**
+
+  1.136.0
+
+---
+
+### getReposeStatus() <a name="getReposeStatus">
+
+获取重定位状态
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |ReposeStatus|重定位状态|
+
+
+- **原型**
+
+  ``` java
+    ReposeStatus getReposeStatus();
+  ```
+
+- **所需权限**
+
+  无
+
+- **最小支持版本**
+
+  1.136.0
+
+---
 
 <br>
 
@@ -1427,6 +1570,73 @@ interface OnGoToNavPathChangedListener {}
 
   1.134.0
 
+---
+
+### OnMapStatusChangedListener
+
+监听地图状态变化。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnMapStatusChangedListener {}
+```
+
+#### 抽象方法
+
+- **原型**
+
+  ``` java
+  void onMapStatusChanged(boolean isLost, boolean isLocked);
+  ```
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |isLost|boolean|地图是否丢失|
+  |isLocked|boolean|地图是否锁定|
+
+- **最小支持版本**
+
+  1.136.0
+
+---
+
+### OnMapNameChangedListener
+
+监听地图名称变化。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnMapNameChangedListener {}
+```
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |mapName|String|地图名称|
+
+- **原型**
+
+  ``` java
+  void onMapNameChanged(String mapName);
+  ```
+
+- **最小支持版本**
+
+  1.136.0
+
+---
+
 <br>
 
 ## 模型
@@ -1451,6 +1661,7 @@ class Position {}
 |y|float|位置坐标 y|
 |yaw|float|弧度，取值为 [-π, π]，传参超出范围会 ± 2π 重新取值。0 表示在充电桩上重置地图时，temi 的朝向|
 |tiltAngle|int|头部倾斜角度|
+|isInMapArea|boolean|是否在地图范围内, 1.136.0 版本加入|
 
 ---
 
@@ -1636,3 +1847,20 @@ class  Floor {}
 |name|String|楼层名称|
 |mapId|String|楼层对应的地图 id, 对应为 [MapDataModel](#mapdatamodel) 中的 id|
 |locations|List<Location>|楼层的地点列表|
+
+### ReposeStatus
+
+重定位状态。
+
+#### 原型
+
+``` kotlin
+package com.robotemi.sdk.constants;
+
+enum class ReposeStatus(val value: Int) {
+  UNKNOWN(0),
+  IDLE(1),
+  REPOSING(2),
+  REPOSE_REQUIRED(3)
+} 
+```

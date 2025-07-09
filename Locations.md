@@ -57,6 +57,8 @@ All the floors and their maps are stored locally on the robot and can be switche
 |void|[goTo()](#goTo)|Send temi to a specific location|
 |void|[goToPosition()](#goToPosition)|Send temi to a specific position(coordinate)|
 |[MapDataModel](#mapDataModel)|[getMapData()](#getmapdata)|Get the map data|
+|List<[Layer](#layer)>|[getMapElements()](#getMapElements)|Get the map elements data|
+|[MapImage](#mapImage)|[getMapImage()](#getMapImage)|Get the map image data|
 |void|[repose(Position position)](#repose)|Repositioning temi|
 |List<[MapModel](#mapModel)>|[getMapList()](#getMapList)|Get the list of backed up map|
 |String|[loadMap(String mapId)](#loadMap)|Load map by map ID|
@@ -73,6 +75,9 @@ All the floors and their maps are stored locally on the robot and can be switche
 |int|[continueMapping()](#continueMapping)|Continue mapping, unlock the map|
 |int|[upsertMapLayer()](#upsertMapLayer)|Add or edit map layer|
 |int|[deleteMapLayer()](#deleteMapLayer)|Delete map layer|
+|boolean|[isMapLocked()](#isMapLocked)|Check if the map is locked|
+|boolean|[isMapLost()](#isMapLost)|Check if the map is lost|
+|[ReposeStatus](#reposeStatus)|[getReposeStatus()](#getReposeStatus)|Get repositioning status|
 
 |Interface|Description|
 |-|-|
@@ -93,6 +98,7 @@ All the floors and their maps are stored locally on the robot and can be switche
 |[MapDataModel](#mapDataModel)|The map data|
 |[MapImage](#mapImage)|The map image data|
 |[Floor](#floor)|The floor data|
+|[ReposeStatus](#reposeStatus)|Repose status|
 
 <br>
 
@@ -280,6 +286,58 @@ Newly added virtual walls, navigation paths and locations data in **0.10.74**.
 - **Note**
 
   This method is a time-consuming operation and is recommended to be used in a non-main thread. For more details please refer to the [Sampe code](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MapActivity.kt).
+
+---
+
+### getMapElements()
+
+Use this method to get the map elements data.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |List<[Layer](#layer)>|Map elements data|
+
+- **Prototype**
+
+  ``` java
+  List<Layer> getMapElements();
+  ```
+
+- **Required permissions**
+
+  Map
+
+- **Support from**
+
+  1.136.0
+
+---
+
+### getMapImage()
+
+Use this method to get the map image data.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |[MapImage](#mapImage)|Map image data|
+
+- **Prototype**
+
+  ``` java
+  MapImage getMapImage();
+  ```
+
+- **Required permissions**
+
+  Map
+
+- **Support from**
+
+  1.136.0
 
 ---
 
@@ -754,6 +812,83 @@ Delete map layer, only support Green path and Virtual wall.
 
   1.134.0
 
+---
+
+### isMapLocked() <a name="isMapLocked">
+
+Check if the map is locked
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |boolean|true if locked, false if not, null if launcher does not support this feature|
+
+- **Prototype**
+
+  ``` java
+    boolean isMapLocked();
+  ```
+
+- **Required permissions**
+
+  NONE
+
+- **Support from**
+
+  1.136.0
+
+---
+
+### isMapLost() <a name="isMapLost">
+
+Check if the map is lost
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |boolean|true if lost, false if not, null if launcher does not support this feature|
+
+- **Prototype**
+
+  ``` java
+    boolean isMapLost();
+  ```
+
+- **Required permissions**
+
+  NONE
+
+- **Support from**
+
+  1.136.0
+
+---
+
+### getReposeStatus() <a name="getReposeStatus">
+
+Get repositioning status
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |[ReposeStatus](#reposeStatus)|Repose status|
+
+- **Prototype**
+
+  ``` java
+    ReposeStatus getReposeStatus();
+  ```
+
+- **Required permissions**
+
+  NONE
+
+- **Support from**
+
+  1.136.0
 
 <br>
 
@@ -1425,6 +1560,76 @@ interface OnGoToNavPathChangedListener {}
 
   1.134.0
 
+---
+
+### OnMapStatusChangedListener
+
+
+A callback to notify map status changes.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnMapStatusChangedListener {}
+```
+
+
+#### Abstract methods
+
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |isLost|boolean|Whether the map is lost|
+  |isLocked|boolean|Whether the map is locked|  
+
+- **Prototype** 
+
+  ``` java
+  void onMapStatusChanged(boolean isLost, boolean isLocked);
+  ```
+
+- **Support from**
+
+  1.136.0
+
+---
+
+### OnMapNameChangedListener
+
+A callback to notify map name changes.
+
+#### Prototype
+
+
+``` java
+package com.robotemi.sdk.listeners;
+interface OnMapNameChangedListener {}
+```
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |mapName|String|Map name|
+
+
+- **Prototype**
+
+  ``` java
+  void onMapNameChanged(String mapName);
+  ```
+
+- **Support from**
+
+  1.136.0
+
+---
 
 <br>
 
@@ -1450,6 +1655,7 @@ class Position {}
 |y|float|Position coordinate y|
 |yaw|float|Will be round to [-π, π], 0 degree is the direction of robot when map is reset on home base|
 |tiltAngle|int|Head tilt angle|
+|isInMapArea|boolean|Whether the position is in the map area, added in 1.136.0 version|
 
 ---
 
@@ -1635,3 +1841,21 @@ class Floor {}
 |name|String|Name of the floor|
 |mapId|String|mapId of the floor, this is the one from [MapDataModel](#mapdatamodel)|
 |locations|List<Location>|locations on the floor|
+
+
+### ReposeStatus
+
+Repose status.
+
+#### Prototype
+
+``` kotlin
+package com.robotemi.sdk.constants;
+
+enum class ReposeStatus(val value: Int) {
+  UNKNOWN(0),
+  IDLE(1),
+  REPOSING(2),
+  REPOSE_REQUIRED(3)
+}
+```
