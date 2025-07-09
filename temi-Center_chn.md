@@ -63,8 +63,7 @@
 |void|[startFaceRecognition()](#startFaceRecognition)|开始人脸识别|
 |void|[stopFaceRecognition()](#stopFaceRecognition)|停止人脸识别|
 |List\<[SequenceModel](#sequenceModel)\>|[getAllSequences(List\<String\>)](#getAllSequences)|获取所有导览数据|
-|void|[playSequence(String sequenceId)](#playSequence)|播放指定导览|
-|void|[playSequence(String sequenceId, boolean withPlayer)](#playSequenceWithPlayer)|播放指定导览并设置是否同时显示播放器界面|
+|void|[playSequence(String sequenceId, boolean withPlayer, int repeat, int startFromStep)](#playSequenceWithPlayer)|播放指定导览|
 |InputStream|[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getInputStreamByMediaKey)|根据 `contentType` 和 `mediaKey` 获取文件的输入流（目前仅用于获取人脸识别的联系人照片）|
 |List<Pair<String, String>>|[getSignedUrlByMediaKey(List\<String\> mediaKeys, int width, int height)](#getSignedUrlByMediaKey)|根据 mediaKeys、宽、高获取多个媒体资源的签名 URL|
 |void|[controlSequence(SequenceCommand sequenceCommand)](#controlSequence)|控制当前正在播放的导览|
@@ -168,32 +167,6 @@
 
 ---
 
-### playSequence()
-
-用这个方法来获播放一个指定的导览。
-
-- **参数**
-
-  |参数|类型|说明|
-  |-|-|-|
-  |sequenceId|String|导览ID|
-
-- **原型**
-
-  ``` java
-  void playSequence(String sequenceId);
-  ```
-
-- **所需权限**
-
-  导览
-
-- **最小支持版本**
-
-  0.10.70
-
----
-
 ### playSequence() <a name="playSequenceWithPlayer" />
 
 用这个方法来获播放一个指定的导览，并可选择是否显示导览播放器控制界面，播放器控制界面可对导览进行暂停、播放、上一步、下一步操作。
@@ -204,11 +177,14 @@
   |-|-|-|
   |sequenceId|String|导览ID|
   |withPlayer|boolean|是否显示播放器操作界面|
+  |repeat|int|重复次数|
+  |startFromStep|int|开始播放的步骤, 从 1 开始. 1.136.0 版本新增|
+  
 
 - **原型**
 
   ``` java
-  void playSequence(String sequenceId, boolean withPlayer);
+  void playSequence(String sequenceId, boolean withPlayer, int repeat, int startFromStep);
   ```
 
 - **所需权限**
@@ -586,11 +562,12 @@ interface OnSequencePlayStatusChangedListener {}
   |参数|类型|说明|
   |-|-|-|
   |status|int|导览的播放[状态](#sequenceStatus)|
+  |sequenceId|String|当前播放的导览ID, 1.136.0 版本新增|
 
 - **原型**
 
   ``` java
-  void onSequencePlayStatusChanged(int status);
+  void onSequencePlayStatusChanged(int status, String sequenceId);
   ```
 
 #### 添加监听器的方法

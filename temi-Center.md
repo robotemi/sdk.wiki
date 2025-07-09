@@ -60,8 +60,7 @@ For more infos, please check this page [Local Face Registration](https://github.
 |void|[startFaceRecognition()](#startfacerecognition)|Start face recognition|
 |void|[stopFaceRecognition()](#stopfacerecognition)|Stop face recognition|
 |List\<[SequenceModel](#sequencemodel)\>|[getAllSequences()](#getAllSequences)|Get all sequences|
-|void|[playSequence(String sequenceId)](#playsequence)|Play specific sequence by `sequenceId`|
-|void|[playSequence(String sequenceId, boolean withPlayer)](#playSequenceWithPlayer)|Play specific sequence by `sequenceId` and set wheather show the player panel when sequence is playing|
+|void|[playSequence(String sequenceId, boolean withPlayer, int repeat, int startFromStep)](#playSequenceWithPlayer)|Play specific sequence by `sequenceId`|
 |InputStream|[getInputStreamByMediaKey(ContentType contentType, String mediaKey)](#getinputstreambymediaKey)|Obtain the input stream of the file by `contentType` and `mediaKey` (currently only used to obtain the contact photo for face recognition)|
 |List<Pair<String, String>>|[getSignedUrlByMediaKey(List\<String\> mediaKeys, int width, int height)](#getsignedurlbymediakey)|Get the list of the pair for media key and signed URL by mediaKeys|
 |void|[controlSequence(SequenceCommand sequenceCommand)](#controlsequence)|Control the currently playing Sequence|
@@ -164,32 +163,6 @@ Use this method to get all the sequences under organization that configured on [
 
 ---
 
-### playSequence()
-
-Use this method to play a specific sequence.
-
-- **Parameters**
-
-  |Parameter|Type|Description|
-  |-|-|-|
-  |sequenceId|String|ID of the sequence|
-
-- **Prototype**
-
-  ``` java
-  void playSequence(String sequenceId);
-  ```
-
-- **Required permissions**
-
-  Sequence
-
-- **Support from**
-
-  0.10.70
-
----
-
 ### playSequence() <a name="playSequenceWithPlayer" />
 
 Use this method to play a specified sequence, and you can choose whether to display the sequence player control interface. The player control interface can pause, play, previous and next operations on the sequence.
@@ -200,11 +173,13 @@ Use this method to play a specified sequence, and you can choose whether to disp
   |-|-|-|
   |sequenceId|String|ID of the sequence|
   |withPlayer|boolean|Show player or no|
+  |repeat|int|Repeat times|
+  |startFromStep|int|Start from step, count from 1. Added in 1.136.0|
 
 - **Prototype**
 
   ``` java
-  void playSequence(String sequenceId, boolean withPlayer);
+  void playSequence(String sequenceId, boolean withPlayer, int repeat, int startFromStep);
   ```
 
 - **Required permissions**
@@ -583,11 +558,12 @@ interface OnSequencePlayStatusChangedListener {}
   |Parameter|Type|Description|
   |-|-|-|
   |status|int|Sequence's [status](#sequenceStatus)|
+  |sequenceId|String|Current playing sequence ID, added in 1.136.0|
 
 - **Prototype**
 
   ``` java
-  void onSequencePlayStatusChanged(int status);
+  void onSequencePlayStatusChanged(int status, String sequenceId);
   ```
 
 #### Method for adding listener
