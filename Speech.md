@@ -191,7 +191,7 @@ In 133 version, there is an overload method to pass TtsRequest, and SttRequest p
 
 - **Recommendation**
 
-  A custom dialog flow can be realized by cooperating with [AsrListener](#asrListener). For details, please refer to  [Sample](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.java#L627-L660) code.
+  A custom dialog flow can be realized by cooperating with [AsrListener](#asrListener). For details, please refer to  [Sample](https://github.com/robotemi/sdk/blob/390a4880064af6b550dc24f04ffe6e2634a0af9b/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.kt#L1486-L1524) code.
 
 ---
 
@@ -1303,7 +1303,7 @@ Selected Kiosk
 
 - Operate in Launcher *Settings > App > Kiosk > Select your skill*. Or request to be the selected Kiosk App by method [`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode#requestToBeKioskApp).
 
-- Refer to [Sample](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.java#L1549-L690) for details.
+- Refer to [Sample](https://github.com/robotemi/sdk/blob/390a4880064af6b550dc24f04ffe6e2634a0af9b/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.kt#L2539-L2628) for details.
 
 #### Required permissions
 

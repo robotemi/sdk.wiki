@@ -199,7 +199,7 @@ temi 的语音流由四个主要部分组成：唤醒、自动语音识别（ASR
 
 - **推荐**
 
-  可通过配合 [AsrListener](#asrListener) 来实现一个自定义的对话流，具体可参考 [Sample](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.java#L627-L660) 的代码。
+  可通过配合 [AsrListener](#asrListener) 来实现一个自定义的对话流，具体可参考 [Sample](https://github.com/robotemi/sdk/blob/390a4880064af6b550dc24f04ffe6e2634a0af9b/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.kt#L1486-L1524) 的代码。
 
 ---
 
@@ -1313,7 +1313,7 @@ enum class WakeupOrigin {
 
 - 在 Launcher 的 *设置 > 应用 > 商店模式 > 选中你的技能*。或者通过方法 [`Robot.getInstance().requestToBeKioskApp()`](https://github.com/robotemi/sdk/wiki/kiosk-mode_chn#requestToBeKioskApp) 请求成为选中的 Kiosk（商店模式）技能应用。
 
-- 更多细节请参考 [Sample](https://github.com/robotemi/sdk/blob/master/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.java#L1549-L690)。
+- 更多细节请参考 [Sample](https://github.com/robotemi/sdk/blob/390a4880064af6b550dc24f04ffe6e2634a0af9b/sample/src/main/java/com/robotemi/sdk/sample/MainActivity.kt#L2539-L2628)。
 
 #### 所需权限
 
