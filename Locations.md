@@ -91,6 +91,8 @@ All the floors and their maps are stored locally on the robot and can be switche
 |[OnLoadFloorStatusChangedListener](#onLoadFloorStatusChangedListener)|Listener for the status of switching of floor|
 |[OnRobotDragStateChangedListener](#onRobotDragStateChangedListener)|Listener for robot being dragged|
 |[OnGoToNavPathChangedListener](#onGoToNavPathChangedListener)|Listener for robot navigation path|
+|[OnMapStatusChangedListener](#onMapStatusChangedListener)|Listener for map status changes|
+|[OnMapNameChangedListener](#onMapNameChangedListener)|Listener for map name changes|
 
 |Model|Description|
 |-|-|
