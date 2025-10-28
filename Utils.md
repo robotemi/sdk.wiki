@@ -2217,7 +2217,11 @@ package com.robotemi.sdk.constants;
 enum HardButton {
     MAIN,  // Main button
     POWER,  // Power button
-    VOLUME;  // Volumes buttons
+    VOLUME,  // Volumes buttons
+    EMERGENCY_STOP,  // Emergency stop button
+    VOLUME_UP,  // Volume up button
+    VOLUME_DOWN,  // Volume down button
+    ;
 }
 ```
 

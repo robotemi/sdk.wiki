@@ -2223,7 +2223,11 @@ package com.robotemi.sdk.constants;
 enum HardButton {
     MAIN,  // 主按钮
     POWER,  // 电源键
-    VOLUME;  // 音量键
+    VOLUME,  // 音量键
+    EMERGENCY_STOP,  // 急停键
+    VOLUME_UP,  // 音量加键
+    VOLUME_DOWN,  // 音量减键
+    ;
 }
 ```
 
