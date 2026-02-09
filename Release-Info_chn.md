@@ -1,4 +1,44 @@
-## Version 1.136.0
+## 版本 1.137.1
+- 发布于 2026年2月9日.
+- 要求最小 Launcher 版本为 137 版本，版本号 19232.
+
+#### 导航 Navigation
+- 新增 `VERY_SLOW` 和 `VERY_HIGH` 两个值到 `SpeedLevel` 中，分别对应 0.3 m/s 和 1.2 m/s。仅用于 `goTo` 和 `goToPosition` 方法。
+
+#### 系统 System
+- `setVolume` 方法新增 `showDrawer` 参数，用于控制是否显示音量抽屉。
+
+#### 地图 Map
+   - `resetMap` 方法新增 `saveHomeBaseIfCharging` 参数，用于控制是否在充电时保存地图。
+   - 新增 `getFloorAndMapData` 方法，用于获取指定楼层的地图数据。
+   - 多楼层管理
+      - 新增 `newFloor` 方法，用于创建新楼层。
+      - 新增 `deleteFloor` 方法，用于删除指定楼层。
+      - 新增 `renameFloor` 方法，用于重命名楼层。
+      - 新增 `renameLocation` 和 `renameLocationOnFloor` 方法，用于重命名地点和移动其位置。
+      - 新增 `deleteLocationOnFloor` 方法，用于删除指定楼层上的地点。
+      - 新增 `floorId` 参数到 `upsertMapLayer` 方法，用于支持多楼层。
+      - 新增 `floorId` 参数到 `deleteMapLayer` 方法，用于支持多楼层。
+
+#### 导览 Sequence
+- 新增 `onSequenceStepChanged` 回调到 `OnSequencePlayStatusChangedListener` 中，用于监听正在播放的导览步骤。
+
+#### temi Go / temi Go Pro
+- 新增 `getLcdPersistBytes` 方法，用于设置持久化的 LCD 文本。
+
+#### TTS
+- TTS 支持 `<break />` 标签。示例：`robot.speak(TtsRequest.create("吸气。<break time=\"2000ms\"/>呼气。"))`
+
+#### 修复
+- 修复 137 版本 pl-PL 语言的 TTS 发音为英语的问题
+- 修复 Standby 设置未正确持久化的问题
+- 修复从公共磁盘文件导入地图不工作的问题
+- 修复 SDK 回调中潜在的 ANR 问题
+- 修复 `playSequence` 中的 repeat 参数未正确处理的问题
+- 修复紧急按钮状态广播两次的问题
+- 修复 Sequence TTS 可能在 SDK 启动或停止时未立即停止的问题
+
+## 版本 1.136.0
 - 发布于 2025年7月2日.
 - 要求最小 Launcher 版本为 136 版本，版本号 18610.
 
@@ -32,7 +72,7 @@
 - **[非兼容性变更]** 修复 `startFaceRecognition` 始终启用 SDK 注册的人脸的问题，使用 136 版本时，请使用 `startFaceRecognition(withSdkFaces = true)` 以主动启用 SDK 注册的人脸用于识别
 - 修复导航状态 `10007` 可能会被 debouncing 而无法立即收到的问题
 
-## Version 1.135.1
+## 版本 1.135.1
 - 发布于 2024年11月25日
 - 要求最小 Launcher 版本为 135 版本，版本号 18158.
 
@@ -57,7 +97,7 @@
 - 改进本地地图导入导出时对文件类型 tar.gz，tgz，tar 的支持.
 
 
-## Version 1.134.1
+## 版本 1.134.1
 - 发布于 2024年8月12日.
 - 要求最小 Launcher 版本为 134 版本，版本号 18024.
 
@@ -86,7 +126,7 @@
 - 增加急停按钮状态监听和查询
 - 关闭 Kiosk mode 可指定返回主页的模式。
 
-## Version 1.133.0
+## 版本 1.133.0
 - 发布于 2024年5月2日.
 - 要求最小 Launcher 版本为 133 版本，版本号 17878.
 
@@ -110,7 +150,7 @@
 - `askQuestion()` 可以接收 TtsRequest 和 SttRequest 作为参数
 - 增加连续对话的支持，在 `wakeup()` 中对 SttRequest 传入 `timeout` 和 `multipleConversation` 做到长超时和多轮对话。（目前仍是实验阶段，将在后续版本改善）
 
-## Version 1.132.1
+## 版本 1.132.1
 - 发布于 2023年12月15日.
 - 要求最小 Launcher 版本为 132 版本，版本号 17711.
 
@@ -118,7 +158,7 @@
 
 在 MapDataModel -> Layer 中加入 `layerDirection`，用来表示单向虚拟墙
 
-## Version 1.132.0
+## 版本 1.132.0
 - 发布于 2023年11月23日.
 - 要求最小 Launcher 版本为 132 版本，版本号 17683.
 
@@ -147,7 +187,7 @@ SDK 在未检测到 temi launcher 时不再会执行 [forceStop()](https://githu
 - [startMeeting()](https://github.com/robotemi/sdk/wiki/Users-&-Telepresence_chn#startmeeting) 支持新的参数 `blockRobotInteraction`。将会禁用部分 temi UI 防止远程通话被干扰。
 - [LinkBasedMeeting](https://github.com/robotemi/sdk/blob/825ecc18a4c9a48a80c4516e2948068636e8b75b/sdk/src/main/java/com/robotemi/sdk/telepresence/LinkBasedMeeting.kt#L89C23-L89C23) 同样支持 `blockRobotInteraction` 参数。
 
-## Version 1.131.4
+## 版本 1.131.4
 
 - 发布于 2023年8月7日.
 - 要求最小 Launcher 版本为 131 版本，版本号 17589.
