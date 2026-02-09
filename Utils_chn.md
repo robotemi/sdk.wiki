@@ -667,11 +667,12 @@
   |参数|类型|说明|
   |-|-|-|
   |volume|int|音量|
+  |showDrawer|boolean|是否显示音量抽屉, 1.137.1 版本加入, 默认为 false|
 
 - **原型**
 
   ``` java
-  void setVolume(int volume);
+  void setVolume(int volume, boolean showDrawer);
   ```
 
 - **所需权限**
@@ -2106,13 +2107,17 @@ Go to 的速度等级，用于接收或设置 go to 速度。
 package com.robotemi.sdk.navigation.model;
 
 enum SpeedLevel {
+    VERY_HIGH,
     HIGH,
     MEDIUM,
-    SLOW;
+    SLOW,
+    VERY_SLOW;
 }
 ```
 
 `SpeedLevel.customSpeed()` 方法用于设置 Goto 自定义速度，不适用于 follow 跟随。最小支持版本为 1.136.0
+
+`VERY_HIGH` 和 VERY_SLOW 是 1.137.1 版本加入的。
 
 - **参数**
 

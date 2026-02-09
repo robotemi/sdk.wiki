@@ -9,7 +9,7 @@
 - `setVolume` 方法新增 `showDrawer` 参数，用于控制是否显示音量抽屉。
 
 #### 地图 Map
-   - `resetMap` 方法新增 `saveHomeBaseIfCharging` 参数，用于控制是否在充电时保存地图。
+   - `resetMap` 方法新增 `saveHomeBaseIfCharging` 参数，用于控制是否在充电桩上调用时保存当前位置为充电桩。
    - 新增 `getFloorAndMapData` 方法，用于获取指定楼层的地图数据。
    - 多楼层管理
       - 新增 `newFloor` 方法，用于创建新楼层。

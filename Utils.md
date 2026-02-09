@@ -668,11 +668,12 @@ Set the volume of system, the value range is 0-10. In the system, you can adjust
   |Parameter|Type|Description|
   |-|-|-|
   |volume|int|volume|
+  |showDrawer|boolean|show drawer, added in 1.137.1 version, default is false|
 
 - **Prototype**
 
   ``` java
-  void setVolume(int volume);
+  void setVolume(int volume, boolean showDrawer);
   ```
 
 - **Required permissions**
@@ -2101,13 +2102,17 @@ Speed level of go to.
 package com.robotemi.sdk.navigation.model;
 
 enum SpeedLevel {
+   VERY_HIGH,
    HIGH,
    MEDIUM,
-   SLOW;
+   SLOW,
+   VERY_SLOW;
 }
 ```
 
 `SpeedLevel.customSpeed()` method is used to set goto custom speed, not for follow speed, supported from 1.136.0
+
+`VERY_HIGH` and `VERY_SLOW` are added in 1.137.1 version.
 
 - **Parameters**
 

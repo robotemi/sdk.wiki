@@ -570,6 +570,10 @@ interface OnSequencePlayStatusChangedListener {}
   void onSequencePlayStatusChanged(int status, String sequenceId);
   ```
 
+  ``` java
+  void onSequenceStepChanged(sequenceId: String, stepIndex: Int, totalSteps: Int);
+  ```
+
 #### 添加监听器的方法
 
 - **参数**

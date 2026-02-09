@@ -64,6 +64,7 @@
 |boolean|[isMultiFloorEnabled()](#isMultiFloorEnabled)|检查多楼层功能开关状态|
 |[Floor](#floor)|[getCurrentFloor()](#getCurrentFloor)|获取当前楼层数据|
 |List<[Floor](#floor)>|[getAllFloors()](#getAllFloors)|获取所有楼层数据|
+|Pair<[Floor](#floor), [MapDataModel](#mapDataModel)>|[getFloorAndMapData(int floorId)](#getFloorAndMapData)|获取指定楼层的地图数据|
 |void|[loadFloor(int floorId, Position position)](#loadFloor)|加载指定楼层|
 |Position|[getPosition()](#getPosition)|获取当前位置|
 |int|[resetMap()](#resetMap)|重置地图|
@@ -72,6 +73,12 @@
 |int|[continueMapping()](#continueMapping)|继续绘制地图|
 |int|[upsertMapLayer()](#upsertMapLayer)|更新地图元素|
 |int|[deleteMapLayer()](#deleteMapLayer)|删除地图元素|
+|int|[newFloor()](#newFloor)|创建新楼层|
+|int|[deleteFloor()](#deleteFloor)|删除指定楼层|
+|int|[renameFloor()](#renameFloor)|重命名楼层|
+|int|[renameLocation()](#renameLocation)|重命名地点|
+|int|[renameLocationOnFloor()](#renameLocationOnFloor)|重命名指定楼层上的地点|
+|int|[deleteLocationOnFloor()](#deleteLocationOnFloor)|删除指定楼层上的地点|
 |boolean|[isMapLocked()](#isMapLocked)|检查地图是否处于锁定状态|
 |boolean|[isMapLost()](#isMapLost)|检查地图是否处于丢失状态|
 |[ReposeStatus](#reposeStatus)|[getReposeStatus()](#getReposeStatus)|获取重定位状态|
@@ -573,6 +580,37 @@
 
 ---
 
+### getFloorAndMapData() <a name="getFloorAndMapData">
+
+获取指定楼层的地图数据
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |floorId|int|楼层 id|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |Pair<[Floor](#floor), [MapDataModel](#mapDataModel)>|指定楼层的地图数据|
+
+- **原型**
+
+  ``` java
+    Pair<Floor, MapDataModel> getFloorAndMapData(int floorId);
+  ```
+
+- **所需权限**
+
+  MAP
+  
+- **最小支持版本**
+
+  1.137.1
+
+---
 ### loadFloor() <a name="loadFloor">
 
 加载指定楼层
@@ -634,6 +672,7 @@
   |参数|类型|说明|
   |-|-|-|
   |allFloor|boolean|所有楼层|
+  |saveHomeBaseIfCharging|boolean|是否在充电桩上调用时保存当前位置为充电桩, 1.137.1 版本加入, 默认为 false|
 
 - **返回值**
 
@@ -644,7 +683,7 @@
 - **原型**
 
   ``` java
-    int resetMap(boolean allFloor);
+    int resetMap(boolean allFloor, boolean saveHomeBaseIfCharging);
   ```
 
 - **所需权限**
@@ -756,6 +795,7 @@
   |参数|类型|说明|
   |-|-|-|
   |layer|[Layer](#layer)|地图元素|
+  |floorId|int|楼层 id, 1.137.1 版本加入, 默认为 null|
 
 - **返回值**
 
@@ -766,7 +806,7 @@
 - **原型**
 
   ``` java
-    int upsertMapLayer(Layer layer);
+    int upsertMapLayer(Layer layer, int floorId);
   ```
 
 - **所需权限**
@@ -789,6 +829,7 @@
   |-|-|-|
   |layerId|String|地图元素id|
   |layerCategory|int|地图元素类型|
+  |floorId|int|楼层 id, 1.137.1 版本加入, 默认为 null|
 
 - **返回值**
 
@@ -799,7 +840,7 @@
 - **原型**
 
   ``` java
-    int deleteMapLayer(String layerId, int LayerCategory);
+    int deleteMapLayer(String layerId, int LayerCategory, int floorId);
   ```
 
 - **所需权限**
@@ -809,6 +850,205 @@
 - **最小支持版本**
 
   1.134.0
+
+---
+
+### newFloor() <a name="newFloor">
+
+创建新楼层
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |floorName|String|楼层名称|
+  |saveHomeBaseIfCharging|boolean|是否在充电桩上调用时保存当前位置为充电桩, 默认为 false|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int| id（id!=0）楼层 id 如果成功，-400 包名异常，-403 包权限异常，-405 当前楼层/地图未锁定无法调用，-408 失败|
+- **原型**
+
+  ``` java
+    int newFloor(String floorName, boolean saveHomeBaseIfCharging);
+  ```
+
+- **所需权限**
+
+  MAP
+
+- **最小支持版本**
+
+  1.137.1
+
+---
+
+### deleteFloor() <a name="deleteFloor">
+
+删除指定楼层
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |floorId|int|楼层 id|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int| 200 成功，-400 包名异常，-403 包权限异常，-409 当前楼层无法修改，-408 失败|
+
+- **原型**
+
+  ``` java
+    int deleteFloor(int floorId);
+  ```
+
+- **所需权限**
+
+  MAP
+
+- **最小支持版本**
+
+  1.137.1
+
+---
+
+### renameFloor() <a name="renameFloor">
+
+重命名楼层
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |floorId|int|楼层 id|
+  |floorName|String|楼层名称|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int|200 成功，-400 包名异常，-403 包权限异常，-408 失败|
+
+- **原型**
+
+  ``` java
+    int renameFloor(int floorId, String floorName);
+  ```
+
+- **所需权限**
+
+  MAP
+
+- **最小支持版本**
+
+  1.137.1
+
+### renameLocation() <a name="renameLocation">
+
+重命名地点
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |oldLocationName|String|原地点名称|
+  |newLocationName|String|新地点名称|
+  |layer|Layer，可选|layer 的 layerCategory 必须为地点类型（Location type）|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int|0 当前 launcher 不支持该操作，200 成功，400 无效参数，403 需要 [Permission.MAP] 权限，404 目标地图层不存在，409 不能重命名 Home Base 且不能将地点重命名为 Home Base|
+
+- **原型**
+
+  ``` java
+    int renameLocation(String oldLocationName, String newLocationName, Layer layer);
+  ```
+
+- **所需权限**
+
+  MAP
+
+- **最小支持版本**
+
+  1.137.1
+
+---
+
+### renameLocationOnFloor() <a name="renameLocationOnFloor">
+
+重命名指定楼层上的地点
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |floorId|int|楼层 id|
+  |oldLocationName|String|原地点名称|
+  |newLocationName|String|新地点名称|
+  |layer|Layer，可选|layer 的 layerCategory 必须为地点类型（Location type）|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|
+  |int|0 当前 launcher 不支持该操作，400 包名异常，-403 地图权限异常，404 目标地图层不存在，409 当前楼层不可修改，413 地点数据越界，200 成功，408 失败|
+
+- **原型**
+
+
+  ``` java
+    int renameLocationOnFloor(int floorId, String oldLocationName, String newLocationName, Layer layer);
+  ```
+
+- **所需权限**
+
+  MAP
+
+- **最小支持版本**
+
+  1.137.1
+
+---
+
+### deleteLocationOnFloor() <a name="deleteLocationOnFloor">
+
+删除指定楼层上的地点
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |floorId|int|楼层 id|
+  |locationName|String|地点名称|
+
+- **返回值**
+
+
+  |类型|说明|
+  |-|-|
+  |int|0 当前 launcher 不支持该操作，200 成功，-400 包名异常，-403 地图权限异常，-409 当前楼层不可修改，-408 失败|
+
+- **原型**
+
+  ``` java
+    int deleteLocationOnFloor(int floorId, String locationName);
+  ```
+
+- **所需权限**
+
+  MAP
+
+- **最小支持版本**
+
+  1.137.1
 
 ---
 

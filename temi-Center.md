@@ -565,6 +565,10 @@ interface OnSequencePlayStatusChangedListener {}
   ``` java
   void onSequencePlayStatusChanged(int status, String sequenceId);
   ```
+  
+  ``` java
+  void onSequenceStepChanged(sequenceId: String, stepIndex: Int, totalSteps: Int);
+  ```
 
 #### Method for adding listener
 

@@ -67,6 +67,7 @@ All the floors and their maps are stored locally on the robot and can be switche
 |boolean|[isMultiFloorEnabled()](#isMultiFloorEnabled)|Check Multi-floor function|
 |[Floor](#floor)|[getCurrentFloor()](#getCurrentFloor)|Get current floor data|
 |List<[Floor](#floor)>|[getAllFloors()](#getAllFloors)|Get all floors' data|
+|Pair<[Floor](#floor), [MapDataModel](#mapDataModel)>|[getFloorAndMapData(int floorId)](#getFloorAndMapData)|Get the map data of the target floor|
 |void|[loadFloor(int floorId, Position position)](#loadFloor)|load target floor|
 |Position|[getPosition()](#getPosition)|get current position|
 |int|[resetMap()](#resetMap)|Reset map|
@@ -75,6 +76,12 @@ All the floors and their maps are stored locally on the robot and can be switche
 |int|[continueMapping()](#continueMapping)|Continue mapping, unlock the map|
 |int|[upsertMapLayer()](#upsertMapLayer)|Add or edit map layer|
 |int|[deleteMapLayer()](#deleteMapLayer)|Delete map layer|
+|int|[newFloor()](#newFloor)|Create new floor|
+|int|[deleteFloor()](#deleteFloor)|Delete floor by floorId|
+|int|[renameFloor()](#renameFloor)|Rename floor|
+|int|[renameLocation()](#renameLocation)|Rename location|
+|int|[renameLocationOnFloor()](#renameLocationOnFloor)|Rename location on floor|
+|int|[deleteLocationOnFloor()](#deleteLocationOnFloor)|Delete location on floor|
 |boolean|[isMapLocked()](#isMapLocked)|Check if the map is locked|
 |boolean|[isMapLost()](#isMapLost)|Check if the map is lost|
 |[ReposeStatus](#reposeStatus)|[getReposeStatus()](#getReposeStatus)|Get repositioning status|
@@ -576,6 +583,37 @@ Get all floors' data
 
 ---
 
+### getFloorAndMapData() <a name="getFloorAndMapData">
+
+Get the map data of the target floor
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |floorId|int|floor id|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |Pair<[Floor](#floor), [MapDataModel](#mapDataModel)>|The map data of the target floor|
+
+- **Prototype**
+
+  ``` java
+    Pair<Floor, MapDataModel> getFloorAndMapData(int floorId);
+  ```
+
+- **Required permissions**
+
+  MAP
+  
+- **Support from**
+
+  1.137.1
+
+---
 ### loadFloor() <a name="loadFloor">
 
 load target floor
@@ -638,6 +676,7 @@ Reset current map or reset all floors
   |Parameter|Type|Description|
   |-|-|-|
   |allFloor|boolean|true to reset all floors|
+  |saveHomeBaseIfCharging|boolean|save home base if charging, added in 1.137.1 version, default is false|
 
 - **Return**
 
@@ -648,7 +687,7 @@ Reset current map or reset all floors
 - **Prototype**
 
   ``` java
-    int resetMap(boolean allFloor);
+    int resetMap(boolean allFloor, boolean saveHomeBaseIfCharging);
   ```
 
 - **Required permissions**
@@ -760,6 +799,7 @@ Add or edit map layer, if layerId exists then update, otherwise create new layer
   |Parameter|Type|Description|
   |-|-|-|
   |layer|[Layer](#layer)|map layer|
+  |floorId|int|floor id, added in 1.137.1 version, default is null|
 
 - **Return**
 
@@ -770,7 +810,7 @@ Add or edit map layer, if layerId exists then update, otherwise create new layer
 - **Prototype**
 
   ``` java
-    int upsertMapLayer(Layer layer);
+    int upsertMapLayer(Layer layer, int floorId);
   ```
 
 - **Required permissions**
@@ -793,6 +833,7 @@ Delete map layer, only support Green path and Virtual wall.
   |-|-|-|
   |layerId|String|map layer id|
   |layerCategory|int|map layer category|
+  |floorId|int|floor id, added in 1.137.1 version, default is null|
 
 - **Return**
 
@@ -803,7 +844,7 @@ Delete map layer, only support Green path and Virtual wall.
 - **Prototype**
 
   ``` java
-    int deleteMapLayer(String layerId, int LayerCategory);
+    int deleteMapLayer(String layerId, int LayerCategory, int floorId);
   ```
 
 - **Required permissions**
@@ -813,6 +854,212 @@ Delete map layer, only support Green path and Virtual wall.
 - **Support from**
 
   1.134.0
+
+---
+
+### newFloor() <a name="newFloor">
+
+Create new floor
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |floorName|String|floor name|
+  |saveHomeBaseIfCharging|boolean|save home base if charging, default is false|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int| id（id!=0）floor id if succeed, -400 Package name exception, -403 Package permission exception, -405 Current floor/map not locked cannot be called, -408 Failed|
+
+- **Prototype**
+
+  ``` java
+    int newFloor(String floorName, boolean saveHomeBaseIfCharging);
+  ```
+
+- **Required permissions**
+
+  MAP
+
+- **Support from**
+
+  1.137.1
+
+---
+
+### deleteFloor() <a name="deleteFloor">
+
+Delete floor by floorId
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |floorId|int|floor id|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|200 succeed，-400 Package name exception，-403 Package permission exception，-409 The current floor cannot be modified，-408 Failed|
+
+- **Prototype**
+
+  ``` java
+    int deleteFloor(int floorId);
+  ```
+
+- **Required permissions**
+
+  MAP
+
+- **Support from**
+
+  1.137.1
+
+---
+
+### renameFloor() <a name="renameFloor">
+
+Rename floor
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |floorId|int|floor id|
+  |floorName|String|floor name|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|200 succeed，-400 Package name exception，-403 Package permission exception，-408 Failed|
+
+- **Prototype**
+
+  ``` java
+    int renameFloor(int floorId, String floorName);
+  ```
+
+- **Required permissions**
+
+  MAP
+
+- **Support from**
+
+  1.137.1
+
+---
+
+### renameLocation() <a name="renameLocation">
+
+Rename location
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |oldLocationName|String|old location name|
+  |newLocationName|String|new location name|
+  |layer|Layer, optional|layer's layerCategory must be location type (Location type)|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|0 not supported，200 succeed，400 invalid operation，403 permission required，404 target layer doesn't exist，409 Cannot rename Home Base and cannot rename location to Home Base|
+
+- **Prototype**
+
+  ``` java
+    int renameLocation(String oldLocationName, String newLocationName, Layer layer);
+  ```
+
+- **Required permissions**
+
+  MAP
+
+- **Support from**
+
+  1.137.1
+
+---
+
+### renameLocationOnFloor() <a name="renameLocationOnFloor">
+
+Rename location on floor
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |floorId|int|floor id|
+  |oldLocationName|String|old location name|
+  |newLocationName|String|new location name|
+  |layer|Layer, optional|layer's layerCategory must be location type (Location type)|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|0 if the operation is not supported by current launcher,<br>200 for success,<br>400 invalid parameter,<br>403 for [Permission.MAP] permission required,<br>404 target map layer doesn't exist,<br>409 home base cannot rename And cannot rename to home base|
+
+- **Prototype**
+
+  ``` java
+    int renameLocationOnFloor(int floorId, String oldLocationName, String newLocationName, Layer layer);
+  ```
+
+- **Required permissions**
+
+  MAP
+
+  |Type|Description|
+  |-|-|
+  |int|0 if the operation is not supported by current launcher, 400 package names are abnormal, -403 Map permission in package is abnormal, 404 target map layer doesn't exist, 409 The current floor cannot be modified, 413 Location data is out of bounds, 200 Success, 408 Failure|
+
+- **Required permissions**
+
+  MAP
+
+- **Support from**
+
+  1.137.1
+
+---
+
+### deleteLocationOnFloor() <a name="deleteLocationOnFloor">
+
+Delete location on floor
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |floorId|int|floor id|
+  |locationName|String|location name|
+
+  |Type|Description|
+  |-|-|
+  |int|200 Success, -400 package names are abnormal, -403 Map permission in package is abnormal, -409 The current floor cannot be modified, -408 Failure|
+
+- **Prototype**
+
+  ``` java
+    int deleteLocationOnFloor(int floorId, String locationName);
+  ```
+
+- **Required permissions**
+
+  MAP
+
+- **Support from**
+
+  1.137.1
 
 ---
 
