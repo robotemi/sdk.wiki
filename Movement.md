@@ -13,7 +13,7 @@ Movement control or in the case of the SDK manual movement control, is essential
 |void|[tiltAngle(int degrees, float speed)](#tiltAngle)|Tilt temi's head to a specific angle|
 |void|[tiltBy(int degrees, float speed)](#tiltBy)|Tilt temi's head to by a specific degree|
 |void|[stopMovement()](#stopMovement)|Stop all movement|
-|boolean|[patrol(List\<String> locations, boolean nonsotp, int times, int waiting)](#patrol)|Patrol|
+|boolean|[patrol(List\<String> locations, boolean nonstop, int times, int waiting)](#patrol)|Patrol|
 
 |Interface|Description|
 |-|-|
