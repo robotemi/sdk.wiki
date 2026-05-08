@@ -198,7 +198,7 @@ Use this method to patrol between locations.
 - **Prototype**
 
   ``` java
-  boolean patrol(List<String> locations, boolean nonsotp, int times, int waiting);
+  boolean patrol(List<String> locations, boolean nonstop, int times, int waiting);
   ```
 
 - **Required permissions**
