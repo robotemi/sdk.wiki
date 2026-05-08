@@ -13,7 +13,7 @@
 |void|[tiltAngle(int degrees, float speed)](#tiltAngle)|让temi的头部倾斜到指定的角度|
 |void|[tiltBy(int degrees, float speed)](#tiltBy)|让temi的头部在现在的基础上再倾斜指定的角度|
 |void|[stopMovement()](#stopMovement)|停止移动|
-|boolean|[patrol(List\<String> locations, boolean nonsotp, int times, int waiting)](#patrol)|巡逻|
+|boolean|[patrol(List\<String> locations, boolean nonstop, int times, int waiting)](#patrol)|巡逻|
 
 |接口|说明|
 |-|-|
@@ -198,7 +198,7 @@
 - **原型**
 
   ``` java
-  boolean patrol(List<String> locations, boolean nonsotp, int times, int waiting);
+  boolean patrol(List<String> locations, boolean nonstop, int times, int waiting);
   ```
 
 - **所需权限**
