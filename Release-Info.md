@@ -17,7 +17,7 @@
       - Add `renameFloor` to rename floor.
       - Add `renameLocation` and `renameLocationOnFloor` rename location and move its position of a floor.
       - Add `deleteLocationOnFloor` to delete location on a floor.
-      - Add a new paramter `floorId` to `upserMapLayer` to support multifloor
+      - Add a new paramter `floorId` to `upsertMapLayer` to support multifloor
       - Add a new paramter `floorId` to `deleteMapLayer` to support multifloor
 
  #### Sequence
