@@ -912,7 +912,7 @@ Get value of minimum obstacle distance.
 
   |Type|Description|
   |-|-|
-  |int|Distance in meters, or error code 400 or 403, if invalid argument or permission required.|
+  |int|Distance in centimeters, or error code 400 or 403, if invalid argument or permission required.|
 
 - **Prototype**
 
