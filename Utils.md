@@ -880,7 +880,7 @@ Set minimum obstacle distance to add more safe margin in navigation when you rob
 
   |Parameter|Type|Description|
   |-|-|-|
-  |value|int|Value of distance in meters, range from 0 to 100, step by 5|
+  |value|int|Value of distance in centimeters, range from 0 to 100, step by 5|
 
 - **Return**
 
