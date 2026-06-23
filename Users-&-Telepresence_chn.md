@@ -10,6 +10,7 @@
 |-|-|-|
 |List<[UserInfo](#userInfo)>|[getAllContact()](#getAllContact)|获取所有的 temi 联系人|
 |[UserInfo](#userInfo)|[getAdminInfo()](getAdminInfo)|获取 temi 管理员信息|
+|[OrganizationInfo](#organizationInfo)|[getOrganizationInfo()](#getOrganizationInfo)|获取机器人所属组织信息|
 |String|[startTelepresence(String displayName, String peerId, Platform platform)](#startTelepresence)|开启一个视频电话|
 |int|[stopTelepresence()](#stopTelepresence)|结束当前通话|
 |List<[RecentCallModel](#recentCallModel)>|[getRecentCalls()](#getRecentCalls)|获取最近通话记录|
@@ -27,6 +28,7 @@
 |模型|描述|
 |-|-|
 |[UserInfo](#userInfo)|用户信息|
+|[OrganizationInfo](#organizationInfo)|组织信息|
 |[RecentCallModel](#recentcallmodel)|最近通话记录|
 |[CallState](#callState)|视频电话状态|
 |[CallEventModel](#calleventmodel)|视频通话事件|
@@ -88,6 +90,32 @@
 - **最小支持版本**
 
   0.10.36
+
+---
+
+### getOrganizationInfo()
+
+获取机器人所属组织的信息。该信息在机器人启动后更新一次，运行期间不会实时刷新。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|-|
+  |[OrganizationInfo](#organizationInfo)|组织信息；若当前 Launcher 不支持或解析失败则返回 `null`|
+
+- **原型**
+
+  ``` java
+  OrganizationInfo getOrganizationInfo();
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  1.138.0
 
 ---
 
@@ -507,6 +535,31 @@ class UserInfo {}
 |name|String|用户名字|
 |picUrl|String|用户头像图片链接地址|
 |role|int|用户角色，0 为管理员，1 为主人，2 为一般联系人<br>1.129.1 版本后，0 表示管理员，1 表示分级管理员，2 表示访客，3 表示分配给这台机器的联系人，可用于通话。10 表示分配给这台机器的联系人，仅用于人脸识别，不能用于通话|
+
+---
+
+### OrganizationInfo
+
+用于保存机器人所属组织信息的对象。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.model;
+
+class OrganizationInfo {}
+```
+
+#### 属性
+
+|属性|类型|说明|
+|-|-|-|
+|id|String|组织 ID|
+|name|String|组织名称|
+|profileImage|String|组织头像的 media key，可通过 [getSignedUrlByMediaKey](https://github.com/robotemi/sdk/wiki/temi-Center_chn#getSignedUrlByMediaKey) 换取签名 URL|
+|robotCount|int|组织内机器人数量|
+|region|String|组织所在区域，可为 `global` 或 `chn`|
+|rootAccount|String|组织根账号的 userId，可与 [UserInfo](#userInfo) 的 `userId` 匹配|
 
 ---
 

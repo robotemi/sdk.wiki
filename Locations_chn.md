@@ -9,7 +9,7 @@
 
 地图是以下数据集合：
 - ROBOX 处理后的地图雷达数据
-- 地图元素，包括地点，导航路径，虚拟墙
+- 地图元素，包括地点，导航路径，虚拟墙，导航区域
 - 地图图片，通过地图雷达数据提取出来的用于展示的图片数据
 
 地图可以被加载，切换，备份，以及缓存。
@@ -32,6 +32,10 @@
 从 131 版本开始，配合 SDK 1.131.3,。应用可以将当前地图备份至本地，也可以将本地的地图加载至 temi。整个过程可以在离线状态下进行，不需要访问 temi 的云端服务。
 
 请访问 [本地地图备份](https://github.com/robotemi/sdk/wiki/LocalMap_chn) 页面查看更多介绍.
+
+### 导航区域 Navigation Zone
+
+从 138 版本起，SDK 支持导航区域（Zone）功能。区域是在地图上绘制的多边形范围，可配置名称、导航速度、绕障策略和避障距离等属性。SDK 可获取当前所在区域及全部区域，监听区域进出事件，并在 `goTo` / `goToPosition` 导航过程中通过 `setCurrentGoToSpeed`、`setCurrentGoToBypassObstacles`、`setCurrentGoToObstacleAvoidanceDistance` 动态应用区域配置。
 
 ### 多楼层
 
@@ -82,6 +86,11 @@
 |boolean|[isMapLocked()](#isMapLocked)|检查地图是否处于锁定状态|
 |boolean|[isMapLost()](#isMapLost)|检查地图是否处于丢失状态|
 |[ReposeStatus](#reposeStatus)|[getReposeStatus()](#getReposeStatus)|获取重定位状态|
+|List<[Layer](#layer)>|[getAllZones()](#getAllZones)|获取当前地图上的全部导航区域|
+|List<[Layer](#layer)>|[getCurrentZones()](#getCurrentZones)|获取机器人当前所在导航区域|
+|int|[setCurrentGoToSpeed(float speed)](#setCurrentGoToSpeed)|为当前 goTo 导航会话动态设置速度|
+|int|[setCurrentGoToBypassObstacles(boolean bypassObstacles)](#setCurrentGoToBypassObstacles)|为当前 goTo 导航会话动态设置绕障策略|
+|int|[setCurrentGoToObstacleAvoidanceDistance(int obstacleAvoidanceDistance)](#setCurrentGoToObstacleAvoidanceDistance)|为当前 goTo 导航会话动态设置避障距离|
 
 |接口|说明|
 |-|-|
@@ -97,6 +106,7 @@
 |[OnGoToNavPathChangedListener](#onGoToNavPathChangedListener)|机器人导航规划路径监听器|
 |[OnMapStatusChangedListener](#onMapStatusChangedListener)|地图状态变化监听器|
 |[OnMapNameChangedListener](#onMapNameChangedListener)|地图名称变化监听器|
+|[OnZoneEntranceStatusChangedListener](#onZoneEntranceStatusChangedListener)|导航区域进出变化监听器|
 
 |模型|说明|
 |-|-|
@@ -105,6 +115,7 @@
 |[MapImage](#mapImage)|地图图片数据|
 |[Floor](#floor)|楼层数据|
 |[ReposeStatus](#reposeStatus)|重定位状态|
+|[ZoneProperty](#zoneProperty)|导航区域属性|
 
 <br>
 
@@ -1133,6 +1144,154 @@
 
 ---
 
+### getAllZones() <a name="getAllZones">
+
+获取当前地图上定义的全部导航区域。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|-|
+  |List<[Layer](#layer)>|当前地图上全部 `ZONE` 类型的图层|
+
+- **原型**
+
+  ``` java
+  List<Layer> getAllZones();
+  ```
+
+- **所需权限**
+
+  [MAP](https://github.com/robotemi/sdk/wiki/Permission_chn)
+
+- **最小支持版本**
+
+  1.138.0
+
+---
+
+### getCurrentZones() <a name="getCurrentZones">
+
+获取机器人当前位置所在的导航区域。机器人可能同时处于多个重叠区域内，因此返回列表。
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|-|
+  |List<[Layer](#layer)>|当前包含机器人的导航区域图层列表|
+
+- **原型**
+
+  ``` java
+  List<Layer> getCurrentZones();
+  ```
+
+- **所需权限**
+
+  [MAP](https://github.com/robotemi/sdk/wiki/Permission_chn)
+
+- **最小支持版本**
+
+  1.138.0
+
+---
+
+### setCurrentGoToSpeed() <a name="setCurrentGoToSpeed">
+
+为当前由本应用触发的 `goTo` / `goToPosition` 导航会话动态设置速度。可用于在导航过程中应用区域配置中的速度值。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |speed|float|速度值，范围 0.3 - 1.5 m/s|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|-|
+  |int|`0` 当前 Launcher 不支持；`200` 成功；`400` 包名校验失败或参数无效；`408` 失败|
+
+- **原型**
+
+  ``` java
+  int setCurrentGoToSpeed(float speed);
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  1.138.0
+
+---
+
+### setCurrentGoToBypassObstacles() <a name="setCurrentGoToBypassObstacles">
+
+为当前由本应用触发的 `goTo` / `goToPosition` 导航会话动态设置绕障策略。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |bypassObstacles|boolean|`true` 允许绕障；`false` 遇到障碍物时停止|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|-|
+  |int|`0` 当前 Launcher 不支持；`200` 成功；`400` 包名校验失败；`408` 失败|
+
+- **原型**
+
+  ``` java
+  int setCurrentGoToBypassObstacles(boolean bypassObstacles);
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  1.138.0
+
+---
+
+### setCurrentGoToObstacleAvoidanceDistance() <a name="setCurrentGoToObstacleAvoidanceDistance">
+
+为当前由本应用触发的 `goTo` / `goToPosition` 导航会话动态设置避障距离。
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |obstacleAvoidanceDistance|int|避障距离，单位厘米，范围 0 - 100|
+
+- **返回值**
+
+  |类型|说明|
+  |-|-|-|
+  |int|`0` 当前 Launcher 不支持；`200` 成功；`400` 包名校验失败或参数无效；`408` 失败|
+
+- **原型**
+
+  ``` java
+  int setCurrentGoToObstacleAvoidanceDistance(int obstacleAvoidanceDistance);
+  ```
+
+- **所需权限**
+
+  无。
+
+- **最小支持版本**
+
+  1.138.0
+
+---
+
 <br>
 
 ## 接口
@@ -1877,6 +2036,66 @@ interface OnMapNameChangedListener {}
 
 ---
 
+### OnZoneEntranceStatusChangedListener
+
+监听机器人所在导航区域的变化（进入或离开区域）。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnZoneEntranceStatusChangedListener {}
+```
+
+#### 抽象方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |layers|List<[Layer](#layer)>|机器人当前所在的导航区域图层列表|
+
+- **原型**
+
+  ``` java
+  void onZoneEntranceStatusChanged(List<Layer> layers);
+  ```
+
+#### 添加监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnZoneEntranceStatusChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void addOnZoneEntranceStatusChangedListener(OnZoneEntranceStatusChangedListener listener);
+  ```
+
+#### 移除监听器的方法
+
+- **参数**
+
+  |参数|类型|说明|
+  |-|-|-|
+  |listener|OnZoneEntranceStatusChangedListener|实现了这个接口的类的实例|
+
+- **原型**
+
+  ``` java
+  void removeOnZoneEntranceStatusChangedListener(OnZoneEntranceStatusChangedListener listener);
+  ```
+
+- **最小支持版本**
+
+  1.138.0
+
+---
+
 <br>
 
 ## 模型
@@ -1927,6 +2146,7 @@ class MapDataModel {}
 |virtualWalls|List<[Layer](#layer)>|虚拟墙图层集|
 |greenPaths|List<[Layer](#layer)>|导航路径图层集|
 |locations|List<[Layer](#layer)>|地点图层集|
+|zones|List<[Layer](#layer)>|导航区域图层集（1.138.0 版本加入）|
 |mapName|String|当前地图名称（130 版本加入）|
 
 ### MapImage
@@ -1996,7 +2216,29 @@ class Layer {}
 |layerStatus|int|[图层状态](#layerStatus)|
 |layerPoses|List<[LayerPose](#layerPose)>|图层坐标集|
 |layerDirection|int|虚拟墙的方向，1.132.1 版本加入。取值 -1，0，1，表示虚拟墙可通过的方向|
-|layerData|String|图层数据，1.133.0 版本加入，用于存储地图擦图层数据|
+|layerData|String|图层数据，1.133.0 版本加入，用于存储地图擦图层数据；对于 `ZONE` 类型图层，可解析为 [ZoneProperty](#zoneProperty)|
+|zoneProperty|[ZoneProperty](#zoneProperty)|导航区域属性，仅当 `layerCategory` 为 `ZONE` 且 `layerData` 有效时可用（1.138.0 版本加入）|
+
+### ZoneProperty
+
+用于存放导航区域的配置属性。
+
+#### 原型
+
+``` java
+package com.robotemi.sdk.map;
+
+class ZoneProperty {}
+```
+
+#### 属性
+
+|属性|类型|说明|
+|-|-|-|
+|name|String|区域名称|
+|speed|String|导航速度档位，如 `Medium`|
+|bypassObstacles|boolean|是否允许绕障|
+|obstacleAvoidanceDistance|int|避障距离，单位厘米|
 
 ### LayerPose
 
@@ -2038,6 +2280,7 @@ class MapDataModelKt {}
 |VIRTUAL_WALL|int|3|虚拟墙|
 |LOCATION|int|4|地点|
 |MAP_ERASER|int|6|地图擦|
+|ZONE|int|7|导航区域（1.138.0 版本加入）|
 
 ##### 图层状态 <a name="layerStatus" />
 

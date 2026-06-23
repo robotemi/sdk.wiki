@@ -10,6 +10,7 @@ In this page we will outline all the SDK methods that are related to temi users 
 |-|-|-|
 |List<[UserInfo](#userinfo)>|[getAllContact()](#getallcontact)|Get all contacts of temi|
 |[UserInfo](#userinfo)|[getAdminInfo()](#getadmininfo)|Get administrator information of temi|
+|[OrganizationInfo](#organizationinfo)|[getOrganizationInfo()](#getorganizationinfo)|Get organization information of the robot|
 |String|[startTelepresence(String displayName, String peerId, Platform platform)](#starttelepresence)|Start a telepresence|
 |int|[stopTelepresence()](#stoptelepresence)|Stop ongoing telepresence|
 |List<[RecentCallModel](#recentcallmodel)>|[getRecentCalls()](#getrecentcalls)|Get recent call records|
@@ -30,6 +31,7 @@ In this page we will outline all the SDK methods that are related to temi users 
 |Model|Description|
 |-|-|
 |[UserInfo](#userinfo)|User information|
+|[OrganizationInfo](#organizationinfo)|Organization information|
 |[RecentCallModel](#recentcallmodel)|Recent call record|
 |[CallState](#callState)|Call state|
 |[CallEventModel](#callEventModel)|Call video|
@@ -91,6 +93,32 @@ Use this method to fetech temi's admin user information, this information can be
 - **Support from**
 
   0.10.36
+
+---
+
+### getOrganizationInfo()
+
+Use this method to get the organization information of the robot. This information is updated once after robot boot and does not live-update during runtime.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |[OrganizationInfo](#organizationinfo)|Organization information, or `null` if the current launcher does not support this method or parsing fails|
+
+- **Prototype**
+
+  ``` java
+  OrganizationInfo getOrganizationInfo();
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  1.138.0
 
 ---
 
@@ -511,6 +539,31 @@ class UserInfo {}
 |name|String|Name of user|
 |picUrl|String|Avatar picture URL of user|
 |role|int|Role of user, 0 means administrator, 1 means owner, 2 means contact. <br>From 1.129.1 version, 0 means administrators of robot, 1 means collaborators, 2 means guest, 3 means contacts assigned to this robot, who are temi registered user, and can be called. 10 means contacts assigned to this robot, but only used for face recognition, cannot be called with [UserInfo.userId]|
+
+---
+
+### OrganizationInfo
+
+Object used to hold the organization information of the robot.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.model;
+
+class OrganizationInfo {}
+```
+
+#### Attributes
+
+|Attribute|Type|Description|
+|-|-|-|
+|id|String|ID of the organization|
+|name|String|Name of the organization|
+|profileImage|String|Profile image media key of the organization. Exchange signed url via [getSignedUrlByMediaKey](https://github.com/robotemi/sdk/wiki/temi-Center#getSignedUrlByMediaKey)|
+|robotCount|int|Count of robots in the organization|
+|region|String|Region of the organization. Can be `global` or `chn`|
+|rootAccount|String|Root account userId of the organization. Can be matched with [UserInfo](#userinfo) `userId`|
 
 ---
 

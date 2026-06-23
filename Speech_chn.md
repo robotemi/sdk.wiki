@@ -974,6 +974,9 @@ class TtsRequest {}
     |MS_MY(27)|马来语 (134 版本加入)|
     |VI_VN(28)|越南语 (134 版本加入)|
     |EL_GR(29)|希腊语 (134 版本加入)|
+    |ES_CO(31)|西班牙语（哥伦比亚） (138 版本加入)|
+    |UR_PK(32)|乌尔都语（巴基斯坦） (138 版本加入)|
+    |ES_AR(33)|西班牙语（阿根廷） (138 版本加入)|
 
   - **原型**
 
@@ -1008,7 +1011,11 @@ class TtsRequest {}
         EN_IN(26),
         MS_MY(27),
         VI_VN(28),
-        EL_GR(29);
+        EL_GR(29),
+        AZ_AZ(30),
+        ES_CO(31),
+        UR_PK(32),
+        ES_AR(33);
     }
     ```
 
@@ -1122,6 +1129,8 @@ enum class Gender {
     |VI_VN(23)|越南语 (134 版本)|
     |RU_RU(24)|俄语 (134 版本)|
     |EL_GR(25)|希腊语 (134 版本)|
+    |AZ_AZ(26)|阿塞拜疆语 (136 版本加入)|
+    |UR_PK(27)|乌尔都语（巴基斯坦） (138 版本加入)|
 
   #### **原型**
 
@@ -1152,7 +1161,9 @@ enum SttLanguage {
       MS_MY(22),
       VI_VN(23),
       RU_RU(24),
-      EL_GR(25);
+      EL_GR(25),
+      AZ_AZ(26),
+      UR_PK(27);
 }
   ```
 ---
@@ -1166,7 +1177,8 @@ enum SttLanguage {
 ``` kotlin
 
 data class WakeupRequest(
-  val wakeupResponse: Boolean = false
+  val wakeupResponse: Boolean = false,
+  val newSession: Boolean = false
 )
 ```
 
@@ -1175,6 +1187,7 @@ data class WakeupRequest(
 |属性|类型|说明|
 |-|-|-|
 |wakeupResponse|Boolean|是否触发唤醒应答|
+|newSession|Boolean|对于覆盖了对话层的 Kiosk 应用，设为 `true` 可开启新会话并清除此前 AI 与用户的 LLM 对话历史。1.138.0 版本加入，配合 138 版本 Launcher 使用|
 ---
 
 ### WakeupOrigin

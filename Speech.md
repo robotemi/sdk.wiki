@@ -965,6 +965,9 @@ class TtsRequest {}
     |MS_MY(27)|Malay (supported from 134 version)|
     |VI_VN(28)|Vietnamese (supported from 134 version)|
     |EL_GR(29)|Greek (supported from 134 version)|
+    |ES_CO(31)|Spanish (Colombia) (supported from 138 version)|
+    |UR_PK(32)|Urdu (Pakistan) (supported from 138 version)|
+    |ES_AR(33)|Spanish (Argentina) (supported from 138 version)|
 
   - **Prototype**
 
@@ -999,7 +1002,11 @@ class TtsRequest {}
         EN_IN(26),
         MS_MY(27),
         VI_VN(28),
-        EL_GR(29);
+        EL_GR(29),
+        AZ_AZ(30),
+        ES_CO(31),
+        UR_PK(32),
+        ES_AR(33);
     }
     ```
 
@@ -1113,6 +1120,8 @@ enum class Gender {
     |VI_VN(23)|Vietnamese, added in 134 version|
     |RU_RU(24)|Russian, added in 134 version|
     |EL_GR(25)|Greek, added in 134 version|
+    |AZ_AZ(26)|Azerbaijani, added in 136 version|
+    |UR_PK(27)|Urdu (Pakistan), added in 138 version|
 
   #### **Prototype**
 
@@ -1143,7 +1152,9 @@ enum SttLanguage {
       MS_MY(22),
       VI_VN(23),
       RU_RU(24),
-      EL_GR(25);
+      EL_GR(25),
+      AZ_AZ(26),
+      UR_PK(27);
 }
   ```
 ---
@@ -1157,7 +1168,8 @@ Wakeup request
 ``` kotlin
 
 data class WakeupRequest(
-  val wakeupResponse: Boolean = false
+  val wakeupResponse: Boolean = false,
+  val newSession: Boolean = false
 )
 ```
 
@@ -1166,6 +1178,7 @@ data class WakeupRequest(
 |Attribute|Type|Description|
 |-|-|-|
 |wakeupResponse|Boolean|whether wakeup response will be triggered|
+|newSession|Boolean|For kiosk apps that override the conversation layer, set to true to start a new session without previous LLM conversation history from the AI and user. Added in 1.138.0|
 ---
 
 ### WakeupOrigin

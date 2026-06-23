@@ -10,7 +10,7 @@ Location management allows you to control temi's locations by saving, deleting, 
 
 Map is a combination of:
 - Processed lidar data from ROBOX, the algorithm core of temi
-- Map elements, including locations, green paths, and virtual walls. 
+- Map elements, including locations, green paths, virtual walls, and navigation zones. 
 - Map image, a visual abstraction of map raw data for UI presentation.
 
 A map can be loaded, switched, backed up, and cached.
@@ -34,6 +34,11 @@ When user backups or imports a map from UI or SDK, the map combination will be c
 From 131 version, with SDK 1.131.3, you can backup current map to you app, and load map backup from your app to temi. The whole process can be made offline, without using temi cloud services.
 
 Navigate to [Local Map Backup](https://github.com/robotemi/sdk/wiki/LocalMap) section for details.
+
+
+### Navigation Zone
+
+From 138 version, SDK supports Navigation Zone. A zone is a polygon area on the map with configurable name, navigation speed, bypass strategy, and obstacle avoidance distance. SDK can get the current zone and all zones, listen to zone entrance and exit events, and dynamically apply zone profiles during `goTo` / `goToPosition` navigation via `setCurrentGoToSpeed`, `setCurrentGoToBypassObstacles`, and `setCurrentGoToObstacleAvoidanceDistance`.
 
 
 ### Multi-Floor
@@ -85,6 +90,11 @@ All the floors and their maps are stored locally on the robot and can be switche
 |boolean|[isMapLocked()](#isMapLocked)|Check if the map is locked|
 |boolean|[isMapLost()](#isMapLost)|Check if the map is lost|
 |[ReposeStatus](#reposeStatus)|[getReposeStatus()](#getReposeStatus)|Get repositioning status|
+|List<[Layer](#layer)>|[getAllZones()](#getAllZones)|Get all navigation zones on the current map|
+|List<[Layer](#layer)>|[getCurrentZones()](#getCurrentZones)|Get navigation zones that contain the robot's current position|
+|int|[setCurrentGoToSpeed(float speed)](#setCurrentGoToSpeed)|Dynamically set speed for the current goTo session|
+|int|[setCurrentGoToBypassObstacles(boolean bypassObstacles)](#setCurrentGoToBypassObstacles)|Dynamically set bypass strategy for the current goTo session|
+|int|[setCurrentGoToObstacleAvoidanceDistance(int obstacleAvoidanceDistance)](#setCurrentGoToObstacleAvoidanceDistance)|Dynamically set obstacle avoidance distance for the current goTo session|
 
 |Interface|Description|
 |-|-|
@@ -100,6 +110,7 @@ All the floors and their maps are stored locally on the robot and can be switche
 |[OnGoToNavPathChangedListener](#onGoToNavPathChangedListener)|Listener for robot navigation path|
 |[OnMapStatusChangedListener](#onMapStatusChangedListener)|Listener for map status changes|
 |[OnMapNameChangedListener](#onMapNameChangedListener)|Listener for map name changes|
+|[OnZoneEntranceStatusChangedListener](#onZoneEntranceStatusChangedListener)|Listener for navigation zone entrance and exit|
 
 |Model|Description|
 |-|-|
@@ -108,6 +119,7 @@ All the floors and their maps are stored locally on the robot and can be switche
 |[MapImage](#mapImage)|The map image data|
 |[Floor](#floor)|The floor data|
 |[ReposeStatus](#reposeStatus)|Repose status|
+|[ZoneProperty](#zoneProperty)|Navigation zone property|
 
 <br>
 
@@ -1139,6 +1151,154 @@ Get repositioning status
 
   1.136.0
 
+---
+
+### getAllZones() <a name="getAllZones">
+
+Get all navigation zones defined on the current map.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |List<[Layer](#layer)>|All layers of `ZONE` category on the current map|
+
+- **Prototype**
+
+  ``` java
+  List<Layer> getAllZones();
+  ```
+
+- **Required permissions**
+
+  [MAP](https://github.com/robotemi/sdk/wiki/Permission)
+
+- **Support from**
+
+  1.138.0
+
+---
+
+### getCurrentZones() <a name="getCurrentZones">
+
+Get navigation zones that contain the robot's current position. The robot can be in multiple overlapping zones simultaneously.
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |List<[Layer](#layer)>|List of zone layers currently containing the robot|
+
+- **Prototype**
+
+  ``` java
+  List<Layer> getCurrentZones();
+  ```
+
+- **Required permissions**
+
+  [MAP](https://github.com/robotemi/sdk/wiki/Permission)
+
+- **Support from**
+
+  1.138.0
+
+---
+
+### setCurrentGoToSpeed() <a name="setCurrentGoToSpeed">
+
+Dynamically set the speed for the current `goTo` / `goToPosition` navigation session triggered by this application. Can be used to apply zone profile speed during navigation.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |speed|float|Speed value, range 0.3 - 1.5 m/s|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|`0` not supported by current launcher; `200` success; `400` package verification failed or invalid parameter; `408` failure|
+
+- **Prototype**
+
+  ``` java
+  int setCurrentGoToSpeed(float speed);
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  1.138.0
+
+---
+
+### setCurrentGoToBypassObstacles() <a name="setCurrentGoToBypassObstacles">
+
+Dynamically set the bypass obstacles strategy for the current `goTo` / `goToPosition` navigation session triggered by this application.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |bypassObstacles|boolean|`true` to enable bypassing; `false` to stop when encountering obstacles|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|`0` not supported by current launcher; `200` success; `400` package verification failed; `408` failure|
+
+- **Prototype**
+
+  ``` java
+  int setCurrentGoToBypassObstacles(boolean bypassObstacles);
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  1.138.0
+
+---
+
+### setCurrentGoToObstacleAvoidanceDistance() <a name="setCurrentGoToObstacleAvoidanceDistance">
+
+Dynamically set the obstacle avoidance distance for the current `goTo` / `goToPosition` navigation session triggered by this application.
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |obstacleAvoidanceDistance|int|Distance in centimeters, range 0 - 100|
+
+- **Return**
+
+  |Type|Description|
+  |-|-|
+  |int|`0` not supported by current launcher; `200` success; `400` package verification failed or invalid parameter; `408` failure|
+
+- **Prototype**
+
+  ``` java
+  int setCurrentGoToObstacleAvoidanceDistance(int obstacleAvoidanceDistance);
+  ```
+
+- **Required permissions**
+
+  None.
+
+- **Support from**
+
+  1.138.0
+
 <br>
 
 ## Interfaces
@@ -1880,6 +2040,66 @@ interface OnMapNameChangedListener {}
 
 ---
 
+### OnZoneEntranceStatusChangedListener
+
+A callback to notify when the navigation zone where the robot is located changes.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.listeners;
+
+interface OnZoneEntranceStatusChangedListener {}
+```
+
+#### Abstract methods
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |layers|List<[Layer](#layer)>|List of zone layers currently containing the robot|
+
+- **Prototype**
+
+  ``` java
+  void onZoneEntranceStatusChanged(List<Layer> layers);
+  ```
+
+#### Method for adding listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnZoneEntranceStatusChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void addOnZoneEntranceStatusChangedListener(OnZoneEntranceStatusChangedListener listener);
+  ```
+
+#### Method for removing listener
+
+- **Parameters**
+
+  |Parameter|Type|Description|
+  |-|-|-|
+  |listener|OnZoneEntranceStatusChangedListener|An instance of a class that implements this interface|
+
+- **Prototype**
+
+  ``` java
+  void removeOnZoneEntranceStatusChangedListener(OnZoneEntranceStatusChangedListener listener);
+  ```
+
+- **Support from**
+
+  1.138.0
+
+---
+
 <br>
 
 ## Models
@@ -1930,6 +2150,7 @@ class MapDataModel {}
 |virtualWalls|List<[Layer](#layer)>|Layer collection of virtual walls|
 |greenPaths|List<[Layer](#layer)>|Layer collection of navigation paths|
 |locations|List<[Layer](#layer)>|Layer collection of locations|
+|zones|List<[Layer](#layer)>|Layer collection of navigation zones (added in 1.138.0)|
 |mapName|String|Current map name (added in 130 version)|
 
 ### MapImage
@@ -1999,7 +2220,29 @@ class Layer {}
 |layerStatus|int|[Layer status](#layerStatus)|
 |layerPoses|List<[LayerPose](#layerPose)>|Coordinate collection of the layer|
 |layerDirection|int|Direction of virtual wall layer, value can be -1, 0, 1. Added in 1.132.1 version.|
-|layerData|String|String data of layer, added in 1.133.0 version to support MapEraser layer.|
+|layerData|String|String data of layer, added in 1.133.0 version to support MapEraser layer. For `ZONE` layers, can be parsed as [ZoneProperty](#zoneProperty)|
+|zoneProperty|[ZoneProperty](#zoneProperty)|Navigation zone property. Available when `layerCategory` is `ZONE` and `layerData` is valid (added in 1.138.0)|
+
+### ZoneProperty
+
+Used to hold navigation zone configuration.
+
+#### Prototype
+
+``` java
+package com.robotemi.sdk.map;
+
+class ZoneProperty {}
+```
+
+#### Attributes
+
+|Attribute|Type|Description|
+|-|-|-|
+|name|String|Zone name|
+|speed|String|Navigation speed level, e.g. `Medium`|
+|bypassObstacles|boolean|Whether bypassing obstacles is enabled|
+|obstacleAvoidanceDistance|int|Obstacle avoidance distance in centimeters|
 
 ### LayerPose
 
@@ -2041,6 +2284,7 @@ class MapDataModelKt {}
 |VIRTUAL_WALL|int|3|Virtual wall|
 |LOCATION|int|4|Location|
 |MAP_ERASER|int|6|Map eraser|
+|ZONE|int|7|Navigation zone (added in 1.138.0)|
 
 ##### Layer status <a name="layerStatus">
 

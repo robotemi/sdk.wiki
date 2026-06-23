@@ -1,3 +1,26 @@
+## 版本 1.138.0
+- 发布于 2026年6月18日.
+- 要求最小 Launcher 版本为 138 版本，版本号 19627.
+
+#### 导航 Navigation
+- 支持在 `goTo` 和 `goToPosition` 导航时通过 `tiltAngle()` 方法控制 temi 头部倾斜角度。
+- 修复 `goTo` 和 `goToPosition` 方法中 `SpeedLevel.VERY_SLOW` 未生效的问题。
+
+#### 系统 System
+- TTS 语言新增 es-CO、es-Ar 和 ur-PK。
+- STT 语言新增 ur-PK。
+- 新增 `getOrganizationInfo()` 方法，用于获取组织信息。
+
+#### 地图 Map
+- 新增导航区域（Navigation Zone）支持。
+  - SDK 可获取当前所在区域及全部区域。
+  - SDK 可监听进入和离开区域事件。
+  - 在 `goTo` 和 `goToPosition` 导航过程中，SDK 可随时应用区域配置（速度、避障、避障距离）。
+
+#### 语音流程 Voice flow
+- 若应用覆盖了对话层，可在 `WakeupRequest` 中设置 `newSession=true` 清除 LLM 对话历史。
+- 修复 LLM TTS 播放期间 `OnConversationStatusChangedListener` 多次发送 `SPEAKING` 和 `IDLE` 状态的问题。
+
 ## 版本 1.137.1
 - 发布于 2026年2月9日.
 - 要求最小 Launcher 版本为 137 版本，版本号 19232.
