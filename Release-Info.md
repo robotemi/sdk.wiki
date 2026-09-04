@@ -7,7 +7,7 @@
 - Fix SpeedLevel.VERY_SLOW not respected in `goto` and `gotoPosition` methods.
 
 #### System
-- Add es-CO, es-Ar and ur-PK to TTS language.
+- Add es-CO, es-AR and ur-PK to TTS language.
 - Add ur-PK to STT language.
 - Add `getOrganizationInfo()` to get organization info.
 
