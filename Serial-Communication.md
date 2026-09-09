@@ -29,6 +29,8 @@ Like temi robot, with the same sets of SDK interfaces, developers can migrate th
 
 All the control and query commands are sent from this interface.
 
+This is a **synchronous** Binder call and may block on USB serial I/O. **Do not call it on the UI thread** (for example from an `OnClickListener`); use a background thread or `Dispatchers.IO`. Calling it on the main thread can cause ANR.
+
 The latest serial commands can be found at this class [com.robotemi.sdk.Serial](https://github.com/robotemi/sdk/blob/master/sdk/src/main/java/com/robotemi/sdk/serial/Serial.kt)
 
 

@@ -1947,8 +1947,8 @@ interface OnButtonStatusChangedListener {}
 
   |参数|类型|说明|
   |-|-|-|
-  |hardButton|HardButton|按键类型, 目前仅支持急停按钮|
-  |status|HardButton.Status|按键状态|
+  |hardButton|[HardButton](#hardButton)|按键类型, 134 版本支持急停按钮, 136 版本支持主/音量按钮|
+  |status|[HardButton.Status](#hardButtonStatus)|按键状态|
 
 - **原型**
 
@@ -2008,8 +2008,8 @@ interface OnButtonModeChangedListener {}
 
   |参数|类型|说明|
   |-|-|-|
-  |buttonType|HardButton|按键类型|
-  |buttonMode|HardButton.Mode|按键模式|
+  |buttonType|[HardButton](#hardButton)|按键类型|
+  |buttonMode|[HardButton.Mode](#hardButtonMode)|按键模式|
 
 - **原型**
 

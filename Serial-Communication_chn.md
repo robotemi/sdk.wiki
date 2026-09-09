@@ -29,6 +29,8 @@ temi GO 作为一个新诞生的机器人系列，它进化出了更多的可控
 
 所有的串口指令都是通过这个接口发出
 
+这是**同步** Binder 调用，可能阻塞在 USB 串口写入上。**不要在 UI 线程调用**（例如直接写在 `OnClickListener` 里），应放到后台线程或 `Dispatchers.IO`。在主线程调用可能导致 ANR。
+
 最新的指令可以在这个类中查看 [com.robotemi.sdk.Serial](https://github.com/robotemi/sdk/blob/master/sdk/src/main/java/com/robotemi/sdk/serial/Serial.kt)
 
 

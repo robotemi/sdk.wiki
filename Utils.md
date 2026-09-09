@@ -1885,8 +1885,8 @@ interface OnButtonStatusChangedListener {}
 
   |Parameter|Type|Description|
   |-|-|-|
-  |hardButton|HardButton|Button type, only support Emergency Stop button.|
-  |status|HardButton.Status|Button status|
+  |hardButton|[HardButton](#hardButton)|Button type, Support Emergency Stop button on 134 version. Main/Volume buttons on 136 version.|
+  |status|[HardButton.Status](#hardButtonStatus)|Button status|
 
 - **Prototype**
 
@@ -1946,8 +1946,8 @@ interface OnButtonModeChangedListener {}
 
   |Parameter|Type|Description|
   |-|-|-|
-  |buttonType|HardButton|Button type|
-  |buttonMode|HardButton.Mode|Button mode|
+  |buttonType|[HardButton](#hardButton)|Button type|
+  |buttonMode|[HardButton.Mode](#hardButtonMode)|Button mode|
 
 - **Prototype**
 
@@ -2183,7 +2183,7 @@ enum Page {
 
 ---
 
-### HardButton
+### HardButton <a name="hardButton" />
 
 Hard button.
 
