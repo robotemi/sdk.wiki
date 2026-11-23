@@ -1,3 +1,21 @@
+## 版本 1.139.0
+- 发布于 2026年11月12日.
+- 配合 temi 139 Launcher 使用。
+
+#### 导航 Navigation
+- 修复 `goTo` 和 `goToPosition` 使用的预定义 `SpeedLevel`。发给机器人的速度名称现为 `VeryHigh`（1.2 m/s）、`High`（0.9 m/s）、`Medium`（0.7 m/s）、`Low`（0.5 m/s）、`VeryLow`（0.3 m/s）。枚举名不变。更早的 SDK 对 `HIGH`、`MEDIUM`、`SLOW`、`VERY_SLOW` 发送的是 `high`、`medium`、`slow`、`VerySlow`，机器人可能忽略这些速度。
+
+#### 语音 Speech
+- TTS 语言新增 `TA_SG`（泰米尔语，新加坡）。
+- STT 语言新增 `ES_CO`（西班牙语，哥伦比亚）和 `TA_SG`（泰米尔语，新加坡）。
+- `TtsRequest.create()` 和 `speak()` 在播报前会用 Unicode NFKC 规范化 TTS 文本。
+
+#### temi Go
+- `Serial.getLcdBytes` 可传入 `LcdScrollConfig`，让背后 LCD 文字滚动。默认不滚动。`interval` 最小 80 毫秒，`distance` 范围为 2–50。
+- `Serial.getLcdColorBytes` 会同时更新静态文字和滚动文字的颜色或背景。
+- 不要在 UI 线程调用 `sendSerialCommand`。不要高频连续发送 `CMD_LCD_TEXT`。过大或过密的 LCD 数据帧可能使主控 USB 串口卡住，直到重新连接。
+
+
 ## 版本 1.138.0
 - 发布于 2026年6月18日.
 - 要求最小 Launcher 版本为 138 版本，版本号 19627.

@@ -31,6 +31,8 @@ All the control and query commands are sent from this interface.
 
 This is a **synchronous** Binder call and may block on USB serial I/O. **Do not call it on the UI thread** (for example from an `OnClickListener`); use a background thread or `Dispatchers.IO`. Calling it on the main thread can cause ANR.
 
+Do not send `CMD_LCD_TEXT` in a tight loop. A scrolling update writes several LCD frames in one call, and large or frequent frames can stall the controller USB serial port until the port is reconnected.
+
 The latest serial commands can be found at this class [com.robotemi.sdk.Serial](https://github.com/robotemi/sdk/blob/master/sdk/src/main/java/com/robotemi/sdk/serial/Serial.kt)
 
 
@@ -147,6 +149,19 @@ Robot.getInstance().sendSerialCommand(
   getLcdColorBytes(byteArrayOf(0x00, 0xff.toByte(), 0x00, 0x00), target = Serial.LCD.TEXT_0_BACKGROUND)
 )
 
+// Scroll LCD text. Scrolling is off by default.
+// interval is at least 80 ms. distance is 2-50, default 8.
+// getLcdColorBytes for TEXT_0 also updates the scroll widget.
+val scrollConfig = Serial.LcdScrollConfig(
+    isScroll = true,
+    interval = 80,
+    distance = 8
+)
+Robot.getInstance().sendSerialCommand(
+  Serial.CMD_LCD_TEXT,
+  Serial.getLcdBytes("Hello", scrollConfig = scrollConfig)
+)
+
 // Set Strip light to breathing red/green
 Robot.getInstance().sendSerialCommand(
   Serial.CMD_STRIP_LIGHT,
@@ -169,7 +184,7 @@ Robot.getInstance().sendSerialCommand(
 |`CMD_TRAY_CALIBRATE`|0x1007|-|Calibrate tray sensor to reset it as empty|
 |`CMD_TRAY_SENSOR`|0x1008|0/1/2|Query if tray 1/2/3 is occupied|
 |`CMD_TRAY_LIGHT`|0x1009|[0/1/2, R, G, B]|Set tray 1/2/3 LED RGB color|
-|`CMD_LCD_TEXT`|0x100B|See Serial.getLcdBytes()|Change text of the LCD on the back of tray robot|
+|`CMD_LCD_TEXT`|0x100B|See Serial.getLcdBytes()|Change text of the LCD on the back of tray robot. Pass `LcdScrollConfig` to scroll (1.139.0). The `target` argument is ignored; the firmware widgets are fixed|
 |`CMD_SYSTEM_GET_VERSION`|0x11|-|Get MCU version|
 |`CMD_SYSTEM_START_OTA`|0x1005|-|Hidden API to start OTA, cannot used by SDK|
 

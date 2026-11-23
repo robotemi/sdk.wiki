@@ -968,6 +968,7 @@ class TtsRequest {}
     |ES_CO(31)|Spanish (Colombia) (supported from 138 version)|
     |UR_PK(32)|Urdu (Pakistan) (supported from 138 version)|
     |ES_AR(33)|Spanish (Argentina) (supported from 138 version)|
+    |TA_SG(34)|Tamil (Singapore) (supported from 139 version)|
 
   - **Prototype**
 
@@ -1006,7 +1007,8 @@ class TtsRequest {}
         AZ_AZ(30),
         ES_CO(31),
         UR_PK(32),
-        ES_AR(33);
+        ES_AR(33),
+        TA_SG(34);
     }
     ```
 
@@ -1015,7 +1017,7 @@ class TtsRequest {}
 |Attribute|Type|Description|
 |-|-|-|
 |id|[UUID](https://developer.android.com/reference/java/util/UUID)|Unique number that identifies each tts request|
-|speech|String|The text to be spoken|
+|speech|String|The text to be spoken. Normalized with Unicode NFKC before playback (1.139.0)|
 |packageName|String|Skill package name so that temi knows who made the request|
 |status|[Status](#ttsRequestStatus)|Status of the request|
 |isShowOnConversationLayer|boolean|Should the conversation line be shown when temi speaks the text.</br> **Note:** Only relevant for 'Hey temi' assistant skills|
@@ -1122,6 +1124,8 @@ enum class Gender {
     |EL_GR(25)|Greek, added in 134 version|
     |AZ_AZ(26)|Azerbaijani, added in 136 version|
     |UR_PK(27)|Urdu (Pakistan), added in 138 version|
+    |ES_CO(28)|Spanish (Colombia), added in 139 version|
+    |TA_SG(29)|Tamil (Singapore), added in 139 version|
 
   #### **Prototype**
 
@@ -1154,7 +1158,9 @@ enum SttLanguage {
       RU_RU(24),
       EL_GR(25),
       AZ_AZ(26),
-      UR_PK(27);
+      UR_PK(27),
+      ES_CO(28),
+      TA_SG(29);
 }
   ```
 ---

@@ -15,7 +15,7 @@ In this page we will outline all the SDK methods that are related to temi users 
 |int|[stopTelepresence()](#stoptelepresence)|Stop ongoing telepresence|
 |List<[RecentCallModel](#recentcallmodel)>|[getRecentCalls()](#getrecentcalls)|Get recent call records|
 |List<[MemberStatusModel](#memberstatusmodel)>|[getMembersStatus()](#getMembersStatus)|Get the availability of temi members(Administrator, Owners)|
-|Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createlinkbasedmeeting)|Create a link based meeting|
+|Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createlinkbasedmeeting)|Create a link based meeting; guest URLs support query params for auto join|
 |String|[startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost, boolean blockRobotInteraction)](#startmeeting)|Start a multiparty meeting|
 |int|[setMicGainLevel(int micGainLevel)](#setMicGainLevel)|Set microphone gain level|
 
@@ -261,6 +261,49 @@ Using this method to create a link based meeting for current robot on behalf of 
 - **Support from**
 
   1.130.0
+
+#### Guest URL — auto join and query parameters
+
+`createLinkBasedMeeting()` returns a temi Center guest-meeting URL (for example `https://center.robotemi.com/meetings/{linkId}`). The SDK does not join this link on the robot; guests open it in a **web browser** on the temi Center meetings page. That page accepts optional **query parameters** so you can prefill the guest display name and skip the Join button when the link has **no passcode**.
+
+Append parameters to the URL string returned by `createLinkBasedMeeting()`:
+
+`{meetingLink}?name=${encodeURIComponent(displayName)}&autojoin=1`
+
+Example (Android / Kotlin):
+
+```kotlin
+val (code, linkUrl) = robot.createLinkBasedMeeting(request)
+if (code == 200) {
+    val guestUrl = linkUrl.toUri().buildUpon()
+        .appendQueryParameter("name", "Dr. Amelia Chen")
+        .appendQueryParameter("autojoin", "1")
+        .appendQueryParameter("lang", "en")
+        .build()
+        .toString()
+    // Open guestUrl in browser or WebView
+}
+```
+
+| Query | Default (if omitted) | Meaning | Example |
+|-------|----------------------|---------|---------|
+| `name` | No prefill — guest enters a display name on the setup screen | Guest display name sent as `username` on join | `name=Dr.%20Chen` |
+| `autojoin` | `false` — guest must tap **Join** after the link check | `1` or `true`: join automatically after the link check succeeds **only if passcode is off** | `autojoin=1` |
+| `lang` | Last language saved in the browser for temi Center, otherwise `en` | UI language on the guest meetings page | `lang=es`, `lang=zh-Hans` |
+| `firewall` | `off` (`false`) — guest can turn firewall-friendly mode on or off on the setup screen | `1`/`true` or `0`/`false`: set firewall-friendly connection mode before join; when set via URL, the on-screen toggle is hidden | `firewall=1` |
+
+Supported `lang` values on the guest page include: `ar`, `az`, `de`, `el`, `en`, `es`, `es-CO`, `fr-CA`, `id`, `ja`, `ko`, `ms`, `pt-BR`, `ta-SG`, `th`, `tr`, `vi`, `zh-Hans`, `zh-Hant`. Invalid or unsupported `lang` values use the same default as when `lang` is omitted. Invalid `firewall` values are treated as `off`.
+
+For the meeting link itself, `LinkBasedMeeting.Security` defaults are **passcode off** (`hasPassword = false`, empty `password`), which is required for `autojoin` to work. Other `LinkBasedMeeting` fields keep their usual defaults (for example `permission` and `control` settings as documented on [LinkBasedMeeting](#linkbasedmeeting)).
+
+**Requirements and limits**
+
+- Set `LinkBasedMeeting.Security.hasPassword` to `false` (or leave passcode off) for true one-tap auto join. If the link has a passcode, `name` may still prefill, but **`autojoin` is ignored**; the guest must enter the passcode and tap Join.
+- Do **not** put the meeting passcode in the URL.
+- Guest `name` / `username` is limited to **24 characters** after trim; longer names are rejected at join.
+- `name` is a self-declared guest label, not verified identity.
+- Auto join is handled by **temi Center** (web). Deploy a Center build that includes guest link query support; no extra SDK or Launcher API is required beyond `createLinkBasedMeeting()`.
+- The same query parameters also work on private host URLs shaped like `/meetings/private/{hostId}` when you build those links yourself; `createLinkBasedMeeting()` returns a standard `/meetings/{linkId}` link.
 
 ---
 

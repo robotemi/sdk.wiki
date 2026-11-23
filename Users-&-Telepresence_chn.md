@@ -15,7 +15,7 @@
 |int|[stopTelepresence()](#stopTelepresence)|结束当前通话|
 |List<[RecentCallModel](#recentCallModel)>|[getRecentCalls()](#getRecentCalls)|获取最近通话记录|
 |List<[MemberStatusModel](#memberStatusModel)>|[getMembersStatus()](#getMembersStatus)|获取成员（管理员，主人）空闲状态|
-|Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createlinkbasedmeeting)|创建一个会议链接|
+|Pair<Int, String>|[createLinkBasedMeeting(LinkBasedMeeting linkBasedMeeing)](#createlinkbasedmeeting)|创建一个会议链接；访客 URL 可通过查询参数实现自动入会|
 |String|[startMeeting(List<Participant> participants, boolean firstParticipantJoinedAsHost, boolean blockRobotInteraction)](#startmeeting)|开启多方通话|
 |int|[setMicGainLevel(int micGainLevel)](#setMicGainLevel)|设置麦克风增益|
 
@@ -257,6 +257,49 @@
 - **最小支持版本**
 
   1.130.0
+
+#### 访客链接 — 自动入会与 URL 参数
+
+`createLinkBasedMeeting()` 返回的是 temi Center 访客会议链接（例如 `https://center.robotemi.cn/meetings/{linkId}`）。SDK 不会在机器人端打开该链接；访客在浏览器中打开 temi Center 会议页面即可入会。该页面支持可选的 **URL 查询参数**，用于预填访客显示名称，并在**未启用会议密码**时免按「加入」一键入会。
+
+在 `createLinkBasedMeeting()` 返回的链接后追加参数，例如：
+
+`{meetingLink}?name=${encodeURIComponent(displayName)}&autojoin=1`
+
+示例（Android / Kotlin）：
+
+```kotlin
+val (code, linkUrl) = robot.createLinkBasedMeeting(request)
+if (code == 200) {
+    val guestUrl = linkUrl.toUri().buildUpon()
+        .appendQueryParameter("name", "陈医生")
+        .appendQueryParameter("autojoin", "1")
+        .appendQueryParameter("lang", "zh-Hans")
+        .build()
+        .toString()
+    // 在浏览器或 WebView 中打开 guestUrl
+}
+```
+
+| 参数 | 省略时的默认值 | 含义 | 示例 |
+|------|----------------|------|------|
+| `name` | 不预填 — 访客在入会页手动输入显示名称 | 访客显示名称，入会时作为 `username` | `name=Dr.%20Chen` |
+| `autojoin` | `false` — 链接校验通过后须点击**加入** | `1` 或 `true`：链接校验成功后自动加入，**仅当未开启密码时生效** | `autojoin=1` |
+| `lang` | 浏览器中已保存的 temi Center 语言，否则为 `en` | 访客会议页 UI 语言 | `lang=es`、`lang=zh-Hans` |
+| `firewall` | 关闭（`false`）— 访客可在入会页自行开关「防火墙友好」连接模式 | `1`/`true` 或 `0`/`false`：入会前设定防火墙友好连接模式；通过 URL 传入时，页面上的开关会隐藏 | `firewall=1` |
+
+访客页支持的 `lang` 包括：`ar`、`az`、`de`、`el`、`en`、`es`、`es-CO`、`fr-CA`、`id`、`ja`、`ko`、`ms`、`pt-BR`、`ta-SG`、`th`、`tr`、`vi`、`zh-Hans`、`zh-Hant`。无效或不支持的 `lang` 与省略 `lang` 时相同。无效的 `firewall` 按关闭处理。
+
+会议链接本身：`LinkBasedMeeting.Security` 默认为**无密码**（`hasPassword = false`，`password` 为空），`autojoin` 依赖该默认或你显式关闭密码。`LinkBasedMeeting` 其余字段沿用模型默认值（见 [LinkBasedMeeting](#linkbasedmeeting)）。
+
+**要求与限制**
+
+- 若需要一键自动入会，请在 `LinkBasedMeeting.Security` 中关闭密码（`hasPassword = false`）。若链接有密码，仍可通过 `name` 预填名称，但 **`autojoin` 不生效**，访客须输入密码并点击加入。
+- **不要**把会议密码写在 URL 中。
+- 访客 `name` / `username` 最长 **24** 个字符（trim 后）；更长会在入会时被拒绝。
+- `name` 为访客自行填写的显示名，不代表已验证身份。
+- 自动入会由 **temi Center 网页端** 处理；需使用已支持访客链接查询参数的 Center 版本。除 `createLinkBasedMeeting()` 外，无需额外 SDK 或 Launcher API。
+- 自行拼装的 `/meetings/private/{hostId}` 私人会议链接同样支持上述参数；`createLinkBasedMeeting()` 返回的是常规的 `/meetings/{linkId}` 链接。
 
 ---
 

@@ -1,3 +1,21 @@
+## Version 1.139.0
+- Released on November 12, 2026.
+- Compatible with temi 139 Launcher.
+
+#### Navigation
+- Fix predefined `SpeedLevel` values used by `goTo` and `goToPosition`. The names sent to the robot are now `VeryHigh` (1.2 m/s), `High` (0.9 m/s), `Medium` (0.7 m/s), `Low` (0.5 m/s), and `VeryLow` (0.3 m/s). Enum names are unchanged. Earlier SDKs sent `high`, `medium`, `slow`, and `VerySlow` for `HIGH`, `MEDIUM`, `SLOW`, and `VERY_SLOW`, and the robot could ignore those speeds.
+
+#### Speech
+- Add `TA_SG` (Tamil, Singapore) to TTS language.
+- Add `ES_CO` (Spanish, Colombia) and `TA_SG` (Tamil, Singapore) to STT language.
+- TTS text is normalized with Unicode NFKC in `TtsRequest.create()` and `speak()` before it is spoken.
+
+#### temi Go
+- `Serial.getLcdBytes` accepts `LcdScrollConfig` to scroll the back LCD text. Scrolling is off by default. `interval` is at least 80 ms, and `distance` is 2–50.
+- `Serial.getLcdColorBytes` updates both the static text widget and the scroll text widget.
+- Do not call `sendSerialCommand` on the UI thread. Do not send `CMD_LCD_TEXT` in a tight loop. Large or frequent LCD frames can stall the controller USB serial port until the port is reconnected.
+
+
 ## Version 1.138.0
 - Released on June 18, 2026.
 - Compatibile with temi 138 Launcher, minimum version 19627.

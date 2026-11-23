@@ -2119,6 +2119,8 @@ enum SpeedLevel {
 
 `VERY_HIGH` 和 VERY_SLOW 是 1.137.1 版本加入的。
 
+从 1.139.0 起，发给机器人的速度名称为 `VeryHigh`、`High`、`Medium`、`Low`、`VeryLow`。更早的 SDK 对 `HIGH`、`MEDIUM`、`SLOW`、`VERY_SLOW` 发送的是 `high`、`medium`、`slow`、`VerySlow`。
+
 - **参数**
 
   |参数|类型|说明|

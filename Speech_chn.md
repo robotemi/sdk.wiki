@@ -977,6 +977,7 @@ class TtsRequest {}
     |ES_CO(31)|西班牙语（哥伦比亚） (138 版本加入)|
     |UR_PK(32)|乌尔都语（巴基斯坦） (138 版本加入)|
     |ES_AR(33)|西班牙语（阿根廷） (138 版本加入)|
+    |TA_SG(34)|泰米尔语（新加坡） (139 版本加入)|
 
   - **原型**
 
@@ -1015,7 +1016,8 @@ class TtsRequest {}
         AZ_AZ(30),
         ES_CO(31),
         UR_PK(32),
-        ES_AR(33);
+        ES_AR(33),
+        TA_SG(34);
     }
     ```
 
@@ -1024,7 +1026,7 @@ class TtsRequest {}
 |属性|类型|说明|
 |-|-|-|
 |id|[UUID](https://developer.android.com/reference/java/util/UUID)|标识每一个TTS请求的唯一编号|
-|speech|String|播报的文本内容|
+|speech|String|播报的文本内容。1.139.0 起播报前会用 Unicode NFKC 规范化|
 |packageName|String|技能的包名，以便 temi 知道是哪个应用发出的请求|
 |status|[Status](#ttsRequestStatus)|TTS 请求的状态|
 |isShowOnConversationLayer|boolean|temi 播报 TTS 时是否显示对话视图|
@@ -1131,6 +1133,8 @@ enum class Gender {
     |EL_GR(25)|希腊语 (134 版本)|
     |AZ_AZ(26)|阿塞拜疆语 (136 版本加入)|
     |UR_PK(27)|乌尔都语（巴基斯坦） (138 版本加入)|
+    |ES_CO(28)|西班牙语（哥伦比亚） (139 版本加入)|
+    |TA_SG(29)|泰米尔语（新加坡） (139 版本加入)|
 
   #### **原型**
 
@@ -1163,7 +1167,9 @@ enum SttLanguage {
       RU_RU(24),
       EL_GR(25),
       AZ_AZ(26),
-      UR_PK(27);
+      UR_PK(27),
+      ES_CO(28),
+      TA_SG(29);
 }
   ```
 ---

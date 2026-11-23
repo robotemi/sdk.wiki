@@ -31,6 +31,8 @@ temi GO 作为一个新诞生的机器人系列，它进化出了更多的可控
 
 这是**同步** Binder 调用，可能阻塞在 USB 串口写入上。**不要在 UI 线程调用**（例如直接写在 `OnClickListener` 里），应放到后台线程或 `Dispatchers.IO`。在主线程调用可能导致 ANR。
 
+不要高频连续发送 `CMD_LCD_TEXT`。滚动更新会在一次调用里写入多帧 LCD 指令，过大或过密的数据帧可能使主控 USB 串口卡住，直到重新连接。
+
 最新的指令可以在这个类中查看 [com.robotemi.sdk.Serial](https://github.com/robotemi/sdk/blob/master/sdk/src/main/java/com/robotemi/sdk/serial/Serial.kt)
 
 
@@ -147,6 +149,19 @@ Robot.getInstance().sendSerialCommand(
   getLcdColorBytes(byteArrayOf(0x00, 0xff.toByte(), 0x00, 0x00), target = Serial.LCD.TEXT_0_BACKGROUND)
 )
 
+// 滚动 LCD 文字。默认不滚动。
+// interval 最小 80 毫秒。distance 范围 2-50，默认 8。
+// 对 TEXT_0 调用 getLcdColorBytes 也会更新滚动文字组件。
+val scrollConfig = Serial.LcdScrollConfig(
+    isScroll = true,
+    interval = 80,
+    distance = 8
+)
+Robot.getInstance().sendSerialCommand(
+  Serial.CMD_LCD_TEXT,
+  Serial.getLcdBytes("Hello", scrollConfig = scrollConfig)
+)
+
 // 设置灯带为红、绿交替呼吸灯 Set Strip light to breathing red/green
 Robot.getInstance().sendSerialCommand(
   Serial.CMD_STRIP_LIGHT,
@@ -169,7 +184,7 @@ Robot.getInstance().sendSerialCommand(
 |`CMD_TRAY_CALIBRATE`|0x1007|-|校准 temi GO 送餐机器人托盘，重置为空盘状态|
 |`CMD_TRAY_SENSOR`|0x1008|0/1/2|查看 1/2/3 号托盘是否有物品|
 |`CMD_TRAY_LIGHT`|0x1009|[0/1/2, R, G, B]|控制 1/2/3 号托盘 LED 颜色|
-|`CMD_LCD_TEXT`|0x100B|查看 `Serial.getLcdBytes()`|控制 temi GO 送餐机器人背后 LCD 屏文字|
+|`CMD_LCD_TEXT`|0x100B|查看 `Serial.getLcdBytes()`|控制 temi GO 送餐机器人背后 LCD 屏文字。传入 `LcdScrollConfig` 可滚动（1.139.0）。`target` 参数会被忽略，固件组件是固定的|
 |`CMD_SYSTEM_GET_VERSION`|0x11|-|查询主控固件版本|
 |`CMD_SYSTEM_START_OTA`|0x1005|-|私有 API，无法通过 SDK 调用。开启 OTA 模式|
 

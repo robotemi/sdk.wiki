@@ -2114,6 +2114,8 @@ enum SpeedLevel {
 
 `VERY_HIGH` and `VERY_SLOW` are added in 1.137.1 version.
 
+From 1.139.0, the speed names sent to the robot are `VeryHigh`, `High`, `Medium`, `Low`, and `VeryLow`. Earlier SDKs sent `high`, `medium`, `slow`, and `VerySlow` for `HIGH`, `MEDIUM`, `SLOW`, and `VERY_SLOW`.
+
 - **Parameters**
 
   |Parameter|Type|Description|
